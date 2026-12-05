@@ -1,4 +1,4 @@
-"""Re-running `sampmap verify` must reproduce the committed map exactly.
+"""Re-running the generation pipeline (`sampmap pipeline`) must reproduce the committed map.
 
 Needs the local binaries and a SAMP-API checkout (SAMPAPI_DIR), so it is skipped in CI;
 run it before committing verification results.
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 from sampmap import BINARIES_DIR, MAP_DIR
-from sampmap.verify import verify
+from sampmap.pipeline import run
 
 SAMPAPI = os.environ.get("SAMPAPI_DIR")
 
@@ -19,10 +19,10 @@ SAMPAPI = os.environ.get("SAMPAPI_DIR")
     not (BINARIES_DIR / "0.3.7-R1" / "samp.dll").exists() or not SAMPAPI,
     reason="needs local binaries/ and SAMPAPI_DIR",
 )
-def test_verify_r1_is_reproducible(tmp_path):
+def test_pipeline_is_reproducible(tmp_path):
     copy = tmp_path / "map"
     shutil.copytree(MAP_DIR, copy)
-    verify("0.3.7-R1", Path(SAMPAPI), root=copy)
+    run(Path(SAMPAPI), root=copy, log=lambda _msg: None)
     for original in MAP_DIR.rglob("*.yaml"):
         again = copy / original.relative_to(MAP_DIR)
         assert again.read_text(encoding="utf-8") == original.read_text(encoding="utf-8"), original

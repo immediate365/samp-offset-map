@@ -11,13 +11,13 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x29D` ~ | ? | ? | ? | ? | ? | ? |
+| sizeof | `0x29D` ~ | ? | `0x29D` | `0x29D` | ? | `0x29D` | ? |
 
 ## Globals
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `Instance` | `0x21A0B8` | ? | ? | ? | ? | ? | ? |
+| `Instance` | `0x21A0B8` | ? | `0x26E898` | `0x26E898` | ? | `0x26EB50` | ? |
 
 <details><summary>Details</summary>
 
@@ -31,10 +31,10 @@ Type: `CDialog*`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x21A0B8` | verified | xref | sampapi | auto: in .data; 16 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1021a0b8] at 0xCD6B -> ecx -> call CDialog::Show |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x26E898` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E898: 1/1 aligned instruction(s) use 0x26E898; in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026e898] at 0xF96B -> ecx -> call CDialog::Show |
+| 0.3.7-R3-1 | `0x26E898` | verified | xref | sampapi | auto: in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026e898] at 0xF96B -> ecx -> call CDialog::Show |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x26EB50` | verified | xref | sampapi | auto: in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026eb50] at 0xFCAB -> ecx -> call CDialog::Show |
 | 0.3.DL | unknown | | | |  |
 
 </details>
@@ -43,15 +43,15 @@ Type: `CDialog*`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `CDialog` | `0x6AE30` | ? | ? | ? | ? | ? | ? |
-| `Hide` | `0x6B210` | ? | ? | ? | ? | ? | ? |
-| `Close` | `0x6C040` | ? | ? | ? | ? | ? | ? |
-| `Draw` | `0x6B240` | ? | ? | ? | ? | ? | ? |
-| `Show` | `0x6B9C0` | ? | ? | ? | ? | ? | ? |
-| `GetScreenRect` | `0x6B060` | ? | ? | ? | ? | ? | ? |
-| `UpdateRects` | `0x6AEB0` ?? | ? | ? | ? | ? | ? | ? |
-| `GetTextScreenLength` | `0x6B090` | ? | ? | ? | ? | ? | ? |
-| `ResetDialogControls` | `0x6B3D0` | ? | ? | ? | ? | ? | ? |
+| `CDialog` | `0x6AE30` | ? | `0x6ED30` | `0x6ED30` | ? | `0x6F480` | ? |
+| `Hide` | `0x6B210` | ? | `0x6F110` | `0x6F110` | ? | `0x6F860` | ? |
+| `Close` | `0x6C040` | ? | `0x6FF40` | `0x6FF40` | ? | `0x70630` | ? |
+| `Draw` | `0x6B240` | ? | `0x6F140` | `0x6F140` | ? | `0x6F890` | ? |
+| `Show` | `0x6B9C0` | ? | `0x6F8C0` | `0x6F8C0` | ? | `0x6FFB0` | ? |
+| `GetScreenRect` | `0x6B060` | ? | `0x6EF60` | `0x6EF60` | ? | `0x6F6B0` | ? |
+| `UpdateRects` | `0x6AEB0` ~ | ? | `0x6EDB0` | `0x6EDB0` | ? | `0x6F500` | ? |
+| `GetTextScreenLength` | `0x6B090` | ? | `0x6EF90` | `0x6EF90` | ? | `0x6F6E0` ~ | ? |
+| `ResetDialogControls` | `0x6B3D0` | ? | `0x6F2D0` | `0x6F2D0` | ? | `0x6FA20` | ? |
 
 <details><summary>Details</summary>
 
@@ -63,12 +63,12 @@ Signature: `void __thiscall(CDialog* this, IDirect3DDevice9* pDevice)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6AE30` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6ED30 (1.00), SAMP-API 0.3.7-R5-1 0x6F480 (1.00), SAMP-API 0.3.DL-1 0x6EEC0 (1.00) |
+| 0.3.7-R1 | `0x6AE30` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x6ED30 (1.00), 0.3.7-R3-1 0x6ED30 (1.00), 0.3.7-R5 0x6F480 (1.00), 0.3.DL 0x6EEC0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6ED30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6ED30 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6AE30 (1.00), 0.3.7-R3-1 0x6ED30 (1.00), 0.3.7-R5 0x6F480 (1.00), 0.3.DL 0x6EEC0 (1.00) |
+| 0.3.7-R3-1 | `0x6ED30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6AE30 (1.00), 0.3.7-R5 0x6F480 (1.00), 0.3.DL 0x6EEC0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6F480` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6AE30 (1.00), 0.3.7-R3 0x6ED30 (1.00), 0.3.7-R3-1 0x6ED30 (1.00), 0.3.DL 0x6EEC0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::Hide`
@@ -79,12 +79,12 @@ Signature: `void __thiscall(CDialog* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6B210` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6F110 (1.00), SAMP-API 0.3.7-R5-1 0x6F860 (1.00), SAMP-API 0.3.DL-1 0x6F2A0 (1.00) |
+| 0.3.7-R1 | `0x6B210` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6F110 (1.00), 0.3.7-R3-1 0x6F110 (1.00), 0.3.7-R5 0x6F860 (1.00), 0.3.DL 0x6F2A0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6F110` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6F110 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6B210 (1.00), 0.3.7-R3-1 0x6F110 (1.00), 0.3.7-R5 0x6F860 (1.00), 0.3.DL 0x6F2A0 (1.00) |
+| 0.3.7-R3-1 | `0x6F110` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6B210 (1.00), 0.3.7-R5 0x6F860 (1.00), 0.3.DL 0x6F2A0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6F860` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6B210 (1.00), 0.3.7-R3 0x6F110 (1.00), 0.3.7-R3-1 0x6F110 (1.00), 0.3.DL 0x6F2A0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::Close`
@@ -95,12 +95,12 @@ Signature: `void __thiscall(CDialog* this, char nProcessButton)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6C040` | verified | call-pattern | sampapi | auto: start (6 direct call(s)); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6FF40 (1.00), SAMP-API 0.3.7-R5-1 0x70630 (1.00), SAMP-API 0.3.DL-1 0x700D0 (1.00) |
+| 0.3.7-R1 | `0x6C040` | verified | call-pattern | sampapi | auto: start (6 direct call(s)); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x6FF40 (1.00), 0.3.7-R3-1 0x6FF40 (1.00), 0.3.7-R5 0x70630 (1.00), 0.3.DL 0x700D0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6FF40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6FF40 (similarity 1.00); start (6 direct call(s)); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6C040 (1.00), 0.3.7-R3-1 0x6FF40 (1.00), 0.3.7-R5 0x70630 (1.00), 0.3.DL 0x700D0 (1.00) |
+| 0.3.7-R3-1 | `0x6FF40` | verified | call-pattern | sampapi | auto: start (6 direct call(s)); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6C040 (1.00), 0.3.7-R5 0x70630 (1.00), 0.3.DL 0x700D0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x70630` | verified | call-pattern | sampapi | auto: start (6 direct call(s)); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6C040 (1.00), 0.3.7-R3 0x6FF40 (1.00), 0.3.7-R3-1 0x6FF40 (1.00), 0.3.DL 0x700D0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::Draw`
@@ -111,12 +111,12 @@ Signature: `void __thiscall(CDialog* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6B240` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6F140 (1.00), SAMP-API 0.3.7-R5-1 0x6F890 (1.00), SAMP-API 0.3.DL-1 0x6F2D0 (1.00) |
+| 0.3.7-R1 | `0x6B240` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6F140 (1.00), 0.3.7-R3-1 0x6F140 (1.00), 0.3.7-R5 0x6F890 (1.00), 0.3.DL 0x6F2D0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6F140` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6F140 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6B240 (1.00), 0.3.7-R3-1 0x6F140 (1.00), 0.3.7-R5 0x6F890 (1.00), 0.3.DL 0x6F2D0 (1.00) |
+| 0.3.7-R3-1 | `0x6F140` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6B240 (1.00), 0.3.7-R5 0x6F890 (1.00), 0.3.DL 0x6F2D0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6F890` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6B240 (1.00), 0.3.7-R3 0x6F140 (1.00), 0.3.7-R3-1 0x6F140 (1.00), 0.3.DL 0x6F2D0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::Show`
@@ -127,12 +127,12 @@ Signature: `void __thiscall(CDialog* this, int nId, int nType, const char* szCap
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6B9C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 7 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6F8C0 (1.00), SAMP-API 0.3.7-R5-1 0x6FFB0 (1.00), SAMP-API 0.3.DL-1 0x6FA50 (1.00) |
+| 0.3.7-R1 | `0x6B9C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 7 stack arg(s); same code as 0.3.7-R3 0x6F8C0 (1.00), 0.3.7-R3-1 0x6F8C0 (1.00), 0.3.7-R5 0x6FFB0 (1.00), 0.3.DL 0x6FA50 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6F8C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6F8C0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 7 stack arg(s); same code as 0.3.7-R1 0x6B9C0 (1.00), 0.3.7-R3-1 0x6F8C0 (1.00), 0.3.7-R5 0x6FFB0 (1.00), 0.3.DL 0x6FA50 (1.00) |
+| 0.3.7-R3-1 | `0x6F8C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 7 stack arg(s); same code as 0.3.7-R1 0x6B9C0 (1.00), 0.3.7-R5 0x6FFB0 (1.00), 0.3.DL 0x6FA50 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6FFB0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 7 stack arg(s); same code as 0.3.7-R1 0x6B9C0 (1.00), 0.3.7-R3 0x6F8C0 (1.00), 0.3.7-R3-1 0x6F8C0 (1.00), 0.3.DL 0x6FA50 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::GetScreenRect`
@@ -143,12 +143,12 @@ Signature: `void __thiscall(CDialog* this, CRect* pRect)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6B060` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6EF60 (1.00), SAMP-API 0.3.7-R5-1 0x6F6B0 (1.00), SAMP-API 0.3.DL-1 0x6F0F0 (1.00) |
+| 0.3.7-R1 | `0x6B060` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x6EF60 (1.00), 0.3.7-R3-1 0x6EF60 (1.00), 0.3.7-R5 0x6F6B0 (1.00), 0.3.DL 0x6F0F0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6EF60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6EF60 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6B060 (1.00), 0.3.7-R3-1 0x6EF60 (1.00), 0.3.7-R5 0x6F6B0 (1.00), 0.3.DL 0x6F0F0 (1.00) |
+| 0.3.7-R3-1 | `0x6EF60` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6B060 (1.00), 0.3.7-R5 0x6F6B0 (1.00), 0.3.DL 0x6F0F0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6F6B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6B060 (1.00), 0.3.7-R3 0x6EF60 (1.00), 0.3.7-R3-1 0x6EF60 (1.00), 0.3.DL 0x6F0F0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::UpdateRects`
@@ -159,12 +159,12 @@ Signature: `void __thiscall(CDialog* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6AEB0` | unverified | reference | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); no independent corroboration |
+| 0.3.7-R1 | `0x6AEB0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6EDB0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6EDB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6EDB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6AEB0 (1.00), 0.3.7-R3-1 0x6EDB0 (1.00), 0.3.7-R5 0x6F500 (1.00) |
+| 0.3.7-R3-1 | `0x6EDB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6AEB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6AEB0 (1.00), 0.3.7-R5 0x6F500 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6F500` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6AEB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6AEB0 (1.00), 0.3.7-R3 0x6EDB0 (1.00), 0.3.7-R3-1 0x6EDB0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::GetTextScreenLength`
@@ -177,10 +177,10 @@ Signature: `int __thiscall(CDialog* this, const char* pText)`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x6B090` | verified | call-pattern | analysis | 3 direct calls, standard prologue after padding, ret 4 (1 stack arg); instruction shape identical (similarity 1.00) to SAMP-API 0.3.7-R3-1 CDialog::GetTextScreenLength (0x6EF90); SAMP-API lists 0x6B0D0, which is inside this function (a loop target branched to from 0x6B0CB) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6EF90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6EF90 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6B090 (1.00), 0.3.7-R3-1 0x6EF90 (1.00), 0.3.DL 0x6F120 (1.00) |
+| 0.3.7-R3-1 | `0x6EF90` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6B090 (1.00), 0.3.DL 0x6F120 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6F6E0` | likely | xref | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::ResetDialogControls`
@@ -191,12 +191,12 @@ Signature: `void __thiscall(CDialog* this, CDXUTDialog* pDialog)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6B3D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6F2D0 (1.00), SAMP-API 0.3.7-R5-1 0x6FA20 (1.00), SAMP-API 0.3.DL-1 0x6F460 (1.00) |
+| 0.3.7-R1 | `0x6B3D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x6F2D0 (1.00), 0.3.7-R3-1 0x6F2D0 (1.00), 0.3.7-R5 0x6FA20 (1.00), 0.3.DL 0x6F460 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6F2D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6F2D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6B3D0 (1.00), 0.3.7-R3-1 0x6F2D0 (1.00), 0.3.7-R5 0x6FA20 (1.00), 0.3.DL 0x6F460 (1.00) |
+| 0.3.7-R3-1 | `0x6F2D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6B3D0 (1.00), 0.3.7-R5 0x6FA20 (1.00), 0.3.DL 0x6F460 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6FA20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6B3D0 (1.00), 0.3.7-R3 0x6F2D0 (1.00), 0.3.7-R3-1 0x6F2D0 (1.00), 0.3.DL 0x6F460 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 </details>
@@ -205,20 +205,21 @@ Signature: `void __thiscall(CDialog* this, CDXUTDialog* pDialog)`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_pDevice` | `0x0` | ? | ? | ? | ? | ? | ? |
-| `m_position` | `0x4` | ? | ? | ? | ? | ? | ? |
-| `m_size` | `0xC` | ? | ? | ? | ? | ? | ? |
-| `m_buttonOffset` | `0x14` | ? | ? | ? | ? | ? | ? |
-| `m_pDialog` | `0x1C` | ? | ? | ? | ? | ? | ? |
-| `m_pListbox` | `0x20` | ? | ? | ? | ? | ? | ? |
-| `m_pEditbox` | `0x24` | ? | ? | ? | ? | ? | ? |
-| `m_bIsActive` | `0x28` | ? | ? | ? | ? | ? | ? |
-| `m_nType` | `0x2C` | ? | ? | ? | ? | ? | ? |
-| `m_nId` | `0x30` | ? | ? | ? | ? | ? | ? |
-| `m_szText` | `0x34` | ? | ? | ? | ? | ? | ? |
-| `m_textSize` | `0x38` ?? | ? | ? | ? | ? | ? | ? |
-| `m_szCaption` | `0x40` ?? | ? | ? | ? | ? | ? | ? |
-| `m_bServerside` | `0x81` | ? | ? | ? | ? | ? | ? |
+| `m_pDevice` | `0x0` | ? | `0x0` | `0x0` | ? | `0x0` | ? |
+| `m_position` | `0x4` | ? | `0x4` | `0x4` | ? | `0x4` | ? |
+| `m_size` | `0xC` | ? | `0xC` | `0xC` | ? | `0xC` | ? |
+| `m_buttonOffset` | `0x14` | ? | `0x14` | `0x14` | ? | `0x14` | ? |
+| `m_pDialog` | `0x1C` | ? | `0x1C` | `0x1C` | ? | `0x1C` | ? |
+| `m_pListbox` | `0x20` | ? | `0x20` | `0x20` | ? | `0x20` | ? |
+| `m_pEditbox` | `0x24` | ? | `0x24` | `0x24` | ? | `0x24` | ? |
+| `m_bIsActive` | `0x28` | ? | `0x28` | `0x28` | ? | `0x28` | ? |
+| `m_nType` | `0x2C` | ? | `0x2C` | `0x2C` | ? | `0x2C` | ? |
+| `m_nId` | `0x30` | ? | `0x30` | `0x30` | ? | `0x30` | ? |
+| `m_szText` | `0x34` | ? | `0x34` | `0x34` | ? | `0x34` | ? |
+| `m_textSize` | `0x38` ?? | ? | `0x38` ?? | `0x38` ?? | ? | `0x38` ?? | ? |
+| `m_szCaption` | `0x40` ?? | ? | `0x40` ?? | `0x40` ?? | ? | `0x40` ?? | ? |
+| `m_bServerside` | `0x81` | ? | `0x81` | `0x81` | ? | `0x81` | ? |
+| `pad` | `0x85` ~ | ? | `0x85` ~ | `0x85` ~ | ? | `0x85` ~ | ? |
 
 <details><summary>Details</summary>
 
@@ -232,10 +233,10 @@ Type: `IDirect3DDevice9*`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6AE36 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6ED36 |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6ED36 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6F486 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_position`
@@ -248,10 +249,10 @@ Type: `unsigned long[2]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6AF20 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6EE20 |
+| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6EE20 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6F570 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_size`
@@ -264,10 +265,10 @@ Type: `unsigned long[2]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6AE55 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 11/11 aligned access(es) use 0xC; 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6ED55 |
+| 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6ED55 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6F4A5 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_buttonOffset`
@@ -280,10 +281,10 @@ Type: `unsigned long[2]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6AE63 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6ED63 |
+| 0.3.7-R3-1 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6ED63 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6F4B3 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_pDialog`
@@ -296,10 +297,10 @@ Type: `CDXUTDialog*`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6AE3B |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C: 18/18 aligned access(es) use 0x1C; 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6ED3B |
+| 0.3.7-R3-1 | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6ED3B |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6F48B |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_pListbox`
@@ -312,10 +313,10 @@ Type: `CDXUTListBox*`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6B430 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x20: 10/10 aligned access(es) use 0x20; 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6F330 |
+| 0.3.7-R3-1 | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6F330 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6FA80 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_pEditbox`
@@ -328,10 +329,10 @@ Type: `CDXUTIMEEditBox*`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6B002 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x24` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x24: 4/4 aligned access(es) use 0x24; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6EF02 |
+| 0.3.7-R3-1 | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6EF02 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6F652 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_bIsActive`
@@ -344,10 +345,10 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6AE3E |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x28` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x28: 5/5 aligned access(es) use 0x28; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6ED3E |
+| 0.3.7-R3-1 | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6ED3E |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6F48E |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_nType`
@@ -360,10 +361,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6AE47 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6ED47 |
+| 0.3.7-R3-1 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6ED47 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6F497 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_nId`
@@ -376,10 +377,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6AE44 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x30` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30: 2/2 aligned access(es) use 0x30; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6ED44 |
+| 0.3.7-R3-1 | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6ED44 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6F494 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_szText`
@@ -392,10 +393,10 @@ Type: `char*`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6AE41 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x34` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x34: 2/2 aligned access(es) use 0x34; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6ED41 |
+| 0.3.7-R3-1 | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6ED41 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6F491 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_textSize`
@@ -408,10 +409,10 @@ Type: `int[2]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x38` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x38: no aligned access, but every aligned access in CDialog kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_szCaption`
@@ -424,10 +425,10 @@ Type: `char[65]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x40` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x40` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x40: no aligned access, but every aligned access in CDialog kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x40` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x40` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CDialog::m_bServerside`
@@ -440,10 +441,26 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x6C13B |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x81` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x81: 1/1 aligned access(es) use 0x81; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7003B |
+| 0.3.7-R3-1 | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7003B |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7072B |
+| 0.3.DL | unknown | | | |  |
+
+### `CDialog::pad`
+
+Field pad of CDialog. (Imported from SAMP-API; description pending.)
+
+Type: `char[536]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x85` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x85: no aligned access, but every aligned access in CDialog kept its offset and the size is unchanged; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0x89]` in CDialog::CDialog at 0x6AE4A |
+| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R3 | `0x85` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x85: no aligned access, but every aligned access in CDialog kept its offset and the size is unchanged; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0x89]` in CDialog::CDialog at 0x6ED4A |
+| 0.3.7-R3-1 | `0x85` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0x89]` in CDialog::CDialog at 0x6ED4A |
+| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R5 | `0x85` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0x89]` in CDialog::CDialog at 0x6F49A |
 | 0.3.DL | unknown | | | |  |
 
 </details>

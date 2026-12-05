@@ -25,6 +25,11 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("verify", help="check map values against a build's samp.dll")
     v.add_argument("version", help="version id, e.g. 0.3.7-R1")
     v.add_argument("--sampapi", type=Path, help="SAMP-API checkout, for cross-build matching")
+    mt = sub.add_parser("match", help="carry entries from one build to another by code matching")
+    mt.add_argument("src", help="version that has the values, e.g. 0.3.7-R3-1")
+    mt.add_argument("dst", help="version to fill, e.g. 0.3.7-R3")
+    pl = sub.add_parser("pipeline", help="run data/pipeline.yaml (match + verify to fixpoint)")
+    pl.add_argument("--sampapi", type=Path, help="SAMP-API checkout, for cross-build matching")
     sub.add_parser("validate", help="validate every map file against the schema and rules")
     f = sub.add_parser("fmt", help="rewrite map files in canonical form")
     f.add_argument("--check", action="store_true", help="only report files that need formatting")
@@ -70,6 +75,19 @@ def main(argv: list[str] | None = None) -> int:
 
         for kind, counts in verify(args.version, args.sampapi).items():
             print(f"{kind:<10} " + ", ".join(f"{k}: {n}" for k, n in sorted(counts.items())))
+    elif args.cmd == "match":
+        from .match import match
+
+        for kind, counts in match(args.src, args.dst).items():
+            if kind == "merged":
+                for what in counts:
+                    print(f"merged     {what}")
+            else:
+                print(f"{kind:<10} " + ", ".join(f"{k}: {n}" for k, n in sorted(counts.items())))
+    elif args.cmd == "pipeline":
+        from .pipeline import run
+
+        run(args.sampapi)
     elif args.cmd == "validate":
         from .mapfile import map_files, validate_all
 

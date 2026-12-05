@@ -4,12 +4,12 @@ kind: struct
 description: "Entity ids the local player's camera currently points at - CLocalPlayer::m_cameraTarget."
 sources: [sampapi]
 size:
-  0.3.7-R1: {value: 0x8, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R1: {value: 0x8, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CLocalPlayer::m_cameraTarget at 0x1B0 and the next member m_head.m_direction at 0x1B8 leave exactly 1 x 0x8 bytes"}
   0.3.7-R2: {status: unknown}
-  0.3.7-R3: {status: unknown}
-  0.3.7-R3-1: {status: unknown}
+  0.3.7-R3: {value: 0x8, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): every aligned access to this nested struct kept its offset; CLocalPlayer::m_cameraTarget at 0x11F and the next member m_lastCameraTargetUpdate at 0x127 leave exactly 1 x 0x8 bytes"}
+  0.3.7-R3-1: {value: 0x8, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CLocalPlayer::m_cameraTarget at 0x11F and the next member m_lastCameraTargetUpdate at 0x127 leave exactly 1 x 0x8 bytes"}
   0.3.7-R4: {status: unknown}
-  0.3.7-R5: {status: unknown}
+  0.3.7-R5: {value: 0x8, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CLocalPlayer::m_cameraTarget at 0x11F and the next member m_lastCameraTargetUpdate at 0x127 leave exactly 1 x 0x8 bytes"}
   0.3.DL: {status: unknown}
 members:
 - name: m_nObject
@@ -18,10 +18,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x1b0], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EBC"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x11f], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EAF"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x11f], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EAF"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x11f], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2ECF"}
     0.3.DL: {status: unknown}
 - name: m_nVehicle
   description: "Field m_nVehicle of CLocalPlayer::CameraTarget. (Imported from SAMP-API; description pending.)"
@@ -29,10 +29,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x2, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x1b2], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EC3"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x2, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2: 4/4 aligned access(es) use 0x2; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x121], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EB6"}
+    0.3.7-R3-1: {offset: 0x2, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x121], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EB6"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x2, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x121], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2ED6"}
     0.3.DL: {status: unknown}
 - name: m_nPlayer
   description: "Field m_nPlayer of CLocalPlayer::CameraTarget. (Imported from SAMP-API; description pending.)"
@@ -40,10 +40,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x1b4], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2ECA"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4: 4/4 aligned access(es) use 0x4; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x123], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EBD"}
+    0.3.7-R3-1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x123], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EBD"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x123], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EDD"}
     0.3.DL: {status: unknown}
 - name: m_nActor
   description: "Field m_nActor of CLocalPlayer::CameraTarget. (Imported from SAMP-API; description pending.)"
@@ -51,8 +51,8 @@ members:
   versions:
     0.3.7-R1: {offset: 0x6, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0x1b6]` in CLocalPlayer::DrawCameraTargetLabel via m_cameraTarget at 0x48C0"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x6, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6: 3/3 aligned access(es) use 0x6; 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x125], ax` in CLocalPlayer::UpdateCameraTarget via m_cameraTarget at 0x4597"}
+    0.3.7-R3-1: {offset: 0x6, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x125], ax` in CLocalPlayer::UpdateCameraTarget via m_cameraTarget at 0x4597"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x6, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x125], ax` in CLocalPlayer::UpdateCameraTarget via m_cameraTarget at 0x4747"}
     0.3.DL: {status: unknown}

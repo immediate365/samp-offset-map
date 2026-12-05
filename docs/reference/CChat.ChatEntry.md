@@ -11,19 +11,19 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0xFC` ?? | ? | ? | ? | ? | ? | ? |
+| sizeof | `0xFC` ~ | ? | `0xFC` ~ | `0xFC` ~ | ? | `0xFC` ~ | ? |
 
 ## Members
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_timestamp` | `0x0` | ? | ? | ? | ? | ? | ? |
-| `m_szPrefix` | `0x4` | ? | ? | ? | ? | ? | ? |
-| `m_szText` | `0x20` ~ | ? | ? | ? | ? | ? | ? |
-| `unused` | `0xB0` ?? | ? | ? | ? | ? | ? | ? |
-| `m_nType` | `0xF0` | ? | ? | ? | ? | ? | ? |
-| `m_textColor` | `0xF4` | ? | ? | ? | ? | ? | ? |
-| `m_prefixColor` | `0xF8` | ? | ? | ? | ? | ? | ? |
+| `m_timestamp` | `0x0` | ? | `0x0` | `0x0` | ? | `0x0` | ? |
+| `m_szPrefix` | `0x4` | ? | `0x4` | `0x4` | ? | `0x4` | ? |
+| `m_szText` | `0x20` ~ | ? | `0x20` ~ | `0x20` ~ | ? | `0x20` ~ | ? |
+| `unused` | `0xB0` ?? | ? | `0xB0` ?? | `0xB0` ?? | ? | `0xB0` ?? | ? |
+| `m_nType` | `0xF0` | ? | `0xF0` | `0xF0` | ? | `0xF0` | ? |
+| `m_textColor` | `0xF4` | ? | `0xF4` | `0xF4` | ? | `0xF4` | ? |
+| `m_prefixColor` | `0xF8` | ? | `0xF8` | `0xF8` | ? | `0xF8` | ? |
 
 <details><summary>Details</summary>
 
@@ -37,10 +37,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x64072 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 8/8 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x674C2 |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x674C2 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x67C42 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CChat.ChatEntry::m_szPrefix`
@@ -53,10 +53,10 @@ Type: `char[28]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x640A9 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 4/4 aligned access(es) use 0x4; 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x674F9 |
+| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x674F9 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x67C79 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CChat.ChatEntry::m_szText`
@@ -69,10 +69,10 @@ Type: `char[144]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x20` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x64111 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x20` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x20: 1/1 aligned access(es) use 0x20; 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x67561 |
+| 0.3.7-R3-1 | `0x20` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x67561 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x20` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x67CE1 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CChat.ChatEntry::unused`
@@ -85,10 +85,10 @@ Type: `char[64]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xB0` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xB0` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xB0: no aligned access, but every aligned access in CChat.ChatEntry kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0xB0` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xB0` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CChat.ChatEntry::m_nType`
@@ -101,10 +101,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xF0` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x64056 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xF0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xF0: 3/3 aligned access(es) use 0xF0; 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x674A6 |
+| 0.3.7-R3-1 | `0xF0` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x674A6 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xF0` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x67C26 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CChat.ChatEntry::m_textColor`
@@ -117,10 +117,10 @@ Type: `D3DCOLOR`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xF4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x6405C |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xF4: 2/2 aligned access(es) use 0xF4; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x674AC |
+| 0.3.7-R3-1 | `0xF4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x674AC |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xF4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x67C2C |
 | 0.3.DL | unknown | | | |  |
 
 ### `CChat.ChatEntry::m_prefixColor`
@@ -133,10 +133,10 @@ Type: `D3DCOLOR`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x64062 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xF8: 2/2 aligned access(es) use 0xF8; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x674B2 |
+| 0.3.7-R3-1 | `0xF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x674B2 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x67C32 |
 | 0.3.DL | unknown | | | |  |
 
 </details>

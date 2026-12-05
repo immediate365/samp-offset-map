@@ -107,6 +107,16 @@ class Function:
 
 
 class Binary:
+    _cache: dict[Path, Binary] = {}
+
+    @classmethod
+    def load(cls, path: Path) -> Binary:
+        """Shared instance per file, so disassembly caches survive across steps."""
+        key = Path(path).resolve()
+        if key not in cls._cache:
+            cls._cache[key] = cls(key)
+        return cls._cache[key]
+
     def __init__(self, path: Path):
         self.path = path
         self.data = path.read_bytes()
@@ -311,7 +321,7 @@ class Binary:
         return good
 
     # ---------------------------------------------------------------------- disassembly
-    @lru_cache(maxsize=4096)  # noqa: B019 - Binary objects live for the whole run
+    @lru_cache(maxsize=65536)  # noqa: B019 - Binary objects live for the whole run
     def function(self, rva: int, stop_at: frozenset[int] = frozenset()) -> Function:
         """Recursive-descent disassembly. Jumps to addresses in `stop_at` (other known
         function starts) are treated as tail calls, not as part of this function."""
@@ -588,3 +598,82 @@ def stack_bytes(param_types: list[str]) -> int | None:
             return None
         total += (s + 3) & ~3
     return total
+
+
+def align(a: Function, b: Function) -> dict[int, int]:
+    """Map instruction addresses of `a` to those of `b` where the two shapes match exactly
+    (difflib 'equal' blocks). Used to carry operands (offsets, globals) across builds."""
+    sa, sb = shape(a), shape(b)
+    out: dict[int, int] = {}
+    sm = SequenceMatcher(None, sa, sb, autojunk=False)
+    for tag, i1, i2, j1, _j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                out[a.insns[i1 + k].address] = b.insns[j1 + k].address
+    return out
+
+
+def candidate_starts(b: Binary, lo: int, hi: int) -> list[int]:
+    """Plausible function starts in [lo, hi): call/pointer targets and padded alignments."""
+    out = set()
+    for t in b.call_index:
+        if lo <= t < hi:
+            out.add(t)
+    for t, sites in b.abs_refs.items():
+        if lo <= t < hi and b.is_code(t) and sites:
+            out.add(t)
+    start = max(lo, b.text_start) & ~0xF
+    for a in range(start, min(hi, b.text_end), 0x10):
+        prev = b.read(a - 3, 3)
+        if len(prev) == 3 and (prev[2] in PADDING | {0xC3} or prev[0] == 0xC2):
+            out.add(a)  # aligned after padding, `ret` or `ret N`
+    return sorted(out)
+
+
+def alloc_before(b: Binary, site: int, window: int = 0xA0) -> int | None:
+    """Size passed to the allocator (MSVC `operator new`) shortly before `site`.
+
+    Decodes the code leading up to `site`, then walks back over `call X` instructions; the
+    first X with many callers (an allocator, not a one-off helper) whose arguments are
+    `push imm` below 1 MiB gives the size: `new(size)` or `calloc(count, size)`. Other
+    instructions may sit between the pushes and the call.
+    """
+    insns = None
+    for start in range(max(b.text_start, site - window), site):
+        seq = list(b.cs.disasm(b.read(start, site - start), start))
+        if seq and seq[-1].address + seq[-1].size == site:
+            insns = seq
+            break
+    if not insns:
+        return None
+    for i in range(len(insns) - 1, -1, -1):
+        call = insns[i]
+        if call.id != X.X86_INS_CALL or call.operands[0].type != CS_OP_IMM:
+            continue
+        if len(b.call_index.get(call.operands[0].imm, [])) < 50:
+            continue
+        args: list[int] = []  # immediate arguments, first argument first
+        for j in range(i - 1, max(-1, i - 8), -1):
+            prev = insns[j]
+            if prev.id == X.X86_INS_CALL or len(args) == 2:
+                break
+            if prev.id == X.X86_INS_PUSH:
+                op = prev.operands[0]
+                if op.type != CS_OP_IMM or not 0 < op.imm < 0x100000:
+                    break
+                args.append(op.imm)
+        if len(args) == 1:
+            return args[0]  # operator new(size)
+        if len(args) == 2:
+            return args[0] * args[1]  # calloc(count, size)
+    return None
+
+
+def alloc_sites(b: Binary, ctor: int) -> list[tuple[int, int]]:
+    """(call site, size) for calls of `ctor` that follow an allocation (`new T(...)`)."""
+    out = []
+    for site in b.decoded_call_sites(ctor):
+        size = alloc_before(b, site)
+        if size is not None:
+            out.append((site, size))
+    return out

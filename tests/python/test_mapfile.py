@@ -109,3 +109,10 @@ def test_docs_render(sample_doc, versions):
     assert "| `AddEntry` | `0x64010` ~ |" in page
     assert "(AddEntryRenamed)" in page
     assert "CExample" in pages["README.md"]
+
+
+def test_names_unique_across_sections(sample_doc, versions):
+    clash = copy.deepcopy(sample_doc["members"][0])
+    clash["name"] = "AddEntry"  # same as the function: both would be CExample::AddEntry
+    sample_doc["members"].append(clash)
+    assert any("also in functions" in p for p in problems(sample_doc, versions))

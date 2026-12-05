@@ -89,20 +89,30 @@ def default_description(kind: str, owner: str, name: str, extra: str = "") -> st
 
 def _merge_items(doc: dict, section: str, items: list[dict], vid: str, versions: list[str]):
     existing = {it["name"]: it for it in doc.get(section) or []}
+    # Names that differ only in case (m_pGameUi / m_pGameUI) are the same item; the name used
+    # in this build is kept as a per-version `name`.
+    folded = {it["name"].lower(): it for it in doc.get(section) or []}
     out = list(doc.get(section) or [])
     for new in items:
-        cur = existing.get(new["name"])
+        cur = existing.get(new["name"]) or folded.get(new["name"].lower())
         if cur is None:
             per = {v: {"status": "unknown"} for v in versions}
             per[vid] = new["versions"][vid]
             new["versions"] = per
             out.append(new)
+            existing[new["name"]] = folded[new["name"].lower()] = new
             continue
         cur.setdefault("versions", {})
         for v in versions:
             cur["versions"].setdefault(v, {"status": "unknown"})
         if tool_owned(cur["versions"][vid]):
-            cur["versions"][vid] = new["versions"][vid]
+            entry = dict(new["versions"][vid])
+            if new["name"] != cur["name"]:
+                entry["name"] = new["name"]
+            for k in ("signature", "type"):  # record per-version differences
+                if k in new and k in cur and new[k] != cur[k]:
+                    entry[k] = new[k]
+            cur["versions"][vid] = entry
         for k in ("signature", "type"):  # fill, never overwrite
             if k in new and k not in cur:
                 cur[k] = new[k]
@@ -175,8 +185,11 @@ def import_sampapi(
                     item["aliases"] = [f.name]
                 fitems.append(item)
             gitems = []
+            fnames = set(names.values())
             for g in api.globals:
                 gname = global_name(cls, g.name, g.type)
+                if gname in fnames:  # ids are Type::name: keep them unique across sections
+                    gname += "Var"
                 desc = (
                     f"Pointer to the global {cls} instance."
                     if gname == "Instance"

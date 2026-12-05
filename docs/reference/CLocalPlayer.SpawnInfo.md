@@ -11,19 +11,19 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x2E` ?? | ? | ? | ? | ? | ? | ? |
+| sizeof | `0x2E` ~ | ? | `0x2E` ~ | `0x2E` ~ | ? | `0x2E` ~ | ? |
 
 ## Members
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_nTeam` | `0x0` ~ | ? | ? | ? | ? | ? | ? |
-| `m_nSkin` | `0x1` | ? | ? | ? | ? | ? | ? |
-| `field_c` | `0x5` ?? | ? | ? | ? | ? | ? | ? |
-| `m_position` | `0x6` ?? | ? | ? | ? | ? | ? | ? |
-| `m_fRotation` | `0x12` ?? | ? | ? | ? | ? | ? | ? |
-| `m_aWeapon` | `0x16` ?? | ? | ? | ? | ? | ? | ? |
-| `m_aAmmo` | `0x22` ?? | ? | ? | ? | ? | ? | ? |
+| `m_nTeam` | `0x0` ~ | ? | `0x0` ~ | `0x0` ~ | ? | `0x0` ~ | ? |
+| `m_nSkin` | `0x1` | ? | `0x1` | `0x1` | ? | `0x1` | ? |
+| `field_c` | `0x5` ?? | ? | `0x5` ?? | `0x5` ?? | ? | `0x5` ?? | ? |
+| `m_position` | `0x6` ?? | ? | `0x6` ?? | `0x6` ?? | ? | `0x6` ?? | ? |
+| `m_fRotation` | `0x12` ?? | ? | `0x12` ?? | `0x12` ?? | ? | `0x12` ?? | ? |
+| `m_aWeapon` | `0x16` ?? | ? | `0x16` ?? | `0x16` ?? | ? | `0x16` ?? | ? |
+| `m_aAmmo` | `0x22` ?? | ? | `0x22` ?? | `0x22` ?? | ? | `0x22` ?? | ? |
 
 <details><summary>Details</summary>
 
@@ -37,10 +37,10 @@ Type: `NUMBER`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x108]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AA8 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AA8 |
+| 0.3.7-R3-1 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AA8 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [ebx + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3BF9 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CLocalPlayer.SpawnInfo::m_nSkin`
@@ -53,10 +53,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x109]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F46 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1: 1/1 aligned access(es) use 0x1; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F56 |
+| 0.3.7-R3-1 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F56 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x40FA |
 | 0.3.DL | unknown | | | |  |
 
 ### `CLocalPlayer.SpawnInfo::field_c`
@@ -69,10 +69,10 @@ Type: `char`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x5` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x5` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x5: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x5` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x5` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CLocalPlayer.SpawnInfo::m_position`
@@ -85,10 +85,10 @@ Type: `CVector`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x6: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CLocalPlayer.SpawnInfo::m_fRotation`
@@ -101,10 +101,10 @@ Type: `float`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x12` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CLocalPlayer.SpawnInfo::m_aWeapon`
@@ -117,10 +117,10 @@ Type: `int[3]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x16: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CLocalPlayer.SpawnInfo::m_aAmmo`
@@ -133,10 +133,10 @@ Type: `int[3]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x22` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x22` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x22: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x22` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x22` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 </details>

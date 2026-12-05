@@ -11,32 +11,32 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x17898` | ? | ? | ? | ? | ? | ? |
+| sizeof | `0x17898` | ? | `0x17898` | `0x17898` | ? | `0x17898` | ? |
 
 ## Functions
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `CVehiclePool` | `0x1AF20` | ? | ? | ? | ? | ? | ? |
-| `~CVehiclePool` | `0x1B570` | ? | ? | ? | ? | ? | ? |
-| `Create` | `0x1B590` | ? | ? | ? | ? | ? | ? |
-| `Delete` | `0x1AF90` | ? | ? | ? | ? | ? | ? |
-| `AddToWaitingList` | `0x1B220` | ? | ? | ? | ? | ? | ? |
-| `ProcessWaitingList` | `0x1B810` | ? | ? | ? | ? | ? | ? |
-| `SendDestroyNotification` | `0x1B740` | ? | ? | ? | ? | ? | ? |
-| `GetNearest` | `0x1B110` | ? | ? | ? | ? | ? | ? |
-| `Find` | `0x1B0A0` | ? | ? | ? | ? | ? | ? |
-| `GetRef_int` | `0x1B0D0` | ? | ? | ? | ? | ? | ? |
-| `GetRef_CVehicle` | `0x1B0F0` | ? | ? | ? | ? | ? | ? |
-| `Process` | `0x1B8D0` | ? | ? | ? | ? | ? | ? |
-| `ChangeInterior` | `0x1B010` | ? | ? | ? | ? | ? | ? |
-| `GetNearest_CVector` | `0x1B180` | ? | ? | ? | ? | ? | ? |
-| `ConstructLicensePlates` | `0x1B280` | ? | ? | ? | ? | ? | ? |
-| `ShutdownLicensePlates` | `0x1B2F0` | ? | ? | ? | ? | ? | ? |
-| `DoesExist` | `0x1140` | ? | ? | ? | ? | ? | ? |
-| `Get` | `0x1110` | ? | ? | ? | ? | ? | ? |
-| `SetParams` | `0x1B040` | ? | ? | ? | ? | ? | ? |
-| `UpdateCount` | `0x1AEC0` | ? | ? | ? | ? | ? | ? |
+| `CVehiclePool` | `0x1AF20` | ? | `0x1E2C0` | `0x1E2C0` | ? | `0x1EA10` | ? |
+| `~CVehiclePool` | `0x1B570` | ? | `0x1E910` | `0x1E910` | ? | `0x1F060` | ? |
+| `Create` | `0x1B590` | ? | `0x1E930` | `0x1E930` | ? | `0x1F080` | ? |
+| `Delete` | `0x1AF90` | ? | `0x1E330` | `0x1E330` | ? | `0x1EA80` | ? |
+| `AddToWaitingList` | `0x1B220` | ? | `0x1E5C0` | `0x1E5C0` | ? | `0x1ED10` | ? |
+| `ProcessWaitingList` | `0x1B810` | ? | `0x1EBC0` | `0x1EBC0` | ? | `0x1F300` | ? |
+| `SendDestroyNotification` | `0x1B740` | ? | `0x1EAE0` | `0x1EAE0` | ? | `0x1F230` | ? |
+| `GetNearest` | `0x1B110` | ? | `0x1E4B0` | `0x1E4B0` | ? | `0x1EC00` | ? |
+| `Find` | `0x1B0A0` | ? | `0x1E440` | `0x1E440` | ? | `0x1EB90` | ? |
+| `GetRef_int` | `0x1B0D0` | ? | `0x1E470` | `0x1E470` | ? | `0x1EBC0` | ? |
+| `GetRef_CVehicle` | `0x1B0F0` | ? | `0x1E490` | `0x1E490` | ? | `0x1EBE0` | ? |
+| `Process` | `0x1B8D0` | ? | `0x1EC80` | `0x1EC80` | ? | `0x1F3C0` | ? |
+| `ChangeInterior` | `0x1B010` | ? | `0x1E3B0` | `0x1E3B0` | ? | `0x1EB00` | ? |
+| `GetNearest_CVector` | `0x1B180` | ? | `0x1E520` | `0x1E520` | ? | `0x1EC70` | ? |
+| `ConstructLicensePlates` | `0x1B280` | ? | `0x1E620` | `0x1E620` | ? | `0x1ED70` | ? |
+| `ShutdownLicensePlates` | `0x1B2F0` | ? | `0x1E690` | `0x1E690` | ? | `0x1EDE0` | ? |
+| `DoesExist` | `0x1140` | ? | `0x1140` | `0x1140` | ? | `0x1150` | ? |
+| `Get` | `0x1110` | ? | `0x1110` | `0x1110` | ? | `0x1120` | ? |
+| `SetParams` | `0x1B040` | ? | `0x1E3E0` | `0x1E3E0` | ? | `0x1EB30` | ? |
+| `UpdateCount` | `0x1AEC0` | ? | `0x1E260` | `0x1E260` | ? | `0x1E9B0` | ? |
 
 <details><summary>Details</summary>
 
@@ -48,12 +48,12 @@ Signature: `void __thiscall(CVehiclePool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1AF20` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E2C0 (0.92), SAMP-API 0.3.7-R5-1 0x1EA10 (0.92), SAMP-API 0.3.DL-1 0x1E4D0 (0.92) |
+| 0.3.7-R1 | `0x1AF20` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E2C0 (0.92), 0.3.7-R3-1 0x1E2C0 (0.92), 0.3.7-R5 0x1EA10 (0.92), 0.3.DL 0x1E4D0 (0.92) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E2C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E2C0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R3-1 0x1E2C0 (1.00), 0.3.7-R5 0x1EA10 (1.00), 0.3.DL 0x1E4D0 (1.00) |
+| 0.3.7-R3-1 | `0x1E2C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R5 0x1EA10 (1.00), 0.3.DL 0x1E4D0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EA10` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R3 0x1E2C0 (1.00), 0.3.7-R3-1 0x1E2C0 (1.00), 0.3.DL 0x1E4D0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::~CVehiclePool`
@@ -64,12 +64,12 @@ Signature: `void __thiscall(CVehiclePool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B570` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E910 (1.00), SAMP-API 0.3.7-R5-1 0x1F060 (1.00), SAMP-API 0.3.DL-1 0x1EB20 (1.00) |
+| 0.3.7-R1 | `0x1B570` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E910 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E910` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E910 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00) |
+| 0.3.7-R3-1 | `0x1E910` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1F060` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R3 0x1E910 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.DL 0x1EB20 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::Create`
@@ -80,12 +80,12 @@ Signature: `BOOL __thiscall(CVehiclePool* this, VehicleInfo* pVehicle)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B590` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E930 (1.00), SAMP-API 0.3.7-R5-1 0x1F080 (1.00), SAMP-API 0.3.DL-1 0x1EB40 (1.00) |
+| 0.3.7-R1 | `0x1B590` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E930 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E930` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E930 (similarity 1.00); start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00) |
+| 0.3.7-R3-1 | `0x1E930` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1F080` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R3 0x1E930 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.DL 0x1EB40 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::Delete`
@@ -96,12 +96,12 @@ Signature: `BOOL __thiscall(CVehiclePool* this, ID nId)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1AF90` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E330 (1.00), SAMP-API 0.3.7-R5-1 0x1EA80 (1.00), SAMP-API 0.3.DL-1 0x1E540 (1.00) |
+| 0.3.7-R1 | `0x1AF90` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E330 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E330` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E330 (similarity 1.00); start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00) |
+| 0.3.7-R3-1 | `0x1E330` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EA80` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R3 0x1E330 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.DL 0x1E540 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::AddToWaitingList`
@@ -112,12 +112,12 @@ Signature: `void __thiscall(CVehiclePool* this, const VehicleInfo* pVehicle)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B220` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E5C0 (1.00), SAMP-API 0.3.7-R5-1 0x1ED10 (1.00), SAMP-API 0.3.DL-1 0x1E7D0 (1.00) |
+| 0.3.7-R1 | `0x1B220` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E5C0 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E5C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E5C0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00) |
+| 0.3.7-R3-1 | `0x1E5C0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1ED10` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R3 0x1E5C0 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.DL 0x1E7D0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::ProcessWaitingList`
@@ -128,12 +128,12 @@ Signature: `void __thiscall(CVehiclePool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B810` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1EBC0 (1.00), SAMP-API 0.3.7-R5-1 0x1F300 (1.00), SAMP-API 0.3.DL-1 0x1EDC0 (1.00) |
+| 0.3.7-R1 | `0x1B810` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1EBC0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1EBC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1EBC0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00) |
+| 0.3.7-R3-1 | `0x1EBC0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1F300` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R3 0x1EBC0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.DL 0x1EDC0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::SendDestroyNotification`
@@ -144,12 +144,12 @@ Signature: `void __thiscall(CVehiclePool* this, ID nId)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B740` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1EAE0 (1.00), SAMP-API 0.3.7-R5-1 0x1F230 (1.00), SAMP-API 0.3.DL-1 0x1ECF0 (1.00) |
+| 0.3.7-R1 | `0x1B740` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1EAE0 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1EAE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1EAE0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00) |
+| 0.3.7-R3-1 | `0x1EAE0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1F230` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R3 0x1EAE0 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.DL 0x1ECF0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::GetNearest`
@@ -160,12 +160,12 @@ Signature: `ID __thiscall(CVehiclePool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B110` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E4B0 (1.00), SAMP-API 0.3.7-R5-1 0x1EC00 (1.00), SAMP-API 0.3.DL-1 0x1E6C0 (1.00) |
+| 0.3.7-R1 | `0x1B110` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E4B0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E4B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E4B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00) |
+| 0.3.7-R3-1 | `0x1E4B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EC00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R3 0x1E4B0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.DL 0x1E6C0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::Find`
@@ -176,12 +176,12 @@ Signature: `ID __thiscall(CVehiclePool* this, ::CVehicle* pGameObject)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B0A0` | verified | call-pattern | sampapi | auto: start (23 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E440 (1.00), SAMP-API 0.3.7-R5-1 0x1EB90 (1.00), SAMP-API 0.3.DL-1 0x1E650 (1.00) |
+| 0.3.7-R1 | `0x1B0A0` | verified | call-pattern | sampapi | auto: start (23 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E440 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E440` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E440 (similarity 1.00); start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00) |
+| 0.3.7-R3-1 | `0x1E440` | verified | call-pattern | sampapi | auto: start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EB90` | verified | call-pattern | sampapi | auto: start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R3 0x1E440 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.DL 0x1E650 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::GetRef_int`
@@ -192,12 +192,12 @@ Signature: `GTAREF __thiscall(CVehiclePool* this, int nId)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B0D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E470 (1.00), SAMP-API 0.3.7-R5-1 0x1EBC0 (1.00), SAMP-API 0.3.DL-1 0x1E680 (1.00) |
+| 0.3.7-R1 | `0x1B0D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E470 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E470` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E470 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00) |
+| 0.3.7-R3-1 | `0x1E470` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EBC0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R3 0x1E470 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.DL 0x1E680 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::GetRef_CVehicle`
@@ -208,12 +208,12 @@ Signature: `GTAREF __thiscall(CVehiclePool* this, ::CVehicle* pGameObject)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B0F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E490 (1.00), SAMP-API 0.3.7-R5-1 0x1EBE0 (1.00), SAMP-API 0.3.DL-1 0x1E6A0 (1.00) |
+| 0.3.7-R1 | `0x1B0F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E490 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E490` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E490 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00) |
+| 0.3.7-R3-1 | `0x1E490` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EBE0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R3 0x1E490 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.DL 0x1E6A0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::Process`
@@ -224,12 +224,12 @@ Signature: `void __thiscall(CVehiclePool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B8D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1EC80 (0.99), SAMP-API 0.3.7-R5-1 0x1F3C0 (0.99), SAMP-API 0.3.DL-1 0x1EE80 (0.99) |
+| 0.3.7-R1 | `0x1B8D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1EC80 (0.99), 0.3.7-R3-1 0x1EC80 (0.99), 0.3.7-R5 0x1F3C0 (0.99), 0.3.DL 0x1EE80 (0.99) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1EC80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1EC80 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R3-1 0x1EC80 (1.00), 0.3.7-R5 0x1F3C0 (0.99), 0.3.DL 0x1EE80 (0.99) |
+| 0.3.7-R3-1 | `0x1EC80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R5 0x1F3C0 (0.99), 0.3.DL 0x1EE80 (0.99) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1F3C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R3 0x1EC80 (0.99), 0.3.7-R3-1 0x1EC80 (0.99), 0.3.DL 0x1EE80 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::ChangeInterior`
@@ -240,12 +240,12 @@ Signature: `void __thiscall(CVehiclePool* this, ID nId, char nInteriorId)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B010` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E3B0 (1.00), SAMP-API 0.3.7-R5-1 0x1EB00 (1.00), SAMP-API 0.3.DL-1 0x1E5C0 (1.00) |
+| 0.3.7-R1 | `0x1B010` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x1E3B0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E3B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E3B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00) |
+| 0.3.7-R3-1 | `0x1E3B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EB00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R3 0x1E3B0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.DL 0x1E5C0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::GetNearest_CVector`
@@ -256,12 +256,12 @@ Signature: `ID __thiscall(CVehiclePool* this, CVector point)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B180` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E520 (1.00), SAMP-API 0.3.7-R5-1 0x1EC70 (1.00), SAMP-API 0.3.DL-1 0x1E730 (1.00) |
+| 0.3.7-R1 | `0x1B180` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R3 0x1E520 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E520` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E520 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00) |
+| 0.3.7-R3-1 | `0x1E520` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EC70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R3 0x1E520 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.DL 0x1E730 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::ConstructLicensePlates`
@@ -272,12 +272,12 @@ Signature: `void __thiscall(CVehiclePool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B280` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E620 (1.00), SAMP-API 0.3.7-R5-1 0x1ED70 (1.00), SAMP-API 0.3.DL-1 0x1E830 (1.00) |
+| 0.3.7-R1 | `0x1B280` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E620 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E620` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E620 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00) |
+| 0.3.7-R3-1 | `0x1E620` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1ED70` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R3 0x1E620 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.DL 0x1E830 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::ShutdownLicensePlates`
@@ -288,12 +288,12 @@ Signature: `void __thiscall(CVehiclePool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B2F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E690 (1.00), SAMP-API 0.3.7-R5-1 0x1EDE0 (1.00), SAMP-API 0.3.DL-1 0x1E8A0 (1.00) |
+| 0.3.7-R1 | `0x1B2F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E690 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E690` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E690 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00) |
+| 0.3.7-R3-1 | `0x1E690` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EDE0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R3 0x1E690 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.DL 0x1E8A0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::DoesExist`
@@ -304,12 +304,12 @@ Signature: `BOOL __thiscall(CVehiclePool* this, ID nId)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1140` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1140 (1.00), SAMP-API 0.3.7-R5-1 0x1150 (1.00), SAMP-API 0.3.DL-1 0x1150 (1.00) |
+| 0.3.7-R1 | `0x1140` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1140` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1140 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00) |
+| 0.3.7-R3-1 | `0x1140` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1150` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R3 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.DL 0x1150 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::Get`
@@ -320,12 +320,12 @@ Signature: `CVehicle* __thiscall(CVehiclePool* this, ID nId)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1110` | verified | call-pattern | sampapi | auto: start (20 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1110 (1.00), SAMP-API 0.3.7-R5-1 0x1120 (1.00), SAMP-API 0.3.DL-1 0x1120 (1.00) |
+| 0.3.7-R1 | `0x1110` | verified | call-pattern | sampapi | auto: start (20 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1110` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1110 (similarity 1.00); start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00) |
+| 0.3.7-R3-1 | `0x1110` | verified | call-pattern | sampapi | auto: start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1120` | verified | call-pattern | sampapi | auto: start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R3 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.DL 0x1120 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::SetParams`
@@ -336,12 +336,12 @@ Signature: `void __thiscall(CVehiclePool* this, ID nVehicle, bool bIsObjective, 
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B040` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E3E0 (1.00), SAMP-API 0.3.7-R5-1 0x1EB30 (1.00), SAMP-API 0.3.DL-1 0x1E5F0 (1.00) |
+| 0.3.7-R1 | `0x1B040` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x1E3E0 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E3E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E3E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00) |
+| 0.3.7-R3-1 | `0x1E3E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1EB30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R3 0x1E3E0 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.DL 0x1E5F0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::UpdateCount`
@@ -352,12 +352,12 @@ Signature: `void __thiscall(CVehiclePool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1AEC0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1E260 (1.00), SAMP-API 0.3.7-R5-1 0x1E9B0 (1.00), SAMP-API 0.3.DL-1 0x1E470 (1.00) |
+| 0.3.7-R1 | `0x1AEC0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E260 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E260` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1E260 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00) |
+| 0.3.7-R3-1 | `0x1E260` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1E9B0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R3 0x1E260 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.DL 0x1E470 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 </details>
@@ -366,20 +366,20 @@ Signature: `void __thiscall(CVehiclePool* this)`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_nCount` | `0x0` | ? | ? | ? | ? | ? | ? |
-| `m_waiting.m_entry` | `0x4` ~ | ? | ? | ? | ? | ? | ? |
-| `m_waiting.m_bNotEmpty` | `0xFA4` ~ | ? | ? | ? | ? | ? | ? |
-| `m_pObject` | `0x1134` ~ | ? | ? | ? | ? | ? | ? |
-| `m_bNotEmpty` | `0x3074` ~ | ? | ? | ? | ? | ? | ? |
-| `m_pGameObject` | `0x4FB4` ~ | ? | ? | ? | ? | ? | ? |
-| `pad_6ef4` | `0x6EF4` ?? | ? | ? | ? | ? | ? | ? |
-| `m_nLastUndrivenId` | `0x8E34` ?? | ? | ? | ? | ? | ? | ? |
-| `m_lastUndrivenProcessTick` | `0x9DD4` ~ | ? | ? | ? | ? | ? | ? |
-| `m_bIsActive` | `0xBD14` ~ | ? | ? | ? | ? | ? | ? |
-| `m_bIsDestroyed` | `0xDC54` ~ | ? | ? | ? | ? | ? | ? |
-| `m_tickWhenDestroyed` | `0xFB94` ~ | ? | ? | ? | ? | ? | ? |
-| `m_spawnedAt` | `0x11AD4` ~ | ? | ? | ? | ? | ? | ? |
-| `m_bNeedsToInitializeLicensePlates` | `0x17894` | ? | ? | ? | ? | ? | ? |
+| `m_nCount` | `0x0` | ? | `0x0` | `0x0` | ? | `0x0` | ? |
+| `m_waiting.m_entry` | `0x4` ~ | ? | `0x4` ~ (m_waitingList.m_entry) | `0x4` ~ (m_waitingList.m_entry) | ? | `0x4` ~ (m_waitingList.m_entry) | ? |
+| `m_waiting.m_bNotEmpty` | `0xFA4` ~ | ? | `0xFA4` ~ (m_waitingList.m_bNotEmpty) | `0xFA4` ~ (m_waitingList.m_bNotEmpty) | ? | `0xFA4` ~ (m_waitingList.m_bNotEmpty) | ? |
+| `m_pObject` | `0x1134` ~ | ? | `0x1134` ~ | `0x1134` ~ | ? | `0x1134` ~ | ? |
+| `m_bNotEmpty` | `0x3074` ~ | ? | `0x3074` ~ | `0x3074` ~ | ? | `0x3074` ~ | ? |
+| `m_pGameObject` | `0x4FB4` ~ | ? | `0x4FB4` ~ | `0x4FB4` ~ | ? | `0x4FB4` ~ | ? |
+| `pad_6ef4` | `0x6EF4` ?? | ? | `0x6EF4` ?? | `0x6EF4` ?? | ? | `0x6EF4` ?? | ? |
+| `m_nLastUndrivenId` | `0x8E34` ?? | ? | `0x8E34` ?? | `0x8E34` ?? | ? | `0x8E34` ?? | ? |
+| `m_lastUndrivenProcessTick` | `0x9DD4` ~ | ? | `0x9DD4` ~ | `0x9DD4` ~ | ? | `0x9DD4` ~ | ? |
+| `m_bIsActive` | `0xBD14` ~ | ? | `0xBD14` ~ | `0xBD14` ~ | ? | `0xBD14` ~ | ? |
+| `m_bIsDestroyed` | `0xDC54` ~ | ? | `0xDC54` ~ | `0xDC54` ~ | ? | `0xDC54` ~ | ? |
+| `m_tickWhenDestroyed` | `0xFB94` ~ | ? | `0xFB94` ~ | `0xFB94` ~ | ? | `0xFB94` ~ | ? |
+| `m_spawnedAt` | `0x11AD4` ~ | ? | `0x11AD4` ~ | `0x11AD4` ~ | ? | `0x11AD4` ~ | ? |
+| `m_bNeedsToInitializeLicensePlates` | `0x17894` | ? | `0x17894` | `0x17894` | ? | `0x17894` | ? |
 
 <details><summary>Details</summary>
 
@@ -393,10 +393,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1AF11 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E2B1 |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E2B1 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1EA01 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_waiting.m_entry`
@@ -409,10 +409,10 @@ Type: `VehicleInfo[100]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x4` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1B81C |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x4` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1EBCC |
+| 0.3.7-R3-1 | `0x4` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1EBCC |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x4` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1F30C |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_waiting.m_bNotEmpty`
@@ -425,10 +425,10 @@ Type: `BOOL[100]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xFA4` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1B222 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xFA4` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xFA4: 2/2 aligned access(es) use 0xFA4; 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1E5C2 |
+| 0.3.7-R3-1 | `0xFA4` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1E5C2 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xFA4` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1ED12 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_pObject`
@@ -441,10 +441,10 @@ Type: `CVehicle*[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1134` | likely | struct-access | sampapi | auto: 19 access(es) at/inside the member, e.g. `mov eax, dword ptr [ecx + eax*4 + 0x1134]` in CVehiclePool::Get at 0x1129 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1134` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1134: 20/20 aligned access(es) use 0x1134; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x1134]` in CVehiclePool::CVehiclePool at 0x1E2CF |
+| 0.3.7-R3-1 | `0x1134` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x1134]` in CVehiclePool::CVehiclePool at 0x1E2CF |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1134` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x1134]` in CVehiclePool::CVehiclePool at 0x1EA1F |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_bNotEmpty`
@@ -457,10 +457,10 @@ Type: `BOOL[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x3074` | likely | struct-access | sampapi | auto: 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x111E |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x3074` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3074: 13/13 aligned access(es) use 0x3074; 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x111E |
+| 0.3.7-R3-1 | `0x3074` | likely | struct-access | sampapi | auto: 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x111E |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x3074` | likely | struct-access | sampapi | auto: 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x112E |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_pGameObject`
@@ -473,10 +473,10 @@ Type: `::CVehicle*[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x4FB4` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1AFE6 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x4FB4` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4FB4: 5/5 aligned access(es) use 0x4FB4; 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1E386 |
+| 0.3.7-R3-1 | `0x4FB4` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1E386 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x4FB4` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1EAD6 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::pad_6ef4`
@@ -489,10 +489,10 @@ Type: `int[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x6EF4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6EF4` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x6EF4: no aligned access, but every aligned access in CVehiclePool kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x6EF4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6EF4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_nLastUndrivenId`
@@ -505,10 +505,10 @@ Type: `ID[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x8E34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x8E34` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8E34: no aligned access, but every aligned access in CVehiclePool kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x8E34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x8E34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_lastUndrivenProcessTick`
@@ -521,10 +521,10 @@ Type: `TICK[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x9DD4` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1BA38 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x9DD4` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x9DD4: 2/2 aligned access(es) use 0x9DD4; 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1EDE8 |
+| 0.3.7-R3-1 | `0x9DD4` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1EDE8 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x9DD4` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1F528 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_bIsActive`
@@ -537,10 +537,10 @@ Type: `BOOL[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xBD14` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1B065 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xBD14` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xBD14: 5/5 aligned access(es) use 0xBD14; 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1E405 |
+| 0.3.7-R3-1 | `0xBD14` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1E405 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xBD14` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1EB55 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_bIsDestroyed`
@@ -553,10 +553,10 @@ Type: `BOOL[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xDC54` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1B701 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xDC54` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xDC54: 4/4 aligned access(es) use 0xDC54; 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1EAA1 |
+| 0.3.7-R3-1 | `0xDC54` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1EAA1 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xDC54` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1F1F1 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_tickWhenDestroyed`
@@ -569,10 +569,10 @@ Type: `TICK[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xFB94` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1B711 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xFB94` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xFB94: 3/3 aligned access(es) use 0xFB94; 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1EAB1 |
+| 0.3.7-R3-1 | `0xFB94` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1EAB1 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xFB94` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1F201 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_spawnedAt`
@@ -585,10 +585,10 @@ Type: `CVector[2000]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x11AD4` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1B65F |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x11AD4` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11AD4: 1/1 aligned access(es) use 0x11AD4; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1E9FF |
+| 0.3.7-R3-1 | `0x11AD4` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1E9FF |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x11AD4` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1F14F |
 | 0.3.DL | unknown | | | |  |
 
 ### `CVehiclePool::m_bNeedsToInitializeLicensePlates`
@@ -601,10 +601,10 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1B283 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x17894` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E623 |
+| 0.3.7-R3-1 | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E623 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1ED73 |
 | 0.3.DL | unknown | | | |  |
 
 </details>

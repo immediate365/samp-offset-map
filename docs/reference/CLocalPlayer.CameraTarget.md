@@ -11,16 +11,16 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x8` ?? | ? | ? | ? | ? | ? | ? |
+| sizeof | `0x8` ~ | ? | `0x8` ~ | `0x8` ~ | ? | `0x8` ~ | ? |
 
 ## Members
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_nObject` | `0x0` | ? | ? | ? | ? | ? | ? |
-| `m_nVehicle` | `0x2` | ? | ? | ? | ? | ? | ? |
-| `m_nPlayer` | `0x4` | ? | ? | ? | ? | ? | ? |
-| `m_nActor` | `0x6` | ? | ? | ? | ? | ? | ? |
+| `m_nObject` | `0x0` | ? | `0x0` | `0x0` | ? | `0x0` | ? |
+| `m_nVehicle` | `0x2` | ? | `0x2` | `0x2` | ? | `0x2` | ? |
+| `m_nPlayer` | `0x4` | ? | `0x4` | `0x4` | ? | `0x4` | ? |
+| `m_nActor` | `0x6` | ? | `0x6` | `0x6` | ? | `0x6` | ? |
 
 <details><summary>Details</summary>
 
@@ -34,10 +34,10 @@ Type: `ID`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x1b0], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EBC |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x11f], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EAF |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x11f], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EAF |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x11f], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2ECF |
 | 0.3.DL | unknown | | | |  |
 
 ### `CLocalPlayer.CameraTarget::m_nVehicle`
@@ -50,10 +50,10 @@ Type: `ID`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x2` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x1b2], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EC3 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2: 4/4 aligned access(es) use 0x2; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x121], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EB6 |
+| 0.3.7-R3-1 | `0x2` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x121], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EB6 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x2` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x121], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2ED6 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CLocalPlayer.CameraTarget::m_nPlayer`
@@ -66,10 +66,10 @@ Type: `ID`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x1b4], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2ECA |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 4/4 aligned access(es) use 0x4; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x123], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EBD |
+| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x123], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EBD |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x123], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EDD |
 | 0.3.DL | unknown | | | |  |
 
 ### `CLocalPlayer.CameraTarget::m_nActor`
@@ -82,10 +82,10 @@ Type: `ID`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x6` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0x1b6]` in CLocalPlayer::DrawCameraTargetLabel via m_cameraTarget at 0x48C0 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x6: 3/3 aligned access(es) use 0x6; 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x125], ax` in CLocalPlayer::UpdateCameraTarget via m_cameraTarget at 0x4597 |
+| 0.3.7-R3-1 | `0x6` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x125], ax` in CLocalPlayer::UpdateCameraTarget via m_cameraTarget at 0x4597 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x6` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x125], ax` in CLocalPlayer::UpdateCameraTarget via m_cameraTarget at 0x4747 |
 | 0.3.DL | unknown | | | |  |
 
 </details>

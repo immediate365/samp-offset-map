@@ -11,34 +11,34 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x3A` ?? | ? | ? | ? | ? | ? | ? |
+| sizeof | `0x3A` ?? | ? | `0x3A` | `0x3A` | ? | `0x3A` | ? |
 
 ## Members
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_bUseCJWalk` | `0x0` | ? | ? | ? | ? | ? | ? |
-| `m_nDeadDropsMoney` | `0x1` | ? | ? | ? | ? | ? | ? |
-| `m_fWorldBoundaries` | `0x5` | ? | ? | ? | ? | ? | ? |
-| `m_bAllowWeapons` | `0x15` ?? | ? | ? | ? | ? | ? | ? |
-| `m_fGravity` | `0x16` | ? | ? | ? | ? | ? | ? |
-| `m_bEnterExit` | `0x1A` | ? | ? | ? | ? | ? | ? |
-| `m_bVehicleFriendlyFire` | `0x1B` ?? | ? | ? | ? | ? | ? | ? |
-| `m_bHoldTime` | `0x1F` | ? | ? | ? | ? | ? | ? |
-| `m_bInstagib` | `0x20` ?? | ? | ? | ? | ? | ? | ? |
-| `m_bZoneNames` | `0x21` | ? | ? | ? | ? | ? | ? |
-| `m_bFriendlyFire` | `0x22` ?? | ? | ? | ? | ? | ? | ? |
-| `m_bClassesAvailable` | `0x23` ?? | ? | ? | ? | ? | ? | ? |
-| `m_fNameTagsDrawDist` | `0x27` | ? | ? | ? | ? | ? | ? |
-| `m_bManualVehicleEngineAndLight` | `0x2B` | ? | ? | ? | ? | ? | ? |
-| `m_nWorldTimeHour` | `0x2C` | ? | ? | ? | ? | ? | ? |
-| `m_nWorldTimeMinute` | `0x2D` | ? | ? | ? | ? | ? | ? |
-| `m_nWeather` | `0x2E` | ? | ? | ? | ? | ? | ? |
-| `m_bNoNametagsBehindWalls` | `0x2F` | ? | ? | ? | ? | ? | ? |
-| `m_nPlayerMarkersMode` | `0x30` ?? | ? | ? | ? | ? | ? | ? |
-| `m_fChatRadius` | `0x34` ?? | ? | ? | ? | ? | ? | ? |
-| `m_bNameTags` | `0x38` ?? | ? | ? | ? | ? | ? | ? |
-| `m_bLtdChatRadius` | `0x39` ?? | ? | ? | ? | ? | ? | ? |
+| `m_bUseCJWalk` | `0x0` | ? | `0x0` | `0x0` | ? | `0x0` | ? |
+| `m_nDeadDropsMoney` | `0x1` | ? | `0x1` | `0x1` | ? | `0x1` | ? |
+| `m_fWorldBoundaries` | `0x5` | ? | `0x5` | `0x5` | ? | `0x5` | ? |
+| `m_bAllowWeapons` | `0x15` ?? | ? | `0x15` ?? | `0x15` ?? | ? | `0x15` ?? | ? |
+| `m_fGravity` | `0x16` | ? | `0x16` | `0x16` | ? | `0x16` | ? |
+| `m_bEnterExit` | `0x1A` | ? | `0x1A` | `0x1A` | ? | `0x1A` | ? |
+| `m_bVehicleFriendlyFire` | `0x1B` ?? | ? | `0x1B` ?? | `0x1B` ?? | ? | `0x1B` ?? | ? |
+| `m_bHoldTime` | `0x1F` | ? | `0x1F` | `0x1F` | ? | `0x1F` | ? |
+| `m_bInstagib` | `0x20` ?? | ? | `0x20` | `0x20` | ? | `0x20` | ? |
+| `m_bZoneNames` | `0x21` | ? | `0x21` | `0x21` | ? | `0x21` | ? |
+| `m_bFriendlyFire` | `0x22` ?? | ? | `0x22` | `0x22` | ? | `0x22` | ? |
+| `m_bClassesAvailable` | `0x23` ?? | ? | `0x23` | `0x23` | ? | `0x23` | ? |
+| `m_fNameTagsDrawDist` | `0x27` | ? | `0x27` | `0x27` | ? | `0x27` | ? |
+| `m_bManualVehicleEngineAndLight` | `0x2B` | ? | `0x2B` | `0x2B` | ? | `0x2B` | ? |
+| `m_nWorldTimeHour` | `0x2C` | ? | `0x2C` | `0x2C` | ? | `0x2C` | ? |
+| `m_nWorldTimeMinute` | `0x2D` | ? | `0x2D` | `0x2D` | ? | `0x2D` | ? |
+| `m_nWeather` | `0x2E` | ? | `0x2E` | `0x2E` | ? | `0x2E` | ? |
+| `m_bNoNametagsBehindWalls` | `0x2F` | ? | `0x2F` | `0x2F` | ? | `0x2F` | ? |
+| `m_nPlayerMarkersMode` | `0x30` ?? | ? | `0x30` ?? | `0x30` ?? | ? | `0x30` ?? | ? |
+| `m_fChatRadius` | `0x34` ?? | ? | `0x34` ?? | `0x34` ?? | ? | `0x34` ?? | ? |
+| `m_bNameTags` | `0x38` ?? | ? | `0x38` ?? | `0x38` ?? | ? | `0x38` ?? | ? |
+| `m_bLtdChatRadius` | `0x39` ?? | ? | `0x39` ?? | `0x39` ?? | ? | `0x39` ?? | ? |
 
 <details><summary>Details</summary>
 
@@ -52,10 +52,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA180 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA309 |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA309 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA667 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_nDeadDropsMoney`
@@ -68,10 +68,10 @@ Type: `unsigned int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA195 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1: 2/2 aligned access(es) use 0x1; 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA31E |
+| 0.3.7-R3-1 | `0x1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA31E |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA67C |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_fWorldBoundaries`
@@ -84,10 +84,10 @@ Type: `float[4]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x5` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x8530 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x5: 1/1 aligned access(es) use 0x5; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x85A0 |
+| 0.3.7-R3-1 | `0x5` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x85A0 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x5` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x8910 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bAllowWeapons`
@@ -100,10 +100,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x15` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x15` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x15` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_fGravity`
@@ -116,10 +116,10 @@ Type: `float`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x16` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA188 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x16: 3/3 aligned access(es) use 0x16; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA311 |
+| 0.3.7-R3-1 | `0x16` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA311 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA66F |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bEnterExit`
@@ -132,10 +132,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1A` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x1a]` in CNetGame::ProcessGameStuff via m_pSettings at 0x86B1 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1A: 3/3 aligned access(es) use 0x1A; 3 access(es) of width 1, e.g. `cmp byte ptr [ecx + 0x1a], bl` in CNetGame::ProcessGameStuff via m_pSettings at 0x885A |
+| 0.3.7-R3-1 | `0x1A` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [ecx + 0x1a], bl` in CNetGame::ProcessGameStuff via m_pSettings at 0x885A |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1A` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [ecx + 0x1a], bl` in CNetGame::ProcessGameStuff via m_pSettings at 0x8BC7 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bVehicleFriendlyFire`
@@ -148,10 +148,10 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1B` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1B` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x1B` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1B` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bHoldTime`
@@ -164,10 +164,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1F` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA16E |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1F` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F: 3/3 aligned access(es) use 0x1F; 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2F7 |
+| 0.3.7-R3-1 | `0x1F` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2F7 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1F` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA655 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bInstagib`
@@ -180,10 +180,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x20` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x20: 1/1 aligned access(es) use 0x20; 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x20], bl` in CNetGame::CNetGame via m_pSettings at 0xB724 |
+| 0.3.7-R3-1 | `0x20` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x20], bl` in CNetGame::CNetGame via m_pSettings at 0xB724 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x20` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x20], bl` in CNetGame::CNetGame via m_pSettings at 0xBA5E |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bZoneNames`
@@ -196,10 +196,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x21` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA200 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x21` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x21: 2/2 aligned access(es) use 0x21; 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA389 |
+| 0.3.7-R3-1 | `0x21` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA389 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x21` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA6E7 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bFriendlyFire`
@@ -212,10 +212,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x22` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x22` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x22: 1/1 aligned access(es) use 0x22; 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x22], 1` in CNetGame::CNetGame via m_pSettings at 0xB73A |
+| 0.3.7-R3-1 | `0x22` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x22], 1` in CNetGame::CNetGame via m_pSettings at 0xB73A |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x22` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x22], 1` in CNetGame::CNetGame via m_pSettings at 0xBA74 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bClassesAvailable`
@@ -228,10 +228,10 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x23` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x23` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x23: 1/1 aligned access(es) use 0x23; 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x23], ebx` in CNetGame::CNetGame via m_pSettings at 0xB6ED |
+| 0.3.7-R3-1 | `0x23` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x23], ebx` in CNetGame::CNetGame via m_pSettings at 0xB6ED |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x23` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x23], ebx` in CNetGame::CNetGame via m_pSettings at 0xBA27 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_fNameTagsDrawDist`
@@ -244,10 +244,10 @@ Type: `float`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x27` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA140 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x27` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x27: 2/2 aligned access(es) use 0x27; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2C9 |
+| 0.3.7-R3-1 | `0x27` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2C9 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x27` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA627 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bManualVehicleEngineAndLight`
@@ -260,10 +260,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x2B` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x8519 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x2B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2B: 1/1 aligned access(es) use 0x2B; 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x8589 |
+| 0.3.7-R3-1 | `0x2B` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x8589 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x2B` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x88F9 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_nWorldTimeHour`
@@ -276,10 +276,10 @@ Type: `unsigned char`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x2C` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA14D |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2D6 |
+| 0.3.7-R3-1 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2D6 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA634 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_nWorldTimeMinute`
@@ -292,10 +292,10 @@ Type: `unsigned char`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x2D` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA157 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x2D` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D: 3/3 aligned access(es) use 0x2D; 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2E0 |
+| 0.3.7-R3-1 | `0x2D` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2E0 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x2D` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA63E |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_nWeather`
@@ -308,10 +308,10 @@ Type: `unsigned char`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x2E` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA165 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x2E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2E: 2/2 aligned access(es) use 0x2E; 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2EE |
+| 0.3.7-R3-1 | `0x2E` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2EE |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x2E` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA64C |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bNoNametagsBehindWalls`
@@ -324,10 +324,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x2F` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA177 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x2F` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F: 2/2 aligned access(es) use 0x2F; 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA300 |
+| 0.3.7-R3-1 | `0x2F` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA300 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x2F` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA65E |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_nPlayerMarkersMode`
@@ -340,10 +340,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x30` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x30` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x30` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x30` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_fChatRadius`
@@ -356,10 +356,10 @@ Type: `float`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x34` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bNameTags`
@@ -372,10 +372,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x38` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CNetGame.Settings::m_bLtdChatRadius`
@@ -388,10 +388,10 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x39` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x39` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x39` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x39` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 </details>

@@ -94,6 +94,52 @@ def _cell(e: dict, key: str, hex_value: bool = False) -> str:
     return f"{_fmt(key, e[key], hex_value)}{mark}{name}"
 
 
+def coverage(model: dict, vids: list[str]) -> dict[str, dict[str, dict[str, int]]]:
+    """section -> version -> {verified, likely, unverified, unknown, absent} counts."""
+    out: dict[str, dict[str, dict[str, int]]] = {}
+
+    def add(section: str, per: dict) -> None:
+        for v in vids:
+            e = per.get(v, {"status": "unknown"})
+            state = e.get("status") or e["confidence"]
+            row = out.setdefault(section, {}).setdefault(v, {})
+            row[state] = row.get(state, 0) + 1
+
+    for t in model["types"].values():
+        if "size" in t:
+            add("sizes", t["size"])
+    for it in model["items"].values():
+        add(it["section"], it["versions"])
+    return out
+
+
+def coverage_table(model: dict, vids: list[str]) -> list[str]:
+    cov = coverage(model, vids)
+    lines = [
+        "## Coverage",
+        "",
+        "Per version: verified / likely / unverified, then not yet mapped (`?`). "
+        "See [verification rules](../verification.md).",
+        "",
+        "| | " + " | ".join(vids) + " |",
+        "|---|" + "---|" * len(vids),
+    ]
+    for section in ("functions", "globals", "members", "values", "sizes"):
+        if section not in cov:
+            continue
+        cells = []
+        for v in vids:
+            c = cov[section].get(v, {})
+            cell = f"{c.get('verified', 0)} / {c.get('likely', 0)} / {c.get('unverified', 0)}"
+            if c.get("unknown"):
+                cell += f", ? {c['unknown']}"
+            if c.get("absent"):
+                cell += f", — {c['absent']}"
+            cells.append(cell)
+        lines.append(f"| {section} | " + " | ".join(cells) + " |")
+    return lines + [""]
+
+
 def render_docs(model: dict) -> dict[str, str]:
     vids = [v["id"] for v in model["versions"]]
     head = "| Name | " + " | ".join(vids) + " |\n|---|" + "---|" * len(vids) + "\n"
@@ -102,7 +148,9 @@ def render_docs(model: dict) -> dict[str, str]:
         "`—` = does not exist in that version. Addresses are RVAs (add samp.dll base).\n"
     )
     pages: dict[str, str] = {}
-    index = [f"<!-- {GENERATED_NOTE} -->", "# Offset map reference", "", legend]
+    index = [f"<!-- {GENERATED_NOTE} -->", "# Offset map reference", ""]
+    index += coverage_table(model, vids)
+    index += ["## Types", "", legend]
     index += ["| Type | Kind | Description |", "|---|---|---|"]
     for tname in sorted(model["types"]):
         t = model["types"][tname]

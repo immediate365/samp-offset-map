@@ -6,10 +6,10 @@ sources: [sampapi]
 size:
   0.3.7-R1: {value: 0x142, confidence: unverified, method: reference, source: sampapi}
   0.3.7-R2: {status: unknown}
-  0.3.7-R3: {status: unknown}
-  0.3.7-R3-1: {status: unknown}
+  0.3.7-R3: {value: 0x142, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): `push 0x142; push 0x142; call <alloc> before CGame::CGame call at 0xC5A59"}
+  0.3.7-R3-1: {value: 0x142, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x142; call <alloc> before CGame::CGame call at 0xC5A99"}
   0.3.7-R4: {status: unknown}
-  0.3.7-R5: {status: unknown}
+  0.3.7-R5: {value: 0x142, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x142; call <alloc> before CGame::CGame call at 0xC5209"}
   0.3.DL: {status: unknown}
 globals:
 - name: Instance
@@ -19,10 +19,10 @@ globals:
   versions:
     0.3.7-R1: {rva: 0x21A10C, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 319 instruction(s) use it; 254 load(s) used as this for CGame methods, e.g. mov ecx, dword ptr [0x1021a10c] at 0x1349 -> ecx -> call CGame::GetPlayerPed"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x26E8F4, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x26E8F4: 81/81 aligned instruction(s) use 0x26E8F4; in .data; 406 instruction(s) use it; 324 load(s) used as this for CGame methods, e.g. mov ecx, dword ptr [0x1026e8f4] at 0x1349 -> ecx -> call CGame::GetPlayerPed"}
+    0.3.7-R3-1: {rva: 0x26E8F4, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 406 instruction(s) use it; 324 load(s) used as this for CGame methods, e.g. mov ecx, dword ptr [0x1026e8f4] at 0x1349 -> ecx -> call CGame::GetPlayerPed"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0x26EBAC, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 406 instruction(s) use it; 324 load(s) used as this for CGame methods, e.g. mov ecx, dword ptr [0x1026ebac] at 0x1359 -> ecx -> call CGame::GetPlayerPed"}
     0.3.DL: {status: unknown}
 - name: GameTextMessage
   description: Buffer holding the text of the current game text (DisplayGameText).
@@ -31,10 +31,10 @@ globals:
   versions:
     0.3.7-R1: {rva: 0x13BEFC, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 3 instruction(s) use it; used by CGame::InitGame, CGame::DisplayGameText"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x150084, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x150084: 4/4 aligned instruction(s) use 0x150084; in .data; 4 instruction(s) use it; used by CGame::InitGame, CGame::DisplayGameText"}
+    0.3.7-R3-1: {rva: 0x150084, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 4 instruction(s) use it; used by CGame::InitGame, CGame::DisplayGameText"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0x150334, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 5 instruction(s) use it; used by CGame::InitGame, CGame::DisplayGameText"}
     0.3.DL: {status: unknown}
 - name: ArrayUsedPlayerSlots
   description: Array of BOOL flags marking which GTA player slots are in use.
@@ -43,231 +43,231 @@ globals:
   versions:
     0.3.7-R1: {rva: 0x13BF08, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 4 instruction(s) use it; used by CGame::CGame, CGame::CreatePed, CGame::RemovePed"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x150090, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x150090: 4/4 aligned instruction(s) use 0x150090; in .data; 4 instruction(s) use it; used by CGame::CGame, CGame::CreatePed, CGame::RemovePed"}
+    0.3.7-R3-1: {rva: 0x150090, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 4 instruction(s) use it; used by CGame::CGame, CGame::CreatePed, CGame::RemovePed"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0x150340, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 4 instruction(s) use it; used by CGame::CGame, CGame::CreatePed, CGame::RemovePed"}
     0.3.DL: {status: unknown}
 functions:
 - name: DoesHeadMoves
   description: "CGame::DoesHeadMoves. (Imported from SAMP-API; description pending.)"
   signature: BOOL __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x2D30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2D20 (1.00), SAMP-API 0.3.7-R5-1 0x2D40 (1.00), SAMP-API 0.3.DL-1 0x2D70 (1.00)"}
+    0.3.7-R1: {rva: 0x2D30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2D20 (1.00), 0.3.7-R3-1 0x2D20 (1.00), 0.3.7-R5 0x2D40 (1.00), 0.3.DL 0x2D70 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x2D20, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2D20 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D30 (1.00), 0.3.7-R3-1 0x2D20 (1.00), 0.3.7-R5 0x2D40 (1.00), 0.3.DL 0x2D70 (1.00)"}
+    0.3.7-R3-1: {rva: 0x2D20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D30 (1.00), 0.3.7-R5 0x2D40 (1.00), 0.3.DL 0x2D70 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0x2D40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D30 (1.00), 0.3.7-R3 0x2D20 (1.00), 0.3.7-R3-1 0x2D20 (1.00), 0.3.DL 0x2D70 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetWindowHandle
   description: Returns the game window handle.
   signature: void* __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x2D00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2CF0 (1.00), SAMP-API 0.3.7-R5-1 0x2D10 (1.00), SAMP-API 0.3.DL-1 0x2D40 (1.00)"}
+    0.3.7-R1: {rva: 0x2D00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2CF0 (1.00), 0.3.7-R3-1 0x2CF0 (1.00), 0.3.7-R5 0x2D10 (1.00), 0.3.DL 0x2D40 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x2CF0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2CF0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D00 (1.00), 0.3.7-R3-1 0x2CF0 (1.00), 0.3.7-R5 0x2D10 (1.00), 0.3.DL 0x2D40 (1.00)"}
+    0.3.7-R3-1: {rva: 0x2CF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D00 (1.00), 0.3.7-R5 0x2D10 (1.00), 0.3.DL 0x2D40 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0x2D10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D00 (1.00), 0.3.7-R3 0x2CF0 (1.00), 0.3.7-R3-1 0x2CF0 (1.00), 0.3.DL 0x2D40 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetAudio
   description: "CGame::GetAudio. (Imported from SAMP-API; description pending.)"
   signature: CAudio* __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x2D10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2D00 (1.00), SAMP-API 0.3.7-R5-1 0x2D20 (1.00), SAMP-API 0.3.DL-1 0x2D50 (1.00)"}
+    0.3.7-R1: {rva: 0x2D10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2D00 (1.00), 0.3.7-R3-1 0x2D00 (1.00), 0.3.7-R5 0x2D20 (1.00), 0.3.DL 0x2D50 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x2D00, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2D00 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D10 (1.00), 0.3.7-R3-1 0x2D00 (1.00), 0.3.7-R5 0x2D20 (1.00), 0.3.DL 0x2D50 (1.00)"}
+    0.3.7-R3-1: {rva: 0x2D00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D10 (1.00), 0.3.7-R5 0x2D20 (1.00), 0.3.DL 0x2D50 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0x2D20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D10 (1.00), 0.3.7-R3 0x2D00 (1.00), 0.3.7-R3-1 0x2D00 (1.00), 0.3.DL 0x2D50 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetCamera
   description: "CGame::GetCamera. (Imported from SAMP-API; description pending.)"
   signature: CCamera* __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x2D20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2D10 (1.00), SAMP-API 0.3.7-R5-1 0x2D30 (1.00), SAMP-API 0.3.DL-1 0x2D60 (1.00)"}
+    0.3.7-R1: {rva: 0x2D20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2D10 (1.00), 0.3.7-R3-1 0x2D10 (1.00), 0.3.7-R5 0x2D30 (1.00), 0.3.DL 0x2D60 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x2D10, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2D10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D20 (1.00), 0.3.7-R3-1 0x2D10 (1.00), 0.3.7-R5 0x2D30 (1.00), 0.3.DL 0x2D60 (1.00)"}
+    0.3.7-R3-1: {rva: 0x2D10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D20 (1.00), 0.3.7-R5 0x2D30 (1.00), 0.3.DL 0x2D60 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0x2D30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D20 (1.00), 0.3.7-R3 0x2D10 (1.00), 0.3.7-R3-1 0x2D10 (1.00), 0.3.DL 0x2D60 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetPlayerPed
   description: Returns the local player's CPed.
   signature: CPed* __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x1010, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (72 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1010 (1.00), SAMP-API 0.3.7-R5-1 0x1010 (1.00), SAMP-API 0.3.DL-1 0x1010 (1.00)"}
+    0.3.7-R1: {rva: 0x1010, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (72 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1010 (1.00), 0.3.7-R3-1 0x1010 (1.00), 0.3.7-R5 0x1010 (1.00), 0.3.DL 0x1010 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x1010, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1010 (similarity 1.00); start (102 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1010 (1.00), 0.3.7-R3-1 0x1010 (1.00), 0.3.7-R5 0x1010 (1.00), 0.3.DL 0x1010 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1010, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (102 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1010 (1.00), 0.3.7-R5 0x1010 (1.00), 0.3.DL 0x1010 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0x1010, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (102 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1010 (1.00), 0.3.7-R3 0x1010 (1.00), 0.3.7-R3-1 0x1010 (1.00), 0.3.DL 0x1010 (1.00)"}
     0.3.DL: {status: unknown}
 - name: CGame
   description: Constructor.
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9B5C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9F870 (0.97), SAMP-API 0.3.7-R5-1 0x9FF80 (0.97), SAMP-API 0.3.DL-1 0x9FDC0 (0.97)"}
+    0.3.7-R1: {rva: 0x9B5C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9F870 (0.97), 0.3.7-R3-1 0x9F870 (0.97), 0.3.7-R5 0x9FF80 (0.97), 0.3.DL 0x9FDC0 (0.97)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x9F870, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9F870 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9B5C0 (0.97), 0.3.7-R3-1 0x9F870 (1.00), 0.3.7-R5 0x9FF80 (1.00), 0.3.DL 0x9FDC0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9F870, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9B5C0 (0.97), 0.3.7-R5 0x9FF80 (1.00), 0.3.DL 0x9FDC0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0x9FF80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9B5C0 (0.97), 0.3.7-R3 0x9F870 (1.00), 0.3.7-R3-1 0x9F870 (1.00), 0.3.DL 0x9FDC0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetCursorMode
   description: Sets the mouse cursor mode (used by dialogs, textdraw selection, etc.).
   signature: void __thiscall(CGame* this, int nMode, BOOL bImmediatelyHideCursor)
   versions:
-    0.3.7-R1: {rva: 0x9BD30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FFE0 (1.00), SAMP-API 0.3.7-R5-1 0xA06F0 (1.00), SAMP-API 0.3.DL-1 0xA0530 (1.00)"}
+    0.3.7-R1: {rva: 0x9BD30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x9FFE0 (1.00), 0.3.7-R3-1 0x9FFE0 (1.00), 0.3.7-R5 0xA06F0 (1.00), 0.3.DL 0xA0530 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x9FFE0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9FFE0 (similarity 1.00); start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9BD30 (1.00), 0.3.7-R3-1 0x9FFE0 (1.00), 0.3.7-R5 0xA06F0 (1.00), 0.3.DL 0xA0530 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9FFE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9BD30 (1.00), 0.3.7-R5 0xA06F0 (1.00), 0.3.DL 0xA0530 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA06F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9BD30 (1.00), 0.3.7-R3 0x9FFE0 (1.00), 0.3.7-R3-1 0x9FFE0 (1.00), 0.3.DL 0xA0530 (1.00)"}
     0.3.DL: {status: unknown}
 - name: ProcessInputEnabling
   description: "CGame::ProcessInputEnabling. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9BC10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FEC0 (1.00), SAMP-API 0.3.7-R5-1 0xA05D0 (1.00), SAMP-API 0.3.DL-1 0xA0410 (1.00)"}
+    0.3.7-R1: {rva: 0x9BC10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9FEC0 (1.00), 0.3.7-R3-1 0x9FEC0 (1.00), 0.3.7-R5 0xA05D0 (1.00), 0.3.DL 0xA0410 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x9FEC0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9FEC0 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BC10 (1.00), 0.3.7-R3-1 0x9FEC0 (1.00), 0.3.7-R5 0xA05D0 (1.00), 0.3.DL 0xA0410 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9FEC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BC10 (1.00), 0.3.7-R5 0xA05D0 (1.00), 0.3.DL 0xA0410 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA05D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BC10 (1.00), 0.3.7-R3 0x9FEC0 (1.00), 0.3.7-R3-1 0x9FEC0 (1.00), 0.3.DL 0xA0410 (1.00)"}
     0.3.DL: {status: unknown}
 - name: LetTimeGo
   description: "CGame::LetTimeGo. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, bool bLet)
   versions:
-    0.3.7-R1: {rva: 0x9C0F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA03F0 (1.00), SAMP-API 0.3.7-R5-1 0xA0B00 (1.00), SAMP-API 0.3.DL-1 0xA0940 (1.00)"}
+    0.3.7-R1: {rva: 0x9C0F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA03F0 (1.00), 0.3.7-R3-1 0xA03F0 (1.00), 0.3.7-R5 0xA0B00 (1.00), 0.3.DL 0xA0940 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA03F0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA03F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C0F0 (1.00), 0.3.7-R3-1 0xA03F0 (1.00), 0.3.7-R5 0xA0B00 (1.00), 0.3.DL 0xA0940 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA03F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C0F0 (1.00), 0.3.7-R5 0xA0B00 (1.00), 0.3.DL 0xA0940 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0B00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C0F0 (1.00), 0.3.7-R3 0xA03F0 (1.00), 0.3.7-R3-1 0xA03F0 (1.00), 0.3.DL 0xA0940 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetWorldWeather
   description: Sets the weather id.
   signature: void __thiscall(CGame* this, char nWeather)
   versions:
-    0.3.7-R1: {rva: 0x9C130, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0430 (1.00), SAMP-API 0.3.7-R5-1 0xA0B40 (1.00), SAMP-API 0.3.DL-1 0xA0980 (1.00)"}
+    0.3.7-R1: {rva: 0x9C130, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0430 (1.00), 0.3.7-R3-1 0xA0430 (1.00), 0.3.7-R5 0xA0B40 (1.00), 0.3.DL 0xA0980 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0430, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0430 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C130 (1.00), 0.3.7-R3-1 0xA0430 (1.00), 0.3.7-R5 0xA0B40 (1.00), 0.3.DL 0xA0980 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0430, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C130 (1.00), 0.3.7-R5 0xA0B40 (1.00), 0.3.DL 0xA0980 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0B40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C130 (1.00), 0.3.7-R3 0xA0430 (1.00), 0.3.7-R3-1 0xA0430 (1.00), 0.3.DL 0xA0980 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetFrameLimiter
   description: Sets the frame limiter value.
   signature: void __thiscall(CGame* this, int nValue)
   versions:
-    0.3.7-R1: {rva: 0x9C190, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA04A0 (1.00), SAMP-API 0.3.7-R5-1 0xA0BB0 (1.00), SAMP-API 0.3.DL-1 0xA09F0 (1.00)"}
+    0.3.7-R1: {rva: 0x9C190, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA04A0 (1.00), 0.3.7-R3-1 0xA04A0 (1.00), 0.3.7-R5 0xA0BB0 (1.00), 0.3.DL 0xA09F0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA04A0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA04A0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C190 (1.00), 0.3.7-R3-1 0xA04A0 (1.00), 0.3.7-R5 0xA0BB0 (1.00), 0.3.DL 0xA09F0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA04A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C190 (1.00), 0.3.7-R5 0xA0BB0 (1.00), 0.3.DL 0xA09F0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0BB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C190 (1.00), 0.3.7-R3 0xA04A0 (1.00), 0.3.7-R3-1 0xA04A0 (1.00), 0.3.DL 0xA09F0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetCurrentInterior
   description: "CGame::GetCurrentInterior. (Imported from SAMP-API; description pending.)"
   signature: char __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9C490, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA07B0 (1.00), SAMP-API 0.3.7-R5-1 0xA0EE0 (1.00), SAMP-API 0.3.DL-1 0xA0D00 (1.00)"}
+    0.3.7-R1: {rva: 0x9C490, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA07B0 (1.00), 0.3.7-R3-1 0xA07B0 (1.00), 0.3.7-R5 0xA0EE0 (1.00), 0.3.DL 0xA0D00 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA07B0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA07B0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C490 (1.00), 0.3.7-R3-1 0xA07B0 (1.00), 0.3.7-R5 0xA0EE0 (1.00), 0.3.DL 0xA0D00 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA07B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C490 (1.00), 0.3.7-R5 0xA0EE0 (1.00), 0.3.DL 0xA0D00 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0EE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C490 (1.00), 0.3.7-R3 0xA07B0 (1.00), 0.3.7-R3-1 0xA07B0 (1.00), 0.3.DL 0xA0D00 (1.00)"}
     0.3.DL: {status: unknown}
 - name: EnableClock
   description: "CGame::EnableClock. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, bool bEnable)
   versions:
-    0.3.7-R1: {rva: 0x9CA00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0D30 (1.00), SAMP-API 0.3.7-R5-1 0xA1460 (1.00), SAMP-API 0.3.DL-1 0xA1280 (1.00)"}
+    0.3.7-R1: {rva: 0x9CA00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0D30 (1.00), 0.3.7-R3-1 0xA0D30 (1.00), 0.3.7-R5 0xA1460 (1.00), 0.3.DL 0xA1280 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0D30, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0D30 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CA00 (1.00), 0.3.7-R3-1 0xA0D30 (1.00), 0.3.7-R5 0xA1460 (1.00), 0.3.DL 0xA1280 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0D30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CA00 (1.00), 0.3.7-R5 0xA1460 (1.00), 0.3.DL 0xA1280 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1460, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CA00 (1.00), 0.3.7-R3 0xA0D30 (1.00), 0.3.7-R3-1 0xA0D30 (1.00), 0.3.DL 0xA1280 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetRequiredVehicleModels
   description: "CGame::SetRequiredVehicleModels. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, unsigned char* pModelCount)
   versions:
-    0.3.7-R1: {rva: 0x9CBB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0EE0 (0.88), SAMP-API 0.3.7-R5-1 0xA1610 (0.88), SAMP-API 0.3.DL-1 0xA1430 (0.88)"}
+    0.3.7-R1: {rva: 0x9CBB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0EE0 (0.88), 0.3.7-R3-1 0xA0EE0 (0.88), 0.3.7-R5 0xA1610 (0.88), 0.3.DL 0xA1430 (0.88)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0EE0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0EE0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CBB0 (0.88), 0.3.7-R3-1 0xA0EE0 (1.00), 0.3.7-R5 0xA1610 (1.00), 0.3.DL 0xA1430 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0EE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CBB0 (0.88), 0.3.7-R5 0xA1610 (1.00), 0.3.DL 0xA1430 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1610, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CBB0 (0.88), 0.3.7-R3 0xA0EE0 (1.00), 0.3.7-R3-1 0xA0EE0 (1.00), 0.3.DL 0xA1430 (1.00)"}
     0.3.DL: {status: unknown}
 - name: CreateRacingCheckpoint
   description: "CGame::CreateRacingCheckpoint. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9D400, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1770 (1.00), SAMP-API 0.3.7-R5-1 0xA1EA0 (1.00), SAMP-API 0.3.DL-1 0xA1CC0 (1.00)"}
+    0.3.7-R1: {rva: 0x9D400, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA1770 (1.00), 0.3.7-R3-1 0xA1770 (1.00), 0.3.7-R5 0xA1EA0 (1.00), 0.3.DL 0xA1CC0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA1770, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA1770 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D400 (1.00), 0.3.7-R3-1 0xA1770 (1.00), 0.3.7-R5 0xA1EA0 (1.00), 0.3.DL 0xA1CC0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA1770, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D400 (1.00), 0.3.7-R5 0xA1EA0 (1.00), 0.3.DL 0xA1CC0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1EA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D400 (1.00), 0.3.7-R3 0xA1770 (1.00), 0.3.7-R3-1 0xA1770 (1.00), 0.3.DL 0xA1CC0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: ProcessCheckpoints
   description: "CGame::ProcessCheckpoints. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9D480, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA17F0 (1.00), SAMP-API 0.3.7-R5-1 0xA1F20 (1.00), SAMP-API 0.3.DL-1 0xA1D40 (1.00)"}
+    0.3.7-R1: {rva: 0x9D480, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA17F0 (1.00), 0.3.7-R3-1 0xA17F0 (1.00), 0.3.7-R5 0xA1F20 (1.00), 0.3.DL 0xA1D40 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA17F0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA17F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D480 (1.00), 0.3.7-R3-1 0xA17F0 (1.00), 0.3.7-R5 0xA1F20 (1.00), 0.3.DL 0xA1D40 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA17F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D480 (1.00), 0.3.7-R5 0xA1F20 (1.00), 0.3.DL 0xA1D40 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1F20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D480 (1.00), 0.3.7-R3 0xA17F0 (1.00), 0.3.7-R3-1 0xA17F0 (1.00), 0.3.DL 0xA1D40 (1.00)"}
     0.3.DL: {status: unknown}
 - name: FindGroundZ
   description: "CGame::FindGroundZ. (Imported from SAMP-API; description pending.)"
   signature: float __thiscall(CGame* this, CVector point)
   versions:
-    0.3.7-R1: {rva: 0x9BA40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FCF0 (1.00), SAMP-API 0.3.7-R5-1 0xA0400 (1.00), SAMP-API 0.3.DL-1 0xA0240 (1.00)"}
+    0.3.7-R1: {rva: 0x9BA40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R3 0x9FCF0 (1.00), 0.3.7-R3-1 0x9FCF0 (1.00), 0.3.7-R5 0xA0400 (1.00), 0.3.DL 0xA0240 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x9FCF0, signature: "float __thiscall(CGame* this, CVector vPoint)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9FCF0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x9BA40 (1.00), 0.3.7-R3-1 0x9FCF0 (1.00), 0.3.7-R5 0xA0400 (1.00), 0.3.DL 0xA0240 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9FCF0, signature: "float __thiscall(CGame* this, CVector vPoint)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x9BA40 (1.00), 0.3.7-R5 0xA0400 (1.00), 0.3.DL 0xA0240 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0400, signature: "float __thiscall(CGame* this, CVector vPoint)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x9BA40 (1.00), 0.3.7-R3 0x9FCF0 (1.00), 0.3.7-R3-1 0x9FCF0 (1.00), 0.3.DL 0xA0240 (1.00)"}
     0.3.DL: {status: unknown}
 - name: IsStarted
   description: "CGame::IsStarted. (Imported from SAMP-API; description pending.)"
   signature: int __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9BF70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0220 (1.00), SAMP-API 0.3.7-R5-1 0xA0930 (1.00), SAMP-API 0.3.DL-1 0xA0770 (1.00)"}
+    0.3.7-R1: {rva: 0x9BF70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0220 (1.00), 0.3.7-R3-1 0xA0220 (1.00), 0.3.7-R5 0xA0930 (1.00), 0.3.DL 0xA0770 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0220, signature: "BOOL __thiscall(CGame* this)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0220 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BF70 (1.00), 0.3.7-R3-1 0xA0220 (1.00), 0.3.7-R5 0xA0930 (1.00), 0.3.DL 0xA0770 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0220, signature: "BOOL __thiscall(CGame* this)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BF70 (1.00), 0.3.7-R5 0xA0930 (1.00), 0.3.DL 0xA0770 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0930, signature: "BOOL __thiscall(CGame* this)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BF70 (1.00), 0.3.7-R3 0xA0220 (1.00), 0.3.7-R3-1 0xA0220 (1.00), 0.3.DL 0xA0770 (1.00)"}
     0.3.DL: {status: unknown}
 - name: RequestModel
   description: Requests a model to be loaded by the streamer.
   signature: void __thiscall(CGame* this, int nModel, int nLoadingStream)
   versions:
-    0.3.7-R1: {rva: 0x9BF80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (14 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0230 (1.00), SAMP-API 0.3.7-R5-1 0xA0940 (1.00), SAMP-API 0.3.DL-1 0xA0780 (1.00)"}
+    0.3.7-R1: {rva: 0x9BF80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (14 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xA0230 (1.00), 0.3.7-R3-1 0xA0230 (1.00), 0.3.7-R5 0xA0940 (1.00), 0.3.DL 0xA0780 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0230, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0230 (similarity 1.00); start (16 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9BF80 (1.00), 0.3.7-R3-1 0xA0230 (1.00), 0.3.7-R5 0xA0940 (1.00), 0.3.DL 0xA0780 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0230, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9BF80 (1.00), 0.3.7-R5 0xA0940 (1.00), 0.3.DL 0xA0780 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0940, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9BF80 (1.00), 0.3.7-R3 0xA0230 (1.00), 0.3.7-R3-1 0xA0230 (1.00), 0.3.DL 0xA0780 (1.00)"}
     0.3.DL: {status: unknown}
 - name: LoadRequestedModels
   description: Loads all requested models immediately.
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9BFA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (9 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0250 (1.00), SAMP-API 0.3.7-R5-1 0xA0960 (1.00), SAMP-API 0.3.DL-1 0xA07A0 (1.00)"}
+    0.3.7-R1: {rva: 0x9BFA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (9 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0250 (1.00), 0.3.7-R3-1 0xA0250 (1.00), 0.3.7-R5 0xA0960 (1.00), 0.3.DL 0xA07A0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0250, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0250 (similarity 1.00); start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BFA0 (1.00), 0.3.7-R3-1 0xA0250 (1.00), 0.3.7-R5 0xA0960 (1.00), 0.3.DL 0xA07A0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0250, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BFA0 (1.00), 0.3.7-R5 0xA0960 (1.00), 0.3.DL 0xA07A0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0960, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BFA0 (1.00), 0.3.7-R3 0xA0250 (1.00), 0.3.7-R3-1 0xA0250 (1.00), 0.3.DL 0xA07A0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: IsModelAvailable
   description: Returns whether a model is loaded.
@@ -275,10 +275,10 @@ functions:
   versions:
     0.3.7-R1: {rva: 0x9BFB0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0260, signature: "BOOL __thiscall(CGame* this, int nModel)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0260 (similarity 1.00); start (37 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3-1 0xA0260 (1.00), 0.3.7-R5 0xA0970 (1.00), 0.3.DL 0xA07B0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0260, signature: "BOOL __thiscall(CGame* this, int nModel)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (37 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R5 0xA0970 (1.00), 0.3.DL 0xA07B0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0970, signature: "BOOL __thiscall(CGame* this, int nModel)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (37 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0260 (1.00), 0.3.7-R3-1 0xA0260 (1.00), 0.3.DL 0xA07B0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: ReleaseModel
   description: "CGame::ReleaseModel. (Imported from SAMP-API; description pending.)"
@@ -286,76 +286,76 @@ functions:
   versions:
     0.3.7-R1: {rva: 0x9BFD0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0290, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0290 (similarity 1.00); start (7 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3-1 0xA0290 (1.00), 0.3.7-R5 0xA09A0 (1.00), 0.3.DL 0xA07E0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0290, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (7 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R5 0xA09A0 (1.00), 0.3.DL 0xA07E0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA09A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (7 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xA0290 (1.00), 0.3.7-R3-1 0xA0290 (1.00), 0.3.DL 0xA07E0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetWorldTime
   description: Sets the world time (hours, minutes).
   signature: void __thiscall(CGame* this, char nHour, char nMinute)
   versions:
-    0.3.7-R1: {rva: 0x9C0A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA03A0 (1.00), SAMP-API 0.3.7-R5-1 0xA0AB0 (1.00), SAMP-API 0.3.DL-1 0xA08F0 (1.00)"}
+    0.3.7-R1: {rva: 0x9C0A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xA03A0 (1.00), 0.3.7-R3-1 0xA03A0 (1.00), 0.3.7-R5 0xA0AB0 (1.00), 0.3.DL 0xA08F0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA03A0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA03A0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C0A0 (1.00), 0.3.7-R3-1 0xA03A0 (1.00), 0.3.7-R5 0xA0AB0 (1.00), 0.3.DL 0xA08F0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA03A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C0A0 (1.00), 0.3.7-R5 0xA0AB0 (1.00), 0.3.DL 0xA08F0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0AB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C0A0 (1.00), 0.3.7-R3 0xA03A0 (1.00), 0.3.7-R3-1 0xA03A0 (1.00), 0.3.DL 0xA08F0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetWorldTime
   description: "CGame::GetWorldTime. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, char* pHour, char* pMinute)
   versions:
-    0.3.7-R1: {rva: 0x9C0D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA03D0 (1.00), SAMP-API 0.3.7-R5-1 0xA0AE0 (1.00), SAMP-API 0.3.DL-1 0xA0920 (1.00)"}
+    0.3.7-R1: {rva: 0x9C0D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xA03D0 (1.00), 0.3.7-R3-1 0xA03D0 (1.00), 0.3.7-R5 0xA0AE0 (1.00), 0.3.DL 0xA0920 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA03D0, signature: "void __thiscall(CGame* this, char* nHour, char* nMinute)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA03D0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C0D0 (1.00), 0.3.7-R3-1 0xA03D0 (1.00), 0.3.7-R5 0xA0AE0 (1.00), 0.3.DL 0xA0920 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA03D0, signature: "void __thiscall(CGame* this, char* nHour, char* nMinute)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C0D0 (1.00), 0.3.7-R5 0xA0AE0 (1.00), 0.3.DL 0xA0920 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0AE0, signature: "void __thiscall(CGame* this, char* nHour, char* nMinute)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C0D0 (1.00), 0.3.7-R3 0xA03D0 (1.00), 0.3.7-R3-1 0xA03D0 (1.00), 0.3.DL 0xA0920 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetMaxStats
   description: "CGame::SetMaxStats. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9C1C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA04D0 (1.00), SAMP-API 0.3.7-R5-1 0xA0BE0 (1.00), SAMP-API 0.3.DL-1 0xA0A20 (1.00)"}
+    0.3.7-R1: {rva: 0x9C1C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA04D0 (1.00), 0.3.7-R3-1 0xA04D0 (1.00), 0.3.7-R5 0xA0BE0 (1.00), 0.3.DL 0xA0A20 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA04D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA04D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C1C0 (1.00), 0.3.7-R3-1 0xA04D0 (1.00), 0.3.7-R5 0xA0BE0 (1.00), 0.3.DL 0xA0A20 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA04D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C1C0 (1.00), 0.3.7-R5 0xA0BE0 (1.00), 0.3.DL 0xA0A20 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0BE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C1C0 (1.00), 0.3.7-R3 0xA04D0 (1.00), 0.3.7-R3-1 0xA04D0 (1.00), 0.3.DL 0xA0A20 (1.00)"}
     0.3.DL: {status: unknown}
 - name: RefreshRenderer
   description: "CGame::RefreshRenderer. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, float fX, float fY)
   versions:
-    0.3.7-R1: {rva: 0x9C200, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0510 (1.00), SAMP-API 0.3.7-R5-1 0xA0C20 (1.00), SAMP-API 0.3.DL-1 0xA0A60 (1.00)"}
+    0.3.7-R1: {rva: 0x9C200, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xA0510 (1.00), 0.3.7-R3-1 0xA0510 (1.00), 0.3.7-R5 0xA0C20 (1.00), 0.3.DL 0xA0A60 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0510, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0510 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C200 (1.00), 0.3.7-R3-1 0xA0510 (1.00), 0.3.7-R5 0xA0C20 (1.00), 0.3.DL 0xA0A60 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0510, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C200 (1.00), 0.3.7-R5 0xA0C20 (1.00), 0.3.DL 0xA0A60 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0C20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C200 (1.00), 0.3.7-R3 0xA0510 (1.00), 0.3.7-R3-1 0xA0510 (1.00), 0.3.DL 0xA0A60 (1.00)"}
     0.3.DL: {status: unknown}
 - name: RequestAnimation
   description: "CGame::RequestAnimation. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, const char* szFile)
   versions:
-    0.3.7-R1: {rva: 0x9C230, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0540 (1.00), SAMP-API 0.3.7-R5-1 0xA0C50 (1.00), SAMP-API 0.3.DL-1 0xA0A90 (1.00)"}
+    0.3.7-R1: {rva: 0x9C230, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0540 (1.00), 0.3.7-R3-1 0xA0540 (1.00), 0.3.7-R5 0xA0C50 (1.00), 0.3.DL 0xA0A90 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0540, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0540 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C230 (1.00), 0.3.7-R3-1 0xA0540 (1.00), 0.3.7-R5 0xA0C50 (1.00), 0.3.DL 0xA0A90 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0540, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C230 (1.00), 0.3.7-R5 0xA0C50 (1.00), 0.3.DL 0xA0A90 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0C50, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C230 (1.00), 0.3.7-R3 0xA0540 (1.00), 0.3.7-R3-1 0xA0540 (1.00), 0.3.DL 0xA0A90 (1.00)"}
     0.3.DL: {status: unknown}
 - name: IsAnimationLoaded
   description: "CGame::IsAnimationLoaded. (Imported from SAMP-API; description pending.)"
   signature: int __thiscall(CGame* this, const char* szFile)
   versions:
-    0.3.7-R1: {rva: 0x9C250, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0560 (1.00), SAMP-API 0.3.7-R5-1 0xA0C70 (1.00), SAMP-API 0.3.DL-1 0xA0AB0 (1.00)"}
+    0.3.7-R1: {rva: 0x9C250, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0560 (1.00), 0.3.7-R3-1 0xA0560 (1.00), 0.3.7-R5 0xA0C70 (1.00), 0.3.DL 0xA0AB0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0560, signature: "BOOL __thiscall(CGame* this, const char* szFile)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0560 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C250 (1.00), 0.3.7-R3-1 0xA0560 (1.00), 0.3.7-R5 0xA0C70 (1.00), 0.3.DL 0xA0AB0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0560, signature: "BOOL __thiscall(CGame* this, const char* szFile)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C250 (1.00), 0.3.7-R5 0xA0C70 (1.00), 0.3.DL 0xA0AB0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0C70, signature: "BOOL __thiscall(CGame* this, const char* szFile)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C250 (1.00), 0.3.7-R3 0xA0560 (1.00), 0.3.7-R3-1 0xA0560 (1.00), 0.3.DL 0xA0AB0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: DisplayGameText
   description: Shows a GameText style text for nTime ms.
@@ -363,483 +363,483 @@ functions:
   versions:
     0.3.7-R1: {rva: 0x9C2C0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA05D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA05D0 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3-1 0xA05D0 (1.00), 0.3.DL 0xA0B20 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA05D0, confidence: likely, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.DL 0xA0B20 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0CE0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s)"}
     0.3.DL: {status: unknown}
 - name: CreateMarker
   description: "CGame::CreateMarker. (Imported from SAMP-API; description pending.)"
   signature: unsigned long __thiscall(CGame* this, int nIcon, CVector position, D3DCOLOR nColor, int nType)
   versions:
-    0.3.7-R1: {rva: 0x9C340, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0660 (1.00), SAMP-API 0.3.7-R5-1 0xA0D90 (1.00), SAMP-API 0.3.DL-1 0xA0BB0 (1.00)"}
+    0.3.7-R1: {rva: 0x9C340, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R3 0xA0660 (1.00), 0.3.7-R3-1 0xA0660 (1.00), 0.3.7-R5 0xA0D90 (1.00), 0.3.DL 0xA0BB0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0660, signature: "GTAREF __thiscall(CGame* this, int nIcon, CVector vPosition, int nColor, int nType)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0660 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0x9C340 (1.00), 0.3.7-R3-1 0xA0660 (1.00), 0.3.7-R5 0xA0D90 (1.00), 0.3.DL 0xA0BB0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0660, signature: "GTAREF __thiscall(CGame* this, int nIcon, CVector vPosition, int nColor, int nType)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0x9C340 (1.00), 0.3.7-R5 0xA0D90 (1.00), 0.3.DL 0xA0BB0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0D90, signature: "GTAREF __thiscall(CGame* this, int nIcon, CVector vPosition, int nColor, int nType)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0x9C340 (1.00), 0.3.7-R3 0xA0660 (1.00), 0.3.7-R3-1 0xA0660 (1.00), 0.3.DL 0xA0BB0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: IncreasePlayerMoney
   description: "CGame::IncreasePlayerMoney. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, int nInc)
   versions:
-    0.3.7-R1: {rva: 0x9C520, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0840 (1.00), SAMP-API 0.3.7-R5-1 0xA0F70 (1.00), SAMP-API 0.3.DL-1 0xA0D90 (1.00)"}
+    0.3.7-R1: {rva: 0x9C520, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0840 (1.00), 0.3.7-R3-1 0xA0840 (1.00), 0.3.7-R5 0xA0F70 (1.00), 0.3.DL 0xA0D90 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0840, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0840 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C520 (1.00), 0.3.7-R3-1 0xA0840 (1.00), 0.3.7-R5 0xA0F70 (1.00), 0.3.DL 0xA0D90 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0840, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C520 (1.00), 0.3.7-R5 0xA0F70 (1.00), 0.3.DL 0xA0D90 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0F70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C520 (1.00), 0.3.7-R3 0xA0840 (1.00), 0.3.7-R3-1 0xA0840 (1.00), 0.3.DL 0xA0D90 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetPlayerMoney
   description: "CGame::GetPlayerMoney. (Imported from SAMP-API; description pending.)"
   signature: int __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9C540, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0860 (1.00), SAMP-API 0.3.7-R5-1 0xA0F90 (1.00), SAMP-API 0.3.DL-1 0xA0DB0 (1.00)"}
+    0.3.7-R1: {rva: 0x9C540, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0860 (1.00), 0.3.7-R3-1 0xA0860 (1.00), 0.3.7-R5 0xA0F90 (1.00), 0.3.DL 0xA0DB0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0860, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0860 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C540 (1.00), 0.3.7-R3-1 0xA0860 (1.00), 0.3.7-R5 0xA0F90 (1.00), 0.3.DL 0xA0DB0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0860, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C540 (1.00), 0.3.7-R5 0xA0F90 (1.00), 0.3.DL 0xA0DB0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0F90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C540 (1.00), 0.3.7-R3 0xA0860 (1.00), 0.3.7-R3-1 0xA0860 (1.00), 0.3.DL 0xA0DB0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetWeaponName
   description: "CGame::GetWeaponName. (Imported from SAMP-API; description pending.)"
   signature: const char* __thiscall(CGame* this, int nWeapon)
   versions:
-    0.3.7-R1: {rva: 0x9C550, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0870 (1.00), SAMP-API 0.3.7-R5-1 0xA0FA0 (1.00), SAMP-API 0.3.DL-1 0xA0DC0 (1.00)"}
+    0.3.7-R1: {rva: 0x9C550, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0870 (1.00), 0.3.7-R3-1 0xA0870 (1.00), 0.3.7-R5 0xA0FA0 (1.00), 0.3.DL 0xA0DC0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0870, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0870 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C550 (1.00), 0.3.7-R3-1 0xA0870 (1.00), 0.3.7-R5 0xA0FA0 (1.00), 0.3.DL 0xA0DC0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0870, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C550 (1.00), 0.3.7-R5 0xA0FA0 (1.00), 0.3.DL 0xA0DC0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0FA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C550 (1.00), 0.3.7-R3 0xA0870 (1.00), 0.3.7-R3-1 0xA0870 (1.00), 0.3.DL 0xA0DC0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: CreateWeaponPickup
   description: "CGame::CreateWeaponPickup. (Imported from SAMP-API; description pending.)"
   signature: unsigned long __thiscall(CGame* this, int nModel, int nAmmo, CVector position)
   versions:
-    0.3.7-R1: {rva: 0x9C870, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0BA0 (0.80), SAMP-API 0.3.7-R5-1 0xA12D0 (0.80), SAMP-API 0.3.DL-1 0xA10F0 (0.80)"}
+    0.3.7-R1: {rva: 0x9C870, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 3 stack arg(s); same code as 0.3.7-R3 0xA0BA0 (0.80), 0.3.7-R3-1 0xA0BA0 (0.80), 0.3.7-R5 0xA12D0 (0.80), 0.3.DL 0xA10F0 (0.80)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0BA0, signature: "GTAREF __thiscall(CGame* this, int nModel, int nAmmo, CVector vPosition)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0BA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 3 stack arg(s); same code as 0.3.7-R1 0x9C870 (0.80), 0.3.7-R3-1 0xA0BA0 (1.00), 0.3.7-R5 0xA12D0 (1.00), 0.3.DL 0xA10F0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0BA0, signature: "GTAREF __thiscall(CGame* this, int nModel, int nAmmo, CVector vPosition)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 3 stack arg(s); same code as 0.3.7-R1 0x9C870 (0.80), 0.3.7-R5 0xA12D0 (1.00), 0.3.DL 0xA10F0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA12D0, signature: "GTAREF __thiscall(CGame* this, int nModel, int nAmmo, CVector vPosition)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 3 stack arg(s); same code as 0.3.7-R1 0x9C870 (0.80), 0.3.7-R3 0xA0BA0 (1.00), 0.3.7-R3-1 0xA0BA0 (1.00), 0.3.DL 0xA10F0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetDevice
   description: Returns the Direct3D 9 device.
   signature: IDirect3DDevice9* __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9C910, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0C40 (1.00), SAMP-API 0.3.7-R5-1 0xA1370 (1.00), SAMP-API 0.3.DL-1 0xA1190 (1.00)"}
+    0.3.7-R1: {rva: 0x9C910, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0C40 (1.00), 0.3.7-R3-1 0xA0C40 (1.00), 0.3.7-R5 0xA1370 (1.00), 0.3.DL 0xA1190 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0C40, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0C40 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C910 (1.00), 0.3.7-R3-1 0xA0C40 (1.00), 0.3.7-R5 0xA1370 (1.00), 0.3.DL 0xA1190 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0C40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C910 (1.00), 0.3.7-R5 0xA1370 (1.00), 0.3.DL 0xA1190 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1370, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C910 (1.00), 0.3.7-R3 0xA0C40 (1.00), 0.3.7-R3-1 0xA0C40 (1.00), 0.3.DL 0xA1190 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetWeaponInfo
   description: "CGame::GetWeaponInfo. (Imported from SAMP-API; description pending.)"
   signature: CWeaponInfo* __thiscall(CGame* this, int nWeapon, int nSkill)
   versions:
-    0.3.7-R1: {rva: 0x9C980, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0CB0 (1.00), SAMP-API 0.3.7-R5-1 0xA13E0 (1.00), SAMP-API 0.3.DL-1 0xA1200 (1.00)"}
+    0.3.7-R1: {rva: 0x9C980, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xA0CB0 (1.00), 0.3.7-R3-1 0xA0CB0 (1.00), 0.3.7-R5 0xA13E0 (1.00), 0.3.DL 0xA1200 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0CB0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0CB0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C980 (1.00), 0.3.7-R3-1 0xA0CB0 (1.00), 0.3.7-R5 0xA13E0 (1.00), 0.3.DL 0xA1200 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0CB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C980 (1.00), 0.3.7-R5 0xA13E0 (1.00), 0.3.DL 0xA1200 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA13E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C980 (1.00), 0.3.7-R3 0xA0CB0 (1.00), 0.3.7-R3-1 0xA0CB0 (1.00), 0.3.DL 0xA1200 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetWorldGravity
   description: "CGame::SetWorldGravity. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, float fValue)
   versions:
-    0.3.7-R1: {rva: 0x9C9A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0CD0 (1.00), SAMP-API 0.3.7-R5-1 0xA1400 (1.00), SAMP-API 0.3.DL-1 0xA1220 (1.00)"}
+    0.3.7-R1: {rva: 0x9C9A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0CD0 (1.00), 0.3.7-R3-1 0xA0CD0 (1.00), 0.3.7-R5 0xA1400 (1.00), 0.3.DL 0xA1220 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0CD0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0CD0 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C9A0 (1.00), 0.3.7-R3-1 0xA0CD0 (1.00), 0.3.7-R5 0xA1400 (1.00), 0.3.DL 0xA1220 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0CD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C9A0 (1.00), 0.3.7-R5 0xA1400 (1.00), 0.3.DL 0xA1220 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1400, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C9A0 (1.00), 0.3.7-R3 0xA0CD0 (1.00), 0.3.7-R3-1 0xA0CD0 (1.00), 0.3.DL 0xA1220 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetWantedLevel
   description: "CGame::SetWantedLevel. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, char nLevel)
   versions:
-    0.3.7-R1: {rva: 0x9C9C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0CF0 (1.00), SAMP-API 0.3.7-R5-1 0xA1420 (1.00), SAMP-API 0.3.DL-1 0xA1240 (1.00)"}
+    0.3.7-R1: {rva: 0x9C9C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0CF0 (1.00), 0.3.7-R3-1 0xA0CF0 (1.00), 0.3.7-R5 0xA1420 (1.00), 0.3.DL 0xA1240 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0CF0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0CF0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C9C0 (1.00), 0.3.7-R3-1 0xA0CF0 (1.00), 0.3.7-R5 0xA1420 (1.00), 0.3.DL 0xA1240 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0CF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C9C0 (1.00), 0.3.7-R5 0xA1420 (1.00), 0.3.DL 0xA1240 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1420, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C9C0 (1.00), 0.3.7-R3 0xA0CF0 (1.00), 0.3.7-R3-1 0xA0CF0 (1.00), 0.3.DL 0xA1240 (1.00)"}
     0.3.DL: {status: unknown}
 - name: EnableZoneDisplaying
   description: "CGame::EnableZoneDisplaying. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, bool bEnable)
   versions:
-    0.3.7-R1: {rva: 0x9CAC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0DF0 (1.00), SAMP-API 0.3.7-R5-1 0xA1520 (1.00), SAMP-API 0.3.DL-1 0xA1340 (1.00)"}
+    0.3.7-R1: {rva: 0x9CAC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0DF0 (1.00), 0.3.7-R3-1 0xA0DF0 (1.00), 0.3.7-R5 0xA1520 (1.00), 0.3.DL 0xA1340 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0DF0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0DF0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CAC0 (1.00), 0.3.7-R3-1 0xA0DF0 (1.00), 0.3.7-R5 0xA1520 (1.00), 0.3.DL 0xA1340 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0DF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CAC0 (1.00), 0.3.7-R5 0xA1520 (1.00), 0.3.DL 0xA1340 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1520, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CAC0 (1.00), 0.3.7-R3 0xA0DF0 (1.00), 0.3.7-R3-1 0xA0DF0 (1.00), 0.3.DL 0xA1340 (1.00)"}
     0.3.DL: {status: unknown}
 - name: EnableStuntBonus
   description: "CGame::EnableStuntBonus. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, bool bEnable)
   versions:
-    0.3.7-R1: {rva: 0x9CAE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0E10 (1.00), SAMP-API 0.3.7-R5-1 0xA1540 (1.00), SAMP-API 0.3.DL-1 0xA1360 (1.00)"}
+    0.3.7-R1: {rva: 0x9CAE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0E10 (1.00), 0.3.7-R3-1 0xA0E10 (1.00), 0.3.7-R5 0xA1540 (1.00), 0.3.DL 0xA1360 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0E10, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0E10 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CAE0 (1.00), 0.3.7-R3-1 0xA0E10 (1.00), 0.3.7-R5 0xA1540 (1.00), 0.3.DL 0xA1360 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0E10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CAE0 (1.00), 0.3.7-R5 0xA1540 (1.00), 0.3.DL 0xA1360 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1540, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CAE0 (1.00), 0.3.7-R3 0xA0E10 (1.00), 0.3.7-R3-1 0xA0E10 (1.00), 0.3.DL 0xA1360 (1.00)"}
     0.3.DL: {status: unknown}
 - name: EnableHUD
   description: Shows or hides the HUD.
   signature: void __thiscall(CGame* this, BOOL bEnable)
   versions:
-    0.3.7-R1: {rva: 0x9D310, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (12 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1680 (1.00), SAMP-API 0.3.7-R5-1 0xA1DB0 (1.00), SAMP-API 0.3.DL-1 0xA1BD0 (1.00)"}
+    0.3.7-R1: {rva: 0x9D310, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (12 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA1680 (1.00), 0.3.7-R3-1 0xA1680 (1.00), 0.3.7-R5 0xA1DB0 (1.00), 0.3.DL 0xA1BD0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA1680, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA1680 (similarity 1.00); start (15 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9D310 (1.00), 0.3.7-R3-1 0xA1680 (1.00), 0.3.7-R5 0xA1DB0 (1.00), 0.3.DL 0xA1BD0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA1680, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (15 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9D310 (1.00), 0.3.7-R5 0xA1DB0 (1.00), 0.3.DL 0xA1BD0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1DB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (15 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9D310 (1.00), 0.3.7-R3 0xA1680 (1.00), 0.3.7-R3-1 0xA1680 (1.00), 0.3.DL 0xA1BD0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: ResetMoney
   description: "CGame::ResetMoney. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9D620, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1990 (1.00), SAMP-API 0.3.7-R5-1 0xA20C0 (1.00), SAMP-API 0.3.DL-1 0xA1EE0 (1.00)"}
+    0.3.7-R1: {rva: 0x9D620, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA1990 (1.00), 0.3.7-R3-1 0xA1990 (1.00), 0.3.7-R5 0xA20C0 (1.00), 0.3.DL 0xA1EE0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA1990, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA1990 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D620 (1.00), 0.3.7-R3-1 0xA1990 (1.00), 0.3.7-R5 0xA20C0 (1.00), 0.3.DL 0xA1EE0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA1990, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D620 (1.00), 0.3.7-R5 0xA20C0 (1.00), 0.3.DL 0xA1EE0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA20C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D620 (1.00), 0.3.7-R3 0xA1990 (1.00), 0.3.7-R3-1 0xA1990 (1.00), 0.3.DL 0xA1EE0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: DrawGangZone
   description: "CGame::DrawGangZone. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, float* pPos, D3DCOLOR nColor)
   versions:
-    0.3.7-R1: {rva: 0x9C9E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0D10 (1.00), SAMP-API 0.3.7-R5-1 0xA1440 (1.00), SAMP-API 0.3.DL-1 0xA1260 (1.00)"}
+    0.3.7-R1: {rva: 0x9C9E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xA0D10 (1.00), 0.3.7-R3-1 0xA0D10 (1.00), 0.3.7-R5 0xA1440 (1.00), 0.3.DL 0xA1260 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0D10, signature: "void __thiscall(CGame* this, float* pPos, char nColor)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0D10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C9E0 (1.00), 0.3.7-R3-1 0xA0D10 (1.00), 0.3.7-R5 0xA1440 (1.00), 0.3.DL 0xA1260 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0D10, signature: "void __thiscall(CGame* this, float* pPos, char nColor)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C9E0 (1.00), 0.3.7-R5 0xA1440 (1.00), 0.3.DL 0xA1260 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1440, signature: "void __thiscall(CGame* this, float* pPos, char nColor)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9C9E0 (1.00), 0.3.7-R3 0xA0D10 (1.00), 0.3.7-R3-1 0xA0D10 (1.00), 0.3.DL 0xA1260 (1.00)"}
     0.3.DL: {status: unknown}
 - name: DeleteMarker
   description: "CGame::DeleteMarker. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, GTAREF handle)
   versions:
-    0.3.7-R1: {rva: 0x9C470, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0790 (1.00), SAMP-API 0.3.7-R5-1 0xA0EC0 (1.00), SAMP-API 0.3.DL-1 0xA0CE0 (1.00)"}
+    0.3.7-R1: {rva: 0x9C470, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0790 (1.00), 0.3.7-R3-1 0xA0790 (1.00), 0.3.7-R5 0xA0EC0 (1.00), 0.3.DL 0xA0CE0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0790, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0790 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C470 (1.00), 0.3.7-R3-1 0xA0790 (1.00), 0.3.7-R5 0xA0EC0 (1.00), 0.3.DL 0xA0CE0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0790, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C470 (1.00), 0.3.7-R5 0xA0EC0 (1.00), 0.3.DL 0xA0CE0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0EC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C470 (1.00), 0.3.7-R3 0xA0790 (1.00), 0.3.7-R3-1 0xA0790 (1.00), 0.3.DL 0xA0CE0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: LoadAnimationsAndModels
   description: "CGame::LoadAnimationsAndModels. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9CE00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1170 (1.00), SAMP-API 0.3.7-R5-1 0xA18A0 (1.00), SAMP-API 0.3.DL-1 0xA16C0 (1.00)"}
+    0.3.7-R1: {rva: 0x9CE00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA1170 (1.00), 0.3.7-R3-1 0xA1170 (1.00), 0.3.7-R5 0xA18A0 (1.00), 0.3.DL 0xA16C0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA1170, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA1170 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CE00 (1.00), 0.3.7-R3-1 0xA1170 (1.00), 0.3.7-R5 0xA18A0 (1.00), 0.3.DL 0xA16C0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA1170, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CE00 (1.00), 0.3.7-R5 0xA18A0 (1.00), 0.3.DL 0xA16C0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA18A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CE00 (1.00), 0.3.7-R3 0xA1170 (1.00), 0.3.7-R3-1 0xA1170 (1.00), 0.3.DL 0xA16C0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: IsMenuVisible
   description: "CGame::IsMenuVisible. (Imported from SAMP-API; description pending.)"
   signature: int __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9BF60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (20 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0210 (1.00), SAMP-API 0.3.7-R5-1 0xA0920 (1.00), SAMP-API 0.3.DL-1 0xA0760 (1.00)"}
+    0.3.7-R1: {rva: 0x9BF60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (20 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0210 (1.00), 0.3.7-R3-1 0xA0210 (1.00), 0.3.7-R5 0xA0920 (1.00), 0.3.DL 0xA0760 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0210, signature: "BOOL __thiscall(CGame* this)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0210 (similarity 1.00); start (20 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BF60 (1.00), 0.3.7-R3-1 0xA0210 (1.00), 0.3.7-R5 0xA0920 (1.00), 0.3.DL 0xA0760 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0210, signature: "BOOL __thiscall(CGame* this)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (20 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BF60 (1.00), 0.3.7-R5 0xA0920 (1.00), 0.3.DL 0xA0760 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0920, signature: "BOOL __thiscall(CGame* this)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (20 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BF60 (1.00), 0.3.7-R3 0xA0210 (1.00), 0.3.7-R3-1 0xA0210 (1.00), 0.3.DL 0xA0760 (1.00)"}
     0.3.DL: {status: unknown}
 - name: UsingGamepad
   description: "CGame::UsingGamepad. (Imported from SAMP-API; description pending.)"
   signature: BOOL __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9D120, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1490 (1.00), SAMP-API 0.3.7-R5-1 0xA1BC0 (1.00), SAMP-API 0.3.DL-1 0xA19E0 (1.00)"}
+    0.3.7-R1: {rva: 0x9D120, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA1490 (1.00), 0.3.7-R3-1 0xA1490 (1.00), 0.3.7-R5 0xA1BC0 (1.00), 0.3.DL 0xA19E0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA1490, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA1490 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D120 (1.00), 0.3.7-R3-1 0xA1490 (1.00), 0.3.7-R5 0xA1BC0 (1.00), 0.3.DL 0xA19E0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA1490, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D120 (1.00), 0.3.7-R5 0xA1BC0 (1.00), 0.3.DL 0xA19E0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1BC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D120 (1.00), 0.3.7-R3 0xA1490 (1.00), 0.3.7-R3-1 0xA1490 (1.00), 0.3.DL 0xA19E0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetCheckpoint
   description: "CGame::SetCheckpoint. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, CVector* pPosition, CVector* pSize)
   versions:
-    0.3.7-R1: {rva: 0x9D340, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA16B0 (1.00), SAMP-API 0.3.7-R5-1 0xA1DE0 (1.00), SAMP-API 0.3.DL-1 0xA1C00 (1.00)"}
+    0.3.7-R1: {rva: 0x9D340, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xA16B0 (1.00), 0.3.7-R3-1 0xA16B0 (1.00), 0.3.7-R5 0xA1DE0 (1.00), 0.3.DL 0xA1C00 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA16B0, signature: "void __thiscall(CGame* this, CVector* pPos, CVector* pSize)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA16B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9D340 (1.00), 0.3.7-R3-1 0xA16B0 (1.00), 0.3.7-R5 0xA1DE0 (1.00), 0.3.DL 0xA1C00 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA16B0, signature: "void __thiscall(CGame* this, CVector* pPos, CVector* pSize)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9D340 (1.00), 0.3.7-R5 0xA1DE0 (1.00), 0.3.DL 0xA1C00 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1DE0, signature: "void __thiscall(CGame* this, CVector* pPos, CVector* pSize)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9D340 (1.00), 0.3.7-R3 0xA16B0 (1.00), 0.3.7-R3-1 0xA16B0 (1.00), 0.3.DL 0xA1C00 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetRacingCheckpoint
   description: "CGame::SetRacingCheckpoint. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, int nType, CVector* pPosition, CVector* pNextPosition, float fSize)
   versions:
-    0.3.7-R1: {rva: 0x9D660, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA19D0 (1.00), SAMP-API 0.3.7-R5-1 0xA2100 (1.00), SAMP-API 0.3.DL-1 0xA1F20 (1.00)"}
+    0.3.7-R1: {rva: 0x9D660, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3 0xA19D0 (1.00), 0.3.7-R3-1 0xA19D0 (1.00), 0.3.7-R5 0xA2100 (1.00), 0.3.DL 0xA1F20 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA19D0, signature: "void __thiscall(CGame* this, int nType, CVector* pCurrentPos, CVector* pNextPos, float fSize)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA19D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x9D660 (1.00), 0.3.7-R3-1 0xA19D0 (1.00), 0.3.7-R5 0xA2100 (1.00), 0.3.DL 0xA1F20 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA19D0, signature: "void __thiscall(CGame* this, int nType, CVector* pCurrentPos, CVector* pNextPos, float fSize)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x9D660 (1.00), 0.3.7-R5 0xA2100 (1.00), 0.3.DL 0xA1F20 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA2100, signature: "void __thiscall(CGame* this, int nType, CVector* pCurrentPos, CVector* pNextPos, float fSize)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x9D660 (1.00), 0.3.7-R3 0xA19D0 (1.00), 0.3.7-R3-1 0xA19D0 (1.00), 0.3.DL 0xA1F20 (1.00)"}
     0.3.DL: {status: unknown}
 - name: InitGame
   description: "CGame::InitGame. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9BED0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0180 (0.80), SAMP-API 0.3.7-R5-1 0xA0890 (0.80), SAMP-API 0.3.DL-1 0xA06D0 (0.80)"}
+    0.3.7-R1: {rva: 0x9BED0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0180 (0.80), 0.3.7-R3-1 0xA0180 (0.80), 0.3.7-R5 0xA0890 (0.80), 0.3.DL 0xA06D0 (0.80)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0180, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0180 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BED0 (0.80), 0.3.7-R3-1 0xA0180 (1.00), 0.3.7-R5 0xA0890 (1.00), 0.3.DL 0xA06D0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0180, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BED0 (0.80), 0.3.7-R5 0xA0890 (1.00), 0.3.DL 0xA06D0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0890, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BED0 (0.80), 0.3.7-R3 0xA0180 (1.00), 0.3.7-R3-1 0xA0180 (1.00), 0.3.DL 0xA06D0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: StartGame
   description: "CGame::StartGame. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9BF20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA01D0 (1.00), SAMP-API 0.3.7-R5-1 0xA08E0 (1.00), SAMP-API 0.3.DL-1 0xA0720 (1.00)"}
+    0.3.7-R1: {rva: 0x9BF20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA01D0 (1.00), 0.3.7-R3-1 0xA01D0 (1.00), 0.3.7-R5 0xA08E0 (1.00), 0.3.DL 0xA0720 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA01D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA01D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BF20 (1.00), 0.3.7-R3-1 0xA01D0 (1.00), 0.3.7-R5 0xA08E0 (1.00), 0.3.DL 0xA0720 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA01D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BF20 (1.00), 0.3.7-R5 0xA08E0 (1.00), 0.3.DL 0xA0720 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA08E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9BF20 (1.00), 0.3.7-R3 0xA01D0 (1.00), 0.3.7-R3-1 0xA01D0 (1.00), 0.3.DL 0xA0720 (1.00)"}
     0.3.DL: {status: unknown}
 - name: DeleteRacingCheckpoint
   description: "CGame::DeleteRacingCheckpoint. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9C310, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0630 (1.00), SAMP-API 0.3.7-R5-1 0xA0D60 (1.00), SAMP-API 0.3.DL-1 0xA0B80 (1.00)"}
+    0.3.7-R1: {rva: 0x9C310, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0630 (1.00), 0.3.7-R3-1 0xA0630 (1.00), 0.3.7-R5 0xA0D60 (1.00), 0.3.DL 0xA0B80 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0630, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0630 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C310 (1.00), 0.3.7-R3-1 0xA0630 (1.00), 0.3.7-R5 0xA0D60 (1.00), 0.3.DL 0xA0B80 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0630, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C310 (1.00), 0.3.7-R5 0xA0D60 (1.00), 0.3.DL 0xA0B80 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0D60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C310 (1.00), 0.3.7-R3 0xA0630 (1.00), 0.3.7-R3-1 0xA0630 (1.00), 0.3.DL 0xA0B80 (1.00)"}
     0.3.DL: {status: unknown}
 - name: CreatePed
   description: Creates a game ped.
   signature: CPed* __thiscall(CGame* this, int nModel, CVector position, float fRotation, int a6, int a7)
   versions:
-    0.3.7-R1: {rva: 0x9B750, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 5 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FA00 (1.00), SAMP-API 0.3.7-R5-1 0xA0110 (1.00), SAMP-API 0.3.DL-1 0x9FF50 (1.00)"}
+    0.3.7-R1: {rva: 0x9B750, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R3 0x9FA00 (1.00), 0.3.7-R3-1 0x9FA00 (1.00), 0.3.7-R5 0xA0110 (1.00), 0.3.DL 0x9FF50 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x9FA00, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9FA00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9B750 (1.00), 0.3.7-R3-1 0x9FA00 (1.00), 0.3.7-R5 0xA0110 (1.00), 0.3.DL 0x9FF50 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9FA00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9B750 (1.00), 0.3.7-R5 0xA0110 (1.00), 0.3.DL 0x9FF50 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0110, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9B750 (1.00), 0.3.7-R3 0x9FA00 (1.00), 0.3.7-R3-1 0x9FA00 (1.00), 0.3.DL 0x9FF50 (1.00)"}
     0.3.DL: {status: unknown}
 - name: CreateVehicle
   description: Creates a game vehicle.
   signature: CVehicle* __thiscall(CGame* this, int nModel, CVector position, float fRotation, int bHasSiren)
   versions:
-    0.3.7-R1: {rva: 0x9B890, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FB40 (1.00), SAMP-API 0.3.7-R5-1 0xA0250 (1.00), SAMP-API 0.3.DL-1 0xA0090 (1.00)"}
+    0.3.7-R1: {rva: 0x9B890, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R3 0x9FB40 (1.00), 0.3.7-R3-1 0x9FB40 (1.00), 0.3.7-R5 0xA0250 (1.00), 0.3.DL 0xA0090 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x9FB40, signature: "CVehicle* __thiscall(CGame* this, int nModel, CVector position, float fRotation, BOOL bHasSiren)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9FB40 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0x9B890 (1.00), 0.3.7-R3-1 0x9FB40 (1.00), 0.3.7-R5 0xA0250 (1.00), 0.3.DL 0xA0090 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9FB40, signature: "CVehicle* __thiscall(CGame* this, int nModel, CVector position, float fRotation, BOOL bHasSiren)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0x9B890 (1.00), 0.3.7-R5 0xA0250 (1.00), 0.3.DL 0xA0090 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0250, signature: "CVehicle* __thiscall(CGame* this, int nModel, CVector position, float fRotation, BOOL bHasSiren)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0x9B890 (1.00), 0.3.7-R3 0x9FB40 (1.00), 0.3.7-R3-1 0x9FB40 (1.00), 0.3.DL 0xA0090 (1.00)"}
     0.3.DL: {status: unknown}
 - name: CreateObject
   description: Creates a game object.
   signature: CObject* __thiscall(CGame* this, int nModel, CVector position, CVector rotation, float fDrawDistance)
   versions:
-    0.3.7-R1: {rva: 0x9B970, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x20 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FC20 (0.91), SAMP-API 0.3.7-R5-1 0xA0330 (0.91), SAMP-API 0.3.DL-1 0xA0170 (0.91)"}
+    0.3.7-R1: {rva: 0x9B970, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x20 matches 4 stack arg(s); same code as 0.3.7-R3 0x9FC20 (0.91), 0.3.7-R3-1 0x9FC20 (0.91), 0.3.7-R5 0xA0330 (0.91), 0.3.DL 0xA0170 (0.91)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x9FC20, signature: "CObject* __thiscall(CGame* this, int nModel, CVector position, CVector rotation, float fDrawDistance, char a11, char a12)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9FC20 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 6 stack arg(s); same code as 0.3.7-R1 0x9B970 (0.91), 0.3.7-R3-1 0x9FC20 (1.00), 0.3.7-R5 0xA0330 (1.00), 0.3.DL 0xA0170 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9FC20, signature: "CObject* __thiscall(CGame* this, int nModel, CVector position, CVector rotation, float fDrawDistance, char a11, char a12)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 6 stack arg(s); same code as 0.3.7-R1 0x9B970 (0.91), 0.3.7-R5 0xA0330 (1.00), 0.3.DL 0xA0170 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0330, signature: "CObject* __thiscall(CGame* this, int nModel, CVector position, CVector rotation, float fDrawDistance, char a11, char a12)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 6 stack arg(s); same code as 0.3.7-R1 0x9B970 (0.91), 0.3.7-R3 0x9FC20 (1.00), 0.3.7-R3-1 0x9FC20 (1.00), 0.3.DL 0xA0170 (1.00)"}
     0.3.DL: {status: unknown}
 - name: DisableTrainTraffic
   description: "CGame::DisableTrainTraffic. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9C1F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0500 (1.00), SAMP-API 0.3.7-R5-1 0xA0C10 (1.00), SAMP-API 0.3.DL-1 0xA0A50 (1.00)"}
+    0.3.7-R1: {rva: 0x9C1F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0500 (1.00), 0.3.7-R3-1 0xA0500 (1.00), 0.3.7-R5 0xA0C10 (1.00), 0.3.DL 0xA0A50 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0500, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0500 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C1F0 (1.00), 0.3.7-R3-1 0xA0500 (1.00), 0.3.7-R5 0xA0C10 (1.00), 0.3.DL 0xA0A50 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0500, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C1F0 (1.00), 0.3.7-R5 0xA0C10 (1.00), 0.3.DL 0xA0A50 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0C10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C1F0 (1.00), 0.3.7-R3 0xA0500 (1.00), 0.3.7-R3-1 0xA0500 (1.00), 0.3.DL 0xA0A50 (1.00)"}
     0.3.DL: {status: unknown}
 - name: ReleaseAnimation
   description: "CGame::ReleaseAnimation. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, const char* szFile)
   versions:
-    0.3.7-R1: {rva: 0x9C270, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0580 (1.00), SAMP-API 0.3.7-R5-1 0xA0C90 (1.00), SAMP-API 0.3.DL-1 0xA0AD0 (1.00)"}
+    0.3.7-R1: {rva: 0x9C270, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0580 (1.00), 0.3.7-R3-1 0xA0580 (1.00), 0.3.7-R5 0xA0C90 (1.00), 0.3.DL 0xA0AD0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0580, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0580 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C270 (1.00), 0.3.7-R3-1 0xA0580 (1.00), 0.3.7-R5 0xA0C90 (1.00), 0.3.DL 0xA0AD0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0580, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C270 (1.00), 0.3.7-R5 0xA0C90 (1.00), 0.3.DL 0xA0AD0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0C90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C270 (1.00), 0.3.7-R3 0xA0580 (1.00), 0.3.7-R3-1 0xA0580 (1.00), 0.3.DL 0xA0AD0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: UpdateFarClippingPlane
   description: "CGame::UpdateFarClippingPlane. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9C4B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA07D0 (1.00), SAMP-API 0.3.7-R5-1 0xA0F00 (1.00), SAMP-API 0.3.DL-1 0xA0D20 (1.00)"}
+    0.3.7-R1: {rva: 0x9C4B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA07D0 (1.00), 0.3.7-R3-1 0xA07D0 (1.00), 0.3.7-R5 0xA0F00 (1.00), 0.3.DL 0xA0D20 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA07D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA07D0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C4B0 (1.00), 0.3.7-R3-1 0xA07D0 (1.00), 0.3.7-R5 0xA0F00 (1.00), 0.3.DL 0xA0D20 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA07D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C4B0 (1.00), 0.3.7-R5 0xA0F00 (1.00), 0.3.DL 0xA0D20 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0F00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C4B0 (1.00), 0.3.7-R3 0xA07D0 (1.00), 0.3.7-R3-1 0xA07D0 (1.00), 0.3.DL 0xA0D20 (1.00)"}
     0.3.DL: {status: unknown}
 - name: CreatePickup
   description: "CGame::CreatePickup. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, int nModel, int nType, CVector position, GTAREF* handle)
   versions:
-    0.3.7-R1: {rva: 0x9C7A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0AC0 (0.83), SAMP-API 0.3.7-R5-1 0xA11F0 (0.83), SAMP-API 0.3.DL-1 0xA1010 (0.83)"}
+    0.3.7-R1: {rva: 0x9C7A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R3 0xA0AC0 (0.83), 0.3.7-R3-1 0xA0AC0 (0.83), 0.3.7-R5 0xA11F0 (0.83), 0.3.DL 0xA1010 (0.83)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0AC0, signature: "void __thiscall(CGame* this, int nModel, int nType, CVector vPosition, GTAREF* handle)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0AC0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0x9C7A0 (0.83), 0.3.7-R3-1 0xA0AC0 (1.00), 0.3.7-R5 0xA11F0 (1.00), 0.3.DL 0xA1010 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0AC0, signature: "void __thiscall(CGame* this, int nModel, int nType, CVector vPosition, GTAREF* handle)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0x9C7A0 (0.83), 0.3.7-R5 0xA11F0 (1.00), 0.3.DL 0xA1010 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA11F0, signature: "void __thiscall(CGame* this, int nModel, int nType, CVector vPosition, GTAREF* handle)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0x9C7A0 (0.83), 0.3.7-R3 0xA0AC0 (1.00), 0.3.7-R3-1 0xA0AC0 (1.00), 0.3.DL 0xA1010 (1.00)"}
     0.3.DL: {status: unknown}
 - name: Restart
   description: "CGame::Restart. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9C950, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0C80 (1.00), SAMP-API 0.3.7-R5-1 0xA13B0 (1.00), SAMP-API 0.3.DL-1 0xA11D0 (1.00)"}
+    0.3.7-R1: {rva: 0x9C950, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0C80 (1.00), 0.3.7-R3-1 0xA0C80 (1.00), 0.3.7-R5 0xA13B0 (1.00), 0.3.DL 0xA11D0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0C80, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0C80 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C950 (1.00), 0.3.7-R3-1 0xA0C80 (1.00), 0.3.7-R5 0xA13B0 (1.00), 0.3.DL 0xA11D0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0C80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C950 (1.00), 0.3.7-R5 0xA13B0 (1.00), 0.3.DL 0xA11D0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA13B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9C950 (1.00), 0.3.7-R3 0xA0C80 (1.00), 0.3.7-R3-1 0xA0C80 (1.00), 0.3.DL 0xA11D0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: SetNumberOfIntroTextLinesThisFrame
   description: "CGame::SetNumberOfIntroTextLinesThisFrame. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, unsigned short nValue)
   versions:
-    0.3.7-R1: {rva: 0x9C9D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0D00 (1.00), SAMP-API 0.3.7-R5-1 0xA1430 (1.00), SAMP-API 0.3.DL-1 0xA1250 (1.00)"}
+    0.3.7-R1: {rva: 0x9C9D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0D00 (1.00), 0.3.7-R3-1 0xA0D00 (1.00), 0.3.7-R5 0xA1430 (1.00), 0.3.DL 0xA1250 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0D00, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0D00 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C9D0 (1.00), 0.3.7-R3-1 0xA0D00 (1.00), 0.3.7-R5 0xA1430 (1.00), 0.3.DL 0xA1250 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0D00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C9D0 (1.00), 0.3.7-R5 0xA1430 (1.00), 0.3.DL 0xA1250 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1430, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C9D0 (1.00), 0.3.7-R3 0xA0D00 (1.00), 0.3.7-R3-1 0xA0D00 (1.00), 0.3.DL 0xA1250 (1.00)"}
     0.3.DL: {status: unknown}
 - name: LoadScene
   description: "CGame::LoadScene. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, const char* szFile)
   versions:
-    0.3.7-R1: {rva: 0x9CB50, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0E80 (1.00), SAMP-API 0.3.7-R5-1 0xA15B0 (1.00), SAMP-API 0.3.DL-1 0xA13D0 (1.00)"}
+    0.3.7-R1: {rva: 0x9CB50, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA0E80 (1.00), 0.3.7-R3-1 0xA0E80 (1.00), 0.3.7-R5 0xA15B0 (1.00), 0.3.DL 0xA13D0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0E80, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0E80 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CB50 (1.00), 0.3.7-R3-1 0xA0E80 (1.00), 0.3.7-R5 0xA15B0 (1.00), 0.3.DL 0xA13D0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0E80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CB50 (1.00), 0.3.7-R5 0xA15B0 (1.00), 0.3.DL 0xA13D0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA15B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9CB50 (1.00), 0.3.7-R3 0xA0E80 (1.00), 0.3.7-R3-1 0xA0E80 (1.00), 0.3.DL 0xA13D0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetUsedMemory
   description: "CGame::GetUsedMemory. (Imported from SAMP-API; description pending.)"
   signature: int __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9CB70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0EA0 (1.00), SAMP-API 0.3.7-R5-1 0xA15D0 (1.00), SAMP-API 0.3.DL-1 0xA13F0 (1.00)"}
+    0.3.7-R1: {rva: 0x9CB70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0EA0 (1.00), 0.3.7-R3-1 0xA0EA0 (1.00), 0.3.7-R5 0xA15D0 (1.00), 0.3.DL 0xA13F0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0EA0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0EA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CB70 (1.00), 0.3.7-R3-1 0xA0EA0 (1.00), 0.3.7-R5 0xA15D0 (1.00), 0.3.DL 0xA13F0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0EA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CB70 (1.00), 0.3.7-R5 0xA15D0 (1.00), 0.3.DL 0xA13F0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA15D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CB70 (1.00), 0.3.7-R3 0xA0EA0 (1.00), 0.3.7-R3-1 0xA0EA0 (1.00), 0.3.DL 0xA13F0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetStreamingMemory
   description: "CGame::GetStreamingMemory. (Imported from SAMP-API; description pending.)"
   signature: int __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9CB80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0EB0 (1.00), SAMP-API 0.3.7-R5-1 0xA15E0 (1.00), SAMP-API 0.3.DL-1 0xA1400 (1.00)"}
+    0.3.7-R1: {rva: 0x9CB80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA0EB0 (1.00), 0.3.7-R3-1 0xA0EB0 (1.00), 0.3.7-R5 0xA15E0 (1.00), 0.3.DL 0xA1400 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA0EB0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA0EB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CB80 (1.00), 0.3.7-R3-1 0xA0EB0 (1.00), 0.3.7-R5 0xA15E0 (1.00), 0.3.DL 0xA1400 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA0EB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CB80 (1.00), 0.3.7-R5 0xA15E0 (1.00), 0.3.DL 0xA1400 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA15E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CB80 (1.00), 0.3.7-R3 0xA0EB0 (1.00), 0.3.7-R3-1 0xA0EB0 (1.00), 0.3.DL 0xA1400 (1.00)"}
     0.3.DL: {status: unknown}
 - name: GetTimer
   description: "CGame::GetTimer. (Imported from SAMP-API; description pending.)"
   signature: int __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9CCD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1040 (1.00), SAMP-API 0.3.7-R5-1 0xA1770 (1.00), SAMP-API 0.3.DL-1 0xA1590 (1.00)"}
+    0.3.7-R1: {rva: 0x9CCD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA1040 (1.00), 0.3.7-R3-1 0xA1040 (1.00), 0.3.7-R5 0xA1770 (1.00), 0.3.DL 0xA1590 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA1040, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA1040 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CCD0 (1.00), 0.3.7-R3-1 0xA1040 (1.00), 0.3.7-R5 0xA1770 (1.00), 0.3.DL 0xA1590 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA1040, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CCD0 (1.00), 0.3.7-R5 0xA1770 (1.00), 0.3.DL 0xA1590 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1770, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9CCD0 (1.00), 0.3.7-R3 0xA1040 (1.00), 0.3.7-R3-1 0xA1040 (1.00), 0.3.DL 0xA1590 (1.00)"}
     0.3.DL: {status: unknown}
 - name: LoadCollisionFile
   description: "CGame::LoadCollisionFile. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, const char* szFile)
   versions:
-    0.3.7-R1: {rva: 0x9D0E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1450 (1.00), SAMP-API 0.3.7-R5-1 0xA1B80 (1.00), SAMP-API 0.3.DL-1 0xA19A0 (1.00)"}
+    0.3.7-R1: {rva: 0x9D0E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA1450 (1.00), 0.3.7-R3-1 0xA1450 (1.00), 0.3.7-R5 0xA1B80 (1.00), 0.3.DL 0xA19A0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA1450, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA1450 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9D0E0 (1.00), 0.3.7-R3-1 0xA1450 (1.00), 0.3.7-R5 0xA1B80 (1.00), 0.3.DL 0xA19A0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA1450, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9D0E0 (1.00), 0.3.7-R5 0xA1B80 (1.00), 0.3.DL 0xA19A0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1B80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9D0E0 (1.00), 0.3.7-R3 0xA1450 (1.00), 0.3.7-R3-1 0xA1450 (1.00), 0.3.DL 0xA19A0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: LoadCullZone
   description: "CGame::LoadCullZone. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, const char* szLine)
   versions:
-    0.3.7-R1: {rva: 0x9D100, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1470 (1.00), SAMP-API 0.3.7-R5-1 0xA1BA0 (1.00), SAMP-API 0.3.DL-1 0xA19C0 (1.00)"}
+    0.3.7-R1: {rva: 0x9D100, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA1470 (1.00), 0.3.7-R3-1 0xA1470 (1.00), 0.3.7-R5 0xA1BA0 (1.00), 0.3.DL 0xA19C0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA1470, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA1470 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9D100 (1.00), 0.3.7-R3-1 0xA1470 (1.00), 0.3.7-R5 0xA1BA0 (1.00), 0.3.DL 0xA19C0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA1470, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9D100 (1.00), 0.3.7-R5 0xA1BA0 (1.00), 0.3.DL 0xA19C0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1BA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9D100 (1.00), 0.3.7-R3 0xA1470 (1.00), 0.3.7-R3-1 0xA1470 (1.00), 0.3.DL 0xA19C0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: DisableAutoAiming
   description: "CGame::DisableAutoAiming. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9D130, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA14A0 (1.00), SAMP-API 0.3.7-R5-1 0xA1BD0 (1.00), SAMP-API 0.3.DL-1 0xA19F0 (1.00)"}
+    0.3.7-R1: {rva: 0x9D130, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA14A0 (1.00), 0.3.7-R3-1 0xA14A0 (1.00), 0.3.7-R5 0xA1BD0 (1.00), 0.3.DL 0xA19F0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA14A0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA14A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D130 (1.00), 0.3.7-R3-1 0xA14A0 (1.00), 0.3.7-R5 0xA1BD0 (1.00), 0.3.DL 0xA19F0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA14A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D130 (1.00), 0.3.7-R5 0xA1BD0 (1.00), 0.3.DL 0xA19F0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1BD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D130 (1.00), 0.3.7-R3 0xA14A0 (1.00), 0.3.7-R3-1 0xA14A0 (1.00), 0.3.DL 0xA19F0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: EnableRadar
   description: Shows or hides the radar.
   signature: void __thiscall(CGame* this, BOOL bEnable)
   versions:
-    0.3.7-R1: {rva: 0x9C2A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA05B0 (1.00), SAMP-API 0.3.7-R5-1 0xA0CC0 (1.00), SAMP-API 0.3.DL-1 0xA0B00 (1.00)"}
+    0.3.7-R1: {rva: 0x9C2A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA05B0 (1.00), 0.3.7-R3-1 0xA05B0 (1.00), 0.3.7-R5 0xA0CC0 (1.00), 0.3.DL 0xA0B00 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA05B0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA05B0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C2A0 (1.00), 0.3.7-R3-1 0xA05B0 (1.00), 0.3.7-R5 0xA0CC0 (1.00), 0.3.DL 0xA0B00 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA05B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C2A0 (1.00), 0.3.7-R5 0xA0CC0 (1.00), 0.3.DL 0xA0B00 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0CC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9C2A0 (1.00), 0.3.7-R3 0xA05B0 (1.00), 0.3.7-R3-1 0xA05B0 (1.00), 0.3.DL 0xA0B00 (1.00)"}
     0.3.DL: {status: unknown}
 - name: Sleep
   description: "CGame::Sleep. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this, int elapsed, int fpsLimit)
   versions:
-    0.3.7-R1: {rva: 0x9B6D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9F980 (1.00), SAMP-API 0.3.7-R5-1 0xA0090 (1.00), SAMP-API 0.3.DL-1 0x9FED0 (1.00)"}
+    0.3.7-R1: {rva: 0x9B6D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x9F980 (1.00), 0.3.7-R3-1 0x9F980 (1.00), 0.3.7-R5 0xA0090 (1.00), 0.3.DL 0x9FED0 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x9F980, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9F980 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9B6D0 (1.00), 0.3.7-R3-1 0x9F980 (1.00), 0.3.7-R5 0xA0090 (1.00), 0.3.DL 0x9FED0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9F980, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9B6D0 (1.00), 0.3.7-R5 0xA0090 (1.00), 0.3.DL 0x9FED0 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0090, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x9B6D0 (1.00), 0.3.7-R3 0x9F980 (1.00), 0.3.7-R3-1 0x9F980 (1.00), 0.3.DL 0x9FED0 (1.00)"}
     0.3.DL: {status: unknown}
 - name: RemovePed
   description: "CGame::RemovePed. (Imported from SAMP-API; description pending.)"
   signature: BOOL __thiscall(CGame* this, CPed* pPed)
   versions:
-    0.3.7-R1: {rva: 0x9B850, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FB00 (1.00), SAMP-API 0.3.7-R5-1 0xA0210 (1.00), SAMP-API 0.3.DL-1 0xA0050 (1.00)"}
+    0.3.7-R1: {rva: 0x9B850, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9FB00 (1.00), 0.3.7-R3-1 0x9FB00 (1.00), 0.3.7-R5 0xA0210 (1.00), 0.3.DL 0xA0050 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0x9FB00, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9FB00 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9B850 (1.00), 0.3.7-R3-1 0x9FB00 (1.00), 0.3.7-R5 0xA0210 (1.00), 0.3.DL 0xA0050 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9FB00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9B850 (1.00), 0.3.7-R5 0xA0210 (1.00), 0.3.DL 0xA0050 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA0210, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9B850 (1.00), 0.3.7-R3 0x9FB00 (1.00), 0.3.7-R3-1 0x9FB00 (1.00), 0.3.DL 0xA0050 (1.00)"}
     0.3.DL: {status: unknown}
 - name: ProcessFrameLimiter
   description: "CGame::ProcessFrameLimiter. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CGame* this)
   versions:
-    0.3.7-R1: {rva: 0x9D170, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA14E0 (1.00), SAMP-API 0.3.7-R5-1 0xA1C10 (1.00), SAMP-API 0.3.DL-1 0xA1A30 (1.00)"}
+    0.3.7-R1: {rva: 0x9D170, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA14E0 (1.00), 0.3.7-R3-1 0xA14E0 (1.00), 0.3.7-R5 0xA1C10 (1.00), 0.3.DL 0xA1A30 (1.00)"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {rva: 0xA14E0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xA14E0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D170 (1.00), 0.3.7-R3-1 0xA14E0 (1.00), 0.3.7-R5 0xA1C10 (1.00), 0.3.DL 0xA1A30 (1.00)"}
+    0.3.7-R3-1: {rva: 0xA14E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D170 (1.00), 0.3.7-R5 0xA1C10 (1.00), 0.3.DL 0xA1A30 (1.00)"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {rva: 0xA1C10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D170 (1.00), 0.3.7-R3 0xA14E0 (1.00), 0.3.7-R3-1 0xA14E0 (1.00), 0.3.DL 0xA1A30 (1.00)"}
     0.3.DL: {status: unknown}
 members:
 - name: m_pAudio
@@ -848,10 +848,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CGame::GetAudio at 0x2D10"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CGame::GetAudio at 0x2D00"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CGame::GetAudio at 0x2D00"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CGame::GetAudio at 0x2D20"}
     0.3.DL: {status: unknown}
 - name: m_pCamera
   description: "Field m_pCamera of CGame. (Imported from SAMP-API; description pending.)"
@@ -859,10 +859,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 4]` in CGame::GetCamera at 0x2D20"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 4]` in CGame::GetCamera at 0x2D10"}
+    0.3.7-R3-1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 4]` in CGame::GetCamera at 0x2D10"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 4]` in CGame::GetCamera at 0x2D30"}
     0.3.DL: {status: unknown}
 - name: m_pPlayerPed
   description: "Field m_pPlayerPed of CGame. (Imported from SAMP-API; description pending.)"
@@ -870,10 +870,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 8]` in CGame::GetPlayerPed at 0x1029"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x8, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x8: 4/4 aligned access(es) use 0x8; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 8]` in CGame::GetPlayerPed at 0x1029"}
+    0.3.7-R3-1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 8]` in CGame::GetPlayerPed at 0x1029"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 8]` in CGame::GetPlayerPed at 0x1029"}
     0.3.DL: {status: unknown}
 - name: m_checkpoint.m_position
   description: "Field m_checkpoint.m_position of CGame. (Imported from SAMP-API; description pending.)"
@@ -881,10 +881,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0xC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edi, [esi + 0xc]` in CGame::SetCheckpoint at 0x9D34A"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x35, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x35: 3/3 aligned access(es) use 0x35; 3 access(es) at/inside the member, e.g. `lea edi, [esi + 0x35]` in CGame::SetCheckpoint at 0xA16BA"}
+    0.3.7-R3-1: {offset: 0x35, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edi, [esi + 0x35]` in CGame::SetCheckpoint at 0xA16BA"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x35, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edi, [esi + 0x35]` in CGame::SetCheckpoint at 0xA1DEA"}
     0.3.DL: {status: unknown}
 - name: m_checkpoint.m_size
   description: "Field m_checkpoint.m_size of CGame. (Imported from SAMP-API; description pending.)"
@@ -892,10 +892,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x18]` in CGame::SetCheckpoint at 0x9D363"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x41, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x41: 2/2 aligned access(es) use 0x41; 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x41]` in CGame::SetCheckpoint at 0xA16D3"}
+    0.3.7-R3-1: {offset: 0x41, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x41]` in CGame::SetCheckpoint at 0xA16D3"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x41, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x41]` in CGame::SetCheckpoint at 0xA1E03"}
     0.3.DL: {status: unknown}
 - name: m_checkpoint.m_bEnabled
   description: "Field m_checkpoint.m_bEnabled of CGame. (Imported from SAMP-API; description pending.)"
@@ -903,10 +903,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x24, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x24], ebx` in CGame::CGame at 0x9B5FE"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x4D, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4D: 2/2 aligned access(es) use 0x4D; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x4d], ebx` in CGame::CGame at 0x9F8B1"}
+    0.3.7-R3-1: {offset: 0x4D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x4d], ebx` in CGame::CGame at 0x9F8B1"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x4D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x4d], ebx` in CGame::CGame at 0x9FFC1"}
     0.3.DL: {status: unknown}
 - name: m_checkpoint.m_handle
   description: "Field m_checkpoint.m_handle of CGame. (Imported from SAMP-API; description pending.)"
@@ -914,10 +914,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x28, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x28]` in CGame::SetCheckpoint at 0x9D36E"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x51, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x51: 7/7 aligned access(es) use 0x51; 7 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x51]` in CGame::SetCheckpoint at 0xA16DE"}
+    0.3.7-R3-1: {offset: 0x51, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x51]` in CGame::SetCheckpoint at 0xA16DE"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x51, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x51]` in CGame::SetCheckpoint at 0xA1E0E"}
     0.3.DL: {status: unknown}
 - name: m_racingCheckpoint.m_currentPosition
   description: "Field m_racingCheckpoint.m_currentPosition of CGame. (Imported from SAMP-API; description pending.)"
@@ -925,10 +925,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x2C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0x2c]` in CGame::CreateRacingCheckpoint at 0x9D45B"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0xC, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xC: 3/3 aligned access(es) use 0xC; 3 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0xc]` in CGame::CreateRacingCheckpoint at 0xA17CB"}
+    0.3.7-R3-1: {offset: 0xC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0xc]` in CGame::CreateRacingCheckpoint at 0xA17CB"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0xC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0xc]` in CGame::CreateRacingCheckpoint at 0xA1EFB"}
     0.3.DL: {status: unknown}
 - name: m_racingCheckpoint.m_nextPosition
   description: "Field m_racingCheckpoint.m_nextPosition of CGame. (Imported from SAMP-API; description pending.)"
@@ -936,10 +936,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x38, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0x38]` in CGame::CreateRacingCheckpoint at 0x9D446"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x18, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x18: 2/2 aligned access(es) use 0x18; 2 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0x18]` in CGame::CreateRacingCheckpoint at 0xA17B6"}
+    0.3.7-R3-1: {offset: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0x18]` in CGame::CreateRacingCheckpoint at 0xA17B6"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0x18]` in CGame::CreateRacingCheckpoint at 0xA1EE6"}
     0.3.DL: {status: unknown}
 - name: m_racingCheckpoint.m_fSize
   description: "Field m_racingCheckpoint.m_fSize of CGame. (Imported from SAMP-API; description pending.)"
@@ -947,10 +947,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x44, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `fld dword ptr [esi + 0x44]` in CGame::CreateRacingCheckpoint at 0x9D422"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x24, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x24: 2/2 aligned access(es) use 0x24; 2 access(es) of width 4, e.g. `fld dword ptr [esi + 0x24]` in CGame::CreateRacingCheckpoint at 0xA1792"}
+    0.3.7-R3-1: {offset: 0x24, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `fld dword ptr [esi + 0x24]` in CGame::CreateRacingCheckpoint at 0xA1792"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x24, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `fld dword ptr [esi + 0x24]` in CGame::CreateRacingCheckpoint at 0xA1EC2"}
     0.3.DL: {status: unknown}
 - name: m_racingCheckpoint.m_nType
   description: "Field m_racingCheckpoint.m_nType of CGame. (Imported from SAMP-API; description pending.)"
@@ -958,10 +958,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x48, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `movzx eax, byte ptr [esi + 0x48]` in CGame::CreateRacingCheckpoint at 0x9D425"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x28, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x28: 2/2 aligned access(es) use 0x28; 2 access(es) of width 1, e.g. `movzx eax, byte ptr [esi + 0x28]` in CGame::CreateRacingCheckpoint at 0xA1795"}
+    0.3.7-R3-1: {offset: 0x28, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `movzx eax, byte ptr [esi + 0x28]` in CGame::CreateRacingCheckpoint at 0xA1795"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x28, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `movzx eax, byte ptr [esi + 0x28]` in CGame::CreateRacingCheckpoint at 0xA1EC5"}
     0.3.DL: {status: unknown}
 - name: m_racingCheckpoint.m_bEnabled
   description: "Field m_racingCheckpoint.m_bEnabled of CGame. (Imported from SAMP-API; description pending.)"
@@ -969,10 +969,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x49, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x49], ebx` in CGame::CGame at 0x9B601"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x29, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x29: 5/5 aligned access(es) use 0x29; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x29], ebx` in CGame::CGame at 0x9F8B4"}
+    0.3.7-R3-1: {offset: 0x29, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x29], ebx` in CGame::CGame at 0x9F8B4"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x29, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x29], ebx` in CGame::CGame at 0x9FFC4"}
     0.3.DL: {status: unknown}
 - name: m_racingCheckpoint.m_marker
   description: "Field m_racingCheckpoint.m_marker of CGame. (Imported from SAMP-API; description pending.)"
@@ -980,10 +980,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x4D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `cmp dword ptr [esi + 0x4d], edi` in CGame::ProcessCheckpoints at 0x9D575"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x2D, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2D: 5/5 aligned access(es) use 0x2D; 5 access(es) of width 4, e.g. `cmp dword ptr [esi + 0x2d], edi` in CGame::ProcessCheckpoints at 0xA18E5"}
+    0.3.7-R3-1: {offset: 0x2D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `cmp dword ptr [esi + 0x2d], edi` in CGame::ProcessCheckpoints at 0xA18E5"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x2D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `cmp dword ptr [esi + 0x2d], edi` in CGame::ProcessCheckpoints at 0xA2015"}
     0.3.DL: {status: unknown}
 - name: m_racingCheckpoint.m_handle
   description: "Field m_racingCheckpoint.m_handle of CGame. (Imported from SAMP-API; description pending.)"
@@ -991,10 +991,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x51, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x51], ebx` in CGame::CGame at 0x9B604"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x31, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x31: 5/5 aligned access(es) use 0x31; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31], ebx` in CGame::CGame at 0x9F8B7"}
+    0.3.7-R3-1: {offset: 0x31, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31], ebx` in CGame::CGame at 0x9F8B7"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x31, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31], ebx` in CGame::CGame at 0x9FFC7"}
     0.3.DL: {status: unknown}
 - name: m_nCursorMode
   description: "Field m_nCursorMode of CGame. (Imported from SAMP-API; description pending.)"
@@ -1002,10 +1002,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x55, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x55], ebx` in CGame::CGame at 0x9B607"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x61, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x61: 3/3 aligned access(es) use 0x61; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x61], ebx` in CGame::CGame at 0x9F8BA"}
+    0.3.7-R3-1: {offset: 0x61, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x61], ebx` in CGame::CGame at 0x9F8BA"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x61, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x61], ebx` in CGame::CGame at 0x9FFCA"}
     0.3.DL: {status: unknown}
 - name: m_nInputEnableWaitFrames
   description: "Field m_nInputEnableWaitFrames of CGame. (Imported from SAMP-API; description pending.)"
@@ -1013,10 +1013,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x59, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x59], ebx` in CGame::CGame at 0x9B60A"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x65, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x65: 4/4 aligned access(es) use 0x65; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x65], ebx` in CGame::CGame at 0x9F8BD"}
+    0.3.7-R3-1: {offset: 0x65, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x65], ebx` in CGame::CGame at 0x9F8BD"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x65, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x65], ebx` in CGame::CGame at 0x9FFCD"}
     0.3.DL: {status: unknown}
 - name: m_bClockEnabled
   description: "Field m_bClockEnabled of CGame. (Imported from SAMP-API; description pending.)"
@@ -1024,10 +1024,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x5D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x5d], ebx` in CGame::CGame at 0x9B60D"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x69, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x69: 4/4 aligned access(es) use 0x69; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x69], ebx` in CGame::CGame at 0x9F8C0"}
+    0.3.7-R3-1: {offset: 0x69, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x69], ebx` in CGame::CGame at 0x9F8C0"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x69, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x69], ebx` in CGame::CGame at 0x9FFD0"}
     0.3.DL: {status: unknown}
 - name: field_61
   description: "Field field_61 of CGame. (Imported from SAMP-API; description pending.)"
@@ -1035,10 +1035,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x61, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x61], ebx` in CGame::CGame at 0x9B62C"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x55, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x55: 1/1 aligned access(es) use 0x55; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x55], ebx` in CGame::CGame at 0x9F8DF"}
+    0.3.7-R3-1: {offset: 0x55, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x55], ebx` in CGame::CGame at 0x9F8DF"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x55, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x55], ebx` in CGame::CGame at 0x9FFEF"}
     0.3.DL: {status: unknown}
 - name: m_bHeadMove
   description: "Field m_bHeadMove of CGame. (Imported from SAMP-API; description pending.)"
@@ -1046,10 +1046,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x65, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x65]` in CGame::DoesHeadMoves at 0x2D30"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x59, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x59: 2/2 aligned access(es) use 0x59; 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x59]` in CGame::DoesHeadMoves at 0x2D20"}
+    0.3.7-R3-1: {offset: 0x59, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x59]` in CGame::DoesHeadMoves at 0x2D20"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x59, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x59]` in CGame::DoesHeadMoves at 0x2D40"}
     0.3.DL: {status: unknown}
 - name: m_nFrameLimiter
   description: "Field m_nFrameLimiter of CGame. (Imported from SAMP-API; description pending.)"
@@ -1057,10 +1057,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x69, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x69], 0x5a` in CGame::CGame at 0x9B636"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x5D, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x5D: 2/2 aligned access(es) use 0x5D; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x5d], 0x5a` in CGame::CGame at 0x9F8E9"}
+    0.3.7-R3-1: {offset: 0x5D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x5d], 0x5a` in CGame::CGame at 0x9F8E9"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x5D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x5d], 0x5a` in CGame::CGame at 0x9FFF9"}
     0.3.DL: {status: unknown}
 - name: field_6d
   description: "Field field_6d of CGame. (Imported from SAMP-API; description pending.)"
@@ -1068,10 +1068,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x6D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x6d], bl` in CGame::CGame at 0x9B610"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x6D, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6D: 1/1 aligned access(es) use 0x6D; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x6d], bl` in CGame::CGame at 0x9F8C3"}
+    0.3.7-R3-1: {offset: 0x6D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x6d], bl` in CGame::CGame at 0x9F8C3"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x6D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x6d], bl` in CGame::CGame at 0x9FFD3"}
     0.3.DL: {status: unknown}
 - name: m_aKeepLoadedVehicleModels
   description: "Field m_aKeepLoadedVehicleModels of CGame. (Imported from SAMP-API; description pending.)"
@@ -1079,8 +1079,8 @@ members:
   versions:
     0.3.7-R1: {offset: 0x6E, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x6e]` in CGame::CGame at 0x9B621"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x6E, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6E: 2/2 aligned access(es) use 0x6E; 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x6e]` in CGame::CGame at 0x9F8D4"}
+    0.3.7-R3-1: {offset: 0x6E, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x6e]` in CGame::CGame at 0x9F8D4"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x6E, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x6e]` in CGame::CGame at 0x9FFE4"}
     0.3.DL: {status: unknown}

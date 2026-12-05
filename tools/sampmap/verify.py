@@ -17,6 +17,8 @@ from . import BINARIES_DIR
 from .analysis import (
     Binary,
     Function,
+    alloc_before,
+    alloc_sites,
     element,
     pointer_member_accesses,
     similarity,
@@ -41,6 +43,17 @@ def owned(entry: dict) -> bool:
     return str(entry.get("evidence", "")).startswith("auto:")
 
 
+def matched_prefix(entry: dict) -> str | None:
+    """'auto: matched from 0.3.7-R3-1 0x67460 (similarity 1.00)' part of a matched entry."""
+    ev = str(entry.get("evidence", ""))
+    return ev.split(";")[0] if ev.startswith("auto: matched from ") else None
+
+
+def matched_origin(entry: dict) -> str | None:
+    p = matched_prefix(entry)
+    return p.split()[3] if p else None
+
+
 def _h(v: int) -> str:
     return f"0x{v:X}"
 
@@ -61,6 +74,11 @@ class Result:
         out["confidence"] = self.confidence
         out["method"] = self.method
         out["evidence"] = "auto: " + self.evidence
+        origin = matched_prefix(entry)
+        if origin:
+            out["evidence"] = f"{origin}; {self.evidence}"
+            if self.method == "reference":  # it was found by matching, not copied
+                out["method"] = entry.get("method", "call-pattern")
         if self.note:
             out["note"] = self.note
         return out
@@ -73,14 +91,24 @@ class Context:
     # class -> method name -> rva (this build), from the map
     methods: dict[str, dict[str, int]] = field(default_factory=dict)
     sizes: dict[str, int] = field(default_factory=dict)
-    # (class, name) -> [(label, Binary, rva)] in other builds
-    other_builds: dict[tuple[str, str], list[tuple[str, Binary, int]]] = field(
-        default_factory=lambda: defaultdict(list)
+    # (class, name) -> {version: rva} in other builds (SAMP-API labels and map entries)
+    other_builds: dict[tuple[str, str], dict[str, int]] = field(
+        default_factory=lambda: defaultdict(dict)
     )
+    # (class, name) -> {version: map entry} for every build
+    entries: dict[tuple[str, str], dict[str, dict]] = field(
+        default_factory=lambda: defaultdict(dict)
+    )
+    binaries: dict[str, Binary] = field(default_factory=dict)
     known_starts: frozenset[int] = frozenset()
 
     def fn(self, rva: int) -> Function:
         return self.binary.function(rva, self.known_starts)
+
+    def binary_for(self, vid: str) -> Binary:
+        if vid not in self.binaries:
+            self.binaries[vid] = Binary.load(BINARIES_DIR / vid / "samp.dll")
+        return self.binaries[vid]
 
 
 # ------------------------------------------------------------------------------ functions
@@ -122,7 +150,8 @@ def check_function(ctx: Context, cls: str, item: dict, rva: int) -> Result:
             "disassembly did not reach a ret",
             "could not determine function extent",
         )
-    conv, types = parse_signature(item.get("signature", "void __cdecl()"))
+    entry = item["versions"].get(ctx.vid, {})
+    conv, types = parse_signature(entry.get("signature") or item.get("signature", "void __cdecl()"))
     expected = 0 if conv == "__cdecl" else stack_bytes(types)
     facts = [f"start ({why_start})"]
     stack_ok: bool | None
@@ -150,16 +179,23 @@ def check_function(ctx: Context, cls: str, item: dict, rva: int) -> Result:
             if beyond:  # casts doubt on the recorded size, not on this function
                 facts.append(f"this+{_h(beyond[0].disp)} beyond recorded sizeof {_h(size)}")
     matches = []
-    for label, ob, orva in ctx.other_builds.get((cls, item["name"]), []):
-        other = ob.function(orva)
-        sim = similarity(fn, other)
+    for other_vid, orva in sorted(ctx.other_builds.get((cls, item["name"]), {}).items()):
+        sim = similarity(fn, ctx.binary_for(other_vid).function(orva))
         if sim >= SIM_THRESHOLD:
-            matches.append(f"{label} {_h(orva)} ({sim:.2f})")
+            matches.append((other_vid, orva, sim))
     if matches:
-        facts.append("same code as " + ", ".join(matches))
+        facts.append(
+            "same code as " + ", ".join(f"{v} {_h(r)} ({sim:.2f})" for v, r, sim in matches)
+        )
     evidence = "; ".join(facts)
     if stack_ok is False or not this_ok:
         return Result("unverified", "reference", evidence, "ABI check failed")
+    origin = matched_origin(item["versions"].get(ctx.vid, {}))
+    if origin:  # derived by matching: inherits the identity of a verified origin entry
+        src = ctx.entries[(cls, item["name"])].get(origin, {})
+        ok = [m for m in matches if m[0] == origin and m[2] >= 0.9]
+        if ok and src.get("confidence") == "verified":
+            return Result("verified", "call-pattern", evidence)
     if len(matches) >= 2:
         return Result("verified", "call-pattern", evidence)
     if matches or (stack_ok and expected):
@@ -283,14 +319,16 @@ def _nested_size(docs, name: str, vid: str) -> int | None:
     return None
 
 
-def nested_accesses(ctx: Context, docs, owner: str, nested: str) -> tuple[list, str]:
+def nested_accesses(
+    ctx: Context, docs, owner: str, nested: str, size: int | None = None
+) -> tuple[list, str]:
     """Accesses to a nested struct (e.g. CNetGame.Pools) from the owner's methods, either
     through a pointer member (`Pools* m_pPools`) or embedded by value (`ChatEntry m_entry[100]`).
     Displacements are rebased to the nested struct."""
     short = nested.split(".")[-1]
     owner_doc = next((d for _, d in docs if d["name"] == owner), None)
-    size = _nested_size(docs, nested, ctx.vid)
-    if owner_doc is None or not size:
+    size = size or _nested_size(docs, nested, ctx.vid)  # only needed for embedded structs
+    if owner_doc is None:
         return [], owner
     ptr_offs, embedded = {}, []
     for m in owner_doc.get("members") or []:
@@ -308,7 +346,7 @@ def nested_accesses(ctx: Context, docs, owner: str, nested: str) -> tuple[list, 
         if ptr_offs:
             for off, a in pointer_member_accesses(fn, set(ptr_offs)):
                 out.append((f"{name} via {ptr_offs[off]}", a))
-        for off, count, mname in embedded:
+        for off, count, mname in embedded if size else ():
             for a in fn.this_accesses:
                 if off <= a.disp < off + size * count:
                     rel = (a.disp - off) % size
@@ -362,21 +400,7 @@ def check_size(ctx: Context, cls: str, size: int) -> Result | None:
     ctor = ctx.methods.get(cls, {}).get(cls)
     if ctor is None:
         return None
-    b = ctx.binary
-    seen = []
-    for site in b.decoded_call_sites(ctor):
-        window = b.read(site - 48, 48)
-        # find the last `push imm; call rel32` before the ctor call
-        for i in range(len(window) - 10, -1, -1):
-            op = window[i]
-            if op == 0x68 and window[i + 5] == 0xE8:
-                pushed = int.from_bytes(window[i + 1 : i + 5], "little")
-            elif op == 0x6A and window[i + 2] == 0xE8:
-                pushed = window[i + 1]
-            else:
-                continue
-            seen.append((site, pushed))
-            break
+    seen = alloc_sites(ctx.binary, ctor)
     if not seen:
         return None
     hits = [s for s, p in seen if p == size]
@@ -395,11 +419,68 @@ def check_size(ctx: Context, cls: str, size: int) -> Result | None:
     )
 
 
+def check_nested_size(ctx: Context, docs, nested: str, size: int) -> Result | None:
+    owner = nested.split(".")[0]
+    short = nested.split(".")[-1]
+    odoc = next((d for _, d in docs if d["name"] == owner), None)
+    if odoc is None:
+        return None
+    members = []
+    for m in odoc.get("members") or []:
+        e = m["versions"].get(ctx.vid, {})
+        if "offset" in e:
+            members.append((e["offset"], m, e))
+    members.sort(key=lambda x: x[0])
+    # pointer member: `push size; call new ... mov [this+m_pX], eax`
+    for off, m, _ in members:
+        base, _count = element(m.get("type", "").replace(f"{owner}::", ""))
+        if base != f"{short}*":
+            continue
+        for name, a in class_accesses(ctx, owner):
+            if a.write and a.disp == off and a.size == 4 and not a.indexed:
+                pushed = alloc_before(ctx.binary, a.at)
+                if pushed is None:
+                    continue
+                if pushed == size:
+                    return Result(
+                        "verified",
+                        "xref",
+                        f"`push {_h(size)}; call <alloc>` before `{a.text}` "
+                        f"({m['name']}) in {owner}::{name} at {_h(a.at)}",
+                    )
+                return Result(
+                    "unverified",
+                    "reference",
+                    f"allocation before storing {m['name']} in {owner}::{name} "
+                    f"at {_h(a.at)} is {_h(pushed)}",
+                    f"allocation size {_h(pushed)} differs",
+                )
+    # embedded by value: the members around it must leave exactly size*count bytes
+    for i, (off, m, e) in enumerate(members):
+        base, count = element(m.get("type", "").replace(f"{owner}::", ""))
+        if base != short or i + 1 >= len(members):
+            continue
+        nxt_off, nxt, ne = members[i + 1]
+        known = {"verified", "likely"}
+        if (
+            nxt_off - off == size * (count or 1)
+            and e.get("confidence") in known
+            and ne.get("confidence") in known
+        ):
+            return Result(
+                "likely",
+                "struct-access",
+                f"{owner}::{m['name']} at {_h(off)} and the next member {nxt['name']} "
+                f"at {_h(nxt_off)} leave exactly {count or 1} x {_h(size)} bytes",
+            )
+    return None
+
+
 # ----------------------------------------------------------------------------------- driver
 
 
 def _build_context(vid: str, docs: list[tuple[Path, dict]], sampapi_root: Path | None) -> Context:
-    ctx = Context(vid, Binary(BINARIES_DIR / vid / "samp.dll"))
+    ctx = Context(vid, Binary.load(BINARIES_DIR / vid / "samp.dll"))
     starts = set()
     for _, doc in docs:
         for f in doc.get("functions") or []:
@@ -412,17 +493,28 @@ def _build_context(vid: str, docs: list[tuple[Path, dict]], sampapi_root: Path |
             ctx.sizes[doc["name"]] = se["value"]
     ctx.known_starts = frozenset(starts)
 
+    ctx.binaries[vid] = ctx.binary
     if sampapi_root:
         vmap = sampapi_version_map()
         classes = [d["name"] for _, d in docs if "." not in d["name"]]
         for api_ver, other_vid in vmap.items():
             if other_vid == vid or not (BINARIES_DIR / other_vid / "samp.dll").exists():
                 continue
-            ob = Binary(BINARIES_DIR / other_vid / "samp.dll")
             for cls, api in load_classes(sampapi_root, api_ver, classes).items():
                 names = function_names(api.functions)
                 for i, f in enumerate(api.functions):
-                    ctx.other_builds[(cls, names[i])].append((f"SAMP-API {api_ver}", ob, f.rva))
+                    ctx.other_builds[(cls, names[i])][other_vid] = f.rva
+    # The map's own entries in other builds (they may correct SAMP-API), except entries that
+    # were derived from this build by matching: those would only echo it back.
+    for _, doc in docs:
+        for f in doc.get("functions") or []:
+            key = (doc["name"], f["name"])
+            for v, e in f["versions"].items():
+                ctx.entries[key][v] = e
+                if v == vid or "rva" not in e or matched_origin(e) == vid:
+                    continue
+                if (BINARIES_DIR / v / "samp.dll").exists():
+                    ctx.other_builds[key][v] = e["rva"]
     return ctx
 
 
@@ -465,7 +557,10 @@ def verify(
                     record("members", m["versions"], check_member(m, e["offset"], acc, via))
         se = (doc.get("size") or {}).get(vid, {})
         if owned(se):
-            record("sizes", doc["size"], check_size(ctx, cls, se["value"]))
+            if "." in cls:
+                record("sizes", doc["size"], check_nested_size(ctx, docs, cls, se["value"]))
+            else:
+                record("sizes", doc["size"], check_size(ctx, cls, se["value"]))
         text = format_doc(doc, versions, schema_ref_for(path))
         if path.read_text(encoding="utf-8") != text:
             path.write_text(text, encoding="utf-8", newline="\n")

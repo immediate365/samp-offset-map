@@ -11,53 +11,53 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x1FD` | ? | ? | ? | ? | ? | ? |
+| sizeof | `0x1FD` | ? | `0x1FD` | `0x1FD` | ? | `0x1FD` | ? |
 
 ## Functions
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `CRemotePlayer` | `0x12E20` | ? | ? | ? | ? | ? | ? |
-| `~CRemotePlayer` | `0x12EA0` | ? | ? | ? | ? | ? | ? |
-| `Process` | `0x12EF0` | ? | ? | ? | ? | ? | ? |
-| `ProcessHead` | `0x10EA0` | ? | ? | ? | ? | ? | ? |
-| `SetMarkerState` | `0x10FF0` | ? | ? | ? | ? | ? | ? |
-| `SetMarkerPosition` | `0x11030` | ? | ? | ? | ? | ? | ? |
-| `Surfing` | `0x110D0` ?? | ? | ? | ? | ? | ? | ? |
-| `SurfingOnObject` | `0x11100` | ? | ? | ? | ? | ? | ? |
-| `ProcessSurfing` | `0x11130` | ? | ? | ? | ? | ? | ? |
-| `OnEnterVehicle` | `0x112D0` | ? | ? | ? | ? | ? | ? |
-| `OnExitVehicle` | `0x113A0` | ? | ? | ? | ? | ? | ? |
-| `ProcessSpecialAction` | `0x113F0` | ? | ? | ? | ? | ? | ? |
-| `Update_AimData` | `0x12080` | ? | ? | ? | ? | ? | ? |
-| `Update_UnoccupiedData` | `0x121D0` ~ | ? | ? | ? | ? | ? | ? |
-| `Update_TrailerData` | `0x12520` | ? | ? | ? | ? | ? | ? |
-| `ResetData` | `0x12830` | ? | ? | ? | ? | ? | ? |
-| `GetDistanceToPlayer` | `0x12930` | ? | ? | ? | ? | ? | ? |
-| `ChangeState` | `0x12AE0` | ? | ? | ? | ? | ? | ? |
-| `GetStatus` | `0x12BA0` | ? | ? | ? | ? | ? | ? |
-| `Spawn` | `0x13890` | ? | ? | ? | ? | ? | ? |
-| `Update_OnfootData` | `0x139A0` | ? | ? | ? | ? | ? | ? |
-| `Update_IncarData` | `0x13A80` | ? | ? | ? | ? | ? | ? |
-| `Update_PassengerData` | `0x13B70` | ? | ? | ? | ? | ? | ? |
-| `Remove` | `0x13C60` | ? | ? | ? | ? | ? | ? |
-| `Kill` | `0x13CA0` | ? | ? | ? | ? | ? | ? |
-| `Chat` | `0x13D30` | ? | ? | ? | ? | ? | ? |
-| `GetDistanceToLocalPlayer` | `0x129A0` | ? | ? | ? | ? | ? | ? |
-| `ExitVehicle` | `0x12AB0` | ? | ? | ? | ? | ? | ? |
-| `EnterVehicle` | `0x12A20` | ? | ? | ? | ? | ? | ? |
-| `GetColorAsARGB` | `0x12A00` | ? | ? | ? | ? | ? | ? |
-| `GetColorAsRGBA` | `0x129F0` | ? | ? | ? | ? | ? | ? |
-| `SetColor` | `0x129D0` | ? | ? | ? | ? | ? | ? |
-| `SetOnfootTargetSpeedAndPosition` | `0x11A60` | ? | ? | ? | ? | ? | ? |
-| `Update_BulletData` | `0x12BE0` | ? | ? | ? | ? | ? | ? |
-| `DoesExist` | `0x1080` | ? | ? | ? | ? | ? | ? |
-| `UpdateOnfootRotation` | `0x11990` | ? | ? | ? | ? | ? | ? |
-| `UpdateOnfootSpeedAndPosition` | `0x11840` ?? | ? | ? | ? | ? | ? | ? |
-| `UpdateIncarSpeedAndPosition` | `0x11AC0` | ? | ? | ? | ? | ? | ? |
-| `UpdateIncarRotation` | `0x11DA0` | ? | ? | ? | ? | ? | ? |
-| `SetIncarTargetSpeedAndPosition` | `0x11F10` | ? | ? | ? | ? | ? | ? |
-| `UpdateTrain` | `0x11F80` | ? | ? | ? | ? | ? | ? |
+| `CRemotePlayer` | `0x12E20` | ? | `0x16040` | `0x16040` | ? | `0x165E0` | ? |
+| `~CRemotePlayer` | `0x12EA0` | ? | `0x160C0` | `0x160C0` | ? | `0x16660` | ? |
+| `Process` | `0x12EF0` | ? | `0x16110` | `0x16110` | ? | `0x166B0` | ? |
+| `ProcessHead` | `0x10EA0` | ? | `0x13FD0` | `0x13FD0` | ? | `0x143A0` | ? |
+| `SetMarkerState` | `0x10FF0` | ? | `0x14120` | `0x14120` | ? | `0x14500` | ? |
+| `SetMarkerPosition` | `0x11030` | ? | `0x14160` | `0x14160` | ? | `0x14540` | ? |
+| `Surfing` | `0x110D0` | ? | `0x14200` (SurfingOnVehicle) | `0x14200` (SurfingOnVehicle) | ? | `0x145F0` (SurfingOnVehicle) | ? |
+| `SurfingOnObject` | `0x11100` | ? | `0x14230` | `0x14230` | ? | `0x14620` | ? |
+| `ProcessSurfing` | `0x11130` | ? | `0x14260` | `0x14260` | ? | `0x14650` | ? |
+| `OnEnterVehicle` | `0x112D0` | ? | `0x14410` | `0x14410` | ? | `0x14800` | ? |
+| `OnExitVehicle` | `0x113A0` | ? | `0x144E0` | `0x144E0` | ? | `0x148F0` | ? |
+| `ProcessSpecialAction` | `0x113F0` | ? | `0x14530` | `0x14530` | ? | `0x14950` | ? |
+| `Update_AimData` | `0x12080` | ? | `0x15230` | `0x15230` | ? | `0x15760` | ? |
+| `Update_UnoccupiedData` | `0x121D0` ~ | ? | `0x15380` | `0x15380` ~ | ? | `0x158D0` | ? |
+| `Update_TrailerData` | `0x12520` | ? | `0x15740` | `0x15740` | ? | `0x15C90` | ? |
+| `ResetData` | `0x12830` | ? | `0x15A50` | `0x15A50` | ? | `0x15FA0` | ? |
+| `GetDistanceToPlayer` | `0x12930` | ? | `0x15B40` | `0x15B40` | ? | `0x160A0` | ? |
+| `ChangeState` | `0x12AE0` | ? | `0x15CF0` | `0x15CF0` | ? | `0x16270` | ? |
+| `GetStatus` | `0x12BA0` | ? | `0x15DB0` | `0x15DB0` | ? | `0x16330` | ? |
+| `Spawn` | `0x13890` | ? | `0x16A90` | `0x16A90` | ? | `0x17130` | ? |
+| `Update_OnfootData` | `0x139A0` | ? | `0x16BB0` | `0x16BB0` | ? | `0x17260` | ? |
+| `Update_IncarData` | `0x13A80` | ? | `0x16C90` | `0x16C90` | ? | `0x17340` | ? |
+| `Update_PassengerData` | `0x13B70` | ? | `0x16D80` | `0x16D80` | ? | `0x17440` | ? |
+| `Remove` | `0x13C60` | ? | `0x16E70` | `0x16E70` | ? | `0x17530` | ? |
+| `Kill` | `0x13CA0` | ? | `0x16EB0` | `0x16EB0` | ? | `0x17570` | ? |
+| `Chat` | `0x13D30` | ? | `0x16F60` ~ | `0x16F60` ~ | ? | `0x17610` | ? |
+| `GetDistanceToLocalPlayer` | `0x129A0` | ? | `0x15BB0` | `0x15BB0` | ? | `0x16120` | ? |
+| `ExitVehicle` | `0x12AB0` | ? | `0x15CC0` | `0x15CC0` | ? | `0x16230` | ? |
+| `EnterVehicle` | `0x12A20` | ? | `0x15C30` | `0x15C30` | ? | `0x161A0` | ? |
+| `GetColorAsARGB` | `0x12A00` | ? | `0x15C10` | `0x15C10` | ? | `0x16180` | ? |
+| `GetColorAsRGBA` | `0x129F0` | ? | `0x15C00` | `0x15C00` | ? | `0x16170` | ? |
+| `SetColor` | `0x129D0` | ? | `0x15BE0` | `0x15BE0` | ? | `0x16150` | ? |
+| `SetOnfootTargetSpeedAndPosition` | `0x11A60` | ? | `0x14BE0` | `0x14BE0` | ? | `0x150D0` | ? |
+| `Update_BulletData` | `0x12BE0` | ? | `0x15DF0` | `0x15DF0` | ? | `0x16370` | ? |
+| `DoesExist` | `0x1080` | ? | `0x1080` | `0x1080` | ? | `0x1080` | ? |
+| `UpdateOnfootRotation` | `0x11990` | ? | `0x14B10` | `0x14B10` | ? | `0x14FF0` | ? |
+| `UpdateOnfootSpeedAndPosition` | `0x11840` ?? | ? | `0x14780` | `0x14780` | ? | `0x14C40` | ? |
+| `UpdateIncarSpeedAndPosition` | `0x11AC0` | ? | `0x14C50` | `0x14C50` | ? | `0x15140` | ? |
+| `UpdateIncarRotation` | `0x11DA0` | ? | `0x14F50` | `0x14F50` | ? | `0x15460` | ? |
+| `SetIncarTargetSpeedAndPosition` | `0x11F10` | ? | `0x150C0` | `0x150C0` | ? | `0x155E0` | ? |
+| `UpdateTrain` | `0x11F80` | ? | `0x15130` | `0x15130` | ? | `0x15650` | ? |
 
 <details><summary>Details</summary>
 
@@ -69,12 +69,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12E20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16040 (0.95), SAMP-API 0.3.7-R5-1 0x165E0 (0.95), SAMP-API 0.3.DL-1 0x16250 (0.95) |
+| 0.3.7-R1 | `0x12E20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x16040 (0.95), 0.3.7-R3-1 0x16040 (0.95), 0.3.7-R5 0x165E0 (0.95), 0.3.DL 0x16250 (0.95) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16040` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x16040 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12E20 (0.95), 0.3.7-R3-1 0x16040 (1.00), 0.3.7-R5 0x165E0 (1.00), 0.3.DL 0x16250 (1.00) |
+| 0.3.7-R3-1 | `0x16040` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12E20 (0.95), 0.3.7-R5 0x165E0 (1.00), 0.3.DL 0x16250 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x165E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12E20 (0.95), 0.3.7-R3 0x16040 (1.00), 0.3.7-R3-1 0x16040 (1.00), 0.3.DL 0x16250 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::~CRemotePlayer`
@@ -85,12 +85,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12EA0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x160C0 (1.00), SAMP-API 0.3.7-R5-1 0x16660 (1.00), SAMP-API 0.3.DL-1 0x162C0 (1.00) |
+| 0.3.7-R1 | `0x12EA0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x160C0 (1.00), 0.3.7-R3-1 0x160C0 (1.00), 0.3.7-R5 0x16660 (1.00), 0.3.DL 0x162C0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x160C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x160C0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12EA0 (1.00), 0.3.7-R3-1 0x160C0 (1.00), 0.3.7-R5 0x16660 (1.00), 0.3.DL 0x162C0 (1.00) |
+| 0.3.7-R3-1 | `0x160C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12EA0 (1.00), 0.3.7-R5 0x16660 (1.00), 0.3.DL 0x162C0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16660` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12EA0 (1.00), 0.3.7-R3 0x160C0 (1.00), 0.3.7-R3-1 0x160C0 (1.00), 0.3.DL 0x162C0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Process`
@@ -101,12 +101,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12EF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16110 (1.00), SAMP-API 0.3.7-R5-1 0x166B0 (1.00), SAMP-API 0.3.DL-1 0x16310 (1.00) |
+| 0.3.7-R1 | `0x12EF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x16110 (1.00), 0.3.7-R3-1 0x16110 (1.00), 0.3.7-R5 0x166B0 (1.00), 0.3.DL 0x16310 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16110` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x16110 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12EF0 (1.00), 0.3.7-R3-1 0x16110 (1.00), 0.3.7-R5 0x166B0 (1.00), 0.3.DL 0x16310 (1.00) |
+| 0.3.7-R3-1 | `0x16110` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12EF0 (1.00), 0.3.7-R5 0x166B0 (1.00), 0.3.DL 0x16310 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x166B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12EF0 (1.00), 0.3.7-R3 0x16110 (1.00), 0.3.7-R3-1 0x16110 (1.00), 0.3.DL 0x16310 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::ProcessHead`
@@ -117,12 +117,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x10EA0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13FD0 (0.99), SAMP-API 0.3.7-R5-1 0x143A0 (0.99), SAMP-API 0.3.DL-1 0x14240 (0.99) |
+| 0.3.7-R1 | `0x10EA0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x13FD0 (0.99), 0.3.7-R3-1 0x13FD0 (0.99), 0.3.7-R5 0x143A0 (0.99), 0.3.DL 0x14240 (0.99) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x13FD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x13FD0 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x10EA0 (0.99), 0.3.7-R3-1 0x13FD0 (1.00), 0.3.7-R5 0x143A0 (1.00), 0.3.DL 0x14240 (1.00) |
+| 0.3.7-R3-1 | `0x13FD0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x10EA0 (0.99), 0.3.7-R5 0x143A0 (1.00), 0.3.DL 0x14240 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x143A0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x10EA0 (0.99), 0.3.7-R3 0x13FD0 (1.00), 0.3.7-R3-1 0x13FD0 (1.00), 0.3.DL 0x14240 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::SetMarkerState`
@@ -133,12 +133,12 @@ Signature: `void __thiscall(CRemotePlayer* this, BOOL bState)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x10FF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14120 (1.00), SAMP-API 0.3.7-R5-1 0x14500 (1.00), SAMP-API 0.3.DL-1 0x14390 (1.00) |
+| 0.3.7-R1 | `0x10FF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x14120 (1.00), 0.3.7-R3-1 0x14120 (1.00), 0.3.7-R5 0x14500 (1.00), 0.3.DL 0x14390 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14120` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14120 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x10FF0 (1.00), 0.3.7-R3-1 0x14120 (1.00), 0.3.7-R5 0x14500 (1.00), 0.3.DL 0x14390 (1.00) |
+| 0.3.7-R3-1 | `0x14120` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x10FF0 (1.00), 0.3.7-R5 0x14500 (1.00), 0.3.DL 0x14390 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x14500` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x10FF0 (1.00), 0.3.7-R3 0x14120 (1.00), 0.3.7-R3-1 0x14120 (1.00), 0.3.DL 0x14390 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::SetMarkerPosition`
@@ -149,12 +149,12 @@ Signature: `void __thiscall(CRemotePlayer* this, int x, int y, int z)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11030` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14160 (1.00), SAMP-API 0.3.7-R5-1 0x14540 (0.97), SAMP-API 0.3.DL-1 0x143D0 (0.97) |
+| 0.3.7-R1 | `0x11030` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x14160 (1.00), 0.3.7-R3-1 0x14160 (1.00), 0.3.7-R5 0x14540 (0.97), 0.3.DL 0x143D0 (0.97) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14160` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14160 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x11030 (1.00), 0.3.7-R3-1 0x14160 (1.00), 0.3.7-R5 0x14540 (0.97), 0.3.DL 0x143D0 (0.97) |
+| 0.3.7-R3-1 | `0x14160` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x11030 (1.00), 0.3.7-R5 0x14540 (0.97), 0.3.DL 0x143D0 (0.97) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x14540` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x11030 (0.97), 0.3.7-R3 0x14160 (0.97), 0.3.7-R3-1 0x14160 (0.97), 0.3.DL 0x143D0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Surfing`
@@ -165,12 +165,12 @@ Signature: `BOOL __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x110D0` | unverified | reference | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); no independent corroboration |
+| 0.3.7-R1 | `0x110D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x14200 (1.00), 0.3.7-R3-1 0x14200 (1.00), 0.3.7-R5 0x145F0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14200` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14200 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x110D0 (1.00), 0.3.7-R3-1 0x14200 (1.00), 0.3.7-R5 0x145F0 (1.00) |
+| 0.3.7-R3-1 | `0x14200` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x110D0 (1.00), 0.3.7-R5 0x145F0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x145F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x110D0 (1.00), 0.3.7-R3 0x14200 (1.00), 0.3.7-R3-1 0x14200 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::SurfingOnObject`
@@ -181,12 +181,12 @@ Signature: `BOOL __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11100` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14230 (1.00), SAMP-API 0.3.7-R5-1 0x14620 (1.00), SAMP-API 0.3.DL-1 0x144A0 (1.00) |
+| 0.3.7-R1 | `0x11100` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x14230 (1.00), 0.3.7-R3-1 0x14230 (1.00), 0.3.7-R5 0x14620 (1.00), 0.3.DL 0x144A0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14230` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14230 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11100 (1.00), 0.3.7-R3-1 0x14230 (1.00), 0.3.7-R5 0x14620 (1.00), 0.3.DL 0x144A0 (1.00) |
+| 0.3.7-R3-1 | `0x14230` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11100 (1.00), 0.3.7-R5 0x14620 (1.00), 0.3.DL 0x144A0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x14620` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11100 (1.00), 0.3.7-R3 0x14230 (1.00), 0.3.7-R3-1 0x14230 (1.00), 0.3.DL 0x144A0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::ProcessSurfing`
@@ -197,12 +197,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11130` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14260 (1.00), SAMP-API 0.3.7-R5-1 0x14650 (1.00), SAMP-API 0.3.DL-1 0x144D0 (1.00) |
+| 0.3.7-R1 | `0x11130` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x14260 (1.00), 0.3.7-R3-1 0x14260 (1.00), 0.3.7-R5 0x14650 (1.00), 0.3.DL 0x144D0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14260` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14260 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11130 (1.00), 0.3.7-R3-1 0x14260 (1.00), 0.3.7-R5 0x14650 (1.00), 0.3.DL 0x144D0 (1.00) |
+| 0.3.7-R3-1 | `0x14260` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11130 (1.00), 0.3.7-R5 0x14650 (1.00), 0.3.DL 0x144D0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x14650` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11130 (1.00), 0.3.7-R3 0x14260 (1.00), 0.3.7-R3-1 0x14260 (1.00), 0.3.DL 0x144D0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::OnEnterVehicle`
@@ -213,12 +213,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x112D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14410 (1.00), SAMP-API 0.3.7-R5-1 0x14800 (1.00), SAMP-API 0.3.DL-1 0x14660 (1.00) |
+| 0.3.7-R1 | `0x112D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x14410 (1.00), 0.3.7-R3-1 0x14410 (1.00), 0.3.7-R5 0x14800 (1.00), 0.3.DL 0x14660 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14410` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14410 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x112D0 (1.00), 0.3.7-R3-1 0x14410 (1.00), 0.3.7-R5 0x14800 (1.00), 0.3.DL 0x14660 (1.00) |
+| 0.3.7-R3-1 | `0x14410` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x112D0 (1.00), 0.3.7-R5 0x14800 (1.00), 0.3.DL 0x14660 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x14800` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x112D0 (1.00), 0.3.7-R3 0x14410 (1.00), 0.3.7-R3-1 0x14410 (1.00), 0.3.DL 0x14660 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::OnExitVehicle`
@@ -229,12 +229,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x113A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x144E0 (1.00), SAMP-API 0.3.7-R5-1 0x148F0 (1.00), SAMP-API 0.3.DL-1 0x14730 (1.00) |
+| 0.3.7-R1 | `0x113A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x144E0 (1.00), 0.3.7-R3-1 0x144E0 (1.00), 0.3.7-R5 0x148F0 (1.00), 0.3.DL 0x14730 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x144E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x144E0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x113A0 (1.00), 0.3.7-R3-1 0x144E0 (1.00), 0.3.7-R5 0x148F0 (1.00), 0.3.DL 0x14730 (1.00) |
+| 0.3.7-R3-1 | `0x144E0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x113A0 (1.00), 0.3.7-R5 0x148F0 (1.00), 0.3.DL 0x14730 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x148F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x113A0 (1.00), 0.3.7-R3 0x144E0 (1.00), 0.3.7-R3-1 0x144E0 (1.00), 0.3.DL 0x14730 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::ProcessSpecialAction`
@@ -245,12 +245,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x113F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14530 (1.00), SAMP-API 0.3.7-R5-1 0x14950 (1.00), SAMP-API 0.3.DL-1 0x14780 (1.00) |
+| 0.3.7-R1 | `0x113F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x14530 (1.00), 0.3.7-R3-1 0x14530 (1.00), 0.3.7-R5 0x14950 (1.00), 0.3.DL 0x14780 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14530` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14530 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x113F0 (1.00), 0.3.7-R3-1 0x14530 (1.00), 0.3.7-R5 0x14950 (1.00), 0.3.DL 0x14780 (1.00) |
+| 0.3.7-R3-1 | `0x14530` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x113F0 (1.00), 0.3.7-R5 0x14950 (1.00), 0.3.DL 0x14780 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x14950` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x113F0 (1.00), 0.3.7-R3 0x14530 (1.00), 0.3.7-R3-1 0x14530 (1.00), 0.3.DL 0x14780 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Update_AimData`
@@ -261,12 +261,12 @@ Signature: `void __thiscall(CRemotePlayer* this, Synchronization::AimData* pData
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12080` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15230 (1.00), SAMP-API 0.3.7-R5-1 0x15760 (1.00), SAMP-API 0.3.DL-1 0x154A0 (1.00) |
+| 0.3.7-R1 | `0x12080` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15230 (1.00), 0.3.7-R3-1 0x15230 (1.00), 0.3.7-R5 0x15760 (1.00), 0.3.DL 0x154A0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15230` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15230 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12080 (1.00), 0.3.7-R3-1 0x15230 (1.00), 0.3.7-R5 0x15760 (1.00), 0.3.DL 0x154A0 (1.00) |
+| 0.3.7-R3-1 | `0x15230` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12080 (1.00), 0.3.7-R5 0x15760 (1.00), 0.3.DL 0x154A0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x15760` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12080 (1.00), 0.3.7-R3 0x15230 (1.00), 0.3.7-R3-1 0x15230 (1.00), 0.3.DL 0x154A0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Update_UnoccupiedData`
@@ -277,12 +277,12 @@ Signature: `void __thiscall(CRemotePlayer* this, Synchronization::UnoccupiedData
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x121D0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.DL-1 0x15600 (1.00) |
+| 0.3.7-R1 | `0x121D0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.DL 0x15600 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15380` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15380 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3-1 0x15380 (1.00), 0.3.7-R5 0x158D0 (1.00) |
+| 0.3.7-R3-1 | `0x15380` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R5 0x158D0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x158D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15380 (1.00), 0.3.7-R3-1 0x15380 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Update_TrailerData`
@@ -293,12 +293,12 @@ Signature: `void __thiscall(CRemotePlayer* this, Synchronization::TrailerData* p
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12520` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15740 (1.00), SAMP-API 0.3.7-R5-1 0x15C90 (1.00), SAMP-API 0.3.DL-1 0x15950 (1.00) |
+| 0.3.7-R1 | `0x12520` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15740 (1.00), 0.3.7-R3-1 0x15740 (1.00), 0.3.7-R5 0x15C90 (1.00), 0.3.DL 0x15950 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15740` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15740 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12520 (1.00), 0.3.7-R3-1 0x15740 (1.00), 0.3.7-R5 0x15C90 (1.00), 0.3.DL 0x15950 (1.00) |
+| 0.3.7-R3-1 | `0x15740` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12520 (1.00), 0.3.7-R5 0x15C90 (1.00), 0.3.DL 0x15950 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x15C90` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12520 (1.00), 0.3.7-R3 0x15740 (1.00), 0.3.7-R3-1 0x15740 (1.00), 0.3.DL 0x15950 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::ResetData`
@@ -309,12 +309,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12830` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15A50 (1.00), SAMP-API 0.3.7-R5-1 0x15FA0 (1.00), SAMP-API 0.3.DL-1 0x15C60 (1.00) |
+| 0.3.7-R1 | `0x12830` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x15A50 (1.00), 0.3.7-R3-1 0x15A50 (1.00), 0.3.7-R5 0x15FA0 (1.00), 0.3.DL 0x15C60 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15A50 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12830 (1.00), 0.3.7-R3-1 0x15A50 (1.00), 0.3.7-R5 0x15FA0 (1.00), 0.3.DL 0x15C60 (1.00) |
+| 0.3.7-R3-1 | `0x15A50` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12830 (1.00), 0.3.7-R5 0x15FA0 (1.00), 0.3.DL 0x15C60 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x15FA0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12830 (1.00), 0.3.7-R3 0x15A50 (1.00), 0.3.7-R3-1 0x15A50 (1.00), 0.3.DL 0x15C60 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::GetDistanceToPlayer`
@@ -325,12 +325,12 @@ Signature: `float __thiscall(CRemotePlayer* this, CRemotePlayer* pPlayer)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12930` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15B40 (1.00), SAMP-API 0.3.7-R5-1 0x160A0 (1.00), SAMP-API 0.3.DL-1 0x15D50 (1.00) |
+| 0.3.7-R1 | `0x12930` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15B40 (1.00), 0.3.7-R3-1 0x15B40 (1.00), 0.3.7-R5 0x160A0 (1.00), 0.3.DL 0x15D50 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15B40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15B40 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12930 (1.00), 0.3.7-R3-1 0x15B40 (1.00), 0.3.7-R5 0x160A0 (1.00), 0.3.DL 0x15D50 (1.00) |
+| 0.3.7-R3-1 | `0x15B40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12930 (1.00), 0.3.7-R5 0x160A0 (1.00), 0.3.DL 0x15D50 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x160A0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12930 (1.00), 0.3.7-R3 0x15B40 (1.00), 0.3.7-R3-1 0x15B40 (1.00), 0.3.DL 0x15D50 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::ChangeState`
@@ -341,12 +341,12 @@ Signature: `void __thiscall(CRemotePlayer* this, char nOldState, char nNewState)
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12AE0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15CF0 (1.00), SAMP-API 0.3.7-R5-1 0x16270 (1.00), SAMP-API 0.3.DL-1 0x15F10 (1.00) |
+| 0.3.7-R1 | `0x12AE0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x15CF0 (1.00), 0.3.7-R3-1 0x15CF0 (1.00), 0.3.7-R5 0x16270 (1.00), 0.3.DL 0x15F10 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15CF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15CF0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x12AE0 (1.00), 0.3.7-R3-1 0x15CF0 (1.00), 0.3.7-R5 0x16270 (1.00), 0.3.DL 0x15F10 (1.00) |
+| 0.3.7-R3-1 | `0x15CF0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x12AE0 (1.00), 0.3.7-R5 0x16270 (1.00), 0.3.DL 0x15F10 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16270` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x12AE0 (1.00), 0.3.7-R3 0x15CF0 (1.00), 0.3.7-R3-1 0x15CF0 (1.00), 0.3.DL 0x15F10 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::GetStatus`
@@ -357,12 +357,12 @@ Signature: `int __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12BA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15DB0 (1.00), SAMP-API 0.3.7-R5-1 0x16330 (1.00), SAMP-API 0.3.DL-1 0x15FD0 (1.00) |
+| 0.3.7-R1 | `0x12BA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x15DB0 (1.00), 0.3.7-R3-1 0x15DB0 (1.00), 0.3.7-R5 0x16330 (1.00), 0.3.DL 0x15FD0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15DB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15DB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12BA0 (1.00), 0.3.7-R3-1 0x15DB0 (1.00), 0.3.7-R5 0x16330 (1.00), 0.3.DL 0x15FD0 (1.00) |
+| 0.3.7-R3-1 | `0x15DB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12BA0 (1.00), 0.3.7-R5 0x16330 (1.00), 0.3.DL 0x15FD0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16330` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12BA0 (1.00), 0.3.7-R3 0x15DB0 (1.00), 0.3.7-R3-1 0x15DB0 (1.00), 0.3.DL 0x15FD0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Spawn`
@@ -373,12 +373,12 @@ Signature: `BOOL __thiscall(CRemotePlayer* this, int a2, int nModel, CVector* pP
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x13890` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x18 matches 6 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16A90 (0.97), SAMP-API 0.3.7-R5-1 0x17130 (0.97), SAMP-API 0.3.DL-1 0x16C50 (0.87) |
+| 0.3.7-R1 | `0x13890` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x18 matches 6 stack arg(s); same code as 0.3.7-R3 0x16A90 (0.97), 0.3.7-R3-1 0x16A90 (0.97), 0.3.7-R5 0x17130 (0.97), 0.3.DL 0x16C50 (0.87) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16A90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x16A90 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 7 stack arg(s); same code as 0.3.7-R1 0x13890 (0.97), 0.3.7-R3-1 0x16A90 (1.00), 0.3.7-R5 0x17130 (1.00), 0.3.DL 0x16C50 (0.90) |
+| 0.3.7-R3-1 | `0x16A90` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 7 stack arg(s); same code as 0.3.7-R1 0x13890 (0.97), 0.3.7-R5 0x17130 (1.00), 0.3.DL 0x16C50 (0.90) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x17130` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 7 stack arg(s); same code as 0.3.7-R1 0x13890 (0.97), 0.3.7-R3 0x16A90 (1.00), 0.3.7-R3-1 0x16A90 (1.00), 0.3.DL 0x16C50 (0.90) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Update_OnfootData`
@@ -389,12 +389,12 @@ Signature: `void __thiscall(CRemotePlayer* this, Synchronization::OnfootData* pD
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x139A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16BB0 (0.99), SAMP-API 0.3.7-R5-1 0x17260 (0.99), SAMP-API 0.3.DL-1 0x16DA0 (0.99) |
+| 0.3.7-R1 | `0x139A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x16BB0 (0.99), 0.3.7-R3-1 0x16BB0 (0.99), 0.3.7-R5 0x17260 (0.99), 0.3.DL 0x16DA0 (0.99) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16BB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x16BB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x139A0 (0.99), 0.3.7-R3-1 0x16BB0 (1.00), 0.3.7-R5 0x17260 (1.00), 0.3.DL 0x16DA0 (1.00) |
+| 0.3.7-R3-1 | `0x16BB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x139A0 (0.99), 0.3.7-R5 0x17260 (1.00), 0.3.DL 0x16DA0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x17260` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x139A0 (0.99), 0.3.7-R3 0x16BB0 (1.00), 0.3.7-R3-1 0x16BB0 (1.00), 0.3.DL 0x16DA0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Update_IncarData`
@@ -405,12 +405,12 @@ Signature: `void __thiscall(CRemotePlayer* this, Synchronization::IncarData* pDa
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x13A80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16C90 (1.00), SAMP-API 0.3.7-R5-1 0x17340 (1.00), SAMP-API 0.3.DL-1 0x16E70 (1.00) |
+| 0.3.7-R1 | `0x13A80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x16C90 (1.00), 0.3.7-R3-1 0x16C90 (1.00), 0.3.7-R5 0x17340 (1.00), 0.3.DL 0x16E70 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16C90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x16C90 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x13A80 (1.00), 0.3.7-R3-1 0x16C90 (1.00), 0.3.7-R5 0x17340 (1.00), 0.3.DL 0x16E70 (1.00) |
+| 0.3.7-R3-1 | `0x16C90` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x13A80 (1.00), 0.3.7-R5 0x17340 (1.00), 0.3.DL 0x16E70 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x17340` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x13A80 (1.00), 0.3.7-R3 0x16C90 (1.00), 0.3.7-R3-1 0x16C90 (1.00), 0.3.DL 0x16E70 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Update_PassengerData`
@@ -421,12 +421,12 @@ Signature: `void __thiscall(CRemotePlayer* this, Synchronization::PassengerData*
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x13B70` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16D80 (0.99), SAMP-API 0.3.7-R5-1 0x17440 (0.99), SAMP-API 0.3.DL-1 0x16F60 (0.99) |
+| 0.3.7-R1 | `0x13B70` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x16D80 (0.99), 0.3.7-R3-1 0x16D80 (0.99), 0.3.7-R5 0x17440 (0.99), 0.3.DL 0x16F60 (0.99) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16D80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x16D80 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x13B70 (0.99), 0.3.7-R3-1 0x16D80 (1.00), 0.3.7-R5 0x17440 (1.00), 0.3.DL 0x16F60 (1.00) |
+| 0.3.7-R3-1 | `0x16D80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x13B70 (0.99), 0.3.7-R5 0x17440 (1.00), 0.3.DL 0x16F60 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x17440` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x13B70 (0.99), 0.3.7-R3 0x16D80 (1.00), 0.3.7-R3-1 0x16D80 (1.00), 0.3.DL 0x16F60 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Remove`
@@ -437,12 +437,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x13C60` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16E70 (1.00), SAMP-API 0.3.7-R5-1 0x17530 (0.90), SAMP-API 0.3.DL-1 0x17040 (0.90) |
+| 0.3.7-R1 | `0x13C60` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x16E70 (1.00), 0.3.7-R3-1 0x16E70 (1.00), 0.3.7-R5 0x17530 (0.90), 0.3.DL 0x17040 (0.90) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16E70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x16E70 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x13C60 (1.00), 0.3.7-R3-1 0x16E70 (1.00), 0.3.7-R5 0x17530 (0.90), 0.3.DL 0x17040 (0.90) |
+| 0.3.7-R3-1 | `0x16E70` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x13C60 (1.00), 0.3.7-R5 0x17530 (0.90), 0.3.DL 0x17040 (0.90) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x17530` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x13C60 (0.90), 0.3.7-R3 0x16E70 (0.90), 0.3.7-R3-1 0x16E70 (0.90), 0.3.DL 0x17040 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Kill`
@@ -453,12 +453,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x13CA0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as SAMP-API 0.3.7-R3-1 0x16EB0 (1.00), SAMP-API 0.3.7-R5-1 0x17570 (1.00), SAMP-API 0.3.DL-1 0x17080 (1.00) |
+| 0.3.7-R1 | `0x13CA0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R3 0x16EB0 (1.00), 0.3.7-R3-1 0x16EB0 (1.00), 0.3.7-R5 0x17570 (1.00), 0.3.DL 0x17080 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16EB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x16EB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x13CA0 (1.00), 0.3.7-R3-1 0x16EB0 (1.00), 0.3.7-R5 0x17570 (1.00), 0.3.DL 0x17080 (1.00) |
+| 0.3.7-R3-1 | `0x16EB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x13CA0 (1.00), 0.3.7-R5 0x17570 (1.00), 0.3.DL 0x17080 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x17570` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x13CA0 (1.00), 0.3.7-R3 0x16EB0 (1.00), 0.3.7-R3-1 0x16EB0 (1.00), 0.3.DL 0x17080 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Chat`
@@ -469,12 +469,12 @@ Signature: `void __thiscall(CRemotePlayer* this, const char* szText)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x13D30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R5-1 0x17610 (1.00), SAMP-API 0.3.DL-1 0x17120 (1.00) |
+| 0.3.7-R1 | `0x13D30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R5 0x17610 (1.00), 0.3.DL 0x17120 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x16F60` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x16F60 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3-1 0x16F60 (1.00) |
+| 0.3.7-R3-1 | `0x16F60` | likely | xref | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x17610` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x13D30 (1.00), 0.3.DL 0x17120 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::GetDistanceToLocalPlayer`
@@ -485,12 +485,12 @@ Signature: `float __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x129A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15BB0 (1.00), SAMP-API 0.3.7-R5-1 0x16120 (1.00), SAMP-API 0.3.DL-1 0x15DD0 (1.00) |
+| 0.3.7-R1 | `0x129A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x15BB0 (1.00), 0.3.7-R3-1 0x15BB0 (1.00), 0.3.7-R5 0x16120 (1.00), 0.3.DL 0x15DD0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15BB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15BB0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x129A0 (1.00), 0.3.7-R3-1 0x15BB0 (1.00), 0.3.7-R5 0x16120 (1.00), 0.3.DL 0x15DD0 (1.00) |
+| 0.3.7-R3-1 | `0x15BB0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x129A0 (1.00), 0.3.7-R5 0x16120 (1.00), 0.3.DL 0x15DD0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16120` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x129A0 (1.00), 0.3.7-R3 0x15BB0 (1.00), 0.3.7-R3-1 0x15BB0 (1.00), 0.3.DL 0x15DD0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::ExitVehicle`
@@ -501,12 +501,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12AB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15CC0 (1.00), SAMP-API 0.3.7-R5-1 0x16230 (1.00), SAMP-API 0.3.DL-1 0x15EE0 (1.00) |
+| 0.3.7-R1 | `0x12AB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x15CC0 (1.00), 0.3.7-R3-1 0x15CC0 (1.00), 0.3.7-R5 0x16230 (1.00), 0.3.DL 0x15EE0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15CC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15CC0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12AB0 (1.00), 0.3.7-R3-1 0x15CC0 (1.00), 0.3.7-R5 0x16230 (1.00), 0.3.DL 0x15EE0 (1.00) |
+| 0.3.7-R3-1 | `0x15CC0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12AB0 (1.00), 0.3.7-R5 0x16230 (1.00), 0.3.DL 0x15EE0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16230` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12AB0 (1.00), 0.3.7-R3 0x15CC0 (1.00), 0.3.7-R3-1 0x15CC0 (1.00), 0.3.DL 0x15EE0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::EnterVehicle`
@@ -517,12 +517,12 @@ Signature: `void __thiscall(CRemotePlayer* this, ID nVehicle, BOOL bPassenger)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12A20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15C30 (1.00), SAMP-API 0.3.7-R5-1 0x161A0 (1.00), SAMP-API 0.3.DL-1 0x15E50 (1.00) |
+| 0.3.7-R1 | `0x12A20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x15C30 (1.00), 0.3.7-R3-1 0x15C30 (1.00), 0.3.7-R5 0x161A0 (1.00), 0.3.DL 0x15E50 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15C30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15C30 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x12A20 (1.00), 0.3.7-R3-1 0x15C30 (1.00), 0.3.7-R5 0x161A0 (1.00), 0.3.DL 0x15E50 (1.00) |
+| 0.3.7-R3-1 | `0x15C30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x12A20 (1.00), 0.3.7-R5 0x161A0 (1.00), 0.3.DL 0x15E50 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x161A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x12A20 (1.00), 0.3.7-R3 0x15C30 (1.00), 0.3.7-R3-1 0x15C30 (1.00), 0.3.DL 0x15E50 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::GetColorAsARGB`
@@ -533,12 +533,12 @@ Signature: `D3DCOLOR __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12A00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15C10 (1.00), SAMP-API 0.3.7-R5-1 0x16180 (1.00), SAMP-API 0.3.DL-1 0x15E30 (1.00) |
+| 0.3.7-R1 | `0x12A00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x15C10 (1.00), 0.3.7-R3-1 0x15C10 (1.00), 0.3.7-R5 0x16180 (1.00), 0.3.DL 0x15E30 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15C10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15C10 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12A00 (1.00), 0.3.7-R3-1 0x15C10 (1.00), 0.3.7-R5 0x16180 (1.00), 0.3.DL 0x15E30 (1.00) |
+| 0.3.7-R3-1 | `0x15C10` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12A00 (1.00), 0.3.7-R5 0x16180 (1.00), 0.3.DL 0x15E30 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16180` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x12A00 (1.00), 0.3.7-R3 0x15C10 (1.00), 0.3.7-R3-1 0x15C10 (1.00), 0.3.DL 0x15E30 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::GetColorAsRGBA`
@@ -549,12 +549,12 @@ Signature: `D3DCOLOR __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x129F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15C00 (1.00), SAMP-API 0.3.7-R5-1 0x16170 (1.00), SAMP-API 0.3.DL-1 0x15E20 (1.00) |
+| 0.3.7-R1 | `0x129F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x15C00 (1.00), 0.3.7-R3-1 0x15C00 (1.00), 0.3.7-R5 0x16170 (1.00), 0.3.DL 0x15E20 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15C00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15C00 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x129F0 (1.00), 0.3.7-R3-1 0x15C00 (1.00), 0.3.7-R5 0x16170 (1.00), 0.3.DL 0x15E20 (1.00) |
+| 0.3.7-R3-1 | `0x15C00` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x129F0 (1.00), 0.3.7-R5 0x16170 (1.00), 0.3.DL 0x15E20 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16170` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x129F0 (1.00), 0.3.7-R3 0x15C00 (1.00), 0.3.7-R3-1 0x15C00 (1.00), 0.3.DL 0x15E20 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::SetColor`
@@ -565,12 +565,12 @@ Signature: `void __thiscall(CRemotePlayer* this, D3DCOLOR color)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x129D0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15BE0 (1.00), SAMP-API 0.3.7-R5-1 0x16150 (1.00), SAMP-API 0.3.DL-1 0x15E00 (1.00) |
+| 0.3.7-R1 | `0x129D0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15BE0 (1.00), 0.3.7-R3-1 0x15BE0 (1.00), 0.3.7-R5 0x16150 (1.00), 0.3.DL 0x15E00 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15BE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15BE0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x129D0 (1.00), 0.3.7-R3-1 0x15BE0 (1.00), 0.3.7-R5 0x16150 (1.00), 0.3.DL 0x15E00 (1.00) |
+| 0.3.7-R3-1 | `0x15BE0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x129D0 (1.00), 0.3.7-R5 0x16150 (1.00), 0.3.DL 0x15E00 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16150` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x129D0 (1.00), 0.3.7-R3 0x15BE0 (1.00), 0.3.7-R3-1 0x15BE0 (1.00), 0.3.DL 0x15E00 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::SetOnfootTargetSpeedAndPosition`
@@ -581,12 +581,12 @@ Signature: `void __thiscall(CRemotePlayer* this, CVector* pPosition, CVector* pS
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11A60` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14BE0 (1.00), SAMP-API 0.3.7-R5-1 0x150D0 (1.00), SAMP-API 0.3.DL-1 0x14E50 (1.00) |
+| 0.3.7-R1 | `0x11A60` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x14BE0 (1.00), 0.3.7-R3-1 0x14BE0 (1.00), 0.3.7-R5 0x150D0 (1.00), 0.3.DL 0x14E50 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14BE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14BE0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x11A60 (1.00), 0.3.7-R3-1 0x14BE0 (1.00), 0.3.7-R5 0x150D0 (1.00), 0.3.DL 0x14E50 (1.00) |
+| 0.3.7-R3-1 | `0x14BE0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x11A60 (1.00), 0.3.7-R5 0x150D0 (1.00), 0.3.DL 0x14E50 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x150D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x11A60 (1.00), 0.3.7-R3 0x14BE0 (1.00), 0.3.7-R3-1 0x14BE0 (1.00), 0.3.DL 0x14E50 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::Update_BulletData`
@@ -597,12 +597,12 @@ Signature: `void __thiscall(CRemotePlayer* this, Synchronization::BulletData* pD
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12BE0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15DF0 (1.00), SAMP-API 0.3.7-R5-1 0x16370 (1.00), SAMP-API 0.3.DL-1 0x16010 (1.00) |
+| 0.3.7-R1 | `0x12BE0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15DF0 (1.00), 0.3.7-R3-1 0x15DF0 (1.00), 0.3.7-R5 0x16370 (1.00), 0.3.DL 0x16010 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15DF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15DF0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12BE0 (1.00), 0.3.7-R3-1 0x15DF0 (1.00), 0.3.7-R5 0x16370 (1.00), 0.3.DL 0x16010 (1.00) |
+| 0.3.7-R3-1 | `0x15DF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12BE0 (1.00), 0.3.7-R5 0x16370 (1.00), 0.3.DL 0x16010 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16370` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x12BE0 (1.00), 0.3.7-R3 0x15DF0 (1.00), 0.3.7-R3-1 0x15DF0 (1.00), 0.3.DL 0x16010 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::DoesExist`
@@ -613,12 +613,12 @@ Signature: `BOOL __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1080` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1080 (1.00), SAMP-API 0.3.7-R5-1 0x1080 (0.84), SAMP-API 0.3.DL-1 0x1080 (0.84) |
+| 0.3.7-R1 | `0x1080` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1080 (1.00), 0.3.7-R3-1 0x1080 (1.00), 0.3.7-R5 0x1080 (0.84), 0.3.DL 0x1080 (0.84) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1080` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1080 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1080 (1.00), 0.3.7-R3-1 0x1080 (1.00), 0.3.7-R5 0x1080 (0.84), 0.3.DL 0x1080 (0.84) |
+| 0.3.7-R3-1 | `0x1080` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1080 (1.00), 0.3.7-R5 0x1080 (0.84), 0.3.DL 0x1080 (0.84) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1080` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1080 (0.84), 0.3.7-R3 0x1080 (0.84), 0.3.7-R3-1 0x1080 (0.84), 0.3.DL 0x1080 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::UpdateOnfootRotation`
@@ -629,12 +629,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11990` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14B10 (1.00), SAMP-API 0.3.7-R5-1 0x14FF0 (1.00), SAMP-API 0.3.DL-1 0x14D80 (1.00) |
+| 0.3.7-R1 | `0x11990` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x14B10 (1.00), 0.3.7-R3-1 0x14B10 (1.00), 0.3.7-R5 0x14FF0 (1.00), 0.3.DL 0x14D80 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14B10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14B10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11990 (1.00), 0.3.7-R3-1 0x14B10 (1.00), 0.3.7-R5 0x14FF0 (1.00), 0.3.DL 0x14D80 (1.00) |
+| 0.3.7-R3-1 | `0x14B10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11990 (1.00), 0.3.7-R5 0x14FF0 (1.00), 0.3.DL 0x14D80 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x14FF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11990 (1.00), 0.3.7-R3 0x14B10 (1.00), 0.3.7-R3-1 0x14B10 (1.00), 0.3.DL 0x14D80 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::UpdateOnfootSpeedAndPosition`
@@ -647,10 +647,10 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x11840` | unverified | reference | sampapi | auto: start (3 absolute reference(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); no independent corroboration |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14780` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14780 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0x14780 (1.00), 0.3.7-R5 0x14C40 (1.00), 0.3.DL 0x149F0 (1.00) |
+| 0.3.7-R3-1 | `0x14780` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0x14C40 (1.00), 0.3.DL 0x149F0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x14C40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x14780 (1.00), 0.3.7-R3-1 0x14780 (1.00), 0.3.DL 0x149F0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::UpdateIncarSpeedAndPosition`
@@ -661,12 +661,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11AC0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14C50 (1.00), SAMP-API 0.3.7-R5-1 0x15140 (1.00), SAMP-API 0.3.DL-1 0x14EC0 (1.00) |
+| 0.3.7-R1 | `0x11AC0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x14C50 (1.00), 0.3.7-R3-1 0x14C50 (1.00), 0.3.7-R5 0x15140 (1.00), 0.3.DL 0x14EC0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14C50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14C50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11AC0 (1.00), 0.3.7-R3-1 0x14C50 (1.00), 0.3.7-R5 0x15140 (1.00), 0.3.DL 0x14EC0 (1.00) |
+| 0.3.7-R3-1 | `0x14C50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11AC0 (1.00), 0.3.7-R5 0x15140 (1.00), 0.3.DL 0x14EC0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x15140` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11AC0 (1.00), 0.3.7-R3 0x14C50 (1.00), 0.3.7-R3-1 0x14C50 (1.00), 0.3.DL 0x14EC0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::UpdateIncarRotation`
@@ -677,12 +677,12 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11DA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14F50 (1.00), SAMP-API 0.3.7-R5-1 0x15460 (1.00), SAMP-API 0.3.DL-1 0x151C0 (1.00) |
+| 0.3.7-R1 | `0x11DA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x14F50 (1.00), 0.3.7-R3-1 0x14F50 (1.00), 0.3.7-R5 0x15460 (1.00), 0.3.DL 0x151C0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14F50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14F50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11DA0 (1.00), 0.3.7-R3-1 0x14F50 (1.00), 0.3.7-R5 0x15460 (1.00), 0.3.DL 0x151C0 (1.00) |
+| 0.3.7-R3-1 | `0x14F50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11DA0 (1.00), 0.3.7-R5 0x15460 (1.00), 0.3.DL 0x151C0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x15460` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11DA0 (1.00), 0.3.7-R3 0x14F50 (1.00), 0.3.7-R3-1 0x14F50 (1.00), 0.3.DL 0x151C0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::SetIncarTargetSpeedAndPosition`
@@ -693,12 +693,12 @@ Signature: `void __thiscall(CRemotePlayer* this, CMatrix* pMatrix, CVector* pPos
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11F10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x150C0 (1.00), SAMP-API 0.3.7-R5-1 0x155E0 (1.00), SAMP-API 0.3.DL-1 0x15330 (1.00) |
+| 0.3.7-R1 | `0x11F10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x150C0 (1.00), 0.3.7-R3-1 0x150C0 (1.00), 0.3.7-R5 0x155E0 (1.00), 0.3.DL 0x15330 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x150C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x150C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x11F10 (1.00), 0.3.7-R3-1 0x150C0 (1.00), 0.3.7-R5 0x155E0 (1.00), 0.3.DL 0x15330 (1.00) |
+| 0.3.7-R3-1 | `0x150C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x11F10 (1.00), 0.3.7-R5 0x155E0 (1.00), 0.3.DL 0x15330 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x155E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x11F10 (1.00), 0.3.7-R3 0x150C0 (1.00), 0.3.7-R3-1 0x150C0 (1.00), 0.3.DL 0x15330 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::UpdateTrain`
@@ -709,12 +709,12 @@ Signature: `void __thiscall(CRemotePlayer* this, CMatrix* pMatrix, CVector* pSpe
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11F80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15130 (1.00), SAMP-API 0.3.7-R5-1 0x15650 (1.00), SAMP-API 0.3.DL-1 0x153A0 (1.00) |
+| 0.3.7-R1 | `0x11F80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x15130 (1.00), 0.3.7-R3-1 0x15130 (1.00), 0.3.7-R5 0x15650 (1.00), 0.3.DL 0x153A0 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x15130` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15130 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x11F80 (1.00), 0.3.7-R3-1 0x15130 (1.00), 0.3.7-R5 0x15650 (1.00), 0.3.DL 0x153A0 (1.00) |
+| 0.3.7-R3-1 | `0x15130` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x11F80 (1.00), 0.3.7-R5 0x15650 (1.00), 0.3.DL 0x153A0 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x15650` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x11F80 (1.00), 0.3.7-R3 0x15130 (1.00), 0.3.7-R3-1 0x15130 (1.00), 0.3.DL 0x153A0 (1.00) |
 | 0.3.DL | unknown | | | |  |
 
 </details>
@@ -723,50 +723,52 @@ Signature: `void __thiscall(CRemotePlayer* this, CMatrix* pMatrix, CVector* pSpe
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_pPed` | `0x0` | ? | ? | ? | ? | ? | ? |
-| `m_pVehicle` | `0x4` | ? | ? | ? | ? | ? | ? |
-| `m_nTeam` | `0x8` | ? | ? | ? | ? | ? | ? |
-| `m_nState` | `0x9` | ? | ? | ? | ? | ? | ? |
-| `m_nSeatId` | `0xA` | ? | ? | ? | ? | ? | ? |
-| `field_b` | `0xB` | ? | ? | ? | ? | ? | ? |
-| `m_bPassengerDriveBy` | `0xF` | ? | ? | ? | ? | ? | ? |
+| `m_pPed` | `0x0` | ? | `0x0` | `0x0` | ? | `0x1DD` | ? |
+| `m_pVehicle` | `0x4` | ? | `0x4` | `0x4` | ? | `0x1E1` | ? |
+| `m_nTeam` | `0x8` | ? | `0x109` | `0x109` | ? | `0x109` | ? |
+| `m_nState` | `0x9` | ? | `0x10A` | `0x10A` | ? | `0x10A` | ? |
+| `m_nSeatId` | `0xA` | ? | `0x10B` | `0x10B` | ? | `0x10B` | ? |
+| `field_b` | `0xB` | ? | `0x10C` (field_3) | `0x10C` (field_3) | ? | `0x10C` (field_3) | ? |
+| `m_bPassengerDriveBy` | `0xF` | ? | `0x110` | `0x110` | ? | `0x110` | ? |
 | `pad_13` | `0x13` ?? | ? | ? | ? | ? | ? | ? |
-| `m_positionDifference` | `0x53` ~ | ? | ? | ? | ? | ? | ? |
-| `m_incarTargetRotation.real` | `0x5F` ~ | ? | ? | ? | ? | ? | ? |
-| `m_incarTargetRotation.imag` | `0x63` ?? | ? | ? | ? | ? | ? | ? |
+| `m_positionDifference` | `0x53` ~ | ? | `0x190` ~ | `0x190` ~ | ? | `0x160` ~ | ? |
+| `m_incarTargetRotation.real` | `0x5F` ~ | ? | `0x19C` ~ | `0x19C` ~ | ? | `0x16C` ~ | ? |
+| `m_incarTargetRotation.imag` | `0x63` ?? | ? | `0x1A0` ?? | `0x1A0` ?? | ? | `0x170` ?? | ? |
 | `pad_6f` | `0x6F` ?? | ? | ? | ? | ? | ? | ? |
-| `m_onfootTargetPosition` | `0x7B` ~ | ? | ? | ? | ? | ? | ? |
-| `m_onfootTargetSpeed` | `0x87` ~ | ? | ? | ? | ? | ? | ? |
-| `m_incarTargetPosition` | `0x93` ~ | ? | ? | ? | ? | ? | ? |
-| `m_incarTargetSpeed` | `0x9F` ~ | ? | ? | ? | ? | ? | ? |
-| `m_nId` | `0xAB` | ? | ? | ? | ? | ? | ? |
-| `m_nVehicleId` | `0xAD` | ? | ? | ? | ? | ? | ? |
-| `field_af` | `0xAF` | ? | ? | ? | ? | ? | ? |
-| `m_bDrawLabels` | `0xB3` | ? | ? | ? | ? | ? | ? |
-| `m_bHasJetPack` | `0xB7` | ? | ? | ? | ? | ? | ? |
-| `m_nSpecialAction` | `0xBB` | ? | ? | ? | ? | ? | ? |
+| `m_onfootTargetPosition` | `0x7B` ~ | ? | `0x114` ~ | `0x114` ~ | ? | `0x17C` ~ | ? |
+| `m_onfootTargetSpeed` | `0x87` ~ | ? | `0x120` ~ | `0x120` ~ | ? | `0x188` ~ | ? |
+| `m_incarTargetPosition` | `0x93` ~ | ? | `0x12C` ~ | `0x12C` ~ | ? | `0x194` ~ | ? |
+| `m_incarTargetSpeed` | `0x9F` ~ | ? | `0x138` ~ | `0x138` ~ | ? | `0x1A0` ~ | ? |
+| `m_nId` | `0xAB` | ? | `0x8` | `0x8` | ? | `0x1E5` | ? |
+| `m_nVehicleId` | `0xAD` | ? | `0xA` | `0xA` | ? | `0x1E7` | ? |
+| `field_af` | `0xAF` | ? | `0xC` (field_1) | `0xC` (field_1) | ? | `0x0` (field_1) | ? |
+| `m_bDrawLabels` | `0xB3` | ? | `0x10` | `0x10` | ? | `0x4` | ? |
+| `m_bHasJetPack` | `0xB7` | ? | `0x14` (m_bHasJetpack) | `0x14` (m_bHasJetpack) | ? | `0x8` (m_bHasJetpack) | ? |
+| `m_nSpecialAction` | `0xBB` | ? | `0x18` | `0x18` | ? | `0xC` | ? |
 | `pad_bc` | `0xBC` ?? | ? | ? | ? | ? | ? | ? |
-| `m_onfootData` | `0xC8` ~ | ? | ? | ? | ? | ? | ? |
-| `m_incarData` | `0x10C` ~ | ? | ? | ? | ? | ? | ? |
-| `m_trailerData` | `0x14B` ?? | ? | ? | ? | ? | ? | ? |
-| `m_passengerData` | `0x181` ~ | ? | ? | ? | ? | ? | ? |
-| `m_aimData` | `0x199` ~ | ? | ? | ? | ? | ? | ? |
-| `m_fReportedArmour` | `0x1B8` | ? | ? | ? | ? | ? | ? |
-| `m_fReportedHealth` | `0x1BC` | ? | ? | ? | ? | ? | ? |
-| `m_animation` | `0x1C0` ~ | ? | ? | ? | ? | ? | ? |
-| `m_nUpdateType` | `0x1C4` | ? | ? | ? | ? | ? | ? |
-| `m_lastUpdate` | `0x1C5` | ? | ? | ? | ? | ? | ? |
-| `m_lastTimestamp` | `0x1C9` | ? | ? | ? | ? | ? | ? |
-| `m_bPerformingCustomAnimation` | `0x1CD` | ? | ? | ? | ? | ? | ? |
-| `m_nStatus` | `0x1D1` | ? | ? | ? | ? | ? | ? |
-| `m_head.m_direction` | `0x1D5` ~ | ? | ? | ? | ? | ? | ? |
-| `m_head.m_lastUpdate` | `0x1E1` | ? | ? | ? | ? | ? | ? |
-| `m_head.m_lastLook` | `0x1E5` | ? | ? | ? | ? | ? | ? |
-| `m_bMarkerState` | `0x1E9` | ? | ? | ? | ? | ? | ? |
-| `m_markerPosition.x` | `0x1ED` | ? | ? | ? | ? | ? | ? |
-| `m_markerPosition.y` | `0x1F1` | ? | ? | ? | ? | ? | ? |
-| `m_markerPosition.z` | `0x1F5` | ? | ? | ? | ? | ? | ? |
-| `m_marker` | `0x1F9` | ? | ? | ? | ? | ? | ? |
+| `m_onfootData` | `0xC8` ~ | ? | `0xC5` ~ | `0xC5` ~ | ? | `0xC5` ~ | ? |
+| `m_incarData` | `0x10C` ~ | ? | `0x19` ~ | `0x19` ~ | ? | `0x19` ~ | ? |
+| `m_trailerData` | `0x14B` ?? | ? | `0x58` ?? | `0x58` ?? | ? | `0x58` ?? | ? |
+| `m_passengerData` | `0x181` ~ | ? | `0xAD` ~ | `0xAD` ~ | ? | `0xAD` ~ | ? |
+| `m_aimData` | `0x199` ~ | ? | `0x8E` ~ | `0x8E` ~ | ? | `0x8E` ~ | ? |
+| `m_fReportedArmour` | `0x1B8` | ? | `0x1AC` | `0x1AC` | ? | `0x1AC` | ? |
+| `m_fReportedHealth` | `0x1BC` | ? | `0x1B0` | `0x1B0` | ? | `0x1B0` | ? |
+| `m_animation` | `0x1C0` ~ | ? | `0x1C0` ~ | `0x1C0` ~ | ? | `0x1B4` ~ | ? |
+| `m_nUpdateType` | `0x1C4` | ? | `0x1C4` | `0x1C4` | ? | `0x1B8` | ? |
+| `m_lastUpdate` | `0x1C5` | ? | `0x1C5` | `0x1C5` | ? | `0x1B9` | ? |
+| `m_lastTimestamp` | `0x1C9` | ? | `0x1C9` | `0x1C9` | ? | `0x1BD` | ? |
+| `m_bPerformingCustomAnimation` | `0x1CD` | ? | `0x1CD` | `0x1CD` | ? | `0x1C1` | ? |
+| `m_nStatus` | `0x1D1` | ? | `0x1D1` | `0x1D1` | ? | `0x1C5` | ? |
+| `m_head.m_direction` | `0x1D5` ~ | ? | `0x1D5` ~ | `0x1D5` ~ | ? | `0x1C9` ~ | ? |
+| `m_head.m_lastUpdate` | `0x1E1` | ? | `0x1E1` | `0x1E1` | ? | `0x1D5` | ? |
+| `m_head.m_lastLook` | `0x1E5` | ? | `0x1E5` | `0x1E5` | ? | `0x1D9` | ? |
+| `m_bMarkerState` | `0x1E9` | ? | `0x1E9` | `0x1E9` | ? | `0x1E9` | ? |
+| `m_markerPosition.x` | `0x1ED` | ? | `0x1ED` | `0x1ED` | ? | `0x1ED` | ? |
+| `m_markerPosition.y` | `0x1F1` | ? | `0x1F1` | `0x1F1` | ? | `0x1F1` | ? |
+| `m_markerPosition.z` | `0x1F5` | ? | `0x1F5` | `0x1F5` | ? | `0x1F5` | ? |
+| `m_marker` | `0x1F9` | ? | `0x1F9` | `0x1F9` | ? | `0x1F9` | ? |
+| `pad_1` | ? | ? | `0x144` ?? | `0x144` ?? | ? | `0x114` ?? | ? |
+| `pad_2` | ? | ? | `0x1B4` ?? | `0x1B4` ?? | ? | `0xD` ?? | ? |
 
 <details><summary>Details</summary>
 
@@ -780,10 +782,10 @@ Type: `CPed*`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 127/127 aligned access(es) use 0x0; 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080 |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1DD` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1dd]` in CRemotePlayer::DoesExist at 0x1080 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_pVehicle`
@@ -796,10 +798,10 @@ Type: `CVehicle*`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x113D7 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 42/42 aligned access(es) use 0x4; 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x14517 |
+| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x14517 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1E1` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e1], 0` in CRemotePlayer::OnExitVehicle at 0x14933 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_nTeam`
@@ -812,10 +814,10 @@ Type: `NUMBER`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 8], 0xff` in CRemotePlayer::CRemotePlayer at 0x12E47 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x109` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x109: 1/1 aligned access(es) use 0x109; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x16064 |
+| 0.3.7-R3-1 | `0x109` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x16064 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x109` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x1660E |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_nState`
@@ -828,10 +830,10 @@ Type: `NUMBER`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x9` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 9]` in CRemotePlayer::DoesExist at 0x1085 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x10A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10A: 23/23 aligned access(es) use 0x10A; 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x1085 |
+| 0.3.7-R3-1 | `0x10A` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x1085 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x10A` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x108A |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_nSeatId`
@@ -844,10 +846,10 @@ Type: `NUMBER`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xA` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x11323 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x10B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10B: 5/5 aligned access(es) use 0x10B; 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x14460 |
+| 0.3.7-R3-1 | `0x10B` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x14460 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x10B` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x1485E |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::field_b`
@@ -860,10 +862,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xB` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xb]` in CRemotePlayer::ProcessHead at 0x10EBD |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10C: 3/3 aligned access(es) use 0x10C; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x13FED |
+| 0.3.7-R3-1 | `0x10C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x13FED |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x10C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x143C1 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_bPassengerDriveBy`
@@ -876,10 +878,10 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xF` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf], ebx` in CRemotePlayer::ResetData at 0x12851 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x110` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x110: 6/6 aligned access(es) use 0x110; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15A71 |
+| 0.3.7-R3-1 | `0x110` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15A71 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x110` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15FC7 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::pad_13`
@@ -908,10 +910,10 @@ Type: `CVector`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x53` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `fstp dword ptr [ebx + 0x53]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x11879 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x190` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x190: 4/4 aligned access(es) use 0x190; 4 access(es) at/inside the member, e.g. `fstp dword ptr [ebx + 0x190]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x147DB |
+| 0.3.7-R3-1 | `0x190` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `fstp dword ptr [ebx + 0x190]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x147DB |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x160` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `fstp dword ptr [ebx + 0x160]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x14CA3 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_incarTargetRotation.real`
@@ -924,10 +926,10 @@ Type: `float`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x5F` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea ecx, [ebx + 0x5f]` in CRemotePlayer::UpdateIncarRotation at 0x11EC5 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x19C` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x19C: 2/2 aligned access(es) use 0x19C; 2 access(es) at/inside the member, e.g. `lea ecx, [ebx + 0x19c]` in CRemotePlayer::UpdateIncarRotation at 0x15075 |
+| 0.3.7-R3-1 | `0x19C` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea ecx, [ebx + 0x19c]` in CRemotePlayer::UpdateIncarRotation at 0x15075 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x16C` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea ecx, [ebx + 0x16c]` in CRemotePlayer::UpdateIncarRotation at 0x1558E |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_incarTargetRotation.imag`
@@ -940,10 +942,10 @@ Type: `CVector`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1A0` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1A0: no aligned access, but every aligned access in CRemotePlayer kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x1A0` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x170` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::pad_6f`
@@ -972,10 +974,10 @@ Type: `CVector`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x7B` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x7b]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x11865 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x114` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x114: 4/4 aligned access(es) use 0x114; 4 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x114]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x147A7 |
+| 0.3.7-R3-1 | `0x114` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x114]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x147A7 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x17C` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x17c]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x14C6F |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_onfootTargetSpeed`
@@ -988,10 +990,10 @@ Type: `CVector`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x87` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ecx + 0x87], edx` in CRemotePlayer::SetOnfootTargetSpeedAndPosition at 0x11A7E |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x120` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x120: 2/2 aligned access(es) use 0x120; 2 access(es) at/inside the member, e.g. `mov dword ptr [ecx + 0x120], edx` in CRemotePlayer::SetOnfootTargetSpeedAndPosition at 0x14C04 |
+| 0.3.7-R3-1 | `0x120` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ecx + 0x120], edx` in CRemotePlayer::SetOnfootTargetSpeedAndPosition at 0x14C04 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x188` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ecx + 0x188], edx` in CRemotePlayer::SetOnfootTargetSpeedAndPosition at 0x150F4 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_incarTargetPosition`
@@ -1004,10 +1006,10 @@ Type: `CVector`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x93` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x93]` in CRemotePlayer::UpdateIncarSpeedAndPosition at 0x11B01 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x12C` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12C: 2/2 aligned access(es) use 0x12C; 2 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x12c]` in CRemotePlayer::UpdateIncarSpeedAndPosition at 0x14C91 |
+| 0.3.7-R3-1 | `0x12C` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x12c]` in CRemotePlayer::UpdateIncarSpeedAndPosition at 0x14C91 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x194` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x194]` in CRemotePlayer::UpdateIncarSpeedAndPosition at 0x15187 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_incarTargetSpeed`
@@ -1020,10 +1022,10 @@ Type: `CVector`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x9F` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x9f]` in CRemotePlayer::SetIncarTargetSpeedAndPosition at 0x11F44 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x138` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x138: 1/1 aligned access(es) use 0x138; 1 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x138]` in CRemotePlayer::SetIncarTargetSpeedAndPosition at 0x150F7 |
+| 0.3.7-R3-1 | `0x138` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x138]` in CRemotePlayer::SetIncarTargetSpeedAndPosition at 0x150F7 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1A0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x1a0]` in CRemotePlayer::SetIncarTargetSpeedAndPosition at 0x15617 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_nId`
@@ -1036,10 +1038,10 @@ Type: `ID`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xAB` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 0xab]` in CRemotePlayer::SetMarkerPosition at 0x11062 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8: 8/8 aligned access(es) use 0x8; 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 8]` in CRemotePlayer::SetMarkerPosition at 0x14192 |
+| 0.3.7-R3-1 | `0x8` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 8]` in CRemotePlayer::SetMarkerPosition at 0x14192 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1E5` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 0x1e5]` in CRemotePlayer::SetMarkerPosition at 0x14577 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_nVehicleId`
@@ -1052,10 +1054,10 @@ Type: `ID`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xAD` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xad]` in CRemotePlayer::OnEnterVehicle at 0x112F9 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xA: 8/8 aligned access(es) use 0xA; 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x14439 |
+| 0.3.7-R3-1 | `0xA` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x14439 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1E7` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0x1e7]` in CRemotePlayer::OnEnterVehicle at 0x1482C |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::field_af`
@@ -1068,10 +1070,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xAF` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xaf], eax` in CRemotePlayer::CRemotePlayer at 0x12E55 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 1/1 aligned access(es) use 0xC; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CRemotePlayer::CRemotePlayer at 0x16072 |
+| 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CRemotePlayer::CRemotePlayer at 0x16072 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CRemotePlayer::CRemotePlayer at 0x1661C |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_bDrawLabels`
@@ -1084,10 +1086,10 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xB3` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0xb3], 1` in CRemotePlayer::CRemotePlayer at 0x12E4B |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x10` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10: 2/2 aligned access(es) use 0x10; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], 1` in CRemotePlayer::CRemotePlayer at 0x1606B |
+| 0.3.7-R3-1 | `0x10` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], 1` in CRemotePlayer::CRemotePlayer at 0x1606B |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 1` in CRemotePlayer::CRemotePlayer at 0x16615 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_bHasJetPack`
@@ -1100,10 +1102,10 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xB7` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xb7], eax` in CRemotePlayer::CRemotePlayer at 0x12E5B |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14: 1/1 aligned access(es) use 0x14; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CRemotePlayer::CRemotePlayer at 0x16075 |
+| 0.3.7-R3-1 | `0x14` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CRemotePlayer::CRemotePlayer at 0x16075 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x8` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CRemotePlayer::CRemotePlayer at 0x1661E |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_nSpecialAction`
@@ -1116,10 +1118,10 @@ Type: `NUMBER`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xBB` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0xbb], 1` in CRemotePlayer::ProcessSpecialAction at 0x11402 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x18: 8/8 aligned access(es) use 0x18; 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x18], 1` in CRemotePlayer::ProcessSpecialAction at 0x14542 |
+| 0.3.7-R3-1 | `0x18` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x18], 1` in CRemotePlayer::ProcessSpecialAction at 0x14542 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0xc], 1` in CRemotePlayer::ProcessSpecialAction at 0x14966 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::pad_bc`
@@ -1148,10 +1150,10 @@ Type: `Synchronization::OnfootData`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xC8` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `lea edi, [esi + 0xc8]` in CRemotePlayer::ResetData at 0x12882 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xC5` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC5: 4/4 aligned access(es) use 0xC5; 4 access(es) at/inside the member, e.g. `lea edi, [esi + 0xc5]` in CRemotePlayer::ResetData at 0x15AA2 |
+| 0.3.7-R3-1 | `0xC5` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `lea edi, [esi + 0xc5]` in CRemotePlayer::ResetData at 0x15AA2 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xC5` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `lea edi, [esi + 0xc5]` in CRemotePlayer::ResetData at 0x15FF8 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_incarData`
@@ -1164,10 +1166,10 @@ Type: `Synchronization::IncarData`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x10C` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x10c]` in CRemotePlayer::ResetData at 0x1288F |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x19` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x19: 2/2 aligned access(es) use 0x19; 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x19]` in CRemotePlayer::ResetData at 0x15AAF |
+| 0.3.7-R3-1 | `0x19` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x19]` in CRemotePlayer::ResetData at 0x15AAF |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x19` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x19]` in CRemotePlayer::ResetData at 0x16005 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_trailerData`
@@ -1180,10 +1182,10 @@ Type: `Synchronization::TrailerData`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x14B` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x58` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x58: no aligned access, but every aligned access in CRemotePlayer kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x58` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x58` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_passengerData`
@@ -1196,10 +1198,10 @@ Type: `Synchronization::PassengerData`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x181` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x181]` in CRemotePlayer::ResetData at 0x1289C |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0xAD` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0xad]` in CRemotePlayer::ResetData at 0x15AB9 |
+| 0.3.7-R3-1 | `0xAD` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0xad]` in CRemotePlayer::ResetData at 0x15AB9 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0xAD` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0xad]` in CRemotePlayer::ResetData at 0x1600F |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_aimData`
@@ -1212,10 +1214,10 @@ Type: `Synchronization::AimData`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x199` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea eax, [esi + 0x199]` in CRemotePlayer::ResetData at 0x128B5 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x8E` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8E: 1/1 aligned access(es) use 0x8E; 1 access(es) at/inside the member, e.g. `lea eax, [esi + 0x8e]` in CRemotePlayer::ResetData at 0x15AD2 |
+| 0.3.7-R3-1 | `0x8E` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea eax, [esi + 0x8e]` in CRemotePlayer::ResetData at 0x15AD2 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x8E` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea eax, [esi + 0x8e]` in CRemotePlayer::ResetData at 0x16028 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_fReportedArmour`
@@ -1228,10 +1230,10 @@ Type: `float`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1B8` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b8], ebx` in CRemotePlayer::ResetData at 0x12845 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1AC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AC: 4/4 aligned access(es) use 0x1AC; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15A62 |
+| 0.3.7-R3-1 | `0x1AC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15A62 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1AC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15FB5 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_fReportedHealth`
@@ -1244,10 +1246,10 @@ Type: `float`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1BC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bc], ebx` in CRemotePlayer::ResetData at 0x1283F |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1B0: 4/4 aligned access(es) use 0x1B0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15A5C |
+| 0.3.7-R3-1 | `0x1B0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15A5C |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1B0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15FAF |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_animation`
@@ -1260,10 +1262,10 @@ Type: `Animation`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1C0` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x1c0], ebx` in CRemotePlayer::ResetData at 0x1286C |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1C0` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C0: 4/4 aligned access(es) use 0x1C0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x1c0], ebx` in CRemotePlayer::ResetData at 0x15A8C |
+| 0.3.7-R3-1 | `0x1C0` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x1c0], ebx` in CRemotePlayer::ResetData at 0x15A8C |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1B4` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x1b4], ebx` in CRemotePlayer::ResetData at 0x15FE2 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_nUpdateType`
@@ -1276,10 +1278,10 @@ Type: `NUMBER`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1C4` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x12E41 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1C4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C4: 8/8 aligned access(es) use 0x1C4; 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x1605E |
+| 0.3.7-R3-1 | `0x1C4` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x1605E |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1B8` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1b8], al` in CRemotePlayer::CRemotePlayer at 0x16608 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_lastUpdate`
@@ -1292,10 +1294,10 @@ Type: `TICK`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1C5` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x12E8A |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C5: 6/6 aligned access(es) use 0x1C5; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x160A1 |
+| 0.3.7-R3-1 | `0x1C5` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x160A1 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1B9` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b9], eax` in CRemotePlayer::CRemotePlayer at 0x1664A |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_lastTimestamp`
@@ -1308,10 +1310,10 @@ Type: `TICK`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1C9` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x12917 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C9: 5/5 aligned access(es) use 0x1C9; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x15B34 |
+| 0.3.7-R3-1 | `0x1C9` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x15B34 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1BD` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bd], eax` in CRemotePlayer::ResetData at 0x1608A |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_bPerformingCustomAnimation`
@@ -1324,10 +1326,10 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1CD` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x12E70 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1CD: 3/3 aligned access(es) use 0x1CD; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x16087 |
+| 0.3.7-R3-1 | `0x1CD` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x16087 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1C1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c1], eax` in CRemotePlayer::CRemotePlayer at 0x16630 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_nStatus`
@@ -1340,10 +1342,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1D1` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x12872 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1D1: 12/12 aligned access(es) use 0x1D1; 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x15A92 |
+| 0.3.7-R3-1 | `0x1D1` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x15A92 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1C5` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], 2` in CRemotePlayer::ResetData at 0x15FE8 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_head.m_direction`
@@ -1356,10 +1358,10 @@ Type: `CVector`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1D5` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `fstp dword ptr [esi + 0x1d5]` in CRemotePlayer::ProcessHead at 0x10F57 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1D5` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1D5: 3/3 aligned access(es) use 0x1D5; 3 access(es) at/inside the member, e.g. `fstp dword ptr [esi + 0x1d5]` in CRemotePlayer::ProcessHead at 0x1408A |
+| 0.3.7-R3-1 | `0x1D5` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `fstp dword ptr [esi + 0x1d5]` in CRemotePlayer::ProcessHead at 0x1408A |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1C9` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `fstp dword ptr [esi + 0x1c9]` in CRemotePlayer::ProcessHead at 0x1446A |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_head.m_lastUpdate`
@@ -1372,10 +1374,10 @@ Type: `TICK`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1E1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x10EFE |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E1: 3/3 aligned access(es) use 0x1E1; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x14031 |
+| 0.3.7-R3-1 | `0x1E1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x14031 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1D5` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d5]` in CRemotePlayer::ProcessHead at 0x1440D |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_head.m_lastLook`
@@ -1388,10 +1390,10 @@ Type: `TICK`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1E5` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x10F75 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E5: 3/3 aligned access(es) use 0x1E5; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x140A8 |
+| 0.3.7-R3-1 | `0x1E5` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x140A8 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d9]` in CRemotePlayer::ProcessHead at 0x14488 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_bMarkerState`
@@ -1404,10 +1406,10 @@ Type: `BOOL`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1E9` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x11018 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1E9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E9: 4/4 aligned access(es) use 0x1E9; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x14148 |
+| 0.3.7-R3-1 | `0x1E9` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x14148 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1E9` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x14528 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_markerPosition.x`
@@ -1420,10 +1422,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1ED` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x110B8 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1ED` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1ED: 2/2 aligned access(es) use 0x1ED; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x141E5 |
+| 0.3.7-R3-1 | `0x1ED` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x141E5 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1ED` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x145CD |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_markerPosition.y`
@@ -1436,10 +1438,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1F1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x110BF |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1F1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F1: 2/2 aligned access(es) use 0x1F1; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x141EC |
+| 0.3.7-R3-1 | `0x1F1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x141EC |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1F1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x145D4 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_markerPosition.z`
@@ -1452,10 +1454,10 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1F5` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x110B1 |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1F5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F5: 2/2 aligned access(es) use 0x1F5; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x141DE |
+| 0.3.7-R3-1 | `0x1F5` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x141DE |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1F5` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x145C6 |
 | 0.3.DL | unknown | | | |  |
 
 ### `CRemotePlayer::m_marker`
@@ -1468,10 +1470,42 @@ Type: `GTAREF`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1F9` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x10FFC |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | unknown | | | |  |
+| 0.3.7-R3 | `0x1F9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F9: 10/10 aligned access(es) use 0x1F9; 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1412C |
+| 0.3.7-R3-1 | `0x1F9` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1412C |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | unknown | | | |  |
+| 0.3.7-R5 | `0x1F9` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1450C |
+| 0.3.DL | unknown | | | |  |
+
+### `CRemotePlayer::pad_1`
+
+Field pad_1 of CRemotePlayer. (Imported from SAMP-API; description pending.)
+
+Type: `char[76]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | unknown | | | |  |
+| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R3 | `0x144` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x144: no aligned access, but every aligned access in CRemotePlayer kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x144` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R5 | `0x114` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.DL | unknown | | | |  |
+
+### `CRemotePlayer::pad_2`
+
+Field pad_2 of CRemotePlayer. (Imported from SAMP-API; description pending.)
+
+Type: `char[12]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | unknown | | | |  |
+| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R3 | `0x1B4` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1B4: no aligned access, but every aligned access in CRemotePlayer kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x1B4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R5 | `0xD` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.DL | unknown | | | |  |
 
 </details>

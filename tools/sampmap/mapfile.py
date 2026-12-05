@@ -75,12 +75,13 @@ def validate_doc(doc: dict, rel: str, versions: list[str], sources: dict) -> lis
         if s not in sources:
             problems.append(Problem(rel, "sources", f"unknown source {s!r}"))
 
+    seen: dict[str, str] = {}  # ids are Type::name, so names are unique across sections
     for section in SECTIONS:
-        seen: set[str] = set()
         for item in doc.get(section) or []:
             if item["name"] in seen:
-                problems.append(Problem(rel, section, f"duplicate name {item['name']!r}"))
-            seen.add(item["name"])
+                where = "" if seen[item["name"]] == section else f" (also in {seen[item['name']]})"
+                problems.append(Problem(rel, section, f"duplicate name {item['name']!r}{where}"))
+            seen[item["name"]] = section
 
     for where, _key, per in iter_versioned(doc):
         listed = list(per)

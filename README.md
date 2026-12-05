@@ -17,8 +17,9 @@ version.
 Full fingerprints (SHA-256, size, sections) are in [`data/versions.yaml`](data/versions.yaml).
 These are the builds shipped by the open.mp launcher.
 
-> **Status:** milestone 2: 0.3.7-R1 core classes mapped and machine-verified (see
-> [coverage](#coverage)). Other versions follow in milestones 3–4. See [Roadmap](#roadmap).
+> **Status:** milestone 3: core classes mapped and machine-verified for 0.3.7-R1, R3, R3-1
+> and R5 (see [coverage](#coverage)). R2, R4 and 0.3.DL follow in milestone 4. See
+> [Roadmap](#roadmap).
 
 ## What's in the repo
 
@@ -30,8 +31,9 @@ These are the builds shipped by the open.mp launcher.
 | [`include/sampcompat/`](include/sampcompat) | Header-only C++17 compatibility library. |
 | [`data/versions.yaml`](data/versions.yaml) | Registry of supported builds and their fingerprints. |
 | [`data/sources.yaml`](data/sources.yaml) | External sources that entries cite (with licence and revision). |
+| [`data/pipeline.yaml`](data/pipeline.yaml) | Matching and verification steps that regenerate the map. |
 | [`schema/`](schema) | JSON Schema for map files (editor autocompletion + CI validation). |
-| [`tools/sampmap/`](tools/sampmap) | Python tooling: copy, fingerprint, validate, format, build. |
+| [`tools/sampmap/`](tools/sampmap) | Python tooling: copy, fingerprint, import, verify, match, validate, format, build. |
 | [`docs/map-format.md`](docs/map-format.md) | The map format in detail. |
 | [`docs/verification.md`](docs/verification.md) | What "verified" means and how each check works. |
 
@@ -77,6 +79,10 @@ sampmap build         # regenerate offsets.json, docs/reference, C++ tables
 # import community data and verify it against a build (see docs/verification.md)
 sampmap import-sampapi --sampapi path/to/SAMP-API --api-version 0.3.7-R1 CChat CNetGame ...
 sampmap verify 0.3.7-R1 --sampapi path/to/SAMP-API
+
+# fill builds/items the source lacks by code matching, then re-verify everything
+sampmap match 0.3.7-R3-1 0.3.7-R3
+sampmap pipeline --sampapi path/to/SAMP-API          # runs data/pipeline.yaml
 ```
 
 Importing the member layouts needs `clang++` and the MSVC build tools (clang computes the
@@ -115,16 +121,20 @@ elsewhere, its `source`. Renames, signature changes and added/removed items are 
 
 ## Coverage
 
-0.3.7-R1: 15 types (CNetGame, CChat, CInput, CDialog, CGame, CPlayerPool, CLocalPlayer,
-CRemotePlayer, CVehiclePool and their nested structs). Per-type tables are in
+15 types (CNetGame, CChat, CInput, CDialog, CGame, CPlayerPool, CLocalPlayer, CRemotePlayer,
+CVehiclePool and their nested structs). Verified / likely / unverified per build; `?` = not
+mapped in that build yet. The full matrix and per-type tables are generated in
 [docs/reference](docs/reference/README.md).
 
-| 0.3.7-R1 | verified | likely | unverified |
-|---|---|---|---|
-| Functions (313) | 297 | 9 | 7 |
-| Globals (16) | 15 | 1 | 0 |
-| Members (284) | 174 | 53 | 57 |
-| Sizes (15) | 4 | 1 | 10 |
+| | 0.3.7-R1 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R5 |
+|---|---|---|---|---|
+| Functions (319) | 300 / 12 / 2, ? 5 | 316 / 3 / 0 | 314 / 5 / 0 | 316 / 3 / 0 |
+| Globals (16) | 15 / 1 / 0 | 15 / 0 / 0, ? 1 | 15 / 0 / 1 | 15 / 0 / 1 |
+| Members (291) | 175 / 54 / 57, ? 5 | 190 / 58 / 38, ? 5 | 190 / 58 / 38, ? 5 | 190 / 58 / 38, ? 5 |
+| Sizes (15) | 4 / 5 / 6 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 |
+
+0.3.7-R3 is not covered by SAMP-API: all of it was derived from R3-1 by code matching and then
+verified independently. R1's remaining gaps are mostly code hidden by its protector.
 
 "Unverified" means not proven yet, not wrong. See [docs/verification.md](docs/verification.md)
 for the rules and for the corrections made to the community data.
@@ -134,8 +144,8 @@ for the rules and for the corrections made to the community data.
 1. ✅ Repository, CI, DLL fingerprints, version detection, map format
 2. ✅ Baseline: 0.3.7-R1 core classes (CNetGame, CChat, CInput, CPlayerPool, CLocalPlayer,
    CRemotePlayer, CVehiclePool, CDialog, CGame)
-3. Match R1 against R3 and R5
-4. Remaining versions: R2, R3-1, R4, DL
+3. ✅ Match R1 against R3 and R5 (plus R3-1; R3 derived by code matching)
+4. Remaining versions: R2, R4, DL
 5. Address resolution in the C++ library + porting guide with a worked example
 
 ## Contributing

@@ -6,10 +6,10 @@ sources: [sampapi]
 size:
   0.3.7-R1: {value: 0x24, confidence: unverified, method: reference, source: sampapi}
   0.3.7-R2: {status: unknown}
-  0.3.7-R3: {status: unknown}
-  0.3.7-R3-1: {status: unknown}
+  0.3.7-R3: {value: 0x24, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): every aligned access to this nested struct kept its offset; `push 0x24; call <alloc>` before `mov dword ptr [esi + 0x3de], eax` (m_pPools) in CNetGame::InitializePools at 0x81F7"}
+  0.3.7-R3-1: {value: 0x24, confidence: verified, method: xref, source: sampapi, evidence: "auto: `push 0x24; call <alloc>` before `mov dword ptr [esi + 0x3de], eax` (m_pPools) in CNetGame::InitializePools at 0x81F7"}
   0.3.7-R4: {status: unknown}
-  0.3.7-R5: {status: unknown}
+  0.3.7-R5: {value: 0x24, confidence: verified, method: xref, source: sampapi, evidence: "auto: `push 0x24; call <alloc>` before `mov dword ptr [esi + 0x3de], eax` (m_pPools) in CNetGame::InitializePools at 0x8567"}
   0.3.DL: {status: unknown}
 members:
 - name: m_pActor
@@ -18,10 +18,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetActorPool via m_pPools at 0x2E16"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetActorPool via m_pPools at 0x2E06"}
+    0.3.7-R3-1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetActorPool via m_pPools at 0x2E06"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x10, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x10]` in CNetGame::GetActorPool via m_pPools at 0x2E26"}
     0.3.DL: {status: unknown}
 - name: m_pObject
   description: "Field m_pObject of CNetGame::Pools. (Imported from SAMP-API; description pending.)"
@@ -29,10 +29,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetObjectPool via m_pPools at 0x2E06"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x14, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x14: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x14]` in CNetGame::GetObjectPool via m_pPools at 0x2DF6"}
+    0.3.7-R3-1: {offset: 0x14, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x14]` in CNetGame::GetObjectPool via m_pPools at 0x2DF6"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0xc]` in CNetGame::GetObjectPool via m_pPools at 0x2E16"}
     0.3.DL: {status: unknown}
 - name: m_pGangZone
   description: "Field m_pGangZone of CNetGame::Pools. (Imported from SAMP-API; description pending.)"
@@ -40,10 +40,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 8], eax` in CNetGame::InitializePools via m_pPools at 0x8297"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x18, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x18: 5/5 aligned access(es) use 0x18; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x18], eax` in CNetGame::InitializePools via m_pPools at 0x8306"}
+    0.3.7-R3-1: {offset: 0x18, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x18], eax` in CNetGame::InitializePools via m_pPools at 0x8306"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x14, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x14], eax` in CNetGame::InitializePools via m_pPools at 0x8677"}
     0.3.DL: {status: unknown}
 - name: m_pLabel
   description: "Field m_pLabel of CNetGame::Pools. (Imported from SAMP-API; description pending.)"
@@ -51,10 +51,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0xc], eax` in CNetGame::InitializePools via m_pPools at 0x822D"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x1C, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1C: 5/5 aligned access(es) use 0x1C; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1c], eax` in CNetGame::InitializePools via m_pPools at 0x829C"}
+    0.3.7-R3-1: {offset: 0x1C, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1c], eax` in CNetGame::InitializePools via m_pPools at 0x829C"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x18, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x18], eax` in CNetGame::InitializePools via m_pPools at 0x860D"}
     0.3.DL: {status: unknown}
 - name: m_pTextDraw
   description: "Field m_pTextDraw of CNetGame::Pools. (Imported from SAMP-API; description pending.)"
@@ -62,10 +62,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x10, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x10], eax` in CNetGame::InitializePools via m_pPools at 0x8262"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x20, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x20: 5/5 aligned access(es) use 0x20; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x20], eax` in CNetGame::InitializePools via m_pPools at 0x82D1"}
+    0.3.7-R3-1: {offset: 0x20, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x20], eax` in CNetGame::InitializePools via m_pPools at 0x82D1"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x1C, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CNetGame::InitializePools via m_pPools at 0x8642"}
     0.3.DL: {status: unknown}
 - name: m_pMenu
   description: "Field m_pMenu of CNetGame::Pools. (Imported from SAMP-API; description pending.)"
@@ -73,10 +73,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x14, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x14]` in CNetGame::GetMenuPool via m_pPools at 0x8146"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 7/7 aligned access(es) use 0x0; 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetMenuPool via m_pPools at 0x8186"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetMenuPool via m_pPools at 0x8186"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x20, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x20]` in CNetGame::GetMenuPool via m_pPools at 0x84F6"}
     0.3.DL: {status: unknown}
 - name: m_pPlayer
   description: "Field m_pPlayer of CNetGame::Pools. (Imported from SAMP-API; description pending.)"
@@ -84,10 +84,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x18, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x18]` in CNetGame::GetPlayerPool via m_pPools at 0x1166"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x8, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x8: 24/24 aligned access(es) use 0x8; 24 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 8]` in CNetGame::GetPlayerPool via m_pPools at 0x1166"}
+    0.3.7-R3-1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 24 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 8]` in CNetGame::GetPlayerPool via m_pPools at 0x1166"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 25 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetPlayerPool via m_pPools at 0x1176"}
     0.3.DL: {status: unknown}
 - name: m_pVehicle
   description: "Field m_pVehicle of CNetGame::Pools. (Imported from SAMP-API; description pending.)"
@@ -95,10 +95,10 @@ members:
   versions:
     0.3.7-R1: {offset: 0x1C, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x1c]` in CNetGame::GetVehiclePool via m_pPools at 0x1176"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0xC, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xC: 7/7 aligned access(es) use 0xC; 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0xc]` in CNetGame::GetVehiclePool via m_pPools at 0x1176"}
+    0.3.7-R3-1: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0xc]` in CNetGame::GetVehiclePool via m_pPools at 0x1176"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetVehiclePool via m_pPools at 0x1186"}
     0.3.DL: {status: unknown}
 - name: m_pPickup
   description: "Field m_pPickup of CNetGame::Pools. (Imported from SAMP-API; description pending.)"
@@ -106,8 +106,8 @@ members:
   versions:
     0.3.7-R1: {offset: 0x20, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x20]` in CNetGame::GetPickupPool via m_pPools at 0x8136"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {status: unknown}
+    0.3.7-R3: {offset: 0x10, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x10: 7/7 aligned access(es) use 0x10; 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x10]` in CNetGame::GetPickupPool via m_pPools at 0x8176"}
+    0.3.7-R3-1: {offset: 0x10, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x10]` in CNetGame::GetPickupPool via m_pPools at 0x8176"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {status: unknown}
+    0.3.7-R5: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 8]` in CNetGame::GetPickupPool via m_pPools at 0x84E6"}
     0.3.DL: {status: unknown}
