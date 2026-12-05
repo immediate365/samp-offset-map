@@ -1,0 +1,18 @@
+# Every external source that map entries may cite in their `source:` field.
+# Values taken from a source start as `method: reference, confidence: unverified` and are
+# only promoted after being checked against the actual binaries (see CONTRIBUTING.md).
+sources:
+  sampapi:
+    name: SAMP-API (BlastHack)
+    url: https://github.com/BlastHackNet/SAMP-API
+    license: MIT
+    revision: 6d4db99ab41f19d1a6a7c6cd48f5878bd1e14b62
+    covers: [0.3.7-R1, 0.3.7-R3-1, 0.3.7-R5, 0.3.DL]
+    notes: >-
+      SAMP-API's "0.3.7-R5-1" and "0.3.DL-1" address sets match this project's 0.3.7-R5 and
+      0.3.DL builds (see data/versions.yaml community_names).
+  analysis:
+    name: This project's own analysis
+    url: https://github.com/immediate365/samp-offset-map
+    license: MIT
+    notes: Values found or confirmed with the scripts in tools/sampmap.

@@ -1,0 +1,322 @@
+# Registry of every SA-MP client build covered by the offset map, in canonical order.
+# Map files must list every version here (or mark it unknown/absent) for every entry.
+# To add a new SA-MP version: append an entry (id, key, folder), copy its samp.dll with
+# `sampmap copy`, then run `sampmap fingerprint`. The `fingerprint` block is generated.
+# `branch` groups builds of one release line (0.3.7, 0.3.DL); "added in"/"removed in" are
+# computed within a branch, in registry order. `community_names` records what other projects
+# call the same build (confirmed by address matching, see data/sources.yaml).
+versions:
+- id: 0.3.7-R1
+  key: R1
+  branch: 0.3.7
+  folder: 0.3.7-R1
+  community_names:
+  - SAMP-API 0.3.7-R1 (v037r1)
+  fingerprint:
+    sha256: 7e30f3c9cd99d5e2932410f486e8139affa2dad19bd65ad9c328f6a4071943f7
+    size: 2199552
+    timestamp: 1430451322
+    timestamp_utc: '2015-05-01T03:35:22Z'
+    entry_point_rva: '0x31DF13'
+    image_base: '0x10000000'
+    size_of_image: '0x330000'
+    checksum: '0x2289B1'
+    sections:
+    - name: .text
+      rva: '0x1000'
+      virtual_size: '0xD1A44'
+      raw_size: '0xD2000'
+      entropy: 6.612
+    - name: .rdata
+      rva: '0xD3000'
+      virtual_size: '0x18592'
+      raw_size: '0x19000'
+      entropy: 6.193
+    - name: .data
+      rva: '0xEC000'
+      virtual_size: '0x12FAAC'
+      raw_size: '0x19000'
+      entropy: 4.961
+    - name: .rsrc
+      rva: '0x21C000'
+      virtual_size: '0x6B0'
+      raw_size: '0x1000'
+      entropy: 1.706
+    - name: .poop0
+      rva: '0x21D000'
+      virtual_size: '0xB188'
+      raw_size: '0xC000'
+      entropy: 5.841
+    - name: .poop1
+      rva: '0x229000'
+      virtual_size: '0xE6298'
+      raw_size: '0xE7000'
+      entropy: 6.763
+    - name: .poop2
+      rva: '0x310000'
+      virtual_size: '0x12993'
+      raw_size: '0x13000'
+      entropy: 7.803
+    - name: .reloc
+      rva: '0x323000'
+      virtual_size: '0xCE9C'
+      raw_size: '0xD000'
+      entropy: 6.743
+- id: 0.3.7-R2
+  key: R2
+  branch: 0.3.7
+  folder: 0.3.7-R2
+  community_names: []
+  fingerprint:
+    sha256: de07a850590a43d83a40f9251741c07d3d0d74a217d5a09cb498a32982e8315b
+    size: 2220032
+    timestamp: 1505954964
+    timestamp_utc: '2017-09-21T00:49:24Z'
+    entry_point_rva: '0x3195DD'
+    image_base: '0x10000000'
+    size_of_image: '0x335000'
+    checksum: '0x225D6A'
+    sections:
+    - name: .text
+      rva: '0x1000'
+      virtual_size: '0xD1C14'
+      raw_size: '0xD2000'
+      entropy: 6.614
+    - name: .rdata
+      rva: '0xD3000'
+      virtual_size: '0x185A2'
+      raw_size: '0x19000'
+      entropy: 6.181
+    - name: .data
+      rva: '0xEC000'
+      virtual_size: '0x12FACC'
+      raw_size: '0x19000'
+      entropy: 4.962
+    - name: .rsrc
+      rva: '0x21C000'
+      virtual_size: '0x6B0'
+      raw_size: '0x1000'
+      entropy: 1.71
+    - name: .poop0
+      rva: '0x21D000'
+      virtual_size: '0xB19C'
+      raw_size: '0xC000'
+      entropy: 5.859
+    - name: .poop1
+      rva: '0x229000'
+      virtual_size: '0xEAA9F'
+      raw_size: '0xEB000'
+      entropy: 6.788
+    - name: .poop2
+      rva: '0x314000'
+      virtual_size: '0x136A7'
+      raw_size: '0x14000'
+      entropy: 7.746
+    - name: .reloc
+      rva: '0x328000'
+      virtual_size: '0xCE1C'
+      raw_size: '0xD000'
+      entropy: 6.739
+- id: 0.3.7-R3
+  key: R3
+  branch: 0.3.7
+  folder: 0.3.7-R3
+  community_names: []
+  fingerprint:
+    sha256: 81d39af30eafe6176de82c57ef9d2a9eaa92268b18d7b17096f67919a9248040
+    size: 1204224
+    timestamp: 1544086972
+    timestamp_utc: '2018-12-06T09:02:52Z'
+    entry_point_rva: '0xCC490'
+    image_base: '0x10000000'
+    size_of_image: '0x27E000'
+    checksum: '0x12BF0F'
+    sections:
+    - name: .text
+      rva: '0x1000'
+      virtual_size: '0xE3C64'
+      raw_size: '0xE4000'
+      entropy: 6.571
+    - name: .rdata
+      rva: '0xE5000'
+      virtual_size: '0x18FFE'
+      raw_size: '0x19000'
+      entropy: 6.122
+    - name: .data
+      rva: '0xFE000'
+      virtual_size: '0x1722AC'
+      raw_size: '0x1B000'
+      entropy: 5.149
+    - name: .rsrc
+      rva: '0x271000'
+      virtual_size: '0x6B0'
+      raw_size: '0x1000'
+      entropy: 1.709
+    - name: .reloc
+      rva: '0x272000'
+      virtual_size: '0xB9BA'
+      raw_size: '0xC000'
+      entropy: 6.097
+- id: 0.3.7-R3-1
+  key: R3_1
+  branch: 0.3.7
+  folder: 0.3.7-R3-1
+  community_names:
+  - SAMP-API 0.3.7-R3-1 (v037r3)
+  fingerprint:
+    sha256: 9c9b2cc31a4ced6967420b1880c096b5c4e7630e227aa379be4019c21b6fddc1
+    size: 1204224
+    timestamp: 1544241731
+    timestamp_utc: '2018-12-08T04:02:11Z'
+    entry_point_rva: '0xCC4D0'
+    image_base: '0x10000000'
+    size_of_image: '0x27E000'
+    checksum: '0x1349B1'
+    sections:
+    - name: .text
+      rva: '0x1000'
+      virtual_size: '0xE3CA4'
+      raw_size: '0xE4000'
+      entropy: 6.571
+    - name: .rdata
+      rva: '0xE5000'
+      virtual_size: '0x18FFE'
+      raw_size: '0x19000'
+      entropy: 6.088
+    - name: .data
+      rva: '0xFE000'
+      virtual_size: '0x1722AC'
+      raw_size: '0x1B000'
+      entropy: 5.149
+    - name: .rsrc
+      rva: '0x271000'
+      virtual_size: '0x6B0'
+      raw_size: '0x1000'
+      entropy: 1.709
+    - name: .reloc
+      rva: '0x272000'
+      virtual_size: '0xB9C6'
+      raw_size: '0xC000'
+      entropy: 6.099
+- id: 0.3.7-R4
+  key: R4
+  branch: 0.3.7
+  folder: 0.3.7-R4
+  community_names: []
+  fingerprint:
+    sha256: 15db80c5c9e02e011f16509d081d1ce7c8526238200814ebc16ba1f4f9ff12ab
+    size: 1204224
+    timestamp: 1574307533
+    timestamp_utc: '2019-11-21T03:38:53Z'
+    entry_point_rva: '0xCBCB0'
+    image_base: '0x10000000'
+    size_of_image: '0x27E000'
+    checksum: '0x129DD3'
+    sections:
+    - name: .text
+      rva: '0x1000'
+      virtual_size: '0xE33E4'
+      raw_size: '0xE4000'
+      entropy: 6.565
+    - name: .rdata
+      rva: '0xE5000'
+      virtual_size: '0x18F2E'
+      raw_size: '0x19000'
+      entropy: 6.122
+    - name: .data
+      rva: '0xFE000'
+      virtual_size: '0x1723CC'
+      raw_size: '0x1B000'
+      entropy: 5.149
+    - name: .rsrc
+      rva: '0x271000'
+      virtual_size: '0x6B0'
+      raw_size: '0x1000'
+      entropy: 1.709
+    - name: .reloc
+      rva: '0x272000'
+      virtual_size: '0xB982'
+      raw_size: '0xC000'
+      entropy: 6.096
+- id: 0.3.7-R5
+  key: R5
+  branch: 0.3.7
+  folder: 0.3.7-R5
+  community_names:
+  - SAMP-API 0.3.7-R5-1 (v037r5)
+  fingerprint:
+    sha256: b72b5dbe725f81864ca3f78bc7063bda56cc05fc7188af822fa7a754432553a2
+    size: 1204224
+    timestamp: 1668465566
+    timestamp_utc: '2022-11-14T22:39:26Z'
+    entry_point_rva: '0xCBC90'
+    image_base: '0x10000000'
+    size_of_image: '0x27E000'
+    checksum: '0x12BA34'
+    sections:
+    - name: .text
+      rva: '0x1000'
+      virtual_size: '0xE33C4'
+      raw_size: '0xE4000'
+      entropy: 6.566
+    - name: .rdata
+      rva: '0xE5000'
+      virtual_size: '0x18F1E'
+      raw_size: '0x19000'
+      entropy: 6.124
+    - name: .data
+      rva: '0xFE000'
+      virtual_size: '0x17256C'
+      raw_size: '0x1B000'
+      entropy: 5.149
+    - name: .rsrc
+      rva: '0x271000'
+      virtual_size: '0x6B0'
+      raw_size: '0x1000'
+      entropy: 1.71
+    - name: .reloc
+      rva: '0x272000'
+      virtual_size: '0xB9AE'
+      raw_size: '0xC000'
+      entropy: 6.102
+- id: 0.3.DL
+  key: DL
+  branch: 0.3.DL
+  folder: 0.3.DL
+  community_names:
+  - SAMP-API 0.3.DL-1 (v03dl)
+  fingerprint:
+    sha256: bccdb297464bd382625635be25585df07a8fa6668bc0015650708e3eb4ffcd4b
+    size: 1466368
+    timestamp: 1516908848
+    timestamp_utc: '2018-01-25T19:34:08Z'
+    entry_point_rva: '0xFDB60'
+    image_base: '0x10000000'
+    size_of_image: '0x2BE000'
+    checksum: '0x16981B'
+    sections:
+    - name: .text
+      rva: '0x1000'
+      virtual_size: '0x115BF4'
+      raw_size: '0x116000'
+      entropy: 6.592
+    - name: .rdata
+      rva: '0x117000'
+      virtual_size: '0x241B8'
+      raw_size: '0x25000'
+      entropy: 6.159
+    - name: .data
+      rva: '0x13C000'
+      virtual_size: '0x1726BC'
+      raw_size: '0x1B000'
+      entropy: 5.168
+    - name: .rsrc
+      rva: '0x2AF000'
+      virtual_size: '0x6B0'
+      raw_size: '0x1000'
+      entropy: 1.705
+    - name: .reloc
+      rva: '0x2B0000'
+      virtual_size: '0xDD06'
+      raw_size: '0xE000'
+      entropy: 6.275

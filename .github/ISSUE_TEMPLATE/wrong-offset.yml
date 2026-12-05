@@ -1,0 +1,42 @@
+name: Wrong offset / address
+description: An entry in the map has an incorrect value for one or more versions.
+title: "fix: <Type>::<name> wrong in <version>"
+labels: ["wrong-offset"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item
+      description: As it appears in offsets.json, e.g. `CChat::AddEntry` or `CDialog::m_pEditbox`.
+    validations:
+      required: true
+  - type: dropdown
+    id: versions
+    attributes:
+      label: Affected version(s)
+      multiple: true
+      options: ["0.3.7-R1", "0.3.7-R2", "0.3.7-R3", "0.3.7-R3-1", "0.3.7-R4", "0.3.7-R5", "0.3.DL"]
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Current value in the map
+      placeholder: "0x64010"
+  - type: input
+    id: correct
+    attributes:
+      label: Correct value
+      placeholder: "0x64020"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: How do you know? Byte signature, referenced string, caller, debugger session, crash log...
+    validations:
+      required: true
+  - type: input
+    id: sha
+    attributes:
+      label: SHA-256 of your samp.dll
+      description: Must match data/versions.yaml (run `sampmap verify`), otherwise you may have a different build.

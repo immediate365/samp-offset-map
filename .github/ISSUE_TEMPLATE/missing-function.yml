@@ -1,0 +1,32 @@
+name: Missing function / global / member
+description: Something you need is not in the map yet.
+title: "feat: add <Type>::<name>"
+labels: ["missing-entry"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item
+      description: Type and name, e.g. `CInput::Send` or `CPlayerPool::m_localInfo`.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [function, global, struct member, size / constant, whole class]
+    validations:
+      required: true
+  - type: textarea
+    id: known
+    attributes:
+      label: Known addresses
+      description: Any versions you already know, with how you found them (or where from, with licence).
+      placeholder: |
+        0.3.7-R1: 0x65D30 (from SAMP-API)
+        0.3.7-R3: ?
+  - type: textarea
+    id: why
+    attributes:
+      label: What do you need it for?
+      description: Helps prioritise.

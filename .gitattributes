@@ -1,0 +1,7 @@
+# Keep LF everywhere so generated files compare byte-for-byte on every OS.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.dll binary
+*.exe binary
+*.7z binary

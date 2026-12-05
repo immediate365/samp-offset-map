@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/immediate365/samp-offset-map/schema/map-file.schema.json",
+  "title": "SA-MP offset map file",
+  "description": "One file per class / struct / subsystem under map/. Version keys must match data/versions.yaml; completeness (every version listed) is checked by `sampmap validate`, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "kind", "description"],
+  "properties": {
+    "name": { "$ref": "#/$defs/identifier" },
+    "kind": { "enum": ["class", "struct", "enum", "module"] },
+    "description": { "type": "string", "minLength": 1 },
+    "aliases": {
+      "description": "Other names this type is known by (other projects, older names).",
+      "type": "array", "items": { "type": "string" }
+    },
+    "sources": {
+      "description": "Keys from data/sources.yaml that this file draws on.",
+      "type": "array", "items": { "type": "string" }
+    },
+    "notes": { "type": "string" },
+    "size": {
+      "description": "sizeof() of the type in each version.",
+      "$ref": "#/$defs/perVersion_value"
+    },
+    "globals": { "type": "array", "items": { "$ref": "#/$defs/global" } },
+    "functions": { "type": "array", "items": { "$ref": "#/$defs/function" } },
+    "members": { "type": "array", "items": { "$ref": "#/$defs/member" } },
+    "values": {
+      "description": "Enum constants / magic numbers whose value can differ per version.",
+      "type": "array", "items": { "$ref": "#/$defs/value" }
+    }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[A-Za-z_~][A-Za-z0-9_:<>~]*$" },
+    "versionId": { "type": "string", "pattern": "^0\\.[0-9]+\\.[0-9A-Za-z]+(-[0-9A-Za-z]+)*$" },
+    "uint": { "type": "integer", "minimum": 0 },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "confidence": { "enum": ["verified", "likely", "unverified"] },
+        "method": {
+          "description": "How the value was identified. See docs/map-format.md.",
+          "enum": ["signature", "string-ref", "xref", "vtable", "call-pattern", "struct-access", "manual", "reference"]
+        },
+        "source": { "type": "string", "description": "Key from data/sources.yaml (where the value came from)." },
+        "evidence": { "type": "string", "description": "What proves it: a byte pattern, string, caller, etc." },
+        "name": { "type": "string", "description": "Name of the item in this version, if it differs (renames)." },
+        "note": { "type": "string" }
+      }
+    },
+    "status": {
+      "description": "Explicit marker for a version where the item has no value.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["unknown", "absent"] },
+        "note": { "type": "string" }
+      }
+    },
+    "entry_rva": {
+      "allOf": [{ "$ref": "#/$defs/provenance" }],
+      "type": "object",
+      "required": ["rva", "confidence", "method"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "rva": { "$ref": "#/$defs/uint" },
+        "signature": { "type": "string", "description": "Prototype in this version, if it differs." },
+        "type": { "type": "string", "description": "Type in this version, if it differs." }
+      }
+    },
+    "entry_offset": {
+      "allOf": [{ "$ref": "#/$defs/provenance" }],
+      "type": "object",
+      "required": ["offset", "confidence", "method"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "offset": { "$ref": "#/$defs/uint" },
+        "type": { "type": "string", "description": "Type in this version, if it differs." }
+      }
+    },
+    "entry_value": {
+      "allOf": [{ "$ref": "#/$defs/provenance" }],
+      "type": "object",
+      "required": ["value", "confidence", "method"],
+      "unevaluatedProperties": false,
+      "properties": { "value": { "type": "integer" } }
+    },
+    "perVersion_rva": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/versionId" },
+      "additionalProperties": { "oneOf": [{ "$ref": "#/$defs/entry_rva" }, { "$ref": "#/$defs/status" }] }
+    },
+    "perVersion_offset": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/versionId" },
+      "additionalProperties": { "oneOf": [{ "$ref": "#/$defs/entry_offset" }, { "$ref": "#/$defs/status" }] }
+    },
+    "perVersion_value": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/versionId" },
+      "additionalProperties": { "oneOf": [{ "$ref": "#/$defs/entry_value" }, { "$ref": "#/$defs/status" }] }
+    },
+    "itemCommon": {
+      "type": "object",
+      "required": ["name", "description", "versions"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "description": { "type": "string", "minLength": 1 },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      }
+    },
+    "function": {
+      "allOf": [{ "$ref": "#/$defs/itemCommon" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "signature": { "type": "string", "description": "C++ prototype incl. calling convention, e.g. 'void __thiscall(CChat* this, int nType)'." },
+        "versions": { "$ref": "#/$defs/perVersion_rva" }
+      }
+    },
+    "global": {
+      "allOf": [{ "$ref": "#/$defs/itemCommon" }],
+      "unevaluatedProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "description": "Type of the object stored at the address, e.g. 'CChat*'." },
+        "versions": { "$ref": "#/$defs/perVersion_rva" }
+      }
+    },
+    "member": {
+      "allOf": [{ "$ref": "#/$defs/itemCommon" }],
+      "unevaluatedProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" },
+        "versions": { "$ref": "#/$defs/perVersion_offset" }
+      }
+    },
+    "value": {
+      "allOf": [{ "$ref": "#/$defs/itemCommon" }],
+      "unevaluatedProperties": false,
+      "properties": { "versions": { "$ref": "#/$defs/perVersion_value" } }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+name: New SA-MP version support
+description: Request support for a samp.dll build that is not in data/versions.yaml.
+title: "feat: support SA-MP <version>"
+labels: ["new-version"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version name
+      placeholder: 0.3.7-R6
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 of samp.dll
+      description: "PowerShell: `Get-FileHash samp.dll`"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where does this build come from?
+      description: Official installer, launcher, download page... (please do not attach the DLL itself)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Release date, known differences, which mods break on it, etc.

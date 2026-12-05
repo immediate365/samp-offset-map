@@ -1,0 +1,56 @@
+# --- Original SA-MP binaries: NEVER commit (copyrighted, local only) ---
+binaries/
+*.dll
+*.exe
+*.asi
+*.saa
+*.7z
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# --- C++ / CMake / MSVC ---
+out/
+cmake-build-*/
+CMakeUserPresets.json
+*.obj
+*.o
+*.lib
+*.a
+*.pdb
+*.ilk
+*.exp
+.vs/
+*.vcxproj.user
+
+# --- Ghidra / IDA / x64dbg project files ---
+*.gpr
+*.rep/
+*.lock
+*.lock~
+*.idb
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.x64dbg
+*.dd32
+
+# --- Local build output ---
+
+# --- Editors / OS ---
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
