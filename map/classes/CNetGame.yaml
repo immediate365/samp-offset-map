@@ -1,0 +1,768 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CNetGame
+kind: class
+description: "Network game session: owns the RakNet client, the entity pools and the server settings received on connect. One global instance exists while connected."
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x3D1, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+globals:
+- name: Instance
+  description: Pointer to the global CNetGame instance.
+  aliases: [RefNetGame]
+  type: CNetGame*
+  versions:
+    0.3.7-R1: {rva: 0x21A0F8, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 292 instruction(s) use it; 12 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a0f8] at 0x12908 -> ecx -> call CNetGame::GetCounter"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: VehiclePoolProcessFlag
+  description: Flag controlling whether the vehicle pool is processed this frame.
+  aliases: [RefVehiclePoolProcessFlag]
+  type: int
+  versions:
+    0.3.7-R1: {rva: 0x10496C, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: PickupPoolProcessFlag
+  description: Flag controlling whether the pickup pool is processed this frame.
+  aliases: [RefPickupPoolProcessFlag]
+  type: int
+  versions:
+    0.3.7-R1: {rva: 0x104970, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: LastPlayersUpdateRequest
+  description: Tick of the last request for scoreboard player data (scores/pings).
+  aliases: [RefLastPlayersUpdateRequest]
+  type: TICK
+  versions:
+    0.3.7-R1: {rva: 0x104978, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+functions:
+- name: InitializeGameLogic
+  description: "CNetGame::InitializeGameLogic. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8510, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8580 (1.00), SAMP-API 0.3.7-R5-1 0x88F0 (1.00), SAMP-API 0.3.DL-1 0x85E0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_DisconnectionNotification
+  description: "CNetGame::Packet_DisconnectionNotification. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x88E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8A70 (1.00), SAMP-API 0.3.7-R5-1 0x8DE0 (1.00), SAMP-API 0.3.DL-1 0x8AD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DeleteMarker
+  description: "CNetGame::DeleteMarker. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, NUMBER nIndex)
+  versions:
+    0.3.7-R1: {rva: 0x8AB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8C40 (1.00), SAMP-API 0.3.7-R5-1 0x8FB0 (1.00), SAMP-API 0.3.DL-1 0x8CA0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetVehiclePool
+  description: "CNetGame::ResetVehiclePool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8B80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8D10 (1.00), SAMP-API 0.3.7-R5-1 0x9080 (1.00), SAMP-API 0.3.DL-1 0x8D70 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetTextDrawPool
+  description: "CNetGame::ResetTextDrawPool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8C20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8DB0 (1.00), SAMP-API 0.3.7-R5-1 0x9110 (1.00), SAMP-API 0.3.DL-1 0x8E10 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetObjectPool
+  description: "CNetGame::ResetObjectPool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8CC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8E50 (1.00), SAMP-API 0.3.7-R5-1 0x91B0 (1.00), SAMP-API 0.3.DL-1 0x8EB0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetGangZonePool
+  description: "CNetGame::ResetGangZonePool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8D60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8EF0 (1.00), SAMP-API 0.3.7-R5-1 0x9250 (1.00), SAMP-API 0.3.DL-1 0x8F50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetPickupPool
+  description: "CNetGame::ResetPickupPool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8E00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8F90 (1.00), SAMP-API 0.3.7-R5-1 0x92F0 (1.00), SAMP-API 0.3.DL-1 0x8FF0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetMenuPool
+  description: "CNetGame::ResetMenuPool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8E60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8FF0 (1.00), SAMP-API 0.3.7-R5-1 0x9350 (1.00), SAMP-API 0.3.DL-1 0x9050 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetLabelPool
+  description: "CNetGame::ResetLabelPool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8F00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9080 (1.00), SAMP-API 0.3.7-R5-1 0x9490 (1.00), SAMP-API 0.3.DL-1 0x90E0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetActorPool
+  description: "CNetGame::ResetActorPool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8FA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9120 (1.00), SAMP-API 0.3.7-R5-1 0x93F0 (1.00), SAMP-API 0.3.DL-1 0x9180 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: "~CNetGame"
+  description: Destructor.
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9380, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9510 (1.00), SAMP-API 0.3.7-R5-1 0x9880 (1.00), SAMP-API 0.3.DL-1 0x9570 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_UnoccupiedSync
+  description: "CNetGame::Packet_UnoccupiedSync. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x9550, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x96D0 (0.99), SAMP-API 0.3.7-R5-1 0x9A40 (0.99), SAMP-API 0.3.DL-1 0x9730 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_BulletSync
+  description: "CNetGame::Packet_BulletSync. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x9650, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x97D0 (0.95), SAMP-API 0.3.7-R5-1 0x9B40 (0.98), SAMP-API 0.3.DL-1 0x9830 (0.98)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_AimSync
+  description: "CNetGame::Packet_AimSync. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x9750, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x98D0 (0.98), SAMP-API 0.3.7-R5-1 0x9C40 (0.98), SAMP-API 0.3.DL-1 0x9930 (0.98)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_PassengerSync
+  description: "CNetGame::Packet_PassengerSync. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x9840, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x99C0 (0.98), SAMP-API 0.3.7-R5-1 0x9D30 (0.98), SAMP-API 0.3.DL-1 0x9A20 (0.98)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_TrailerSync
+  description: "CNetGame::Packet_TrailerSync. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x9930, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9AB0 (0.98), SAMP-API 0.3.7-R5-1 0x9E20 (0.98), SAMP-API 0.3.DL-1 0x9B10 (0.98)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_MarkersSync
+  description: "CNetGame::Packet_MarkersSync. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x9A20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9BA0 (0.95), SAMP-API 0.3.7-R5-1 0x9F10 (0.99), SAMP-API 0.3.DL-1 0x9C00 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_AuthKey
+  description: "CNetGame::Packet_AuthKey. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x9C10, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); entry is a jmp into the protector section .poop1", note: "body is obfuscated; identity not checked"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_PlayerSync
+  description: "CNetGame::Packet_PlayerSync. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0xA250, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA3E0 (1.00), SAMP-API 0.3.7-R5-1 0xA740 (1.00), SAMP-API 0.3.DL-1 0xA420 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_VehicleSync
+  description: "CNetGame::Packet_VehicleSync. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0xA520, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA6B0 (1.00), SAMP-API 0.3.7-R5-1 0xAA10 (1.00), SAMP-API 0.3.DL-1 0xA6F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_ConnectionLost
+  description: "CNetGame::Packet_ConnectionLost. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0xA800, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA990 (0.97), SAMP-API 0.3.7-R5-1 0xACF0 (0.97), SAMP-API 0.3.DL-1 0xA9D0 (0.97)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_ConnectionSucceeded
+  description: "CNetGame::Packet_ConnectionSucceeded. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0xA890, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); entry is a jmp into the protector section .poop1", note: "body is obfuscated; identity not checked"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateNetwork
+  description: Receives and dispatches incoming network packets.
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0xAD70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xAF20 (0.97), SAMP-API 0.3.7-R5-1 0xB260 (0.97), SAMP-API 0.3.DL-1 0xAF40 (0.97)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ShutdownForRestart
+  description: Resets the session for a server restart (GMX).
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0xA060, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1E0 (0.99), SAMP-API 0.3.7-R5-1 0xA540 (0.99), SAMP-API 0.3.DL-1 0xA230 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CreateMarker
+  description: "CNetGame::CreateMarker. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, NUMBER nIndex, CVector position, char nIcon, int nColor, int nType)
+  versions:
+    0.3.7-R1: {rva: 0x9E20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9F90 (1.00), SAMP-API 0.3.7-R5-1 0xA300 (1.00), SAMP-API 0.3.DL-1 0x9FF0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetMarkers
+  description: "CNetGame::ResetMarkers. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9DE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9F50 (1.00), SAMP-API 0.3.7-R5-1 0xA2C0 (1.00), SAMP-API 0.3.DL-1 0x9FB0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetPlayerPool
+  description: Returns the player pool.
+  signature: CPlayerPool* __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x1160, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1160 (1.00), SAMP-API 0.3.7-R5-1 0x1170 (1.00), SAMP-API 0.3.DL-1 0x1170 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetObjectPool
+  description: Returns the object pool.
+  signature: CObjectPool* __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x2E00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2DF0 (1.00), SAMP-API 0.3.7-R5-1 0x2E10 (1.00), SAMP-API 0.3.DL-1 0x2E40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetActorPool
+  description: Returns the actor pool.
+  signature: CActorPool* __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x2E10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2E00 (1.00), SAMP-API 0.3.7-R5-1 0x2E20 (1.00), SAMP-API 0.3.DL-1 0x2E50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetVehiclePool
+  description: Returns the vehicle pool.
+  signature: CVehiclePool* __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x1170, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1170 (1.00), SAMP-API 0.3.7-R5-1 0x1180 (1.00), SAMP-API 0.3.DL-1 0x1180 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetPickupPool
+  description: Returns the pickup pool.
+  signature: CPickupPool* __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8130, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8170 (1.00), SAMP-API 0.3.7-R5-1 0x84E0 (1.00), SAMP-API 0.3.DL-1 0x81D0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetMenuPool
+  description: Returns the menu pool.
+  signature: CMenuPool* __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8140, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8180 (1.00), SAMP-API 0.3.7-R5-1 0x84F0 (1.00), SAMP-API 0.3.DL-1 0x81E0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetState
+  description: Sets the connection state.
+  signature: void __thiscall(CNetGame* this, int nState)
+  versions:
+    0.3.7-R1: {rva: 0x8150, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8190 (1.00), SAMP-API 0.3.7-R5-1 0x8500 (1.00), SAMP-API 0.3.DL-1 0x81F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetState
+  description: Returns the connection state (GameMode enum).
+  signature: int __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x2E20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2E10 (1.00), SAMP-API 0.3.7-R5-1 0x2E30 (1.00), SAMP-API 0.3.DL-1 0x2E60 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: LanMode
+  description: "CNetGame::LanMode. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x2E30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2E20 (1.00), SAMP-API 0.3.7-R5-1 0x2E40 (1.00), SAMP-API 0.3.DL-1 0x2E70 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessGameStuff
+  description: "CNetGame::ProcessGameStuff. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8680, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_RSAPublicKeyMismatch
+  description: "CNetGame::Packet_RSAPublicKeyMismatch. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x8850, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as SAMP-API 0.3.7-R3-1 0x89E0 (1.00), SAMP-API 0.3.7-R5-1 0x8D50 (1.00), SAMP-API 0.3.DL-1 0x8A40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_ConnectionBanned
+  description: "CNetGame::Packet_ConnectionBanned. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x8870, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as SAMP-API 0.3.7-R3-1 0x8A00 (1.00), SAMP-API 0.3.7-R5-1 0x8D70 (1.00), SAMP-API 0.3.DL-1 0x8A60 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_NoFreeIncomingConnections
+  description: "CNetGame::Packet_NoFreeIncomingConnections. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x88B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as SAMP-API 0.3.7-R3-1 0x8A40 (0.90), SAMP-API 0.3.7-R5-1 0x8DB0 (0.90), SAMP-API 0.3.DL-1 0x8AA0 (0.90)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_InvalidPassword
+  description: "CNetGame::Packet_InvalidPassword. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x8920, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as SAMP-API 0.3.7-R3-1 0x8AB0 (1.00), SAMP-API 0.3.7-R5-1 0x8E20 (1.00), SAMP-API 0.3.DL-1 0x8B10 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_ConnectionAttemptFailed
+  description: "CNetGame::Packet_ConnectionAttemptFailed. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x8960, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as SAMP-API 0.3.7-R3-1 0x8AF0 (0.90), SAMP-API 0.3.7-R5-1 0x8E60 (0.90), SAMP-API 0.3.DL-1 0x8B50 (0.90)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdatePlayers
+  description: "CNetGame::UpdatePlayers. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8A10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8BA0 (0.96), SAMP-API 0.3.7-R5-1 0x8F10 (0.88), SAMP-API 0.3.DL-1 0x8C00 (0.96)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: InitializePools
+  description: Creates all entity pools.
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8160, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x81D0 (1.00), SAMP-API 0.3.7-R5-1 0x8540 (1.00), SAMP-API 0.3.DL-1 0x8230 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: InitialNotification
+  description: "CNetGame::InitialNotification. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8380, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x83F0 (1.00), SAMP-API 0.3.7-R5-1 0x8760 (1.00), SAMP-API 0.3.DL-1 0x8450 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetRakClient
+  description: Returns the RakNet client interface.
+  signature: RakClientInterface* __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x1A40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1A40 (1.00), SAMP-API 0.3.7-R5-1 0xBBC0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetCounter
+  description: "CNetGame::GetCounter. (Imported from SAMP-API; description pending.)"
+  signature: __int64 __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8500, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as SAMP-API 0.3.7-R3-1 0x8570 (1.00), SAMP-API 0.3.7-R5-1 0x88E0 (1.00), SAMP-API 0.3.DL-1 0x85D0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetPlayerPool
+  description: "CNetGame::ResetPlayerPool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x8AE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8C70 (1.00), SAMP-API 0.3.7-R5-1 0x8FE0 (1.00), SAMP-API 0.3.DL-1 0x8CD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Packet_ConnectionRequestAcepted
+  description: "CNetGame::Packet_ConnectionRequestAcepted. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this, Packet* pPacket)
+  versions:
+    0.3.7-R1: {rva: 0x8890, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x8A20 (1.00), SAMP-API 0.3.7-R5-1 0x8D90 (1.00), SAMP-API 0.3.DL-1 0x8A80 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetPools
+  description: "CNetGame::ResetPools. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CNetGame* this)
+  versions:
+    0.3.7-R1: {rva: 0xA010, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as SAMP-API 0.3.7-R3-1 0xA190 (1.00), SAMP-API 0.3.7-R5-1 0xA4F0 (1.00), SAMP-API 0.3.DL-1 0xA1E0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+members:
+- name: pad_0
+  description: "Field pad_0 of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: "char[32]"
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szHostAddress
+  description: "Field m_szHostAddress of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: "char[257]"
+  versions:
+    0.3.7-R1: {offset: 0x20, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szHostname
+  description: "Field m_szHostname of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: "char[257]"
+  versions:
+    0.3.7-R1: {offset: 0x121, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bDisableCollision
+  description: "Field m_bDisableCollision of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: bool
+  versions:
+    0.3.7-R1: {offset: 0x222, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bUpdateCameraTarget
+  description: "Field m_bUpdateCameraTarget of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: bool
+  versions:
+    0.3.7-R1: {offset: 0x223, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bNametagStatus
+  description: "Field m_bNametagStatus of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: bool
+  versions:
+    0.3.7-R1: {offset: 0x224, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nPort
+  description: "Field m_nPort of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x225, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bLanMode
+  description: "Field m_bLanMode of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x229, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x229]` in CNetGame::LanMode at 0x2E30"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_aMapIcons
+  description: "Field m_aMapIcons of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: "GTAREF[100]"
+  versions:
+    0.3.7-R1: {offset: 0x22D, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x22d]` in CNetGame::ResetMarkers at 0x9DE4"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nGameState
+  description: "Field m_nGameState of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x3BD, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 14 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3bd]` in CNetGame::GetState at 0x2E20"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastConnectAttempt
+  description: "Field m_lastConnectAttempt of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x3C1, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pSettings
+  description: "Field m_pSettings of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: Settings*
+  versions:
+    0.3.7-R1: {offset: 0x3C5, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3c5]` in CNetGame::InitializeGameLogic at 0x8513"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pRakClient
+  description: "Field m_pRakClient of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: RakClientInterface*
+  versions:
+    0.3.7-R1: {offset: 0x3C9, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3c9]` in CNetGame::GetRakClient at 0x1A40"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pPools
+  description: "Field m_pPools of CNetGame. (Imported from SAMP-API; description pending.)"
+  type: Pools*
+  versions:
+    0.3.7-R1: {offset: 0x3CD, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 72 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetPlayerPool at 0x1160"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}

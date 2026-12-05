@@ -1,0 +1,281 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CDialog
+kind: class
+description: "Server-driven dialog window (ShowPlayerDialog): message box, input, list, password and tab-list styles."
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x29D, confidence: likely, method: struct-access, source: analysis, evidence: "CDialog::CDialog (0x6AE30) zeroes 0x81 dwords from this+0x89 (`lea edi, [edx+0x89]; mov ecx, 0x81; rep stosd`), so the object spans at least 0x28D bytes; the constructor is byte-identical to R3-1 (0x6ED30), where SAMP-API declares a trailing pad[536] giving 0x29D", note: "SAMP-API's R1 header omits the trailing pad[536] and gives 0x85, which the constructor overruns"}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+globals:
+- name: Instance
+  description: Pointer to the global CDialog instance.
+  aliases: [RefDialog]
+  type: CDialog*
+  versions:
+    0.3.7-R1: {rva: 0x21A0B8, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 16 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1021a0b8] at 0xCD6B -> ecx -> call CDialog::Show"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+functions:
+- name: CDialog
+  description: Constructor.
+  signature: void __thiscall(CDialog* this, IDirect3DDevice9* pDevice)
+  versions:
+    0.3.7-R1: {rva: 0x6AE30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6ED30 (1.00), SAMP-API 0.3.7-R5-1 0x6F480 (1.00), SAMP-API 0.3.DL-1 0x6EEC0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Hide
+  description: Hides the dialog.
+  signature: void __thiscall(CDialog* this)
+  versions:
+    0.3.7-R1: {rva: 0x6B210, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6F110 (1.00), SAMP-API 0.3.7-R5-1 0x6F860 (1.00), SAMP-API 0.3.DL-1 0x6F2A0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Close
+  description: Closes the dialog with the given button and sends the response to the server if it is server-side.
+  signature: void __thiscall(CDialog* this, char nProcessButton)
+  versions:
+    0.3.7-R1: {rva: 0x6C040, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s)); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6FF40 (1.00), SAMP-API 0.3.7-R5-1 0x70630 (1.00), SAMP-API 0.3.DL-1 0x700D0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Draw
+  description: Draws the dialog.
+  signature: void __thiscall(CDialog* this)
+  versions:
+    0.3.7-R1: {rva: 0x6B240, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6F140 (1.00), SAMP-API 0.3.7-R5-1 0x6F890 (1.00), SAMP-API 0.3.DL-1 0x6F2D0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Show
+  description: Shows a dialog (id, style, caption, text, buttons), as ShowPlayerDialog does.
+  signature: void __thiscall(CDialog* this, int nId, int nType, const char* szCaption, const char* szText, const char* szLeftButton, const char* szRightButton, BOOL bServerside)
+  versions:
+    0.3.7-R1: {rva: 0x6B9C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 7 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6F8C0 (1.00), SAMP-API 0.3.7-R5-1 0x6FFB0 (1.00), SAMP-API 0.3.DL-1 0x6FA50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetScreenRect
+  description: "CDialog::GetScreenRect. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDialog* this, CRect* pRect)
+  versions:
+    0.3.7-R1: {rva: 0x6B060, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6EF60 (1.00), SAMP-API 0.3.7-R5-1 0x6F6B0 (1.00), SAMP-API 0.3.DL-1 0x6F0F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateRects
+  description: "CDialog::UpdateRects. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDialog* this)
+  versions:
+    0.3.7-R1: {rva: 0x6AEB0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetTextScreenLength
+  description: Returns the on-screen width of a text in the dialog font.
+  signature: int __thiscall(CDialog* this, const char* pText)
+  versions:
+    0.3.7-R1: {rva: 0x6B090, confidence: verified, method: call-pattern, source: analysis, evidence: "3 direct calls, standard prologue after padding, ret 4 (1 stack arg); instruction shape identical (similarity 1.00) to SAMP-API 0.3.7-R3-1 CDialog::GetTextScreenLength (0x6EF90)", note: "SAMP-API lists 0x6B0D0, which is inside this function (a loop target branched to from 0x6B0CB)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetDialogControls
+  description: "CDialog::ResetDialogControls. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDialog* this, CDXUTDialog* pDialog)
+  versions:
+    0.3.7-R1: {rva: 0x6B3D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6F2D0 (1.00), SAMP-API 0.3.7-R5-1 0x6FA20 (1.00), SAMP-API 0.3.DL-1 0x6F460 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+members:
+- name: m_pDevice
+  description: "Field m_pDevice of CDialog. (Imported from SAMP-API; description pending.)"
+  type: IDirect3DDevice9*
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6AE36"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_position
+  description: "Field m_position of CDialog. (Imported from SAMP-API; description pending.)"
+  type: "unsigned long[2]"
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6AF20"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_size
+  description: "Field m_size of CDialog. (Imported from SAMP-API; description pending.)"
+  type: "unsigned long[2]"
+  versions:
+    0.3.7-R1: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6AE55"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_buttonOffset
+  description: "Field m_buttonOffset of CDialog. (Imported from SAMP-API; description pending.)"
+  type: "unsigned long[2]"
+  versions:
+    0.3.7-R1: {offset: 0x14, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6AE63"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pDialog
+  description: "Field m_pDialog of CDialog. (Imported from SAMP-API; description pending.)"
+  type: CDXUTDialog*
+  versions:
+    0.3.7-R1: {offset: 0x1C, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6AE3B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pListbox
+  description: "Field m_pListbox of CDialog. (Imported from SAMP-API; description pending.)"
+  type: CDXUTListBox*
+  versions:
+    0.3.7-R1: {offset: 0x20, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6B430"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pEditbox
+  description: "Field m_pEditbox of CDialog. (Imported from SAMP-API; description pending.)"
+  type: CDXUTIMEEditBox*
+  versions:
+    0.3.7-R1: {offset: 0x24, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6B002"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bIsActive
+  description: "Field m_bIsActive of CDialog. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x28, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6AE3E"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nType
+  description: "Field m_nType of CDialog. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x2C, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6AE47"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nId
+  description: "Field m_nId of CDialog. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x30, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6AE44"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szText
+  description: "Field m_szText of CDialog. (Imported from SAMP-API; description pending.)"
+  type: char*
+  versions:
+    0.3.7-R1: {offset: 0x34, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6AE41"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_textSize
+  description: "Field m_textSize of CDialog. (Imported from SAMP-API; description pending.)"
+  type: "int[2]"
+  versions:
+    0.3.7-R1: {offset: 0x38, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szCaption
+  description: "Field m_szCaption of CDialog. (Imported from SAMP-API; description pending.)"
+  type: "char[65]"
+  versions:
+    0.3.7-R1: {offset: 0x40, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bServerside
+  description: "Field m_bServerside of CDialog. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x81, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x6C13B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}

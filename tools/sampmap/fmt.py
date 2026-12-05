@@ -8,13 +8,12 @@ addresses in upper-case hex. CI runs `sampmap fmt --check`.
 from __future__ import annotations
 
 import json
-import os
 import re
 from pathlib import Path
 
 import yaml
 
-from . import MAP_DIR, SCHEMA_DIR
+from . import MAP_DIR
 from .mapfile import SECTIONS, load, map_files
 from .versions import version_ids
 
@@ -101,7 +100,11 @@ def format_doc(doc: dict, versions: list[str], schema_ref: str) -> str:
 
 
 def schema_ref_for(path: Path) -> str:
-    return Path(os.path.relpath(SCHEMA_DIR / "map-file.schema.json", path.parent)).as_posix()
+    """Relative link from a map file to the schema, based on its depth under map/ (so it does
+    not depend on where the checkout lives)."""
+    parts = path.parts
+    i = max(idx for idx, p in enumerate(parts) if p == MAP_DIR.name)
+    return "../" * (len(parts) - i - 1) + "schema/map-file.schema.json"
 
 
 def format_file(path: Path, versions: list[str]) -> tuple[str, str]:

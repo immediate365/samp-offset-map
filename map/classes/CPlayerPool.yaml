@@ -1,0 +1,422 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CPlayerPool
+kind: class
+description: "All players on the server: the local player's info plus a CPlayerInfo slot per remote player id."
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x2F3E, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x2F3E; call <alloc> before CPlayerPool::CPlayerPool call at 0x8B36"}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+functions:
+- name: CPlayerPool
+  description: Constructor.
+  signature: void __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x10AD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13BE0 (1.00), SAMP-API 0.3.7-R5-1 0x13FD0 (1.00), SAMP-API 0.3.DL-1 0x13E80 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: "~CPlayerPool"
+  description: Destructor.
+  signature: void __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x10C20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13D40 (0.99), SAMP-API 0.3.7-R5-1 0x14120 (1.00), SAMP-API 0.3.DL-1 0x13FD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Process
+  description: "CPlayerPool::Process. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x10320, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13470 (1.00), SAMP-API 0.3.7-R5-1 0x137C0 (1.00), SAMP-API 0.3.DL-1 0x136C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetAt
+  description: "CPlayerPool::SetAt. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CPlayerPool* this, ID nIdx, CPlayerInfo* pPlayer)
+  versions:
+    0.3.7-R1: {rva: 0x10290, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x133E0 (1.00), SAMP-API 0.3.7-R5-1 0x13730 (1.00), SAMP-API 0.3.DL-1 0x13630 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Delete
+  description: "CPlayerPool::Delete. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CPlayerPool* this, ID nId, int nReason)
+  versions:
+    0.3.7-R1: {rva: 0x10B90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R5-1 0x14090 (1.00), SAMP-API 0.3.DL-1 0x13F40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Deactivate
+  description: "CPlayerPool::Deactivate. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x10650, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13790 (0.97), SAMP-API 0.3.7-R5-1 0x13B10 (0.97), SAMP-API 0.3.DL-1 0x139F0 (0.97)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Create
+  description: "CPlayerPool::Create. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CPlayerPool* this, ID nId, const char* szName, BOOL bIsNPC)
+  versions:
+    0.3.7-R1: {rva: 0x10D50, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13E80 (0.86), SAMP-API 0.3.7-R5-1 0x14250 (0.98), SAMP-API 0.3.DL-1 0x14100 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetName
+  description: Returns the nickname of the player with the given id.
+  signature: const char* __thiscall(CPlayerPool* this, ID nId)
+  versions:
+    0.3.7-R1: {rva: 0x13CE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16F00 (1.00), SAMP-API 0.3.7-R5-1 0x175C0 (1.00), SAMP-API 0.3.DL-1 0x170D0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetLocalPlayerPing
+  description: "CPlayerPool::GetLocalPlayerPing. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x6A200, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6E150 (1.00), SAMP-API 0.3.7-R5-1 0x6E8C0 (1.00), SAMP-API 0.3.DL-1 0x6E2F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetLocalPlayerScore
+  description: "CPlayerPool::GetLocalPlayerScore. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x6A1F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6E140 (1.00), SAMP-API 0.3.7-R5-1 0x6E8B0 (1.00), SAMP-API 0.3.DL-1 0x6E2E0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Find
+  description: Returns the id of the player owning a GTA ped, or -1.
+  signature: "ID __thiscall(CPlayerPool* this, ::CPed* pPed)"
+  versions:
+    0.3.7-R1: {rva: 0x10420, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13570 (0.77), SAMP-API 0.3.7-R5-1 0x138C0 (0.99), SAMP-API 0.3.DL-1 0x137C0 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetCount
+  description: Returns the number of connected players.
+  signature: int __thiscall(CPlayerPool* this, BOOL bIncludeNPC)
+  versions:
+    0.3.7-R1: {rva: 0x10520, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13670 (0.88), SAMP-API 0.3.7-R5-1 0x139F0 (0.99), SAMP-API 0.3.DL-1 0x138C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ForceCollision
+  description: "CPlayerPool::ForceCollision. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x107B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x138C0 (1.00), SAMP-API 0.3.7-R5-1 0x13C90 (0.99), SAMP-API 0.3.DL-1 0x13B50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RestoreCollision
+  description: "CPlayerPool::RestoreCollision. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x10820, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13930 (1.00), SAMP-API 0.3.7-R5-1 0x13D10 (0.99), SAMP-API 0.3.DL-1 0x13BD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetLocalPlayerName
+  description: Returns the local player's nickname.
+  signature: const char* __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x13CD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA170 (1.00), SAMP-API 0.3.7-R5-1 0xA4E0 (1.00), SAMP-API 0.3.DL-1 0xA1D0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetPlayer
+  description: Returns the CRemotePlayer for an id.
+  signature: CRemotePlayer* __thiscall(CPlayerPool* this, ID nId)
+  versions:
+    0.3.7-R1: {rva: 0x10F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (15 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x10F0 (1.00), SAMP-API 0.3.7-R5-1 0x10F0 (1.00), SAMP-API 0.3.DL-1 0x10F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetAt
+  description: Returns the CPlayerInfo slot for an id.
+  signature: CPlayerInfo* __thiscall(CPlayerPool* this, ID nId)
+  versions:
+    0.3.7-R1: {rva: 0x10D0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: IsConnected
+  description: Returns whether a player id is connected.
+  signature: BOOL __thiscall(CPlayerPool* this, ID nId)
+  versions:
+    0.3.7-R1: {rva: 0x10B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x10B0 (1.00), SAMP-API 0.3.7-R5-1 0x10B0 (1.00), SAMP-API 0.3.DL-1 0x10B0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: IsNPC
+  description: Returns whether a player id is an NPC.
+  signature: BOOL __thiscall(CPlayerPool* this, ID nId)
+  versions:
+    0.3.7-R1: {rva: 0xB680, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetPing
+  description: Sets a player's ping (local or remote).
+  signature: void __thiscall(CPlayerPool* this, ID nId, int nValue)
+  versions:
+    0.3.7-R1: {rva: 0xB6F0, confidence: verified, method: struct-access, source: analysis, evidence: "function at 0xB6F0 (after int3 padding, ret 8 = ID + int): if nId == this->m_localInfo.m_nId (this+4) it stores the value at this+0x26 (m_localInfo.m_nPing), else at m_pObject[nId]+0x28; the neighbour SetScore (0xB6C0) has the same shape storing m_localInfo.m_nScore (this+0x2A)", note: "SAMP-API lists 0xB705, the remote-player branch inside this function (jumped to from 0xB6F9)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetScore
+  description: Sets a player's score (local or remote).
+  signature: void __thiscall(CPlayerPool* this, ID nId, int nValue)
+  versions:
+    0.3.7-R1: {rva: 0xB6C0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetLocalPlayer
+  description: Returns the CLocalPlayer object.
+  signature: CLocalPlayer* __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x1A30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1A30 (1.00), SAMP-API 0.3.7-R5-1 0x1A40 (1.00), SAMP-API 0.3.DL-1 0x1A80 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetScore
+  description: Returns a player's score.
+  signature: int __thiscall(CPlayerPool* this, ID nPlayer)
+  versions:
+    0.3.7-R1: {rva: 0x6A190, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6E0E0 (1.00), SAMP-API 0.3.7-R5-1 0x6E850 (1.00), SAMP-API 0.3.DL-1 0x6E290 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetPing
+  description: Returns a player's ping.
+  signature: int __thiscall(CPlayerPool* this, ID nPlayer)
+  versions:
+    0.3.7-R1: {rva: 0x6A1C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6E110 (1.00), SAMP-API 0.3.7-R5-1 0x6E880 (1.00), SAMP-API 0.3.DL-1 0x6E2B0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateLargestId
+  description: "CPlayerPool::UpdateLargestId. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CPlayerPool* this)
+  versions:
+    0.3.7-R1: {rva: 0x102B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13400 (1.00), SAMP-API 0.3.7-R5-1 0x13750 (0.97), SAMP-API 0.3.DL-1 0x13650 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: FindAccessory
+  description: "CPlayerPool::FindAccessory. (Imported from SAMP-API; description pending.)"
+  signature: "CObject* __thiscall(CPlayerPool* this, ::CObject* pGameObject)"
+  versions:
+    0.3.7-R1: {rva: 0x106A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R5-1 0x13B70 (0.99), SAMP-API 0.3.DL-1 0x13A40 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetLocalPlayerName
+  description: Sets the local player's nickname.
+  signature: void __thiscall(CPlayerPool* this, const char* szName)
+  versions:
+    0.3.7-R1: {rva: 0xB3E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xB5C0 (0.94), SAMP-API 0.3.7-R5-1 0xB8A0 (0.97), SAMP-API 0.3.DL-1 0xB580 (0.97)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+members:
+- name: m_nLargestId
+  description: "Field m_nLargestId of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CPlayerPool::UpdateLargestId at 0x102F7"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_localInfo.m_nId
+  description: "Field m_localInfo.m_nId of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 4]` in CPlayerPool::SetScore at 0xB6C5"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_localInfo.__align
+  description: "Field m_localInfo.__align of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x6, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_localInfo.m_szName
+  description: "Field m_localInfo.m_szName of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: "std::string"
+  versions:
+    0.3.7-R1: {offset: 0xA, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `mov byte ptr [esi + 0xa], bl` in CPlayerPool::CPlayerPool at 0x10AFC"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_localInfo.m_pObject
+  description: "Field m_localInfo.m_pObject of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: CLocalPlayer*
+  versions:
+    0.3.7-R1: {offset: 0x22, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x22]` in CPlayerPool::GetLocalPlayer at 0x1A30"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_localInfo.m_nPing
+  description: "Field m_localInfo.m_nPing of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x26, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x26], eax` in CPlayerPool::SetPing at 0xB6FF"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_localInfo.m_nScore
+  description: "Field m_localInfo.m_nScore of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x2A, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2a], eax` in CPlayerPool::SetScore at 0xB6CF"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pObject
+  description: "Field m_pObject of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: "CPlayerInfo*[1004]"
+  versions:
+    0.3.7-R1: {offset: 0x2E, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 14 access(es) at/inside the member, e.g. `mov eax, dword ptr [ecx + eax*4 + 0x2e]` in CPlayerPool::GetAt at 0x10DE"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bNotEmpty
+  description: "Field m_bNotEmpty of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: "BOOL[1004]"
+  versions:
+    0.3.7-R1: {offset: 0xFDE, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ecx, [esi + 0xfde]` in CPlayerPool::CPlayerPool at 0x10B09"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bPrevCollisionFlag
+  description: "Field m_bPrevCollisionFlag of CPlayerPool. (Imported from SAMP-API; description pending.)"
+  type: "BOOL[1004]"
+  versions:
+    0.3.7-R1: {offset: 0x1F8E, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx + edi*4 + 0x1f8e], eax` in CPlayerPool::ForceCollision at 0x10800"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}

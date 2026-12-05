@@ -15,8 +15,16 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--source", type=Path, help="launcher samp\\ folder (default: %%LOCALAPPDATA%%)")
     c.add_argument("--force", action="store_true", help="overwrite local copies that differ")
 
-    sub.add_parser("verify", help="check ./binaries against hashes in data/versions.yaml")
+    sub.add_parser("verify-binaries", help="check ./binaries against data/versions.yaml hashes")
     sub.add_parser("fingerprint", help="regenerate fingerprints in data/versions.yaml")
+    i = sub.add_parser("import-sampapi", help="merge SAMP-API data for one build into map/")
+    i.add_argument("--sampapi", type=Path, required=True, help="local SAMP-API checkout")
+    i.add_argument("--api-version", required=True, help="SAMP-API folder, e.g. 0.3.7-R1")
+    i.add_argument("classes", nargs="+", help="class names, e.g. CChat CNetGame")
+    i.add_argument("--no-layouts", action="store_true", help="skip clang member layouts")
+    v = sub.add_parser("verify", help="check map values against a build's samp.dll")
+    v.add_argument("version", help="version id, e.g. 0.3.7-R1")
+    v.add_argument("--sampapi", type=Path, help="SAMP-API checkout, for cross-build matching")
     sub.add_parser("validate", help="validate every map file against the schema and rules")
     f = sub.add_parser("fmt", help="rewrite map files in canonical form")
     f.add_argument("--check", action="store_true", help="only report files that need formatting")
@@ -30,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
 
         for r in copy_binaries(args.source or default_launcher_dir(), force=args.force):
             print(f"{r['version']:<12} {r['status']:<22} {r.get('sha256', r.get('source', ''))}")
-    elif args.cmd == "verify":
+    elif args.cmd == "verify-binaries":
         from .binaries import verify_binaries
 
         ok = True
@@ -43,6 +51,25 @@ def main(argv: list[str] | None = None) -> int:
 
         changed = update_fingerprints()
         print("updated:", ", ".join(changed) if changed else "nothing")
+    elif args.cmd == "import-sampapi":
+        from .mapimport import import_sampapi
+        from .sampapi import find_clang, revision
+
+        if not (args.sampapi / "src" / "sampapi" / args.api_version).is_dir():
+            print(f"not a SAMP-API checkout with {args.api_version}: {args.sampapi}")
+            return 2
+        rev = revision(args.sampapi)
+        print(f"SAMP-API revision: {rev or 'unknown'}")
+        clang = None if args.no_layouts else find_clang()
+        if not args.no_layouts and clang is None:
+            print("clang++ not found: member layouts skipped (use --no-layouts to silence)")
+        for path in import_sampapi(args.sampapi, args.api_version, args.classes, clang):
+            print("wrote:", path)
+    elif args.cmd == "verify":
+        from .verify import verify
+
+        for kind, counts in verify(args.version, args.sampapi).items():
+            print(f"{kind:<10} " + ", ".join(f"{k}: {n}" for k, n in sorted(counts.items())))
     elif args.cmd == "validate":
         from .mapfile import map_files, validate_all
 

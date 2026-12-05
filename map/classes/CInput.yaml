@@ -1,0 +1,336 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CInput
+kind: class
+description: Chat input box (opened with T/F6) and client command dispatcher.
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x1AFC, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+globals:
+- name: Instance
+  description: Pointer to the global CInput instance.
+  aliases: [RefInputBox]
+  type: CInput*
+  versions:
+    0.3.7-R1: {rva: 0x21A0E8, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 67 instruction(s) use it; 44 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1021a0e8] at 0x5D891 -> ecx -> call CInput::Open"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+functions:
+- name: CInput
+  description: Constructor.
+  signature: void __thiscall(CInput* this, IDirect3DDevice9* pDevice)
+  versions:
+    0.3.7-R1: {rva: 0x65730, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68C60 (1.00), SAMP-API 0.3.7-R5-1 0x693D0 (1.00), SAMP-API 0.3.DL-1 0x68E10 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetRect
+  description: "CInput::GetRect. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CInput* this, CRect* pRect)
+  versions:
+    0.3.7-R1: {rva: 0x657A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68CD0 (1.00), SAMP-API 0.3.7-R5-1 0x69440 (1.00), SAMP-API 0.3.DL-1 0x68E80 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Open
+  description: Opens the chat input box.
+  signature: void __thiscall(CInput* this)
+  versions:
+    0.3.7-R1: {rva: 0x657E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68D10 (1.00), SAMP-API 0.3.7-R5-1 0x69480 (1.00), SAMP-API 0.3.DL-1 0x68EC0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Close
+  description: Closes the chat input box.
+  signature: void __thiscall(CInput* this)
+  versions:
+    0.3.7-R1: {rva: 0x658E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (10 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68E10 (1.00), SAMP-API 0.3.7-R5-1 0x69580 (1.00), SAMP-API 0.3.DL-1 0x68FC0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: AddRecall
+  description: Adds a line to the input history.
+  signature: void __thiscall(CInput* this, const char* pText)
+  versions:
+    0.3.7-R1: {rva: 0x65930, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68E60 (1.00), SAMP-API 0.3.7-R5-1 0x695D0 (1.00), SAMP-API 0.3.DL-1 0x69010 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RecallUp
+  description: Recalls the previous history line.
+  signature: void __thiscall(CInput* this)
+  versions:
+    0.3.7-R1: {rva: 0x65990, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68EC0 (1.00), SAMP-API 0.3.7-R5-1 0x69630 (1.00), SAMP-API 0.3.DL-1 0x69070 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RecallDown
+  description: Recalls the next history line.
+  signature: void __thiscall(CInput* this)
+  versions:
+    0.3.7-R1: {rva: 0x65A00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68F30 (1.00), SAMP-API 0.3.7-R5-1 0x696A0 (1.00), SAMP-API 0.3.DL-1 0x690E0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnableCursor
+  description: Shows or hides the mouse cursor for the input box.
+  signature: void __thiscall(CInput* this)
+  versions:
+    0.3.7-R1: {rva: 0x65A50, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68F80 (1.00), SAMP-API 0.3.7-R5-1 0x696F0 (1.00), SAMP-API 0.3.DL-1 0x69130 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetCommandHandler
+  description: Returns the handler registered for a command name, if any.
+  signature: CMDPROC __thiscall(CInput* this, const char* pName)
+  versions:
+    0.3.7-R1: {rva: 0x65A70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68FA0 (1.00), SAMP-API 0.3.7-R5-1 0x69710 (1.00), SAMP-API 0.3.DL-1 0x69150 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetDefaultCommand
+  description: Sets the handler for unregistered /commands (normally sends them to the server).
+  signature: void __thiscall(CInput* this, CMDPROC pProc)
+  versions:
+    0.3.7-R1: {rva: 0x65AC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x68FF0 (1.00), SAMP-API 0.3.7-R5-1 0x69760 (1.00), SAMP-API 0.3.DL-1 0x691A0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: AddCommand
+  description: Registers a client-side /command handler.
+  signature: void __thiscall(CInput* this, const char* pName, CMDPROC pProc)
+  versions:
+    0.3.7-R1: {rva: 0x65AD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (25 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x69000 (1.00), SAMP-API 0.3.7-R5-1 0x69770 (1.00), SAMP-API 0.3.DL-1 0x691B0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: MsgProc
+  description: Window message handler for the input box.
+  signature: int __thiscall(CInput* this, int uMsg, int wParam, int lParam)
+  versions:
+    0.3.7-R1: {rva: 0x65B30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x69060 (1.00), SAMP-API 0.3.7-R5-1 0x697D0 (1.00), SAMP-API 0.3.DL-1 0x69210 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetDialogControls
+  description: "CInput::ResetDialogControls. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CInput* this, CDXUTDialog* pGameUI)
+  versions:
+    0.3.7-R1: {rva: 0x65BA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x690D0 (1.00), SAMP-API 0.3.7-R5-1 0x69840 (1.00), SAMP-API 0.3.DL-1 0x69280 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Send
+  description: "Submits text typed into the input box: runs a /command if registered, otherwise sends it as chat."
+  signature: void __thiscall(CInput* this, const char* szString)
+  versions:
+    0.3.7-R1: {rva: 0x65C60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x69190 (1.00), SAMP-API 0.3.7-R5-1 0x69900 (1.00), SAMP-API 0.3.DL-1 0x69340 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessInput
+  description: Handles the text entered in the box (called when Enter is pressed).
+  signature: void __thiscall(CInput* this)
+  versions:
+    0.3.7-R1: {rva: 0x65D30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x69260 (1.00), SAMP-API 0.3.7-R5-1 0x699D0 (1.00), SAMP-API 0.3.DL-1 0x69410 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+members:
+- name: m_pDevice
+  description: "Field m_pDevice of CInput. (Imported from SAMP-API; description pending.)"
+  type: IDirect3DDevice9*
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x65739"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pGameUi
+  description: "Field m_pGameUi of CInput. (Imported from SAMP-API; description pending.)"
+  type: CDXUTDialog*
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x657B4"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pEditbox
+  description: "Field m_pEditbox of CInput. (Imported from SAMP-API; description pending.)"
+  type: CDXUTEditBox*
+  versions:
+    0.3.7-R1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x6574D"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pCommandProc
+  description: "Field m_pCommandProc of CInput. (Imported from SAMP-API; description pending.)"
+  type: "CMDPROC[144]"
+  versions:
+    0.3.7-R1: {offset: 0xC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `mov dword ptr [ecx + edi*4 + 0xc], eax` in CInput::AddCommand at 0x65B03"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szCommandName
+  description: "Field m_szCommandName of CInput. (Imported from SAMP-API; description pending.)"
+  type: "char[144][33]"
+  versions:
+    0.3.7-R1: {offset: 0x24C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ebx, [edi + 0x24c]` in CInput::GetCommandHandler at 0x65A86"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nCommandCount
+  description: "Field m_nCommandCount of CInput. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x14DC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x65741"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bEnabled
+  description: "Field m_bEnabled of CInput. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x14E0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x6573B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szInput
+  description: "Field m_szInput of CInput. (Imported from SAMP-API; description pending.)"
+  type: "char[129]"
+  versions:
+    0.3.7-R1: {offset: 0x14E4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edi, [edx + 0x14e4]` in CInput::CInput at 0x65770"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szRecallBufffer
+  description: "Field m_szRecallBufffer of CInput. (Imported from SAMP-API; description pending.)"
+  type: "char[10][129]"
+  versions:
+    0.3.7-R1: {offset: 0x1565, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0x1565]` in CInput::CInput at 0x6575F"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szCurrentBuffer
+  description: "Field m_szCurrentBuffer of CInput. (Imported from SAMP-API; description pending.)"
+  type: "char[129]"
+  versions:
+    0.3.7-R1: {offset: 0x1A6F, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edi, [edx + 0x1a6f]` in CInput::CInput at 0x65780"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nCurrentRecall
+  description: "Field m_nCurrentRecall of CInput. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x1AF0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x65750"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nTotalRecall
+  description: "Field m_nTotalRecall of CInput. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x1AF4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x65747"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pDefaultCommand
+  description: "Field m_pDefaultCommand of CInput. (Imported from SAMP-API; description pending.)"
+  type: CMDPROC
+  versions:
+    0.3.7-R1: {offset: 0x1AF8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x65AC4"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}

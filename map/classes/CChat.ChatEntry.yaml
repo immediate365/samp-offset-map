@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CChat.ChatEntry
+kind: struct
+description: "One line in the chat history (CChat::m_entry)."
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0xFC, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+members:
+- name: m_timestamp
+  description: "Field m_timestamp of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x64072"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szPrefix
+  description: "Field m_szPrefix of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
+  type: "char[28]"
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x640A9"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szText
+  description: "Field m_szText of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
+  type: "char[144]"
+  versions:
+    0.3.7-R1: {offset: 0x20, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x64111"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: unused
+  description: "Field unused of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
+  type: "char[64]"
+  versions:
+    0.3.7-R1: {offset: 0xB0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nType
+  description: "Field m_nType of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0xF0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x64056"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_textColor
+  description: "Field m_textColor of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0xF4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x6405C"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_prefixColor
+  description: "Field m_prefixColor of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0xF8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x64062"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}

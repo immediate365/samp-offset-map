@@ -39,4 +39,4 @@ body:
     id: sha
     attributes:
       label: SHA-256 of your samp.dll
-      description: Must match data/versions.yaml (run `sampmap verify`), otherwise you may have a different build.
+      description: Must match data/versions.yaml (run `sampmap verify-binaries`), otherwise you may have a different build.

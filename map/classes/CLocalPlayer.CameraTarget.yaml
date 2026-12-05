@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CLocalPlayer.CameraTarget
+kind: struct
+description: "Entity ids the local player's camera currently points at - CLocalPlayer::m_cameraTarget."
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x8, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+members:
+- name: m_nObject
+  description: "Field m_nObject of CLocalPlayer::CameraTarget. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x1b0], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EBC"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nVehicle
+  description: "Field m_nVehicle of CLocalPlayer::CameraTarget. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x2, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x1b2], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2EC3"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nPlayer
+  description: "Field m_nPlayer of CLocalPlayer::CameraTarget. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x1b4], dx` in CLocalPlayer::ResetData via m_cameraTarget at 0x2ECA"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nActor
+  description: "Field m_nActor of CLocalPlayer::CameraTarget. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x6, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0x1b6]` in CLocalPlayer::DrawCameraTargetLabel via m_cameraTarget at 0x48C0"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}

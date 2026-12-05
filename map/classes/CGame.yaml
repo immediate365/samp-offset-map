@@ -1,0 +1,1086 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CGame
+kind: class
+description: "Wrapper around GTA:SA game state used by SA-MP: models, world settings, HUD, checkpoints, cursor and game-entity creation."
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x142, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+globals:
+- name: Instance
+  description: Pointer to the global CGame instance.
+  aliases: [RefGame]
+  type: CGame*
+  versions:
+    0.3.7-R1: {rva: 0x21A10C, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 319 instruction(s) use it; 254 load(s) used as this for CGame methods, e.g. mov ecx, dword ptr [0x1021a10c] at 0x1349 -> ecx -> call CGame::GetPlayerPed"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GameTextMessage
+  description: Buffer holding the text of the current game text (DisplayGameText).
+  aliases: [RefGameTextMessage]
+  type: char*
+  versions:
+    0.3.7-R1: {rva: 0x13BEFC, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 3 instruction(s) use it; used by CGame::InitGame, CGame::DisplayGameText"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ArrayUsedPlayerSlots
+  description: Array of BOOL flags marking which GTA player slots are in use.
+  aliases: [ArrayUsedPlayerSlots]
+  type: BOOL
+  versions:
+    0.3.7-R1: {rva: 0x13BF08, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 4 instruction(s) use it; used by CGame::CGame, CGame::CreatePed, CGame::RemovePed"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+functions:
+- name: DoesHeadMoves
+  description: "CGame::DoesHeadMoves. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x2D30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2D20 (1.00), SAMP-API 0.3.7-R5-1 0x2D40 (1.00), SAMP-API 0.3.DL-1 0x2D70 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetWindowHandle
+  description: Returns the game window handle.
+  signature: void* __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x2D00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2CF0 (1.00), SAMP-API 0.3.7-R5-1 0x2D10 (1.00), SAMP-API 0.3.DL-1 0x2D40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetAudio
+  description: "CGame::GetAudio. (Imported from SAMP-API; description pending.)"
+  signature: CAudio* __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x2D10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2D00 (1.00), SAMP-API 0.3.7-R5-1 0x2D20 (1.00), SAMP-API 0.3.DL-1 0x2D50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetCamera
+  description: "CGame::GetCamera. (Imported from SAMP-API; description pending.)"
+  signature: CCamera* __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x2D20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2D10 (1.00), SAMP-API 0.3.7-R5-1 0x2D30 (1.00), SAMP-API 0.3.DL-1 0x2D60 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetPlayerPed
+  description: Returns the local player's CPed.
+  signature: CPed* __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x1010, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (72 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1010 (1.00), SAMP-API 0.3.7-R5-1 0x1010 (1.00), SAMP-API 0.3.DL-1 0x1010 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CGame
+  description: Constructor.
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9B5C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9F870 (0.97), SAMP-API 0.3.7-R5-1 0x9FF80 (0.97), SAMP-API 0.3.DL-1 0x9FDC0 (0.97)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetCursorMode
+  description: Sets the mouse cursor mode (used by dialogs, textdraw selection, etc.).
+  signature: void __thiscall(CGame* this, int nMode, BOOL bImmediatelyHideCursor)
+  versions:
+    0.3.7-R1: {rva: 0x9BD30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FFE0 (1.00), SAMP-API 0.3.7-R5-1 0xA06F0 (1.00), SAMP-API 0.3.DL-1 0xA0530 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessInputEnabling
+  description: "CGame::ProcessInputEnabling. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9BC10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FEC0 (1.00), SAMP-API 0.3.7-R5-1 0xA05D0 (1.00), SAMP-API 0.3.DL-1 0xA0410 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: LetTimeGo
+  description: "CGame::LetTimeGo. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, bool bLet)
+  versions:
+    0.3.7-R1: {rva: 0x9C0F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA03F0 (1.00), SAMP-API 0.3.7-R5-1 0xA0B00 (1.00), SAMP-API 0.3.DL-1 0xA0940 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetWorldWeather
+  description: Sets the weather id.
+  signature: void __thiscall(CGame* this, char nWeather)
+  versions:
+    0.3.7-R1: {rva: 0x9C130, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0430 (1.00), SAMP-API 0.3.7-R5-1 0xA0B40 (1.00), SAMP-API 0.3.DL-1 0xA0980 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetFrameLimiter
+  description: Sets the frame limiter value.
+  signature: void __thiscall(CGame* this, int nValue)
+  versions:
+    0.3.7-R1: {rva: 0x9C190, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA04A0 (1.00), SAMP-API 0.3.7-R5-1 0xA0BB0 (1.00), SAMP-API 0.3.DL-1 0xA09F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetCurrentInterior
+  description: "CGame::GetCurrentInterior. (Imported from SAMP-API; description pending.)"
+  signature: char __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9C490, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA07B0 (1.00), SAMP-API 0.3.7-R5-1 0xA0EE0 (1.00), SAMP-API 0.3.DL-1 0xA0D00 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnableClock
+  description: "CGame::EnableClock. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, bool bEnable)
+  versions:
+    0.3.7-R1: {rva: 0x9CA00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0D30 (1.00), SAMP-API 0.3.7-R5-1 0xA1460 (1.00), SAMP-API 0.3.DL-1 0xA1280 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetRequiredVehicleModels
+  description: "CGame::SetRequiredVehicleModels. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, unsigned char* pModelCount)
+  versions:
+    0.3.7-R1: {rva: 0x9CBB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0EE0 (0.88), SAMP-API 0.3.7-R5-1 0xA1610 (0.88), SAMP-API 0.3.DL-1 0xA1430 (0.88)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CreateRacingCheckpoint
+  description: "CGame::CreateRacingCheckpoint. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9D400, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1770 (1.00), SAMP-API 0.3.7-R5-1 0xA1EA0 (1.00), SAMP-API 0.3.DL-1 0xA1CC0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessCheckpoints
+  description: "CGame::ProcessCheckpoints. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9D480, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA17F0 (1.00), SAMP-API 0.3.7-R5-1 0xA1F20 (1.00), SAMP-API 0.3.DL-1 0xA1D40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: FindGroundZ
+  description: "CGame::FindGroundZ. (Imported from SAMP-API; description pending.)"
+  signature: float __thiscall(CGame* this, CVector point)
+  versions:
+    0.3.7-R1: {rva: 0x9BA40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FCF0 (1.00), SAMP-API 0.3.7-R5-1 0xA0400 (1.00), SAMP-API 0.3.DL-1 0xA0240 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: IsStarted
+  description: "CGame::IsStarted. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9BF70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0220 (1.00), SAMP-API 0.3.7-R5-1 0xA0930 (1.00), SAMP-API 0.3.DL-1 0xA0770 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RequestModel
+  description: Requests a model to be loaded by the streamer.
+  signature: void __thiscall(CGame* this, int nModel, int nLoadingStream)
+  versions:
+    0.3.7-R1: {rva: 0x9BF80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (14 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0230 (1.00), SAMP-API 0.3.7-R5-1 0xA0940 (1.00), SAMP-API 0.3.DL-1 0xA0780 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: LoadRequestedModels
+  description: Loads all requested models immediately.
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9BFA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (9 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0250 (1.00), SAMP-API 0.3.7-R5-1 0xA0960 (1.00), SAMP-API 0.3.DL-1 0xA07A0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: IsModelAvailable
+  description: Returns whether a model is loaded.
+  signature: int __thiscall(CGame* this, int nModel)
+  versions:
+    0.3.7-R1: {rva: 0x9BFB0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ReleaseModel
+  description: "CGame::ReleaseModel. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, int nModel, bool bGameFunc)
+  versions:
+    0.3.7-R1: {rva: 0x9BFD0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetWorldTime
+  description: Sets the world time (hours, minutes).
+  signature: void __thiscall(CGame* this, char nHour, char nMinute)
+  versions:
+    0.3.7-R1: {rva: 0x9C0A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA03A0 (1.00), SAMP-API 0.3.7-R5-1 0xA0AB0 (1.00), SAMP-API 0.3.DL-1 0xA08F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetWorldTime
+  description: "CGame::GetWorldTime. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, char* pHour, char* pMinute)
+  versions:
+    0.3.7-R1: {rva: 0x9C0D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA03D0 (1.00), SAMP-API 0.3.7-R5-1 0xA0AE0 (1.00), SAMP-API 0.3.DL-1 0xA0920 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetMaxStats
+  description: "CGame::SetMaxStats. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9C1C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA04D0 (1.00), SAMP-API 0.3.7-R5-1 0xA0BE0 (1.00), SAMP-API 0.3.DL-1 0xA0A20 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RefreshRenderer
+  description: "CGame::RefreshRenderer. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, float fX, float fY)
+  versions:
+    0.3.7-R1: {rva: 0x9C200, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0510 (1.00), SAMP-API 0.3.7-R5-1 0xA0C20 (1.00), SAMP-API 0.3.DL-1 0xA0A60 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RequestAnimation
+  description: "CGame::RequestAnimation. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, const char* szFile)
+  versions:
+    0.3.7-R1: {rva: 0x9C230, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0540 (1.00), SAMP-API 0.3.7-R5-1 0xA0C50 (1.00), SAMP-API 0.3.DL-1 0xA0A90 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: IsAnimationLoaded
+  description: "CGame::IsAnimationLoaded. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CGame* this, const char* szFile)
+  versions:
+    0.3.7-R1: {rva: 0x9C250, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0560 (1.00), SAMP-API 0.3.7-R5-1 0xA0C70 (1.00), SAMP-API 0.3.DL-1 0xA0AB0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DisplayGameText
+  description: Shows a GameText style text for nTime ms.
+  signature: void __thiscall(CGame* this, const char* szText, int nTime, int nSize)
+  versions:
+    0.3.7-R1: {rva: 0x9C2C0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CreateMarker
+  description: "CGame::CreateMarker. (Imported from SAMP-API; description pending.)"
+  signature: unsigned long __thiscall(CGame* this, int nIcon, CVector position, D3DCOLOR nColor, int nType)
+  versions:
+    0.3.7-R1: {rva: 0x9C340, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0660 (1.00), SAMP-API 0.3.7-R5-1 0xA0D90 (1.00), SAMP-API 0.3.DL-1 0xA0BB0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: IncreasePlayerMoney
+  description: "CGame::IncreasePlayerMoney. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, int nInc)
+  versions:
+    0.3.7-R1: {rva: 0x9C520, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0840 (1.00), SAMP-API 0.3.7-R5-1 0xA0F70 (1.00), SAMP-API 0.3.DL-1 0xA0D90 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetPlayerMoney
+  description: "CGame::GetPlayerMoney. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9C540, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0860 (1.00), SAMP-API 0.3.7-R5-1 0xA0F90 (1.00), SAMP-API 0.3.DL-1 0xA0DB0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetWeaponName
+  description: "CGame::GetWeaponName. (Imported from SAMP-API; description pending.)"
+  signature: const char* __thiscall(CGame* this, int nWeapon)
+  versions:
+    0.3.7-R1: {rva: 0x9C550, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0870 (1.00), SAMP-API 0.3.7-R5-1 0xA0FA0 (1.00), SAMP-API 0.3.DL-1 0xA0DC0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CreateWeaponPickup
+  description: "CGame::CreateWeaponPickup. (Imported from SAMP-API; description pending.)"
+  signature: unsigned long __thiscall(CGame* this, int nModel, int nAmmo, CVector position)
+  versions:
+    0.3.7-R1: {rva: 0x9C870, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0BA0 (0.80), SAMP-API 0.3.7-R5-1 0xA12D0 (0.80), SAMP-API 0.3.DL-1 0xA10F0 (0.80)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetDevice
+  description: Returns the Direct3D 9 device.
+  signature: IDirect3DDevice9* __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9C910, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0C40 (1.00), SAMP-API 0.3.7-R5-1 0xA1370 (1.00), SAMP-API 0.3.DL-1 0xA1190 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetWeaponInfo
+  description: "CGame::GetWeaponInfo. (Imported from SAMP-API; description pending.)"
+  signature: CWeaponInfo* __thiscall(CGame* this, int nWeapon, int nSkill)
+  versions:
+    0.3.7-R1: {rva: 0x9C980, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0CB0 (1.00), SAMP-API 0.3.7-R5-1 0xA13E0 (1.00), SAMP-API 0.3.DL-1 0xA1200 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetWorldGravity
+  description: "CGame::SetWorldGravity. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, float fValue)
+  versions:
+    0.3.7-R1: {rva: 0x9C9A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0CD0 (1.00), SAMP-API 0.3.7-R5-1 0xA1400 (1.00), SAMP-API 0.3.DL-1 0xA1220 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetWantedLevel
+  description: "CGame::SetWantedLevel. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, char nLevel)
+  versions:
+    0.3.7-R1: {rva: 0x9C9C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0CF0 (1.00), SAMP-API 0.3.7-R5-1 0xA1420 (1.00), SAMP-API 0.3.DL-1 0xA1240 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnableZoneDisplaying
+  description: "CGame::EnableZoneDisplaying. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, bool bEnable)
+  versions:
+    0.3.7-R1: {rva: 0x9CAC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0DF0 (1.00), SAMP-API 0.3.7-R5-1 0xA1520 (1.00), SAMP-API 0.3.DL-1 0xA1340 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnableStuntBonus
+  description: "CGame::EnableStuntBonus. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, bool bEnable)
+  versions:
+    0.3.7-R1: {rva: 0x9CAE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0E10 (1.00), SAMP-API 0.3.7-R5-1 0xA1540 (1.00), SAMP-API 0.3.DL-1 0xA1360 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnableHUD
+  description: Shows or hides the HUD.
+  signature: void __thiscall(CGame* this, BOOL bEnable)
+  versions:
+    0.3.7-R1: {rva: 0x9D310, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (12 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1680 (1.00), SAMP-API 0.3.7-R5-1 0xA1DB0 (1.00), SAMP-API 0.3.DL-1 0xA1BD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetMoney
+  description: "CGame::ResetMoney. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9D620, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1990 (1.00), SAMP-API 0.3.7-R5-1 0xA20C0 (1.00), SAMP-API 0.3.DL-1 0xA1EE0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DrawGangZone
+  description: "CGame::DrawGangZone. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, float* pPos, D3DCOLOR nColor)
+  versions:
+    0.3.7-R1: {rva: 0x9C9E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0D10 (1.00), SAMP-API 0.3.7-R5-1 0xA1440 (1.00), SAMP-API 0.3.DL-1 0xA1260 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DeleteMarker
+  description: "CGame::DeleteMarker. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, GTAREF handle)
+  versions:
+    0.3.7-R1: {rva: 0x9C470, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0790 (1.00), SAMP-API 0.3.7-R5-1 0xA0EC0 (1.00), SAMP-API 0.3.DL-1 0xA0CE0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: LoadAnimationsAndModels
+  description: "CGame::LoadAnimationsAndModels. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9CE00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1170 (1.00), SAMP-API 0.3.7-R5-1 0xA18A0 (1.00), SAMP-API 0.3.DL-1 0xA16C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: IsMenuVisible
+  description: "CGame::IsMenuVisible. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9BF60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (20 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0210 (1.00), SAMP-API 0.3.7-R5-1 0xA0920 (1.00), SAMP-API 0.3.DL-1 0xA0760 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UsingGamepad
+  description: "CGame::UsingGamepad. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9D120, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1490 (1.00), SAMP-API 0.3.7-R5-1 0xA1BC0 (1.00), SAMP-API 0.3.DL-1 0xA19E0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetCheckpoint
+  description: "CGame::SetCheckpoint. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, CVector* pPosition, CVector* pSize)
+  versions:
+    0.3.7-R1: {rva: 0x9D340, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA16B0 (1.00), SAMP-API 0.3.7-R5-1 0xA1DE0 (1.00), SAMP-API 0.3.DL-1 0xA1C00 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetRacingCheckpoint
+  description: "CGame::SetRacingCheckpoint. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, int nType, CVector* pPosition, CVector* pNextPosition, float fSize)
+  versions:
+    0.3.7-R1: {rva: 0x9D660, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA19D0 (1.00), SAMP-API 0.3.7-R5-1 0xA2100 (1.00), SAMP-API 0.3.DL-1 0xA1F20 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: InitGame
+  description: "CGame::InitGame. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9BED0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0180 (0.80), SAMP-API 0.3.7-R5-1 0xA0890 (0.80), SAMP-API 0.3.DL-1 0xA06D0 (0.80)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: StartGame
+  description: "CGame::StartGame. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9BF20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA01D0 (1.00), SAMP-API 0.3.7-R5-1 0xA08E0 (1.00), SAMP-API 0.3.DL-1 0xA0720 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DeleteRacingCheckpoint
+  description: "CGame::DeleteRacingCheckpoint. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9C310, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0630 (1.00), SAMP-API 0.3.7-R5-1 0xA0D60 (1.00), SAMP-API 0.3.DL-1 0xA0B80 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CreatePed
+  description: Creates a game ped.
+  signature: CPed* __thiscall(CGame* this, int nModel, CVector position, float fRotation, int a6, int a7)
+  versions:
+    0.3.7-R1: {rva: 0x9B750, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x1C matches 5 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FA00 (1.00), SAMP-API 0.3.7-R5-1 0xA0110 (1.00), SAMP-API 0.3.DL-1 0x9FF50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CreateVehicle
+  description: Creates a game vehicle.
+  signature: CVehicle* __thiscall(CGame* this, int nModel, CVector position, float fRotation, int bHasSiren)
+  versions:
+    0.3.7-R1: {rva: 0x9B890, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FB40 (1.00), SAMP-API 0.3.7-R5-1 0xA0250 (1.00), SAMP-API 0.3.DL-1 0xA0090 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CreateObject
+  description: Creates a game object.
+  signature: CObject* __thiscall(CGame* this, int nModel, CVector position, CVector rotation, float fDrawDistance)
+  versions:
+    0.3.7-R1: {rva: 0x9B970, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x20 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FC20 (0.91), SAMP-API 0.3.7-R5-1 0xA0330 (0.91), SAMP-API 0.3.DL-1 0xA0170 (0.91)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DisableTrainTraffic
+  description: "CGame::DisableTrainTraffic. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9C1F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0500 (1.00), SAMP-API 0.3.7-R5-1 0xA0C10 (1.00), SAMP-API 0.3.DL-1 0xA0A50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ReleaseAnimation
+  description: "CGame::ReleaseAnimation. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, const char* szFile)
+  versions:
+    0.3.7-R1: {rva: 0x9C270, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0580 (1.00), SAMP-API 0.3.7-R5-1 0xA0C90 (1.00), SAMP-API 0.3.DL-1 0xA0AD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateFarClippingPlane
+  description: "CGame::UpdateFarClippingPlane. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9C4B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA07D0 (1.00), SAMP-API 0.3.7-R5-1 0xA0F00 (1.00), SAMP-API 0.3.DL-1 0xA0D20 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CreatePickup
+  description: "CGame::CreatePickup. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, int nModel, int nType, CVector position, GTAREF* handle)
+  versions:
+    0.3.7-R1: {rva: 0x9C7A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x18 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0AC0 (0.83), SAMP-API 0.3.7-R5-1 0xA11F0 (0.83), SAMP-API 0.3.DL-1 0xA1010 (0.83)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Restart
+  description: "CGame::Restart. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9C950, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0C80 (1.00), SAMP-API 0.3.7-R5-1 0xA13B0 (1.00), SAMP-API 0.3.DL-1 0xA11D0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetNumberOfIntroTextLinesThisFrame
+  description: "CGame::SetNumberOfIntroTextLinesThisFrame. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, unsigned short nValue)
+  versions:
+    0.3.7-R1: {rva: 0x9C9D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0D00 (1.00), SAMP-API 0.3.7-R5-1 0xA1430 (1.00), SAMP-API 0.3.DL-1 0xA1250 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: LoadScene
+  description: "CGame::LoadScene. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, const char* szFile)
+  versions:
+    0.3.7-R1: {rva: 0x9CB50, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0E80 (1.00), SAMP-API 0.3.7-R5-1 0xA15B0 (1.00), SAMP-API 0.3.DL-1 0xA13D0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetUsedMemory
+  description: "CGame::GetUsedMemory. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9CB70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0EA0 (1.00), SAMP-API 0.3.7-R5-1 0xA15D0 (1.00), SAMP-API 0.3.DL-1 0xA13F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetStreamingMemory
+  description: "CGame::GetStreamingMemory. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9CB80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA0EB0 (1.00), SAMP-API 0.3.7-R5-1 0xA15E0 (1.00), SAMP-API 0.3.DL-1 0xA1400 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetTimer
+  description: "CGame::GetTimer. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9CCD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1040 (1.00), SAMP-API 0.3.7-R5-1 0xA1770 (1.00), SAMP-API 0.3.DL-1 0xA1590 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: LoadCollisionFile
+  description: "CGame::LoadCollisionFile. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, const char* szFile)
+  versions:
+    0.3.7-R1: {rva: 0x9D0E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1450 (1.00), SAMP-API 0.3.7-R5-1 0xA1B80 (1.00), SAMP-API 0.3.DL-1 0xA19A0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: LoadCullZone
+  description: "CGame::LoadCullZone. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, const char* szLine)
+  versions:
+    0.3.7-R1: {rva: 0x9D100, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA1470 (1.00), SAMP-API 0.3.7-R5-1 0xA1BA0 (1.00), SAMP-API 0.3.DL-1 0xA19C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DisableAutoAiming
+  description: "CGame::DisableAutoAiming. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9D130, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA14A0 (1.00), SAMP-API 0.3.7-R5-1 0xA1BD0 (1.00), SAMP-API 0.3.DL-1 0xA19F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnableRadar
+  description: Shows or hides the radar.
+  signature: void __thiscall(CGame* this, BOOL bEnable)
+  versions:
+    0.3.7-R1: {rva: 0x9C2A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA05B0 (1.00), SAMP-API 0.3.7-R5-1 0xA0CC0 (1.00), SAMP-API 0.3.DL-1 0xA0B00 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Sleep
+  description: "CGame::Sleep. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this, int elapsed, int fpsLimit)
+  versions:
+    0.3.7-R1: {rva: 0x9B6D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9F980 (1.00), SAMP-API 0.3.7-R5-1 0xA0090 (1.00), SAMP-API 0.3.DL-1 0x9FED0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RemovePed
+  description: "CGame::RemovePed. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CGame* this, CPed* pPed)
+  versions:
+    0.3.7-R1: {rva: 0x9B850, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x9FB00 (1.00), SAMP-API 0.3.7-R5-1 0xA0210 (1.00), SAMP-API 0.3.DL-1 0xA0050 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessFrameLimiter
+  description: "CGame::ProcessFrameLimiter. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CGame* this)
+  versions:
+    0.3.7-R1: {rva: 0x9D170, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0xA14E0 (1.00), SAMP-API 0.3.7-R5-1 0xA1C10 (1.00), SAMP-API 0.3.DL-1 0xA1A30 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+members:
+- name: m_pAudio
+  description: "Field m_pAudio of CGame. (Imported from SAMP-API; description pending.)"
+  type: CAudio*
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CGame::GetAudio at 0x2D10"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pCamera
+  description: "Field m_pCamera of CGame. (Imported from SAMP-API; description pending.)"
+  type: CCamera*
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 4]` in CGame::GetCamera at 0x2D20"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pPlayerPed
+  description: "Field m_pPlayerPed of CGame. (Imported from SAMP-API; description pending.)"
+  type: CPed*
+  versions:
+    0.3.7-R1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 8]` in CGame::GetPlayerPed at 0x1029"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_checkpoint.m_position
+  description: "Field m_checkpoint.m_position of CGame. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0xC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edi, [esi + 0xc]` in CGame::SetCheckpoint at 0x9D34A"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_checkpoint.m_size
+  description: "Field m_checkpoint.m_size of CGame. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x18]` in CGame::SetCheckpoint at 0x9D363"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_checkpoint.m_bEnabled
+  description: "Field m_checkpoint.m_bEnabled of CGame. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x24, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x24], ebx` in CGame::CGame at 0x9B5FE"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_checkpoint.m_handle
+  description: "Field m_checkpoint.m_handle of CGame. (Imported from SAMP-API; description pending.)"
+  type: GTAREF
+  versions:
+    0.3.7-R1: {offset: 0x28, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x28]` in CGame::SetCheckpoint at 0x9D36E"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_racingCheckpoint.m_currentPosition
+  description: "Field m_racingCheckpoint.m_currentPosition of CGame. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x2C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0x2c]` in CGame::CreateRacingCheckpoint at 0x9D45B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_racingCheckpoint.m_nextPosition
+  description: "Field m_racingCheckpoint.m_nextPosition of CGame. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x38, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `fld dword ptr [esi + 0x38]` in CGame::CreateRacingCheckpoint at 0x9D446"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_racingCheckpoint.m_fSize
+  description: "Field m_racingCheckpoint.m_fSize of CGame. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x44, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `fld dword ptr [esi + 0x44]` in CGame::CreateRacingCheckpoint at 0x9D422"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_racingCheckpoint.m_nType
+  description: "Field m_racingCheckpoint.m_nType of CGame. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0x48, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `movzx eax, byte ptr [esi + 0x48]` in CGame::CreateRacingCheckpoint at 0x9D425"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_racingCheckpoint.m_bEnabled
+  description: "Field m_racingCheckpoint.m_bEnabled of CGame. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x49, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x49], ebx` in CGame::CGame at 0x9B601"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_racingCheckpoint.m_marker
+  description: "Field m_racingCheckpoint.m_marker of CGame. (Imported from SAMP-API; description pending.)"
+  type: GTAREF
+  versions:
+    0.3.7-R1: {offset: 0x4D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `cmp dword ptr [esi + 0x4d], edi` in CGame::ProcessCheckpoints at 0x9D575"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_racingCheckpoint.m_handle
+  description: "Field m_racingCheckpoint.m_handle of CGame. (Imported from SAMP-API; description pending.)"
+  type: GTAREF
+  versions:
+    0.3.7-R1: {offset: 0x51, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x51], ebx` in CGame::CGame at 0x9B604"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nCursorMode
+  description: "Field m_nCursorMode of CGame. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x55, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x55], ebx` in CGame::CGame at 0x9B607"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nInputEnableWaitFrames
+  description: "Field m_nInputEnableWaitFrames of CGame. (Imported from SAMP-API; description pending.)"
+  type: unsigned int
+  versions:
+    0.3.7-R1: {offset: 0x59, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x59], ebx` in CGame::CGame at 0x9B60A"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bClockEnabled
+  description: "Field m_bClockEnabled of CGame. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x5D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x5d], ebx` in CGame::CGame at 0x9B60D"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: field_61
+  description: "Field field_61 of CGame. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x61, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x61], ebx` in CGame::CGame at 0x9B62C"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bHeadMove
+  description: "Field m_bHeadMove of CGame. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x65, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x65]` in CGame::DoesHeadMoves at 0x2D30"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nFrameLimiter
+  description: "Field m_nFrameLimiter of CGame. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x69, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x69], 0x5a` in CGame::CGame at 0x9B636"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: field_6d
+  description: "Field field_6d of CGame. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0x6D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x6d], bl` in CGame::CGame at 0x9B610"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_aKeepLoadedVehicleModels
+  description: "Field m_aKeepLoadedVehicleModels of CGame. (Imported from SAMP-API; description pending.)"
+  type: "bool[212]"
+  versions:
+    0.3.7-R1: {offset: 0x6E, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x6e]` in CGame::CGame at 0x9B621"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}

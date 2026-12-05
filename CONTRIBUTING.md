@@ -19,10 +19,10 @@ git clone https://github.com/immediate365/samp-offset-map && cd samp-offset-map
 python -m venv .venv && .venv/Scripts/activate
 pip install -e ".[dev]"
 sampmap copy      # copies samp.dll builds from the open.mp launcher (read-only) into binaries/
-sampmap verify    # your copies must match the hashes in data/versions.yaml
+sampmap verify-binaries   # your copies must match the hashes in data/versions.yaml
 ```
 
-If `sampmap verify` fails, you have a different build. Don't map against it. Open a
+If `sampmap verify-binaries` fails, you have a different build. Don't map against it. Open a
 "new version support" issue instead.
 
 ## Workflow
@@ -63,7 +63,18 @@ passing CI, squash-merged.
 4. Run `sampmap fmt && sampmap validate && sampmap build` and commit the map file **and** the
    regenerated files (`offsets.json`, `docs/reference/`, `include/sampcompat/generated/`).
 
+## Good first contributions
+
+- **Descriptions**: many entries still say "description pending". Writing what a function
+  does or a field means (checked in a disassembler or debugger) is very useful.
+- **Unverified / likely entries**: find evidence (and note it) to promote them.
+
 ## How entries get verified
+
+- `sampmap verify <version> --sampapi <checkout>` checks values against the binary and writes
+  `auto:` evidence; rules in [docs/verification.md](docs/verification.md). Run it after changing
+  addresses and commit the result. With `SAMPAPI_DIR` set, `pytest` checks that it is
+  reproducible.
 
 - Anyone can raise confidence by adding reproducible evidence; reviewers check it against
   their own copy of the build (hashes in `data/versions.yaml` guarantee everyone has the same

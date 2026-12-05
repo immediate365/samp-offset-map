@@ -1,0 +1,958 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CRemotePlayer
+kind: class
+description: "A remote (other) player: applies received sync data and interpolates position, rotation and state."
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x1FD, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x1FD; call <alloc> before CRemotePlayer::CRemotePlayer call at 0x10D2C"}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+functions:
+- name: CRemotePlayer
+  description: Constructor.
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x12E20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16040 (0.95), SAMP-API 0.3.7-R5-1 0x165E0 (0.95), SAMP-API 0.3.DL-1 0x16250 (0.95)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: "~CRemotePlayer"
+  description: Destructor.
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x12EA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x160C0 (1.00), SAMP-API 0.3.7-R5-1 0x16660 (1.00), SAMP-API 0.3.DL-1 0x162C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Process
+  description: "Per-frame update: applies the latest sync data and interpolates."
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x12EF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16110 (1.00), SAMP-API 0.3.7-R5-1 0x166B0 (1.00), SAMP-API 0.3.DL-1 0x16310 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessHead
+  description: "CRemotePlayer::ProcessHead. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x10EA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x13FD0 (0.99), SAMP-API 0.3.7-R5-1 0x143A0 (0.99), SAMP-API 0.3.DL-1 0x14240 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetMarkerState
+  description: "CRemotePlayer::SetMarkerState. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this, BOOL bState)
+  versions:
+    0.3.7-R1: {rva: 0x10FF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14120 (1.00), SAMP-API 0.3.7-R5-1 0x14500 (1.00), SAMP-API 0.3.DL-1 0x14390 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetMarkerPosition
+  description: "CRemotePlayer::SetMarkerPosition. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this, int x, int y, int z)
+  versions:
+    0.3.7-R1: {rva: 0x11030, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14160 (1.00), SAMP-API 0.3.7-R5-1 0x14540 (0.97), SAMP-API 0.3.DL-1 0x143D0 (0.97)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Surfing
+  description: "CRemotePlayer::Surfing. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x110D0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SurfingOnObject
+  description: "CRemotePlayer::SurfingOnObject. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x11100, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14230 (1.00), SAMP-API 0.3.7-R5-1 0x14620 (1.00), SAMP-API 0.3.DL-1 0x144A0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessSurfing
+  description: "CRemotePlayer::ProcessSurfing. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x11130, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14260 (1.00), SAMP-API 0.3.7-R5-1 0x14650 (1.00), SAMP-API 0.3.DL-1 0x144D0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: OnEnterVehicle
+  description: "CRemotePlayer::OnEnterVehicle. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x112D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14410 (1.00), SAMP-API 0.3.7-R5-1 0x14800 (1.00), SAMP-API 0.3.DL-1 0x14660 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: OnExitVehicle
+  description: "CRemotePlayer::OnExitVehicle. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x113A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x144E0 (1.00), SAMP-API 0.3.7-R5-1 0x148F0 (1.00), SAMP-API 0.3.DL-1 0x14730 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessSpecialAction
+  description: "CRemotePlayer::ProcessSpecialAction. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x113F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14530 (1.00), SAMP-API 0.3.7-R5-1 0x14950 (1.00), SAMP-API 0.3.DL-1 0x14780 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Update_AimData
+  description: Applies a received aim sync packet.
+  aliases: [Update]
+  signature: "void __thiscall(CRemotePlayer* this, Synchronization::AimData* pData)"
+  versions:
+    0.3.7-R1: {rva: 0x12080, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15230 (1.00), SAMP-API 0.3.7-R5-1 0x15760 (1.00), SAMP-API 0.3.DL-1 0x154A0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Update_UnoccupiedData
+  description: Applies a received unoccupied-vehicle sync packet.
+  aliases: [Update]
+  signature: "void __thiscall(CRemotePlayer* this, Synchronization::UnoccupiedData* pData)"
+  versions:
+    0.3.7-R1: {rva: 0x121D0, confidence: likely, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.DL-1 0x15600 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Update_TrailerData
+  description: Applies a received trailer sync packet.
+  aliases: [Update]
+  signature: "void __thiscall(CRemotePlayer* this, Synchronization::TrailerData* pData)"
+  versions:
+    0.3.7-R1: {rva: 0x12520, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15740 (1.00), SAMP-API 0.3.7-R5-1 0x15C90 (1.00), SAMP-API 0.3.DL-1 0x15950 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetData
+  description: "CRemotePlayer::ResetData. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x12830, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15A50 (1.00), SAMP-API 0.3.7-R5-1 0x15FA0 (1.00), SAMP-API 0.3.DL-1 0x15C60 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetDistanceToPlayer
+  description: "CRemotePlayer::GetDistanceToPlayer. (Imported from SAMP-API; description pending.)"
+  signature: float __thiscall(CRemotePlayer* this, CRemotePlayer* pPlayer)
+  versions:
+    0.3.7-R1: {rva: 0x12930, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15B40 (1.00), SAMP-API 0.3.7-R5-1 0x160A0 (1.00), SAMP-API 0.3.DL-1 0x15D50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ChangeState
+  description: "CRemotePlayer::ChangeState. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this, char nOldState, char nNewState)
+  versions:
+    0.3.7-R1: {rva: 0x12AE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15CF0 (1.00), SAMP-API 0.3.7-R5-1 0x16270 (1.00), SAMP-API 0.3.DL-1 0x15F10 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetStatus
+  description: "CRemotePlayer::GetStatus. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x12BA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15DB0 (1.00), SAMP-API 0.3.7-R5-1 0x16330 (1.00), SAMP-API 0.3.DL-1 0x15FD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Spawn
+  description: Spawns the remote player's ped.
+  signature: BOOL __thiscall(CRemotePlayer* this, int a2, int nModel, CVector* pPosition, float fRotation, D3DCOLOR color, char nFightingStyle)
+  versions:
+    0.3.7-R1: {rva: 0x13890, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x18 matches 6 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16A90 (0.97), SAMP-API 0.3.7-R5-1 0x17130 (0.97), SAMP-API 0.3.DL-1 0x16C50 (0.87)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Update_OnfootData
+  description: Applies a received on-foot sync packet.
+  aliases: [Update]
+  signature: "void __thiscall(CRemotePlayer* this, Synchronization::OnfootData* pData, TICK timestamp)"
+  versions:
+    0.3.7-R1: {rva: 0x139A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16BB0 (0.99), SAMP-API 0.3.7-R5-1 0x17260 (0.99), SAMP-API 0.3.DL-1 0x16DA0 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Update_IncarData
+  description: Applies a received in-vehicle sync packet.
+  aliases: [Update]
+  signature: "void __thiscall(CRemotePlayer* this, Synchronization::IncarData* pData, TICK timestamp)"
+  versions:
+    0.3.7-R1: {rva: 0x13A80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16C90 (1.00), SAMP-API 0.3.7-R5-1 0x17340 (1.00), SAMP-API 0.3.DL-1 0x16E70 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Update_PassengerData
+  description: Applies a received passenger sync packet.
+  aliases: [Update]
+  signature: "void __thiscall(CRemotePlayer* this, Synchronization::PassengerData* pData)"
+  notes: "SAMP-API declares an extra `TICK timestamp` parameter, but the function pops only 4 bytes (ret 4) in 0.3.7-R1, R3-1, R5 and 0.3.DL (identical code), so it takes only pData."
+  versions:
+    0.3.7-R1: {rva: 0x13B70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16D80 (0.99), SAMP-API 0.3.7-R5-1 0x17440 (0.99), SAMP-API 0.3.DL-1 0x16F60 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Remove
+  description: Removes the remote player's ped.
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x13C60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x16E70 (1.00), SAMP-API 0.3.7-R5-1 0x17530 (0.90), SAMP-API 0.3.DL-1 0x17040 (0.90)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Kill
+  description: Kills the remote player's ped.
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x13CA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as SAMP-API 0.3.7-R3-1 0x16EB0 (1.00), SAMP-API 0.3.7-R5-1 0x17570 (1.00), SAMP-API 0.3.DL-1 0x17080 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Chat
+  description: Shows a chat bubble / message from this player.
+  signature: void __thiscall(CRemotePlayer* this, const char* szText)
+  versions:
+    0.3.7-R1: {rva: 0x13D30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R5-1 0x17610 (1.00), SAMP-API 0.3.DL-1 0x17120 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetDistanceToLocalPlayer
+  description: Returns the distance to the local player.
+  signature: float __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x129A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15BB0 (1.00), SAMP-API 0.3.7-R5-1 0x16120 (1.00), SAMP-API 0.3.DL-1 0x15DD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ExitVehicle
+  description: "CRemotePlayer::ExitVehicle. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x12AB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15CC0 (1.00), SAMP-API 0.3.7-R5-1 0x16230 (1.00), SAMP-API 0.3.DL-1 0x15EE0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnterVehicle
+  description: "CRemotePlayer::EnterVehicle. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this, ID nVehicle, BOOL bPassenger)
+  versions:
+    0.3.7-R1: {rva: 0x12A20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15C30 (1.00), SAMP-API 0.3.7-R5-1 0x161A0 (1.00), SAMP-API 0.3.DL-1 0x15E50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetColorAsARGB
+  description: "CRemotePlayer::GetColorAsARGB. (Imported from SAMP-API; description pending.)"
+  signature: D3DCOLOR __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x12A00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15C10 (1.00), SAMP-API 0.3.7-R5-1 0x16180 (1.00), SAMP-API 0.3.DL-1 0x15E30 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetColorAsRGBA
+  description: "CRemotePlayer::GetColorAsRGBA. (Imported from SAMP-API; description pending.)"
+  signature: D3DCOLOR __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x129F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15C00 (1.00), SAMP-API 0.3.7-R5-1 0x16170 (1.00), SAMP-API 0.3.DL-1 0x15E20 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetColor
+  description: "CRemotePlayer::SetColor. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this, D3DCOLOR color)
+  versions:
+    0.3.7-R1: {rva: 0x129D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15BE0 (1.00), SAMP-API 0.3.7-R5-1 0x16150 (1.00), SAMP-API 0.3.DL-1 0x15E00 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetOnfootTargetSpeedAndPosition
+  description: "CRemotePlayer::SetOnfootTargetSpeedAndPosition. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this, CVector* pPosition, CVector* pSpeed)
+  versions:
+    0.3.7-R1: {rva: 0x11A60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14BE0 (1.00), SAMP-API 0.3.7-R5-1 0x150D0 (1.00), SAMP-API 0.3.DL-1 0x14E50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Update_BulletData
+  description: Applies a received bullet sync packet.
+  aliases: [Update]
+  signature: "void __thiscall(CRemotePlayer* this, Synchronization::BulletData* pData)"
+  versions:
+    0.3.7-R1: {rva: 0x12BE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15DF0 (1.00), SAMP-API 0.3.7-R5-1 0x16370 (1.00), SAMP-API 0.3.DL-1 0x16010 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DoesExist
+  description: "CRemotePlayer::DoesExist. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x1080, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x1080 (1.00), SAMP-API 0.3.7-R5-1 0x1080 (0.84), SAMP-API 0.3.DL-1 0x1080 (0.84)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateOnfootRotation
+  description: "CRemotePlayer::UpdateOnfootRotation. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x11990, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14B10 (1.00), SAMP-API 0.3.7-R5-1 0x14FF0 (1.00), SAMP-API 0.3.DL-1 0x14D80 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateOnfootSpeedAndPosition
+  description: "CRemotePlayer::UpdateOnfootSpeedAndPosition. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x11840, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (3 absolute reference(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateIncarSpeedAndPosition
+  description: "CRemotePlayer::UpdateIncarSpeedAndPosition. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x11AC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14C50 (1.00), SAMP-API 0.3.7-R5-1 0x15140 (1.00), SAMP-API 0.3.DL-1 0x14EC0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateIncarRotation
+  description: "CRemotePlayer::UpdateIncarRotation. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x11DA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x14F50 (1.00), SAMP-API 0.3.7-R5-1 0x15460 (1.00), SAMP-API 0.3.DL-1 0x151C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetIncarTargetSpeedAndPosition
+  description: "CRemotePlayer::SetIncarTargetSpeedAndPosition. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this, CMatrix* pMatrix, CVector* pPosition, CVector* pSpeed)
+  versions:
+    0.3.7-R1: {rva: 0x11F10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x150C0 (1.00), SAMP-API 0.3.7-R5-1 0x155E0 (1.00), SAMP-API 0.3.DL-1 0x15330 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateTrain
+  description: "CRemotePlayer::UpdateTrain. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CRemotePlayer* this, CMatrix* pMatrix, CVector* pSpeed, float fSpeed)
+  versions:
+    0.3.7-R1: {rva: 0x11F80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x15130 (1.00), SAMP-API 0.3.7-R5-1 0x15650 (1.00), SAMP-API 0.3.DL-1 0x153A0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+members:
+- name: m_pPed
+  description: "Field m_pPed of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: CPed*
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pVehicle
+  description: "Field m_pVehicle of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: CVehicle*
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x113D7"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nTeam
+  description: "Field m_nTeam of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: NUMBER
+  versions:
+    0.3.7-R1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 8], 0xff` in CRemotePlayer::CRemotePlayer at 0x12E47"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nState
+  description: "Field m_nState of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: NUMBER
+  versions:
+    0.3.7-R1: {offset: 0x9, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 9]` in CRemotePlayer::DoesExist at 0x1085"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nSeatId
+  description: "Field m_nSeatId of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: NUMBER
+  versions:
+    0.3.7-R1: {offset: 0xA, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x11323"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: field_b
+  description: "Field field_b of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0xB, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xb]` in CRemotePlayer::ProcessHead at 0x10EBD"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bPassengerDriveBy
+  description: "Field m_bPassengerDriveBy of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0xF, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf], ebx` in CRemotePlayer::ResetData at 0x12851"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: pad_13
+  description: "Field pad_13 of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: "char[64]"
+  versions:
+    0.3.7-R1: {offset: 0x13, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_positionDifference
+  description: "Field m_positionDifference of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x53, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `fstp dword ptr [ebx + 0x53]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x11879"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_incarTargetRotation.real
+  description: "Field m_incarTargetRotation.real of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x5F, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea ecx, [ebx + 0x5f]` in CRemotePlayer::UpdateIncarRotation at 0x11EC5"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_incarTargetRotation.imag
+  description: "Field m_incarTargetRotation.imag of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x63, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: pad_6f
+  description: "Field pad_6f of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: "int[3]"
+  versions:
+    0.3.7-R1: {offset: 0x6F, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_onfootTargetPosition
+  description: "Field m_onfootTargetPosition of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x7B, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x7b]` in CRemotePlayer::UpdateOnfootSpeedAndPosition at 0x11865"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_onfootTargetSpeed
+  description: "Field m_onfootTargetSpeed of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x87, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ecx + 0x87], edx` in CRemotePlayer::SetOnfootTargetSpeedAndPosition at 0x11A7E"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_incarTargetPosition
+  description: "Field m_incarTargetPosition of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x93, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov ecx, dword ptr [ebx + 0x93]` in CRemotePlayer::UpdateIncarSpeedAndPosition at 0x11B01"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_incarTargetSpeed
+  description: "Field m_incarTargetSpeed of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x9F, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x9f]` in CRemotePlayer::SetIncarTargetSpeedAndPosition at 0x11F44"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nId
+  description: "Field m_nId of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0xAB, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 0xab]` in CRemotePlayer::SetMarkerPosition at 0x11062"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nVehicleId
+  description: "Field m_nVehicleId of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0xAD, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xad]` in CRemotePlayer::OnEnterVehicle at 0x112F9"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: field_af
+  description: "Field field_af of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0xAF, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xaf], eax` in CRemotePlayer::CRemotePlayer at 0x12E55"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bDrawLabels
+  description: "Field m_bDrawLabels of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0xB3, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0xb3], 1` in CRemotePlayer::CRemotePlayer at 0x12E4B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bHasJetPack
+  description: "Field m_bHasJetPack of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0xB7, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xb7], eax` in CRemotePlayer::CRemotePlayer at 0x12E5B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nSpecialAction
+  description: "Field m_nSpecialAction of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: NUMBER
+  versions:
+    0.3.7-R1: {offset: 0xBB, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0xbb], 1` in CRemotePlayer::ProcessSpecialAction at 0x11402"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: pad_bc
+  description: "Field pad_bc of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: "int[3]"
+  versions:
+    0.3.7-R1: {offset: 0xBC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_onfootData
+  description: "Field m_onfootData of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::OnfootData"
+  versions:
+    0.3.7-R1: {offset: 0xC8, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `lea edi, [esi + 0xc8]` in CRemotePlayer::ResetData at 0x12882"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_incarData
+  description: "Field m_incarData of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::IncarData"
+  versions:
+    0.3.7-R1: {offset: 0x10C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x10c]` in CRemotePlayer::ResetData at 0x1288F"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_trailerData
+  description: "Field m_trailerData of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::TrailerData"
+  versions:
+    0.3.7-R1: {offset: 0x14B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_passengerData
+  description: "Field m_passengerData of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::PassengerData"
+  versions:
+    0.3.7-R1: {offset: 0x181, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x181]` in CRemotePlayer::ResetData at 0x1289C"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_aimData
+  description: "Field m_aimData of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::AimData"
+  versions:
+    0.3.7-R1: {offset: 0x199, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea eax, [esi + 0x199]` in CRemotePlayer::ResetData at 0x128B5"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_fReportedArmour
+  description: "Field m_fReportedArmour of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x1B8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b8], ebx` in CRemotePlayer::ResetData at 0x12845"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_fReportedHealth
+  description: "Field m_fReportedHealth of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x1BC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bc], ebx` in CRemotePlayer::ResetData at 0x1283F"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_animation
+  description: "Field m_animation of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: Animation
+  versions:
+    0.3.7-R1: {offset: 0x1C0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x1c0], ebx` in CRemotePlayer::ResetData at 0x1286C"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nUpdateType
+  description: "Field m_nUpdateType of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: NUMBER
+  versions:
+    0.3.7-R1: {offset: 0x1C4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x12E41"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastUpdate
+  description: "Field m_lastUpdate of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x1C5, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x12E8A"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastTimestamp
+  description: "Field m_lastTimestamp of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x1C9, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x12917"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bPerformingCustomAnimation
+  description: "Field m_bPerformingCustomAnimation of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x1CD, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x12E70"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nStatus
+  description: "Field m_nStatus of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x1D1, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x12872"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_head.m_direction
+  description: "Field m_head.m_direction of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x1D5, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `fstp dword ptr [esi + 0x1d5]` in CRemotePlayer::ProcessHead at 0x10F57"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_head.m_lastUpdate
+  description: "Field m_head.m_lastUpdate of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x1E1, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x10EFE"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_head.m_lastLook
+  description: "Field m_head.m_lastLook of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x1E5, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x10F75"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bMarkerState
+  description: "Field m_bMarkerState of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x1E9, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x11018"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_markerPosition.x
+  description: "Field m_markerPosition.x of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x1ED, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x110B8"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_markerPosition.y
+  description: "Field m_markerPosition.y of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x1F1, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x110BF"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_markerPosition.z
+  description: "Field m_markerPosition.z of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x1F5, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x110B1"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_marker
+  description: "Field m_marker of CRemotePlayer. (Imported from SAMP-API; description pending.)"
+  type: GTAREF
+  versions:
+    0.3.7-R1: {offset: 0x1F9, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x10FFC"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}

@@ -17,8 +17,8 @@ version.
 Full fingerprints (SHA-256, size, sections) are in [`data/versions.yaml`](data/versions.yaml).
 These are the builds shipped by the open.mp launcher.
 
-> **Status:** milestone 1 (infrastructure, fingerprints, version detection, map format).
-> The map itself is filled in from milestone 2 on. See [Roadmap](#roadmap).
+> **Status:** milestone 2: 0.3.7-R1 core classes mapped and machine-verified (see
+> [coverage](#coverage)). Other versions follow in milestones 3–4. See [Roadmap](#roadmap).
 
 ## What's in the repo
 
@@ -33,6 +33,7 @@ These are the builds shipped by the open.mp launcher.
 | [`schema/`](schema) | JSON Schema for map files (editor autocompletion + CI validation). |
 | [`tools/sampmap/`](tools/sampmap) | Python tooling: copy, fingerprint, validate, format, build. |
 | [`docs/map-format.md`](docs/map-format.md) | The map format in detail. |
+| [`docs/verification.md`](docs/verification.md) | What "verified" means and how each check works. |
 
 ## Using the C++ library
 
@@ -68,11 +69,18 @@ pip install -e ".[dev]"
 
 sampmap copy          # copy samp.dll builds from %LOCALAPPDATA%\mp.open.launcher\samp
                       # into ./binaries (read-only on the launcher; hashes verified)
-sampmap verify        # check ./binaries against data/versions.yaml
+sampmap verify-binaries   # check ./binaries against data/versions.yaml
 sampmap validate      # schema + rules: every entry lists every version
 sampmap fmt           # rewrite map files in canonical form
 sampmap build         # regenerate offsets.json, docs/reference, C++ tables
+
+# import community data and verify it against a build (see docs/verification.md)
+sampmap import-sampapi --sampapi path/to/SAMP-API --api-version 0.3.7-R1 CChat CNetGame ...
+sampmap verify 0.3.7-R1 --sampapi path/to/SAMP-API
 ```
+
+Importing the member layouts needs `clang++` and the MSVC build tools (clang computes the
+MSVC x86 layouts from SAMP-API's headers; nothing is compiled into a program).
 
 `binaries/` is git-ignored. **Never commit samp.dll or any other original binary.**
 
@@ -105,11 +113,27 @@ value says how it was found (`method`), how sure we are (`confidence`) and, if i
 elsewhere, its `source`. Renames, signature changes and added/removed items are covered in
 [docs/map-format.md](docs/map-format.md).
 
+## Coverage
+
+0.3.7-R1: 15 types (CNetGame, CChat, CInput, CDialog, CGame, CPlayerPool, CLocalPlayer,
+CRemotePlayer, CVehiclePool and their nested structs). Per-type tables are in
+[docs/reference](docs/reference/README.md).
+
+| 0.3.7-R1 | verified | likely | unverified |
+|---|---|---|---|
+| Functions (313) | 297 | 9 | 7 |
+| Globals (16) | 15 | 1 | 0 |
+| Members (284) | 174 | 53 | 57 |
+| Sizes (15) | 4 | 1 | 10 |
+
+"Unverified" means not proven yet, not wrong. See [docs/verification.md](docs/verification.md)
+for the rules and for the corrections made to the community data.
+
 ## Roadmap
 
 1. ✅ Repository, CI, DLL fingerprints, version detection, map format
-2. Baseline: fully map 0.3.7-R1 core classes (CNetGame, CChat, CInput, CPlayerPool,
-   CVehiclePool, CDialog, CGame, ...)
+2. ✅ Baseline: 0.3.7-R1 core classes (CNetGame, CChat, CInput, CPlayerPool, CLocalPlayer,
+   CRemotePlayer, CVehiclePool, CDialog, CGame)
 3. Match R1 against R3 and R5
 4. Remaining versions: R2, R3-1, R4, DL
 5. Address resolution in the C++ library + porting guide with a worked example

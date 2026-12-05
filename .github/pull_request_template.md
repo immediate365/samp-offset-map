@@ -10,7 +10,7 @@
 ## How it was verified
 
 <!-- For map changes: method + evidence for each new/changed value, and confirm your
-binaries match (`sampmap verify`). For code: tests added/run. -->
+binaries match (`sampmap verify-binaries`). For code: tests added/run. -->
 
 ## Checklist
 

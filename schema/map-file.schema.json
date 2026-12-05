@@ -32,7 +32,7 @@
     }
   },
   "$defs": {
-    "identifier": { "type": "string", "pattern": "^[A-Za-z_~][A-Za-z0-9_:<>~]*$" },
+    "identifier": { "type": "string", "pattern": "^[A-Za-z_~][A-Za-z0-9_:<>~.]*$" },
     "versionId": { "type": "string", "pattern": "^0\\.[0-9]+\\.[0-9A-Za-z]+(-[0-9A-Za-z]+)*$" },
     "uint": { "type": "integer", "minimum": 0 },
     "provenance": {

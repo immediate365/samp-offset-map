@@ -8,6 +8,11 @@ sources:
     license: MIT
     revision: 6d4db99ab41f19d1a6a7c6cd48f5878bd1e14b62
     covers: [0.3.7-R1, 0.3.7-R3-1, 0.3.7-R5, 0.3.DL]
+    version_map:  # SAMP-API folder -> this project's version id
+      0.3.7-R1: 0.3.7-R1
+      0.3.7-R3-1: 0.3.7-R3-1
+      0.3.7-R5-1: 0.3.7-R5
+      0.3.DL-1: 0.3.DL
     notes: >-
       SAMP-API's "0.3.7-R5-1" and "0.3.DL-1" address sets match this project's 0.3.7-R5 and
       0.3.DL builds (see data/versions.yaml community_names).

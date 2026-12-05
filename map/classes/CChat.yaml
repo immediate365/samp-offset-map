@@ -1,0 +1,589 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CChat
+kind: class
+description: "In-game chat window: message history, rendering and the optional chat log."
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x63EA, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+globals:
+- name: Instance
+  description: Pointer to the global CChat instance.
+  aliases: [RefChat]
+  type: CChat*
+  versions:
+    0.3.7-R1: {rva: 0x21A0E4, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 97 instruction(s) use it; 15 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1021a0e4] at 0xC0FD -> ecx -> call CChat::AddMessage"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+functions:
+- name: GetMode
+  description: Returns the current display mode.
+  signature: int __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x5D7A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x60B40 (1.00), SAMP-API 0.3.7-R5-1 0x612B0 (1.00), SAMP-API 0.3.DL-1 0x60D30 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: CChat
+  description: Constructor.
+  signature: void __thiscall(CChat* this, IDirect3DDevice9* pDevice, CFonts* pFontRenderer, const char* pChatLogPath)
+  versions:
+    0.3.7-R1: {rva: 0x647B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x67C00 (0.99), SAMP-API 0.3.7-R5-1 0x68380 (0.99), SAMP-API 0.3.DL-1 0x67DF0 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: "~CChat"
+  description: Destructor.
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x63840, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (16-byte aligned after padding); no ret (noreturn or tail call)", note: "no independent corroboration"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SwitchMode
+  description: Cycles the chat display mode (off / no shadow / normal), as F7 does.
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x5D7B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x60B50 (1.00), SAMP-API 0.3.7-R5-1 0x612C0 (1.00), SAMP-API 0.3.DL-1 0x60D40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RecalcFontSize
+  description: "CChat::RecalcFontSize. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x63550, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x669A0 (1.00), SAMP-API 0.3.7-R5-1 0x67120 (1.00), SAMP-API 0.3.DL-1 0x66B90 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: OnLostDevice
+  description: "CChat::OnLostDevice. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x635D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x66A20 (1.00), SAMP-API 0.3.7-R5-1 0x671A0 (1.00), SAMP-API 0.3.DL-1 0x66C10 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: OnResetDevice
+  description: "CChat::OnResetDevice. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x64600, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x67A50 (1.00), SAMP-API 0.3.7-R5-1 0x681D0 (1.00), SAMP-API 0.3.DL-1 0x67C40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateScrollbar
+  description: "CChat::UpdateScrollbar. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x63630, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x66A80 (1.00), SAMP-API 0.3.7-R5-1 0x67200 (1.00), SAMP-API 0.3.DL-1 0x66C70 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetPageSize
+  description: Sets the number of visible lines.
+  signature: void __thiscall(CChat* this, int nPageSize)
+  versions:
+    0.3.7-R1: {rva: 0x636D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x66B20 (1.00), SAMP-API 0.3.7-R5-1 0x672A0 (1.00), SAMP-API 0.3.DL-1 0x66D10 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: PageUp
+  description: Scrolls up one page.
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x63700, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x66B50 (1.00), SAMP-API 0.3.7-R5-1 0x672D0 (1.00), SAMP-API 0.3.DL-1 0x66D40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: PageDown
+  description: Scrolls down one page.
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x63760, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x66BB0 (1.00), SAMP-API 0.3.7-R5-1 0x67330 (1.00), SAMP-API 0.3.DL-1 0x66DA0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RenderEntry
+  description: "CChat::RenderEntry. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChat* this, const char* szText, CRect rect, D3DCOLOR color)
+  versions:
+    0.3.7-R1: {rva: 0x638A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x66CF0 (1.00), SAMP-API 0.3.7-R5-1 0x67470 (1.00), SAMP-API 0.3.DL-1 0x66EE0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Log
+  description: Writes a line to the chat log file (chatlog.txt).
+  signature: void __thiscall(CChat* this, int nType, const char* szText, const char* szPrefix)
+  versions:
+    0.3.7-R1: {rva: 0x63C00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x67050 (1.00), SAMP-API 0.3.7-R5-1 0x677D0 (1.00), SAMP-API 0.3.DL-1 0x67240 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetDialogControls
+  description: "CChat::ResetDialogControls. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChat* this, CDXUTDialog* pGameUI)
+  versions:
+    0.3.7-R1: {rva: 0x63CD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x67120 (1.00), SAMP-API 0.3.7-R5-1 0x678A0 (1.00), SAMP-API 0.3.DL-1 0x67310 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Render
+  description: Renders the chat window.
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x63D70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x671C0 (1.00), SAMP-API 0.3.7-R5-1 0x67940 (1.00), SAMP-API 0.3.DL-1 0x673B0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: AddEntry
+  description: "Appends a line to the chat history with explicit type, prefix and colours; the common path behind the other Add* functions."
+  signature: void __thiscall(CChat* this, int nType, const char* szText, const char* szPrefix, D3DCOLOR textColor, D3DCOLOR prefixColor)
+  versions:
+    0.3.7-R1: {rva: 0x64010, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x67460 (1.00), SAMP-API 0.3.7-R5-1 0x67BE0 (1.00), SAMP-API 0.3.DL-1 0x67650 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Draw
+  description: Draws the chat to the screen (called every frame).
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x64230, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x67680 (1.00), SAMP-API 0.3.7-R5-1 0x67E00 (1.00), SAMP-API 0.3.DL-1 0x67870 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RenderToSurface
+  description: "CChat::RenderToSurface. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x64300, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x67750 (0.95), SAMP-API 0.3.7-R5-1 0x67ED0 (0.95), SAMP-API 0.3.DL-1 0x67940 (0.95)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: AddChatMessage
+  description: "Adds a player chat message: coloured nickname prefix followed by the text."
+  signature: void __thiscall(CChat* this, const char* pNick, D3DCOLOR dwNickColor, const char* pText)
+  versions:
+    0.3.7-R1: {rva: 0x64450, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x678A0 (1.00), SAMP-API 0.3.7-R5-1 0x68020 (1.00), SAMP-API 0.3.DL-1 0x67A90 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: AddMessage
+  description: Adds a single-colour message line (what SendClientMessage shows).
+  signature: void __thiscall(CChat* this, D3DCOLOR color, const char* szText)
+  versions:
+    0.3.7-R1: {rva: 0x645A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x679F0 (1.00), SAMP-API 0.3.7-R5-1 0x68170 (1.00), SAMP-API 0.3.DL-1 0x67BE0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ScrollToBottom
+  description: Scrolls the history to the newest line.
+  signature: void __thiscall(CChat* this)
+  versions:
+    0.3.7-R1: {rva: 0x637C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x66C10 (1.00), SAMP-API 0.3.7-R5-1 0x67390 (1.00), SAMP-API 0.3.DL-1 0x66E00 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Scroll
+  description: Scrolls the history by nDelta lines.
+  signature: void __thiscall(CChat* this, int nDelta)
+  versions:
+    0.3.7-R1: {rva: 0x637F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x66C40 (0.98), SAMP-API 0.3.7-R5-1 0x673C0 (0.98), SAMP-API 0.3.DL-1 0x66E30 (0.98)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: FilterOutInvalidChars
+  description: "CChat::FilterOutInvalidChars. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChat* this, char* szText)
+  versions:
+    0.3.7-R1: {rva: 0x63850, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x66CA0 (1.00), SAMP-API 0.3.7-R5-1 0x67420 (1.00), SAMP-API 0.3.DL-1 0x66E90 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+members:
+- name: m_nPageSize
+  description: "Field m_nPageSize of CChat. (Imported from SAMP-API; description pending.)"
+  type: unsigned int
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x63664"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szLastMessage
+  description: "Field m_szLastMessage of CChat. (Imported from SAMP-API; description pending.)"
+  type: char*
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nMode
+  description: "Field m_nMode of CChat. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x5D7A0"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bTimestamps
+  description: "Field m_bTimestamps of CChat. (Imported from SAMP-API; description pending.)"
+  type: bool
+  versions:
+    0.3.7-R1: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x63E05"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bDoesLogExist
+  description: "Field m_bDoesLogExist of CChat. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0xD, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x63C11"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szLogPath
+  description: "Field m_szLogPath of CChat. (Imported from SAMP-API; description pending.)"
+  type: "char[261]"
+  versions:
+    0.3.7-R1: {offset: 0x11, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x11]` in CChat::CChat at 0x64840"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pGameUi
+  description: "Field m_pGameUi of CChat. (Imported from SAMP-API; description pending.)"
+  type: CDXUTDialog*
+  versions:
+    0.3.7-R1: {offset: 0x116, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x63CEF"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pEditbox
+  description: "Field m_pEditbox of CChat. (Imported from SAMP-API; description pending.)"
+  type: CDXUTEditBox*
+  versions:
+    0.3.7-R1: {offset: 0x11A, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x648B4"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pScrollbar
+  description: "Field m_pScrollbar of CChat. (Imported from SAMP-API; description pending.)"
+  type: CDXUTScrollBar*
+  versions:
+    0.3.7-R1: {offset: 0x11E, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x63633"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_textColor
+  description: "Field m_textColor of CChat. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0x122, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6447A"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_infoColor
+  description: "Field m_infoColor of CChat. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0x126, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x6480B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_debugColor
+  description: "Field m_debugColor of CChat. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0x12A, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x64815"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nWindowBottom
+  description: "Field m_nWindowBottom of CChat. (Imported from SAMP-API; description pending.)"
+  type: long
+  versions:
+    0.3.7-R1: {offset: 0x12E, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x63FE6"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_entry
+  description: "Field m_entry of CChat. (Imported from SAMP-API; description pending.)"
+  type: "ChatEntry[100]"
+  versions:
+    0.3.7-R1: {offset: 0x132, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edi, [ebp + 0x132]` in CChat::AddEntry at 0x64015"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pFontRenderer
+  description: "Field m_pFontRenderer of CChat. (Imported from SAMP-API; description pending.)"
+  type: CFonts*
+  versions:
+    0.3.7-R1: {offset: 0x63A2, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x63567"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pTextSprite
+  description: "Field m_pTextSprite of CChat. (Imported from SAMP-API; description pending.)"
+  type: ID3DXSprite*
+  versions:
+    0.3.7-R1: {offset: 0x63A6, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x6394F"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pSprite
+  description: "Field m_pSprite of CChat. (Imported from SAMP-API; description pending.)"
+  type: ID3DXSprite*
+  versions:
+    0.3.7-R1: {offset: 0x63AA, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x642A0"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pDevice
+  description: "Field m_pDevice of CChat. (Imported from SAMP-API; description pending.)"
+  type: IDirect3DDevice9*
+  versions:
+    0.3.7-R1: {offset: 0x63AE, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x64311"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bRenderToSurface
+  description: "Field m_bRenderToSurface of CChat. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x63B2, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x6428C"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pRenderToSurface
+  description: "Field m_pRenderToSurface of CChat. (Imported from SAMP-API; description pending.)"
+  type: ID3DXRenderToSurface*
+  versions:
+    0.3.7-R1: {offset: 0x63B6, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x63607"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pTexture
+  description: "Field m_pTexture of CChat. (Imported from SAMP-API; description pending.)"
+  type: IDirect3DTexture9*
+  versions:
+    0.3.7-R1: {offset: 0x63BA, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x635ED"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_pSurface
+  description: "Field m_pSurface of CChat. (Imported from SAMP-API; description pending.)"
+  type: IDirect3DSurface9*
+  versions:
+    0.3.7-R1: {offset: 0x63BE, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x635D3"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_displayMode
+  description: "Field m_displayMode of CChat. (Imported from SAMP-API; description pending.)"
+  type: "unsigned int[4]"
+  versions:
+    0.3.7-R1: {offset: 0x63C2, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x63c2]` in CChat::OnResetDevice at 0x6466D"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: pad_
+  description: "Field pad_ of CChat. (Imported from SAMP-API; description pending.)"
+  type: "int[2]"
+  versions:
+    0.3.7-R1: {offset: 0x63D2, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x64898"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bRedraw
+  description: "Field m_bRedraw of CChat. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x63DA, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x5D7BA"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nScrollbarPos
+  description: "Field m_nScrollbarPos of CChat. (Imported from SAMP-API; description pending.)"
+  type: long
+  versions:
+    0.3.7-R1: {offset: 0x63DE, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6489E"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nCharHeight
+  description: "Field m_nCharHeight of CChat. (Imported from SAMP-API; description pending.)"
+  type: long
+  versions:
+    0.3.7-R1: {offset: 0x63E2, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x63596"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nTimestampWidth
+  description: "Field m_nTimestampWidth of CChat. (Imported from SAMP-API; description pending.)"
+  type: long
+  versions:
+    0.3.7-R1: {offset: 0x63E6, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x635BA"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}

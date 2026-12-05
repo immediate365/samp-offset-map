@@ -1,0 +1,1397 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CLocalPlayer
+kind: class
+description: "The local player: spawning, class selection, spectating, and sending sync data to the server."
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x324, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x324; call <alloc> before CLocalPlayer::CLocalPlayer call at 0x10B3F"}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {status: unknown}
+globals:
+- name: TimeElapsedFromFPressed
+  description: Tick when the enter-vehicle key (F/Enter) was last pressed.
+  aliases: [RefTimeElapsedFromFPressed]
+  type: unsigned long
+  versions:
+    0.3.7-R1: {rva: 0xEC0A4, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: IncarSendrate
+  description: Interval in ms between in-vehicle sync packets.
+  aliases: [RefIncarSendrate]
+  type: int
+  versions:
+    0.3.7-R1: {rva: 0xEC0AC, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: OnfootSendrate
+  description: Interval in ms between on-foot sync packets.
+  aliases: [RefOnfootSendrate]
+  type: int
+  versions:
+    0.3.7-R1: {rva: 0xEC0A8, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: FiringSendrate
+  description: Interval in ms between sync packets while firing.
+  aliases: [RefFiringSendrate]
+  type: int
+  versions:
+    0.3.7-R1: {rva: 0xEC0B0, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::Process"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendMultiplier
+  description: Multiplier applied to the send rates.
+  aliases: [RefSendMultiplier]
+  type: int
+  versions:
+    0.3.7-R1: {rva: 0xEC0B4, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; referenced only from protector-obfuscated code (4 site(s), e.g. 0x2733BA)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DrawCameraTargetLabel
+  description: Whether to draw the debug label for the camera target.
+  aliases: [RefDrawCameraTargetLabel]
+  type: bool
+  versions:
+    0.3.7-R1: {rva: 0x104908, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+functions:
+- name: CLocalPlayer
+  description: Constructor.
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x4A50, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x4A80 (0.96), SAMP-API 0.3.7-R5-1 0x4C50 (0.96), SAMP-API 0.3.DL-1 0x4AF0 (0.96)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ResetData
+  description: "CLocalPlayer::ResetData. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x2E80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2E70 (0.98), SAMP-API 0.3.7-R5-1 0x2E90 (0.96), SAMP-API 0.3.DL-1 0x2EC0 (0.98)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessHead
+  description: "CLocalPlayer::ProcessHead. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x2F80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2F80 (1.00), SAMP-API 0.3.7-R5-1 0x2FA0 (1.00), SAMP-API 0.3.DL-1 0x2FD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetSpecialAction
+  description: Sets the special action (jetpack, dancing, ...).
+  signature: void __thiscall(CLocalPlayer* this, char nAction)
+  versions:
+    0.3.7-R1: {rva: 0x30C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x30C0 (1.00), SAMP-API 0.3.7-R5-1 0x30F0 (1.00), SAMP-API 0.3.DL-1 0x3110 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetSpecialAction
+  description: Returns the current special action.
+  signature: char __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3340, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3340 (1.00), SAMP-API 0.3.7-R5-1 0x3410 (1.00), SAMP-API 0.3.DL-1 0x3390 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetSpawnInfo
+  description: Stores the spawn parameters received from the server.
+  signature: void __thiscall(CLocalPlayer* this, const SpawnInfo* pInfo)
+  versions:
+    0.3.7-R1: {rva: 0x3AA0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3AA0 (1.00), SAMP-API 0.3.DL-1 0x3AF0 (0.92)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Spawn
+  description: Spawns the local player with the current spawn info.
+  signature: BOOL __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3AD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3AD0 (0.99), SAMP-API 0.3.7-R5-1 0x3C20 (0.99), SAMP-API 0.3.DL-1 0x3B20 (0.93)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetColor
+  description: "CLocalPlayer::SetColor. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, D3DCOLOR dwColor)
+  versions:
+    0.3.7-R1: {rva: 0x3D40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3D50 (1.00), SAMP-API 0.3.7-R5-1 0x3ED0 (1.00), SAMP-API 0.3.DL-1 0x3DE0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetColorAsARGB
+  description: "CLocalPlayer::GetColorAsARGB. (Imported from SAMP-API; description pending.)"
+  signature: D3DCOLOR __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3D90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3DA0 (1.00), SAMP-API 0.3.7-R5-1 0x3F20 (1.00), SAMP-API 0.3.DL-1 0x3E20 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessOnfootWorldBounds
+  description: "CLocalPlayer::ProcessOnfootWorldBounds. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3DC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3DD0 (1.00), SAMP-API 0.3.7-R5-1 0x3F50 (1.00), SAMP-API 0.3.DL-1 0x3E40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessIncarWorldBounds
+  description: "CLocalPlayer::ProcessIncarWorldBounds. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3E20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3E30 (1.00), SAMP-API 0.3.7-R5-1 0x3FC0 (1.00), SAMP-API 0.3.DL-1 0x3EA0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RequestSpawn
+  description: Asks the server to spawn.
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3EC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3ED0 (1.00), SAMP-API 0.3.7-R5-1 0x4060 (1.00), SAMP-API 0.3.DL-1 0x3F40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: PrepareForClassSelection
+  description: "CLocalPlayer::PrepareForClassSelection. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3EE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3EF0 (0.89), SAMP-API 0.3.7-R5-1 0x4080 (0.89), SAMP-API 0.3.DL-1 0x3F60 (0.89)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: PrepareForClassSelection_Outcome
+  description: "CLocalPlayer::PrepareForClassSelection_Outcome. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, BOOL bOutcome)
+  versions:
+    0.3.7-R1: {rva: 0x3F30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3F40 (1.00), SAMP-API 0.3.7-R5-1 0x40E0 (1.00), SAMP-API 0.3.DL-1 0x3FB0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnableSpectating
+  description: "CLocalPlayer::EnableSpectating. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, BOOL bEnable)
+  versions:
+    0.3.7-R1: {rva: 0x4000, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x4010 (1.00), SAMP-API 0.3.7-R5-1 0x41C0 (1.00), SAMP-API 0.3.DL-1 0x4080 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SpectateForVehicle
+  description: "CLocalPlayer::SpectateForVehicle. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, ID nVehicle)
+  versions:
+    0.3.7-R1: {rva: 0x4060, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x4080 (1.00), SAMP-API 0.3.7-R5-1 0x4230 (1.00), SAMP-API 0.3.DL-1 0x40F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SpectateForPlayer
+  description: "CLocalPlayer::SpectateForPlayer. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, ID nPlayer)
+  versions:
+    0.3.7-R1: {rva: 0x40B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x40D0 (1.00), SAMP-API 0.3.7-R5-1 0x4280 (1.00), SAMP-API 0.3.DL-1 0x4140 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendUnoccupiedData
+  description: "CLocalPlayer::SendUnoccupiedData. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, ID nVehicle, int arg4)
+  versions:
+    0.3.7-R1: {rva: 0x4B30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x4B60 (1.00), SAMP-API 0.3.7-R5-1 0x4D30 (1.00), SAMP-API 0.3.DL-1 0x4BD0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendAimData
+  description: Sends an aim sync packet.
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x4FF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5040 (0.99), SAMP-API 0.3.7-R5-1 0x5210 (0.99), SAMP-API 0.3.DL-1 0x5090 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: WastedNotification
+  description: "CLocalPlayer::WastedNotification. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x55E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5620 (1.00), SAMP-API 0.3.7-R5-1 0x5810 (1.00), SAMP-API 0.3.DL-1 0x5660 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: RequestClass
+  description: Asks the server for class information.
+  signature: void __thiscall(CLocalPlayer* this, int nClass)
+  versions:
+    0.3.7-R1: {rva: 0x56A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x56E0 (1.00), SAMP-API 0.3.7-R5-1 0x58D0 (1.00), SAMP-API 0.3.DL-1 0x5720 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ChangeInterior
+  description: "CLocalPlayer::ChangeInterior. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, char nId)
+  versions:
+    0.3.7-R1: {rva: 0x5740, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5780 (1.00), SAMP-API 0.3.7-R5-1 0x5970 (1.00), SAMP-API 0.3.DL-1 0x57C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Chat
+  description: Sends a chat message to the server.
+  signature: void __thiscall(CLocalPlayer* this, const char* szText)
+  versions:
+    0.3.7-R1: {rva: 0x57F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5820 (1.00), SAMP-API 0.3.7-R5-1 0x5A10 (1.00), SAMP-API 0.3.DL-1 0x5860 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnterVehicle
+  description: "CLocalPlayer::EnterVehicle. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, int nVehicle, BOOL bPassenger)
+  versions:
+    0.3.7-R1: {rva: 0x58C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x58E0 (0.99), SAMP-API 0.3.7-R5-1 0x5AD0 (0.99), SAMP-API 0.3.DL-1 0x5920 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ExitVehicle
+  description: "CLocalPlayer::ExitVehicle. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, int nVehicle)
+  versions:
+    0.3.7-R1: {rva: 0x59E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5A00 (1.00), SAMP-API 0.3.7-R5-1 0x5BF0 (1.00), SAMP-API 0.3.DL-1 0x5A40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendStats
+  description: "CLocalPlayer::SendStats. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x5AF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5B10 (1.00), SAMP-API 0.3.7-R5-1 0x5D00 (1.00), SAMP-API 0.3.DL-1 0x5B50 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateVehicleDamage
+  description: "CLocalPlayer::UpdateVehicleDamage. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, ID nVehicle)
+  versions:
+    0.3.7-R1: {rva: 0x5BD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5BE0 (1.00), SAMP-API 0.3.7-R5-1 0x5DE0 (1.00), SAMP-API 0.3.DL-1 0x5C20 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: NextClass
+  description: "CLocalPlayer::NextClass. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x5DE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5DF0 (1.00), SAMP-API 0.3.7-R5-1 0x5FF0 (1.00), SAMP-API 0.3.DL-1 0x5E30 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: PrevClass
+  description: "CLocalPlayer::PrevClass. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x5E70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5E80 (1.00), SAMP-API 0.3.7-R5-1 0x6080 (1.00), SAMP-API 0.3.DL-1 0x5EC0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateWeapons
+  description: "CLocalPlayer::UpdateWeapons. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x6080, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6090 (0.99), SAMP-API 0.3.7-R5-1 0x6290 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EnterVehicleAsPassenger
+  description: "CLocalPlayer::EnterVehicleAsPassenger. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x6D90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6DA0 (1.00), SAMP-API 0.3.7-R5-1 0x6FE0 (1.00), SAMP-API 0.3.DL-1 0x6DE0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendIncarData
+  description: Sends an in-vehicle sync packet.
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x6E30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6E40 (1.00), SAMP-API 0.3.7-R5-1 0x7080 (0.99), SAMP-API 0.3.DL-1 0x6E80 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Process
+  description: Per-frame update of the local player, including sync sending.
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x7280, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x7270 (0.98), SAMP-API 0.3.7-R5-1 0x74C0 (0.98), SAMP-API 0.3.DL-1 0x72D0 (0.98)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: EndSurfing
+  description: "CLocalPlayer::EndSurfing. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0xB630, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendOnfootData
+  description: Sends an on-foot sync packet.
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x4D10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x4D40 (0.96), SAMP-API 0.3.7-R5-1 0x4F00 (0.96), SAMP-API 0.3.DL-1 0x4DB0 (0.96)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendTrailerData
+  description: "CLocalPlayer::SendTrailerData. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, ID nTrailer)
+  versions:
+    0.3.7-R1: {rva: 0x51B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x51F0 (0.99), SAMP-API 0.3.7-R5-1 0x53D0 (0.99), SAMP-API 0.3.DL-1 0x5240 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendPassengerData
+  description: "CLocalPlayer::SendPassengerData. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x5380, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x53B0 (0.99), SAMP-API 0.3.7-R5-1 0x5590 (0.99), SAMP-API 0.3.DL-1 0x5400 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendSpawnRequest
+  description: "CLocalPlayer::SendSpawnRequest. (Imported from SAMP-API; description pending.)"
+  signature: void __cdecl()
+  versions:
+    0.3.7-R1: {rva: 0x3A20, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetIncarSendRate
+  description: "CLocalPlayer::GetIncarSendRate. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3970, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3970 (1.00), SAMP-API 0.3.7-R5-1 0x3AB0 (0.91), SAMP-API 0.3.DL-1 0x39C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetOnfootSendRate
+  description: "CLocalPlayer::GetOnfootSendRate. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x39B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x39B0 (1.00), SAMP-API 0.3.7-R5-1 0x3AF0 (0.91), SAMP-API 0.3.DL-1 0x3A00 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetUnoccupiedSendRate
+  description: "CLocalPlayer::GetUnoccupiedSendRate. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x39F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x39F0 (1.00), SAMP-API 0.3.7-R5-1 0x3B30 (1.00), SAMP-API 0.3.DL-1 0x3A40 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetPed
+  description: Returns the local player's CPed.
+  signature: CPed* __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x2D60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x2D50 (1.00), SAMP-API 0.3.7-R5-1 0x2D70 (1.00), SAMP-API 0.3.DL-1 0x2DA0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: GetColorAsRGBA
+  description: "CLocalPlayer::GetColorAsRGBA. (Imported from SAMP-API; description pending.)"
+  signature: D3DCOLOR __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3D70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3D80 (1.00), SAMP-API 0.3.7-R5-1 0x3F00 (1.00), SAMP-API 0.3.DL-1 0x3E00 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DrawCameraTargetLabel
+  description: "CLocalPlayer::DrawCameraTargetLabel. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x4670, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x46A0 (1.00), SAMP-API 0.3.7-R5-1 0x4850 (1.00), SAMP-API 0.3.DL-1 0x4710 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessSpectating
+  description: "CLocalPlayer::ProcessSpectating. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x6310, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6320 (0.99), SAMP-API 0.3.7-R5-1 0x6540 (0.98), SAMP-API 0.3.DL-1 0x6360 (0.99)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendGiveDamage
+  description: Reports damage given to another player.
+  signature: void __thiscall(CLocalPlayer* this, int nId, float fDamage, int nWeapon, int nBodyPart)
+  versions:
+    0.3.7-R1: {rva: 0x6770, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6780 (1.00), SAMP-API 0.3.7-R5-1 0x69B0 (1.00), SAMP-API 0.3.DL-1 0x67C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SendTakeDamage
+  description: Reports damage taken.
+  signature: void __thiscall(CLocalPlayer* this, int nId, float fDamage, int nWeapon, int nBodyPart)
+  versions:
+    0.3.7-R1: {rva: 0x6660, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6670 (1.00), SAMP-API 0.3.7-R5-1 0x68A0 (1.00), SAMP-API 0.3.DL-1 0x66B0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: UpdateSurfing
+  description: "CLocalPlayer::UpdateSurfing. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3460, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3460 (1.00), SAMP-API 0.3.7-R5-1 0x3570 (1.00), SAMP-API 0.3.DL-1 0x34B0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: NeedsToUpdate
+  description: "CLocalPlayer::NeedsToUpdate. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CLocalPlayer* this, const void* pOld, const void* pNew, unsigned int nLen)
+  versions:
+    0.3.7-R1: {rva: 0x3920, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3920 (0.95), SAMP-API 0.3.7-R5-1 0x3A60 (0.95), SAMP-API 0.3.DL-1 0x3970 (0.95)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SetSurfing
+  description: "CLocalPlayer::SetSurfing. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this, CVehicle* pVehicle, BOOL bStuck)
+  versions:
+    0.3.7-R1: {rva: 0x35E0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x35E0 (1.00), SAMP-API 0.3.7-R5-1 0x3710 (1.00), SAMP-API 0.3.DL-1 0x3630 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessSurfing
+  description: "CLocalPlayer::ProcessSurfing. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x3600, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x3600 (0.98), SAMP-API 0.3.7-R5-1 0x3730 (0.98), SAMP-API 0.3.DL-1 0x3650 (0.98)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessClassSelection
+  description: "CLocalPlayer::ProcessClassSelection. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CLocalPlayer* this)
+  versions:
+    0.3.7-R1: {rva: 0x5EF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x5F00 (0.96), SAMP-API 0.3.7-R5-1 0x6100 (0.96), SAMP-API 0.3.DL-1 0x5F40 (0.96)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: NeedsToSendOnfootData
+  description: "CLocalPlayer::NeedsToSendOnfootData. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CLocalPlayer* this, short controllerState, short sLeftStickX, short sLeftStickY)
+  versions:
+    0.3.7-R1: {rva: 0x4120, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x4150 (1.00), SAMP-API 0.3.7-R5-1 0x4300 (1.00), SAMP-API 0.3.DL-1 0x41C0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: NeedsToSendIncarData
+  description: "CLocalPlayer::NeedsToSendIncarData. (Imported from SAMP-API; description pending.)"
+  signature: BOOL __thiscall(CLocalPlayer* this, short controllerState, short sLeftStickX, short sLeftStickY)
+  versions:
+    0.3.7-R1: {rva: 0x4150, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x4190 (1.00), SAMP-API 0.3.7-R5-1 0x4340 (1.00), SAMP-API 0.3.DL-1 0x41F0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: DefineCameraTarget
+  description: "CLocalPlayer::DefineCameraTarget. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CLocalPlayer* this, CameraTarget* pInfo)
+  versions:
+    0.3.7-R1: {rva: 0x4260, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x4290 (1.00), SAMP-API 0.3.7-R5-1 0x4440 (1.00), SAMP-API 0.3.DL-1 0x4300 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: ProcessUnoccupiedSync
+  description: "CLocalPlayer::ProcessUnoccupiedSync. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CLocalPlayer* this, ID nVehicle, CVehicle* pVehicle)
+  versions:
+    0.3.7-R1: {rva: 0x6BC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as SAMP-API 0.3.7-R3-1 0x6BD0 (0.99), SAMP-API 0.3.7-R5-1 0x6E00 (0.99), SAMP-API 0.3.DL-1 0x6C10 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+members:
+- name: m_pPed
+  description: "Field m_pPed of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: CPed*
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 87 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2D60"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_animation
+  description: "Field m_animation of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: Animation
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + 4], ebx` in CLocalPlayer::ResetData at 0x2F45"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: field_8
+  description: "Field field_8 of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], ebx` in CLocalPlayer::ResetData at 0x2F48"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bIsActive
+  description: "Field m_bIsActive of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], ebx` in CLocalPlayer::EnableSpectating at 0x4034"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bIsWasted
+  description: "Field m_bIsWasted of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x10, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `cmp dword ptr [esi + 0x10], ebp` in CLocalPlayer::Process at 0x72A9"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nCurrentVehicle
+  description: "Field m_nCurrentVehicle of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x14, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nLastVehicle
+  description: "Field m_nLastVehicle of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x16, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x16], dx` in CLocalPlayer::ResetData at 0x2EAB"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_onfootData
+  description: "Field m_onfootData of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::OnfootData"
+  versions:
+    0.3.7-R1: {offset: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0x18]` in CLocalPlayer::ResetData at 0x2F14"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_passengerData
+  description: "Field m_passengerData of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::PassengerData"
+  versions:
+    0.3.7-R1: {offset: 0x5C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x5c]` in CLocalPlayer::ResetData at 0x2F31"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_trailerData
+  description: "Field m_trailerData of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::TrailerData"
+  versions:
+    0.3.7-R1: {offset: 0x74, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edi, [esi + 0x74]` in CLocalPlayer::ResetData at 0x2F06"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_incarData
+  description: "Field m_incarData of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::IncarData"
+  versions:
+    0.3.7-R1: {offset: 0xAA, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edi, [esi + 0xaa]` in CLocalPlayer::ResetData at 0x2F1E"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_aimData
+  description: "Field m_aimData of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "Synchronization::AimData"
+  versions:
+    0.3.7-R1: {offset: 0xE9, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea ecx, [esi + 0xe9]` in CLocalPlayer::ResetData at 0x2EDF"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_spawnInfo
+  description: "Field m_spawnInfo of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "CLocalPlayer::SpawnInfo"
+  versions:
+    0.3.7-R1: {offset: 0x108, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x108]` in CLocalPlayer::SetSpawnInfo at 0x3AA8"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bHasSpawnInfo
+  description: "Field m_bHasSpawnInfo of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x136, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x136], ebx` in CLocalPlayer::ResetData at 0x2E8D"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bClearedToSpawn
+  description: "Field m_bClearedToSpawn of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x13A, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13a], 0` in CLocalPlayer::PrepareForClassSelection at 0x3EE8"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastSelectionTick
+  description: "Field m_lastSelectionTick of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x13E, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13e], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F1F"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_initialSelectionTick
+  description: "Field m_initialSelectionTick of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x142, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x142], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F16"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bDoesSpectating
+  description: "Field m_bDoesSpectating of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x146, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x146]` in CLocalPlayer::EnableSpectating at 0x4004"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nTeam
+  description: "Field m_nTeam of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: NUMBER
+  versions:
+    0.3.7-R1: {offset: 0x14A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: field_14b
+  description: "Field field_14b of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: short
+  versions:
+    0.3.7-R1: {offset: 0x14B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastUpdate
+  description: "Field m_lastUpdate of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x14D, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastSpecUpdate
+  description: "Field m_lastSpecUpdate of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x151, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x151]` in CLocalPlayer::ProcessSpectating at 0x63D3"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastAimUpdate
+  description: "Field m_lastAimUpdate of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x155, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `sub eax, dword ptr [ebp + 0x155]` in CLocalPlayer::SendPassengerData at 0x559A"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastStatsUpdate
+  description: "Field m_lastStatsUpdate of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x159, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastWeaponsUpdate
+  description: "Field m_lastWeaponsUpdate of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x15D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x15d], eax` in CLocalPlayer::ResetData at 0x2F5B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_weaponsData.m_nAimedPlayer
+  description: "Field m_weaponsData.m_nAimedPlayer of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x161, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x161], dx` in CLocalPlayer::ResetData at 0x2F4B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_weaponsData.m_nAimedActor
+  description: "Field m_weaponsData.m_nAimedActor of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x163, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x163], dx` in CLocalPlayer::ResetData at 0x2F52"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_weaponsData.m_nCurrentWeapon
+  description: "Field m_weaponsData.m_nCurrentWeapon of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: NUMBER
+  versions:
+    0.3.7-R1: {offset: 0x165, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x165], bl` in CLocalPlayer::ResetData at 0x2F61"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_weaponsData.m_aLastWeapon
+  description: "Field m_weaponsData.m_aLastWeapon of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "NUMBER[13]"
+  versions:
+    0.3.7-R1: {offset: 0x166, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_weaponsData.m_aLastWeaponAmmo
+  description: "Field m_weaponsData.m_aLastWeaponAmmo of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "int[13]"
+  versions:
+    0.3.7-R1: {offset: 0x173, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bPassengerDriveBy
+  description: "Field m_bPassengerDriveBy of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x1A7, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1a7]` in CLocalPlayer::SendPassengerData at 0x5584"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_nCurrentInterior
+  description: "Field m_nCurrentInterior of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0x1AB, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1ab], bl` in CLocalPlayer::ResetData at 0x2EA5"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_bInRCMode
+  description: "Field m_bInRCMode of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x1AC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CLocalPlayer::ResetData at 0x2EAF"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_cameraTarget
+  description: "Field m_cameraTarget of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "CLocalPlayer::CameraTarget"
+  versions:
+    0.3.7-R1: {offset: 0x1B0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `mov word ptr [esi + 0x1b0], dx` in CLocalPlayer::ResetData at 0x2EBC"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_head.m_direction
+  description: "Field m_head.m_direction of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x1B8, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x1b8], eax` in CLocalPlayer::ResetData at 0x2F76"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_head.m_lastUpdate
+  description: "Field m_head.m_lastUpdate of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x1C4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `fstp dword ptr [esi + 0x1c4]` in CLocalPlayer::ProcessHead at 0x3042"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_head.m_lastLook
+  description: "Field m_head.m_lastLook of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x1C8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1c8]` in CLocalPlayer::ProcessHead at 0x2FDB"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastHeadUpdate
+  description: "Field m_lastHeadUpdate of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x1CC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x1cc]` in CLocalPlayer::ProcessHead at 0x3048"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_lastAnyUpdate
+  description: "Field m_lastAnyUpdate of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x1D0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x1d0]` in CLocalPlayer::SendAimData at 0x50F6"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_szName
+  description: "Field m_szName of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: "char[256]"
+  versions:
+    0.3.7-R1: {offset: 0x1D4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_surfing.m_bIsActive
+  description: "Field m_surfing.m_bIsActive of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x2D4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2d4]` in CLocalPlayer::ProcessSurfing at 0x373B"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_surfing.m_position
+  description: "Field m_surfing.m_position of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x2D8, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [ebx + 0x2d8]` in CLocalPlayer::UpdateSurfing at 0x34F7"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_surfing.field_10
+  description: "Field m_surfing.field_10 of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x2E4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_surfing.m_nEntityId
+  description: "Field m_surfing.m_nEntityId of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x2E8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2e8]` in CLocalPlayer::SendOnfootData at 0x4EED"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_surfing.m_lastUpdate
+  description: "Field m_surfing.m_lastUpdate of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x2EA, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_surfing.m_pVehicle
+  description: "Field m_surfing.m_pVehicle of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: CVehicle*
+  versions:
+    0.3.7-R1: {offset: 0x2EE, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2ee], ebx` in CLocalPlayer::ResetData at 0x2F6A"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_surfing.m_pObject
+  description: "Field m_surfing.m_pObject of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: CObject*
+  versions:
+    0.3.7-R1: {offset: 0x2EE, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2ee], ebx` in CLocalPlayer::ResetData at 0x2F6A"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_surfing.m_bStuck
+  description: "Field m_surfing.m_bStuck of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x2F2, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CLocalPlayer::ResetData at 0x2F70"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_surfing.m_nMode
+  description: "Field m_surfing.m_nMode of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x2F6, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3745"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_classSelection.m_bEnableAfterDeath
+  description: "Field m_classSelection.m_bEnableAfterDeath of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x2FA, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2E93"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_classSelection.m_nSelected
+  description: "Field m_classSelection.m_nSelected of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x2FE, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2E9F"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_classSelection.m_bWaitingForSpawnRequestReply
+  description: "Field m_classSelection.m_bWaitingForSpawnRequestReply of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x302, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2E99"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_classSelection.m_bIsActive
+  description: "Field m_classSelection.m_bIsActive of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x306, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x3EC3"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_zoneDisplayingEnd
+  description: "Field m_zoneDisplayingEnd of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: TICK
+  versions:
+    0.3.7-R1: {offset: 0x30A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_spectating.m_nMode
+  description: "Field m_spectating.m_nMode of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0x30E, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x6598"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_spectating.m_nType
+  description: "Field m_spectating.m_nType of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0x30F, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 9 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4044"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_spectating.m_nObject
+  description: "Field m_spectating.m_nObject of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x310, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4050"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_spectating.m_bProcessed
+  description: "Field m_spectating.m_bProcessed of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x314, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x404A"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_damage.m_nVehicleUpdating
+  description: "Field m_damage.m_nVehicleUpdating of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: ID
+  versions:
+    0.3.7-R1: {offset: 0x318, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EB5"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_damage.m_nBumper
+  description: "Field m_damage.m_nBumper of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x31A, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C44"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_damage.m_nDoor
+  description: "Field m_damage.m_nDoor of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x31E, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C51"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_damage.m_bLight
+  description: "Field m_damage.m_bLight of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0x322, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C5E"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: m_damage.m_bWheel
+  description: "Field m_damage.m_bWheel of CLocalPlayer. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0x323, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C69"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
