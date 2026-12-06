@@ -102,9 +102,12 @@ passing CI, squash-merged.
 5. Add match steps from the closest mapped builds to [data/pipeline.yaml](data/pipeline.yaml)
    and add the version to its `verify` list, then run `sampmap pipeline`. Most entries are
    filled in by code matching; review what stays `unknown` or `unverified`.
-6. `sampmap build` regenerates the C++ detection table automatically.
+6. `sampmap build` regenerates the C++ detection and offset tables automatically (a new
+   build adds a slot to every item in `generated/offsets.hpp`).
 
 ## C++ code
 
-C++17, header-only, must build as Win32 with MSVC and MinGW. Format with the pinned
+C++17, header-only, must build as Win32 with MSVC and MinGW. Never edit
+`include/sampcompat/generated/`: change the map or the generator in `tools/sampmap/build.py`.
+The examples in `examples/` are built by CI too; keep them compiling. Format with the pinned
 `clang-format` (`pip install -e ".[dev]"` installs it): `clang-format -i <files>`.

@@ -17,9 +17,9 @@ version.
 Full fingerprints (SHA-256, size, sections) are in [`data/versions.yaml`](data/versions.yaml).
 These are the builds shipped by the open.mp launcher.
 
-> **Status:** milestone 4: core classes mapped and machine-verified for all seven builds
-> (see [coverage](#coverage)). Next: address resolution in the C++ library and a porting
-> guide. See [Roadmap](#roadmap).
+> **Status:** milestone 5: core classes mapped and machine-verified for all seven builds
+> (see [coverage](#coverage)), resolvable by name from C++, with a
+> [porting guide](docs/porting-guide.md). See [Roadmap](#roadmap).
 
 ## What's in the repo
 
@@ -28,7 +28,8 @@ These are the builds shipped by the open.mp launcher.
 | [`map/`](map) | **The offset map sources**: one YAML file per class/struct. Edit these. |
 | [`offsets.json`](offsets.json) | The whole map as one generated JSON file, for tools and other languages. |
 | [`docs/reference/`](docs/reference) | Generated browsable tables: every item, every version side by side, and [what changes between builds](docs/reference/changes.md). |
-| [`include/sampcompat/`](include/sampcompat) | Header-only C++17 compatibility library. |
+| [`include/sampcompat/`](include/sampcompat) | Header-only C++17 compatibility library ([docs](docs/cpp-library.md)). |
+| [`examples/`](examples) | Example mods; `chat-hello` is the [porting guide](docs/porting-guide.md)'s worked example. |
 | [`data/versions.yaml`](data/versions.yaml) | Registry of supported builds and their fingerprints. |
 | [`data/sources.yaml`](data/sources.yaml) | External sources that entries cite (with licence and revision). |
 | [`data/pipeline.yaml`](data/pipeline.yaml) | Matching and verification steps that regenerate the map. |
@@ -37,6 +38,7 @@ These are the builds shipped by the open.mp launcher.
 | [`tools/sampmap/`](tools/sampmap) | Python tooling: copy, fingerprint, import, verify, match, validate, format, build. |
 | [`docs/map-format.md`](docs/map-format.md) | The map format in detail. |
 | [`docs/verification.md`](docs/verification.md) | What "verified" means and how each check works. |
+| [`docs/porting-guide.md`](docs/porting-guide.md) | Porting a single-build mod to every build, step by step. |
 
 ## Using the C++ library
 
@@ -45,22 +47,26 @@ Header-only; add `include/` to your include path (or `add_subdirectory` + link
 
 ```cpp
 #include <sampcompat/sampcompat.hpp>
+namespace off = sampcompat::off;
+using AddMessageFn = void(__thiscall*)(void* chat, unsigned long color, const char* text);
 
-void onGameStart() {
-    auto samp = sampcompat::detect();  // reads the loaded samp.dll's PE headers
-    if (!samp) return;                 // samp.dll not loaded (yet) or unknown build
-    std::printf("SA-MP %s at 0x%08X%s\n", sampcompat::toString(samp.version),
-                static_cast<unsigned>(samp.base),
-                samp.match == sampcompat::Match::Exact ? "" : " (entry point match only)");
+void greet() {
+    auto samp = sampcompat::Samp::detect();  // identifies the loaded samp.dll build
+    if (!samp) return;                       // not loaded (yet), unknown or patched build
+    auto addMessage = samp.function<AddMessageFn>(off::CChat::AddMessage);
+    void* chat = samp.instance<void>(off::CChat::Instance);
+    if (addMessage && chat) addMessage(chat, 0xFFFFFFFF, "works on every build");
 }
 ```
 
-`detect()` matches entry point, PE timestamp and `SizeOfImage`. A build whose entry point
-matches but whose other fields differ (e.g. a patched DLL) is reported with
-`Match::EntryPointOnly`, so a mod can decide whether to trust it. ASI mods can load before
-samp.dll; call `detect()` lazily or retry until it succeeds.
-
-Address resolution (`sampcompat` functions/globals per version) arrives in milestone 5.
+Every function, global, member and size in the map is a named item
+(`off::CChat::AddMessage`, `off::CPlayerPool::m_localInfo_m_nScore`, ...) with its value in
+each build. Lookups return null when the item is not available in the running build: not
+mapped there, below the required confidence (*likely* by default), or the `samp.dll` is not
+an exact match for a known build (e.g. a patched file). See
+[docs/cpp-library.md](docs/cpp-library.md) for the API and
+[docs/porting-guide.md](docs/porting-guide.md) for porting an existing mod; `sampmap lookup
+<build> <address>` names the item behind a hard-coded address.
 
 ## Working on the map
 
@@ -76,6 +82,7 @@ sampmap verify-binaries   # check ./binaries against data/versions.yaml
 sampmap validate      # schema + rules: every entry lists every version
 sampmap fmt           # rewrite map files in canonical form
 sampmap build         # regenerate offsets.json, docs/reference, C++ tables
+sampmap lookup 0.3.7-R1 0x645A0   # what is at this address? (value in every build)
 
 # import community data and verify it against a build (see docs/verification.md)
 sampmap import-sampapi --sampapi path/to/SAMP-API --api-version 0.3.7-R1 CChat CNetGame ...
@@ -151,7 +158,7 @@ classes, and wrong DL layouts. All of them are corrected and listed in
    CRemotePlayer, CVehiclePool, CDialog, CGame)
 3. ✅ Match R1 against R3 and R5 (plus R3-1; R3 derived by code matching)
 4. ✅ Remaining versions: R2, R4, DL (plus cross-build review of SAMP-API data)
-5. Address resolution in the C++ library + porting guide with a worked example
+5. ✅ Address resolution in the C++ library + porting guide with a worked example
 
 ## Contributing
 

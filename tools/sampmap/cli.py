@@ -41,6 +41,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("validate", help="validate every map file against the schema and rules")
     f = sub.add_parser("fmt", help="rewrite map files in canonical form")
     f.add_argument("--check", action="store_true", help="only report files that need formatting")
+    lk = sub.add_parser("lookup", help="what is at a samp.dll address (or member offset)?")
+    lk.add_argument("version", help="the build the number is for, e.g. 0.3.7-R1")
+    lk.add_argument("value", help="address (RVA or absolute, e.g. 0x10064010) or offset")
+    lk.add_argument("--type", help="look up a member offset in this type, e.g. CChat")
     b = sub.add_parser("build", help="generate offsets.json, docs/reference and C++ tables")
     b.add_argument("--check", action="store_true", help="fail if generated files are stale")
 
@@ -51,6 +55,16 @@ def main(argv: list[str] | None = None) -> int:
 
         for r in copy_binaries(args.source or default_launcher_dir(), force=args.force):
             print(f"{r['version']:<12} {r['status']:<22} {r.get('sha256', r.get('source', ''))}")
+    elif args.cmd == "lookup":
+        from .lookup import describe, lookup
+        from .versions import version_ids
+
+        hits = lookup(args.version, int(args.value, 0), args.type)
+        if not hits:
+            print("nothing in the map at that value")
+            return 1
+        for h in hits:
+            print(describe(h, version_ids()))
     elif args.cmd == "verify-binaries":
         from .binaries import verify_binaries
 

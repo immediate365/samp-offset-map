@@ -47,6 +47,7 @@ CMakeUserPresets.json
 *.dd32
 
 # --- Local build output ---
+build-*/
 
 # --- Editors / OS ---
 .idea/
