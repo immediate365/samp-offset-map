@@ -17,9 +17,9 @@ version.
 Full fingerprints (SHA-256, size, sections) are in [`data/versions.yaml`](data/versions.yaml).
 These are the builds shipped by the open.mp launcher.
 
-> **Status:** milestone 3: core classes mapped and machine-verified for 0.3.7-R1, R3, R3-1
-> and R5 (see [coverage](#coverage)). R2, R4 and 0.3.DL follow in milestone 4. See
-> [Roadmap](#roadmap).
+> **Status:** milestone 4: core classes mapped and machine-verified for all seven builds
+> (see [coverage](#coverage)). Next: address resolution in the C++ library and a porting
+> guide. See [Roadmap](#roadmap).
 
 ## What's in the repo
 
@@ -27,11 +27,12 @@ These are the builds shipped by the open.mp launcher.
 |---|---|
 | [`map/`](map) | **The offset map sources**: one YAML file per class/struct. Edit these. |
 | [`offsets.json`](offsets.json) | The whole map as one generated JSON file, for tools and other languages. |
-| [`docs/reference/`](docs/reference) | Generated browsable tables: every item, every version side by side. |
+| [`docs/reference/`](docs/reference) | Generated browsable tables: every item, every version side by side, and [what changes between builds](docs/reference/changes.md). |
 | [`include/sampcompat/`](include/sampcompat) | Header-only C++17 compatibility library. |
 | [`data/versions.yaml`](data/versions.yaml) | Registry of supported builds and their fingerprints. |
 | [`data/sources.yaml`](data/sources.yaml) | External sources that entries cite (with licence and revision). |
 | [`data/pipeline.yaml`](data/pipeline.yaml) | Matching and verification steps that regenerate the map. |
+| [`data/corrections.yaml`](data/corrections.yaml) | Known errors in imported data, re-applied after every import. |
 | [`schema/`](schema) | JSON Schema for map files (editor autocompletion + CI validation). |
 | [`tools/sampmap/`](tools/sampmap) | Python tooling: copy, fingerprint, import, verify, match, validate, format, build. |
 | [`docs/map-format.md`](docs/map-format.md) | The map format in detail. |
@@ -82,6 +83,7 @@ sampmap verify 0.3.7-R1 --sampapi path/to/SAMP-API
 
 # fill builds/items the source lacks by code matching, then re-verify everything
 sampmap match 0.3.7-R3-1 0.3.7-R3
+sampmap match 0.3.7-R3-1 0.3.7-R5 --evaluate         # measure the matcher, change nothing
 sampmap pipeline --sampapi path/to/SAMP-API          # runs data/pipeline.yaml
 ```
 
@@ -122,22 +124,25 @@ elsewhere, its `source`. Renames, signature changes and added/removed items are 
 ## Coverage
 
 15 types (CNetGame, CChat, CInput, CDialog, CGame, CPlayerPool, CLocalPlayer, CRemotePlayer,
-CVehiclePool and their nested structs). Verified / likely / unverified per build; `?` = not
-mapped in that build yet. The full matrix and per-type tables are generated in
+CVehiclePool and their nested structs) in every build. Verified / likely / unverified; `?` =
+not mapped in that build yet. Per-type tables and the full matrix are generated in
 [docs/reference](docs/reference/README.md).
 
-| | 0.3.7-R1 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R5 |
-|---|---|---|---|---|
-| Functions (319) | 300 / 12 / 2, ? 5 | 316 / 3 / 0 | 314 / 5 / 0 | 316 / 3 / 0 |
-| Globals (16) | 15 / 1 / 0 | 15 / 0 / 0, ? 1 | 15 / 0 / 1 | 15 / 0 / 1 |
-| Members (291) | 175 / 54 / 57, ? 5 | 190 / 58 / 38, ? 5 | 190 / 58 / 38, ? 5 | 190 / 58 / 38, ? 5 |
-| Sizes (15) | 4 / 5 / 6 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 |
+| | R1 | R2 | R3 | R3-1 | R4 | R5 | DL |
+|---|---|---|---|---|---|---|---|
+| Functions (319) | 307 / 6 / 1 | 306 / 4 / 0 | 316 / 3 / 0 | 316 / 3 / 0 | 318 / 0 / 0 | 316 / 3 / 0 | 319 / 0 / 0 |
+| Globals (16) | 15 / 1 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 1 |
+| Members (296) | 175 / 53 / 57 | 170 / 53 / 29 | 189 / 58 / 38 | 189 / 58 / 38 | 189 / 58 / 37 | 189 / 58 / 38 | 189 / 59 / 39 |
+| Sizes (15) | 4 / 5 / 6 | 3 / 4 / 2 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 |
 
-0.3.7-R3 is not covered by SAMP-API: all of it was derived from R3-1 by code matching and then
-verified independently. R1's remaining gaps are mostly code hidden by its protector.
+R2, R3 and R4 are not covered by SAMP-API: they were derived by code matching from the
+nearest mapped builds and verified on their own. R1 and R2 ship with a code protector that
+hides some code, which explains most of their remaining gaps. Comparing the builds turned up
+SAMP-API errors that per-build checks had passed: swapped functions, look-alikes from other
+classes, and wrong DL layouts. All of them are corrected and listed in
+[docs/verification.md](docs/verification.md).
 
-"Unverified" means not proven yet, not wrong. See [docs/verification.md](docs/verification.md)
-for the rules and for the corrections made to the community data.
+"Unverified" means not proven yet, not wrong.
 
 ## Roadmap
 
@@ -145,7 +150,7 @@ for the rules and for the corrections made to the community data.
 2. ✅ Baseline: 0.3.7-R1 core classes (CNetGame, CChat, CInput, CPlayerPool, CLocalPlayer,
    CRemotePlayer, CVehiclePool, CDialog, CGame)
 3. ✅ Match R1 against R3 and R5 (plus R3-1; R3 derived by code matching)
-4. Remaining versions: R2, R4, DL
+4. ✅ Remaining versions: R2, R4, DL (plus cross-build review of SAMP-API data)
 5. Address resolution in the C++ library + porting guide with a worked example
 
 ## Contributing

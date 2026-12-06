@@ -1,0 +1,20 @@
+# Known errors in imported sources, applied by `sampmap import-sampapi` after every import so
+# re-importing never brings them back. Each entry drops per-version fields that the source
+# sets on an item; the reasons are documented in docs/verification.md.
+#
+# type/section/item: the map item;  source: the data source;  drop: per-version keys to remove.
+corrections:
+- type: CPlayerPool
+  section: functions
+  item: GetAt
+  source: sampapi
+  drop: [name, signature]
+  reason: >-
+    SAMP-API's R3-1/R5-1/DL-1 "BOOL IsDisconnected(ID)" at 0x10D0 is the same code as R1's
+    GetAt: it returns m_pObject[nId] or NULL.
+- type: CRemotePlayer
+  section: functions
+  item: Update_PassengerData
+  source: sampapi
+  drop: [signature]
+  reason: SAMP-API adds a TICK parameter; every build ends with `ret 4` (one stack argument).

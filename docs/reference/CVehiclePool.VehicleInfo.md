@@ -11,25 +11,25 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x28` ~ | ? | `0x28` ~ | `0x28` ~ | ? | `0x28` ~ | ? |
+| sizeof | `0x28` ~ | `0x28` ~ | `0x28` ~ | `0x28` ~ | `0x28` ~ | `0x28` ~ | `0x28` ~ |
 
 ## Members
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_nId` | `0x0` ~ | ? | `0x0` ~ | `0x0` ~ | ? | `0x0` ~ | ? |
-| `m_nType` | `0x2` ?? | ? | `0x2` ?? | `0x2` ?? | ? | `0x2` ?? | ? |
-| `m_position` | `0x6` ?? | ? | `0x6` ?? | `0x6` ?? | ? | `0x6` ?? | ? |
-| `m_fRotation` | `0x12` ?? | ? | `0x12` ?? | `0x12` ?? | ? | `0x12` ?? | ? |
-| `m_nPrimaryColor` | `0x16` ?? | ? | `0x16` ?? | `0x16` ?? | ? | `0x16` ?? | ? |
-| `m_nSecondaryColor` | `0x17` ?? | ? | `0x17` ?? | `0x17` ?? | ? | `0x17` ?? | ? |
-| `m_fHealth` | `0x18` ?? | ? | `0x18` ?? | `0x18` ?? | ? | `0x18` ?? | ? |
-| `m_nInterior` | `0x1C` ?? | ? | `0x1C` ?? | `0x1C` ?? | ? | `0x1C` ?? | ? |
-| `m_nDoorDamageStatus` | `0x1D` ?? | ? | `0x1D` ?? | `0x1D` ?? | ? | `0x1D` ?? | ? |
-| `m_nPanelDamageStatus` | `0x21` ?? | ? | `0x21` ?? | `0x21` ?? | ? | `0x21` ?? | ? |
-| `m_nLightDamageStatus` | `0x25` ?? | ? | `0x25` ?? | `0x25` ?? | ? | `0x25` ?? | ? |
-| `m_bDoorsLocked` | `0x26` ?? | ? | `0x26` ?? | `0x26` ?? | ? | `0x26` ?? | ? |
-| `m_bHasSiren` | `0x27` ?? | ? | `0x27` ?? | `0x27` ?? | ? | `0x27` ?? | ? |
+| `m_nId` | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ |
+| `m_nType` | `0x2` ?? | `0x2` ?? | `0x2` ?? | `0x2` ?? | `0x2` ?? | `0x2` ?? | `0x2` ?? |
+| `m_position` | `0x6` ?? | `0x6` ?? | `0x6` ?? | `0x6` ?? | `0x6` ?? | `0x6` ?? | `0x6` ?? |
+| `m_fRotation` | `0x12` ?? | `0x12` ?? | `0x12` ?? | `0x12` ?? | `0x12` ?? | `0x12` ?? | `0x12` ?? |
+| `m_nPrimaryColor` | `0x16` ?? | `0x16` ?? | `0x16` ?? | `0x16` ?? | `0x16` ?? | `0x16` ?? | `0x16` ?? |
+| `m_nSecondaryColor` | `0x17` ?? | `0x17` ?? | `0x17` ?? | `0x17` ?? | `0x17` ?? | `0x17` ?? | `0x17` ?? |
+| `m_fHealth` | `0x18` ?? | `0x18` ?? | `0x18` ?? | `0x18` ?? | `0x18` ?? | `0x18` ?? | `0x18` ?? |
+| `m_nInterior` | `0x1C` ?? | `0x1C` ?? | `0x1C` ?? | `0x1C` ?? | `0x1C` ?? | `0x1C` ?? | `0x1C` ?? |
+| `m_nDoorDamageStatus` | `0x1D` ?? | `0x1D` ?? | `0x1D` ?? | `0x1D` ?? | `0x1D` ?? | `0x1D` ?? | `0x1D` ?? |
+| `m_nPanelDamageStatus` | `0x21` ?? | `0x21` ?? | `0x21` ?? | `0x21` ?? | `0x21` ?? | `0x21` ?? | `0x21` ?? |
+| `m_nLightDamageStatus` | `0x25` ?? | `0x25` ?? | `0x25` ?? | `0x25` ?? | `0x25` ?? | `0x25` ?? | `0x25` ?? |
+| `m_bDoorsLocked` | `0x26` ?? | `0x26` ?? | `0x26` ?? | `0x26` ?? | `0x26` ?? | `0x26` ?? | `0x26` ?? |
+| `m_bHasSiren` | `0x27` ?? | `0x27` ?? | `0x27` ?? | `0x27` ?? | `0x27` ?? | `0x27` ?? | `0x27` ?? |
 
 <details><summary>Details</summary>
 
@@ -42,12 +42,12 @@ Type: `ID`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1B81C |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1B8FC |
 | 0.3.7-R3 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1EBCC |
 | 0.3.7-R3-1 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1EBCC |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1F2BC |
 | 0.3.7-R5 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1F30C |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1EDCC |
 
 ### `CVehiclePool.VehicleInfo::m_nType`
 
@@ -58,12 +58,12 @@ Type: `int`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x2` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x2` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x2` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x2` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x2` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x2` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x2` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_position`
 
@@ -74,12 +74,12 @@ Type: `CVector`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x6` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x6: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x6` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x6: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x6` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x6: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_fRotation`
 
@@ -90,12 +90,12 @@ Type: `float`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x12` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x12: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x12` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x12` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x12: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_nPrimaryColor`
 
@@ -106,12 +106,12 @@ Type: `NUMBER`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x16` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x16: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x16` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x16: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x16` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x16: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_nSecondaryColor`
 
@@ -122,12 +122,12 @@ Type: `NUMBER`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x17` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x17` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x17: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x17` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x17: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x17` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x17` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x17: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x17` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x17` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_fHealth`
 
@@ -138,12 +138,12 @@ Type: `float`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x18` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x18` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x18: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x18` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x18: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x18` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x18` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x18: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x18` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x18` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_nInterior`
 
@@ -154,12 +154,12 @@ Type: `char`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1C` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x1C` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x1C` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x1C` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x1C` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1C: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x1C` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x1C` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_nDoorDamageStatus`
 
@@ -170,12 +170,12 @@ Type: `int`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1D` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x1D` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1D: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x1D` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1D: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x1D` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x1D` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1D: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x1D` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x1D` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_nPanelDamageStatus`
 
@@ -186,12 +186,12 @@ Type: `int`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x21` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x21` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x21: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x21` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x21: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x21` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x21` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x21: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x21` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x21` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_nLightDamageStatus`
 
@@ -202,12 +202,12 @@ Type: `char`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x25` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x25` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x25: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x25` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x25: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x25` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x25` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x25: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x25` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x25` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_bDoorsLocked`
 
@@ -218,12 +218,12 @@ Type: `bool`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x26` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x26` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x26: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x26` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x26: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x26` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x26` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x26: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x26` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x26` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CVehiclePool.VehicleInfo::m_bHasSiren`
 
@@ -234,11 +234,11 @@ Type: `bool`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x27` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x27` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x27: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x27` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x27: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x27` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x27` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x27: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x27` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x27` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 </details>

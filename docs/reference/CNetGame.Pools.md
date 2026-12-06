@@ -11,21 +11,21 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x24` ?? | ? | `0x24` | `0x24` | ? | `0x24` | ? |
+| sizeof | `0x24` ?? | `0x24` ?? | `0x24` | `0x24` | `0x24` | `0x24` | `0x24` |
 
 ## Members
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_pActor` | `0x0` | ? | `0x4` | `0x4` | ? | `0x10` | ? |
-| `m_pObject` | `0x4` | ? | `0x14` | `0x14` | ? | `0xC` | ? |
-| `m_pGangZone` | `0x8` | ? | `0x18` | `0x18` | ? | `0x14` | ? |
-| `m_pLabel` | `0xC` | ? | `0x1C` | `0x1C` | ? | `0x18` | ? |
-| `m_pTextDraw` | `0x10` | ? | `0x20` | `0x20` | ? | `0x1C` | ? |
-| `m_pMenu` | `0x14` | ? | `0x0` | `0x0` | ? | `0x20` | ? |
-| `m_pPlayer` | `0x18` | ? | `0x8` | `0x8` | ? | `0x4` | ? |
-| `m_pVehicle` | `0x1C` | ? | `0xC` | `0xC` | ? | `0x0` | ? |
-| `m_pPickup` | `0x20` | ? | `0x10` | `0x10` | ? | `0x8` | ? |
+| `m_pActor` | `0x0` | `0x4` | `0x4` | `0x4` | `0x4` | `0x10` | `0x4` |
+| `m_pObject` | `0x4` | `0x14` | `0x14` | `0x14` | `0x14` | `0xC` | `0x14` |
+| `m_pGangZone` | `0x8` | `0x18` | `0x18` | `0x18` | `0x18` | `0x14` | `0x18` |
+| `m_pLabel` | `0xC` | `0x1C` | `0x1C` | `0x1C` | `0x1C` | `0x18` | `0x1C` |
+| `m_pTextDraw` | `0x10` | `0x20` | `0x20` | `0x20` | `0x20` | `0x1C` | `0x20` |
+| `m_pMenu` | `0x14` | `0x0` | `0x0` | `0x0` | `0x0` | `0x20` | `0x0` |
+| `m_pPlayer` | `0x18` | `0x8` | `0x8` | `0x8` | `0x8` | `0x4` | `0x8` |
+| `m_pVehicle` | `0x1C` | `0xC` | `0xC` | `0xC` | `0xC` | `0x0` | `0xC` |
+| `m_pPickup` | `0x20` | `0x10` | `0x10` | `0x10` | `0x10` | `0x8` | `0x10` |
 
 <details><summary>Details</summary>
 
@@ -38,12 +38,12 @@ Type: `CActorPool*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetActorPool via m_pPools at 0x2E16 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetActorPool via m_pPools at 0x2E16 |
 | 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetActorPool via m_pPools at 0x2E06 |
 | 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetActorPool via m_pPools at 0x2E06 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetActorPool via m_pPools at 0x2E26 |
 | 0.3.7-R5 | `0x10` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x10]` in CNetGame::GetActorPool via m_pPools at 0x2E26 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetActorPool via m_pPools at 0x2E56 |
 
 ### `CNetGame.Pools::m_pObject`
 
@@ -54,12 +54,12 @@ Type: `CObjectPool*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetObjectPool via m_pPools at 0x2E06 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x4: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x14]` in CNetGame::GetObjectPool via m_pPools at 0x2E06 |
 | 0.3.7-R3 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x14]` in CNetGame::GetObjectPool via m_pPools at 0x2DF6 |
 | 0.3.7-R3-1 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x14]` in CNetGame::GetObjectPool via m_pPools at 0x2DF6 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xC: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x14]` in CNetGame::GetObjectPool via m_pPools at 0x2E16 |
 | 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0xc]` in CNetGame::GetObjectPool via m_pPools at 0x2E16 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x14]` in CNetGame::GetObjectPool via m_pPools at 0x2E46 |
 
 ### `CNetGame.Pools::m_pGangZone`
 
@@ -70,12 +70,12 @@ Type: `CGangZonePool*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 8], eax` in CNetGame::InitializePools via m_pPools at 0x8297 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x8: 5/5 aligned access(es) use 0x18; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x18], eax` in CNetGame::InitializePools via m_pPools at 0x82A6 |
 | 0.3.7-R3 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x18: 5/5 aligned access(es) use 0x18; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x18], eax` in CNetGame::InitializePools via m_pPools at 0x8306 |
 | 0.3.7-R3-1 | `0x18` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x18], eax` in CNetGame::InitializePools via m_pPools at 0x8306 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x14: 5/5 aligned access(es) use 0x18; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x18], eax` in CNetGame::InitializePools via m_pPools at 0x8666 |
 | 0.3.7-R5 | `0x14` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x14], eax` in CNetGame::InitializePools via m_pPools at 0x8677 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x18` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x18], eax` in CNetGame::InitializePools via m_pPools at 0x8366 |
 
 ### `CNetGame.Pools::m_pLabel`
 
@@ -86,12 +86,12 @@ Type: `CLabelPool*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xC` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0xc], eax` in CNetGame::InitializePools via m_pPools at 0x822D |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xC: 5/5 aligned access(es) use 0x1C; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1c], eax` in CNetGame::InitializePools via m_pPools at 0x823C |
 | 0.3.7-R3 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C: 5/5 aligned access(es) use 0x1C; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1c], eax` in CNetGame::InitializePools via m_pPools at 0x829C |
 | 0.3.7-R3-1 | `0x1C` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1c], eax` in CNetGame::InitializePools via m_pPools at 0x829C |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x18: 5/5 aligned access(es) use 0x1C; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1c], eax` in CNetGame::InitializePools via m_pPools at 0x85FC |
 | 0.3.7-R5 | `0x18` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x18], eax` in CNetGame::InitializePools via m_pPools at 0x860D |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x1C` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1c], eax` in CNetGame::InitializePools via m_pPools at 0x82FC |
 
 ### `CNetGame.Pools::m_pTextDraw`
 
@@ -102,12 +102,12 @@ Type: `CTextDrawPool*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x10` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x10], eax` in CNetGame::InitializePools via m_pPools at 0x8262 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x10: 5/5 aligned access(es) use 0x20; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x20], eax` in CNetGame::InitializePools via m_pPools at 0x8271 |
 | 0.3.7-R3 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x20: 5/5 aligned access(es) use 0x20; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x20], eax` in CNetGame::InitializePools via m_pPools at 0x82D1 |
 | 0.3.7-R3-1 | `0x20` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x20], eax` in CNetGame::InitializePools via m_pPools at 0x82D1 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1C: 5/5 aligned access(es) use 0x20; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x20], eax` in CNetGame::InitializePools via m_pPools at 0x8631 |
 | 0.3.7-R5 | `0x1C` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CNetGame::InitializePools via m_pPools at 0x8642 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x20` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x20], eax` in CNetGame::InitializePools via m_pPools at 0x8331 |
 
 ### `CNetGame.Pools::m_pMenu`
 
@@ -118,12 +118,12 @@ Type: `CMenuPool*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x14]` in CNetGame::GetMenuPool via m_pPools at 0x8146 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x14: 6/6 aligned access(es) use 0x0; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetMenuPool via m_pPools at 0x8156 |
 | 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 7/7 aligned access(es) use 0x0; 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetMenuPool via m_pPools at 0x8186 |
 | 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetMenuPool via m_pPools at 0x8186 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x20: 7/7 aligned access(es) use 0x0; 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetMenuPool via m_pPools at 0x84E6 |
 | 0.3.7-R5 | `0x20` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x20]` in CNetGame::GetMenuPool via m_pPools at 0x84F6 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetMenuPool via m_pPools at 0x81E6 |
 
 ### `CNetGame.Pools::m_pPlayer`
 
@@ -134,12 +134,12 @@ Type: `CPlayerPool*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x18` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x18]` in CNetGame::GetPlayerPool via m_pPools at 0x1166 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x18: 19/19 aligned access(es) use 0x8; 19 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 8]` in CNetGame::GetPlayerPool via m_pPools at 0x1176 |
 | 0.3.7-R3 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8: 24/24 aligned access(es) use 0x8; 24 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 8]` in CNetGame::GetPlayerPool via m_pPools at 0x1166 |
 | 0.3.7-R3-1 | `0x8` | verified | struct-access | sampapi | auto: 24 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 8]` in CNetGame::GetPlayerPool via m_pPools at 0x1166 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x4: 24/24 aligned access(es) use 0x8; 24 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 8]` in CNetGame::GetPlayerPool via m_pPools at 0x1176 |
 | 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 25 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 4]` in CNetGame::GetPlayerPool via m_pPools at 0x1176 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x8` | verified | struct-access | sampapi | auto: 24 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 8]` in CNetGame::GetPlayerPool via m_pPools at 0x1176 |
 
 ### `CNetGame.Pools::m_pVehicle`
 
@@ -150,12 +150,12 @@ Type: `CVehiclePool*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1C` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x1c]` in CNetGame::GetVehiclePool via m_pPools at 0x1176 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C: 6/6 aligned access(es) use 0xC; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0xc]` in CNetGame::GetVehiclePool via m_pPools at 0x1186 |
 | 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 7/7 aligned access(es) use 0xC; 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0xc]` in CNetGame::GetVehiclePool via m_pPools at 0x1176 |
 | 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0xc]` in CNetGame::GetVehiclePool via m_pPools at 0x1176 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 7/7 aligned access(es) use 0xC; 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0xc]` in CNetGame::GetVehiclePool via m_pPools at 0x1186 |
 | 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax]` in CNetGame::GetVehiclePool via m_pPools at 0x1186 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0xC` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0xc]` in CNetGame::GetVehiclePool via m_pPools at 0x1186 |
 
 ### `CNetGame.Pools::m_pPickup`
 
@@ -166,11 +166,11 @@ Type: `CPickupPool*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x20` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x20]` in CNetGame::GetPickupPool via m_pPools at 0x8136 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x10` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x20: 6/6 aligned access(es) use 0x10; 6 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x10]` in CNetGame::GetPickupPool via m_pPools at 0x8146 |
 | 0.3.7-R3 | `0x10` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10: 7/7 aligned access(es) use 0x10; 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x10]` in CNetGame::GetPickupPool via m_pPools at 0x8176 |
 | 0.3.7-R3-1 | `0x10` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x10]` in CNetGame::GetPickupPool via m_pPools at 0x8176 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x10` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x8: 7/7 aligned access(es) use 0x10; 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x10]` in CNetGame::GetPickupPool via m_pPools at 0x84D6 |
 | 0.3.7-R5 | `0x8` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 8]` in CNetGame::GetPickupPool via m_pPools at 0x84E6 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x10` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov eax, dword ptr [eax + 0x10]` in CNetGame::GetPickupPool via m_pPools at 0x81D6 |
 
 </details>

@@ -73,8 +73,13 @@ passing CI, squash-merged.
 
 - `sampmap verify <version> --sampapi <checkout>` checks values against the binary and writes
   `auto:` evidence; rules in [docs/verification.md](docs/verification.md). Run it after changing
-  addresses and commit the result. With `SAMPAPI_DIR` set, `pytest` checks that it is
-  reproducible.
+  addresses and commit the result.
+- `sampmap pipeline --sampapi <checkout>` runs every matching and verification step in
+  [data/pipeline.yaml](data/pipeline.yaml); run it after any map change. With `SAMPAPI_DIR` set,
+  `pytest` checks that re-running it changes nothing.
+- Changing the matcher? Run `sampmap match SRC DST --evaluate` for pairs of SAMP-API builds
+  first: it must report no wrong values (see "Measuring the matcher" in
+  [docs/verification.md](docs/verification.md)).
 
 - Anyone can raise confidence by adding reproducible evidence; reviewers check it against
   their own copy of the build (hashes in `data/versions.yaml` guarantee everyone has the same
@@ -93,8 +98,11 @@ passing CI, squash-merged.
 3. `sampmap copy && sampmap fingerprint`. This fills in the fingerprint. Make sure the entry
    point is unique (a test checks this).
 4. `sampmap validate` now lists every entry missing the new version. Add `status: unknown`
-   for all of them in one commit, then map them in follow-up PRs.
-5. `sampmap build` regenerates the C++ detection table automatically.
+   for all of them in one commit.
+5. Add match steps from the closest mapped builds to [data/pipeline.yaml](data/pipeline.yaml)
+   and add the version to its `verify` list, then run `sampmap pipeline`. Most entries are
+   filled in by code matching; review what stays `unknown` or `unverified`.
+6. `sampmap build` regenerates the C++ detection table automatically.
 
 ## C++ code
 

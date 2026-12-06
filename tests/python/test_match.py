@@ -4,7 +4,7 @@ import pytest
 from capstone import CS_ARCH_X86, CS_MODE_32, Cs
 from sampmap import BINARIES_DIR
 from sampmap.analysis import Binary, Function, align, alloc_sites
-from sampmap.mapimport import _merge_items
+from sampmap.mapimport import _merge_items, apply_corrections
 from sampmap.match import matchable, proposal
 
 VERSIONS = ["A", "B"]
@@ -59,3 +59,37 @@ def test_alloc_sites_new_and_calloc():
     b = Binary.load(Path(R31))
     assert alloc_sites(b, 0x67C00) == [(0xC5168, 0x63EA)]  # new CChat (operator new)
     assert alloc_sites(b, 0xB5F0) == [(0xC57D4, 0x3E2)]  # new CNetGame, unrelated pushes between
+
+
+def test_merge_finds_items_by_unique_alias():
+    unknown = {"A": {"status": "unknown"}, "B": {"status": "unknown"}}
+    doc = {"functions": [
+        {"name": "Surfing", "aliases": ["SurfingOnVehicle"], "versions": dict(unknown)},
+        {"name": "Get_int", "aliases": ["Get"], "versions": dict(unknown)},
+        {"name": "Get_ptr", "aliases": ["Get"], "versions": dict(unknown)},
+    ]}  # fmt: skip
+    new = [
+        {"name": "SurfingOnVehicle", "versions": {"B": {"rva": 1}}},
+        {"name": "Get", "versions": {"B": {"rva": 2}}},
+    ]
+    _merge_items(doc, "functions", new, "B", VERSIONS)
+    names = [f["name"] for f in doc["functions"]]
+    assert names == ["Surfing", "Get_int", "Get_ptr", "Get"]  # ambiguous alias: new item
+    assert doc["functions"][0]["versions"]["B"] == {"rva": 1, "name": "SurfingOnVehicle"}
+
+
+def test_corrections_drop_source_fields():
+    per = {"A": {"rva": 1, "name": "G", "signature": "BOOL()"}, "B": {"status": "unknown"}}
+    doc = {"name": "T", "functions": [{"name": "F", "versions": per}]}
+    rule = {"type": "T", "section": "functions", "item": "F", "source": "s", "drop": ["name"]}
+    apply_corrections(doc, "s", [rule])
+    assert doc["functions"][0]["versions"]["A"] == {"rva": 1, "signature": "BOOL()"}
+
+
+def test_challenge_only_imported_values():
+    from sampmap.match import challengeable
+
+    assert challengeable({"offset": 4, "method": "reference", "source": "sampapi"})
+    assert challengeable({"offset": 4, "source": "sampapi", "evidence": "auto: 2 access(es)"})
+    assert not challengeable({"offset": 4, "source": "analysis", "evidence": "by hand"})
+    assert not challengeable({"offset": 4, "source": "sampapi", "evidence": "checked by hand"})

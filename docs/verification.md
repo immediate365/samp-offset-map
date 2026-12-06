@@ -81,31 +81,82 @@ Nested structs are checked through their owner:
 
 ## Matching across builds (`sampmap match SRC DST`)
 
-Builds that SAMP-API does not cover (0.3.7-R3) and items it names only in some builds are filled
-in by matching code against a build that has them. Only `status: unknown` entries (and earlier
-proposals from the same source build) are filled; every proposal starts `unverified` with
-evidence `auto: matched from SRC …` and is then verified like any other entry.
+Builds that SAMP-API does not cover (0.3.7-R2, R3, R4) and items it names only in some builds
+are filled in by matching code against a build that has them. Only `status: unknown` entries
+and earlier proposals from the same source build are filled. A proposal that the current
+evidence no longer supports goes back to `unknown`, so the map never depends on what an older
+version of the matcher concluded. Every proposal starts `unverified`, with evidence
+`auto: matched from SRC …`, and is then verified like any other entry.
 
-- **Functions**: the address is predicted from the nearest already-mapped neighbours (anchors),
-  and candidate starts within `0x300` (then `0x4000`) bytes are compared with the source
-  function's instruction shape. The best candidate needs a similarity of at least 0.75 and must
-  clearly beat the runner-up. If the address already belongs to another item that is unknown in
-  the source build, the two items are the same function under two names and are **merged**
-  (the other name is kept in `aliases` and as that version's `name`).
-- **Globals**: the source build's instructions that use the global are aligned with the matched
-  function in the target build; the address they use there wins by vote.
-- **Members**: the same alignment, applied to `this`-relative and nested accesses. If a member is
-  never accessed but every aligned access in that type kept its offset and the type's size is
-  unchanged, the offset is carried over unchanged.
-- **Sizes**: the allocation before the matched constructor's call sites; for nested structs whose
-  accesses all kept their offsets, the source size.
+The guiding rule is **better unknown than wrong**. Functions are matched in passes. Strict
+passes accept only unambiguous matches, which then serve as anchors (address predictions) and
+call-graph evidence for the rest. A lenient pass runs only when a strict pass finds nothing
+new. A function is matched by the first of these that applies:
+
+| Rule | Accepts when |
+|---|---|
+| in place | The nearest matched functions below and above moved by the same amount, and the code at that distance is the same instruction for instruction, offsets included. |
+| call graph | Aligned call sites in already matched functions call it (two thirds of them agree), the shapes are similar, and the functions it calls look like the source's callees. |
+| layout translation | Small functions whose code changed only because the class layout changed (getters): the source code with its `this` offsets rewritten to the target build's member offsets occurs exactly once between the neighbouring anchors. Runs after members are matched. |
+| search | The best candidate within `0x4000` of the predicted address, by instruction shape (similarity ≥ 0.75, ≥ 0.9 in strict passes), whose reverse search lands back on the source function. Functions shorter than 4 instructions are never matched this way. |
+
+Look-alikes, such as several candidates within 0.05 similarity, are separated by their
+callees: calls to functions already mapped must go to their mapped addresses, and other callees
+must look alike (this is what tells `ResetLabelPool` from `ResetActorPool`). In the lenient pass
+they can also be separated by their rank among look-alikes between two anchors. Anything still
+tied stays unknown.
+
+If a match lands on an address another item already has, and that item is unknown in the source
+build, the two are the same function under two names and are **merged**. The other name is
+kept in `aliases` and as that version's `name`.
+
+- **Globals**: the instructions that use the global in matched function pairs are aligned, and
+  the address the target build uses there wins by a two-thirds vote.
+- **Members**: the same alignment for `this`-relative and nested accesses. At least 85% of the
+  aligned accesses must agree, since constructors zero fields in declaration order and so pair
+  up different fields when the layout is reordered. A member is never put on an offset that
+  another mapped member already holds in that build. If a type's aligned accesses all kept their
+  offsets and its size is unchanged, unaccessed members keep their offsets too.
+- **Sizes**: the allocation before the matched constructor's call sites. For nested structs
+  whose accesses all kept their offsets, the source size.
+
+### Overruling imported values (`challenge`)
+
+`sampmap match SRC DST --challenge` (or `[SRC, DST, challenge]` in the pipeline) also
+re-derives member offsets and sizes that DST took from SAMP-API. It replaces them when the
+aligned code **unanimously** disagrees and the source entry is verified or likely. The old
+value is kept in a `note`. This is enabled only for 0.3.DL from 0.3.7-R3-1, where SAMP-API's
+`CGame`, `CRemotePlayer` and `CDialog` layouts were shown to be wrong (see the corrections
+below).
+
+### Measuring the matcher (`--evaluate`)
+
+`sampmap match SRC DST --evaluate` changes nothing. It clears DST in a scratch copy, re-derives
+it from SRC, and compares the result with DST's verified values. Run across every pair of
+SAMP-API builds, it reports **0 wrong** functions, globals, members and sizes. For example,
+R3-1 → R5 gets 300 functions, 15 globals, 188 members and 10 sizes right; the rest are missed,
+not guessed. Every disagreement found while building this was traced to the code, and each one
+turned out to be an error in SAMP-API; those are in the table below. Run it after changing the
+matcher.
 
 ## The pipeline (`sampmap pipeline`)
 
 [`data/pipeline.yaml`](../data/pipeline.yaml) lists the matching steps in order, then the
-versions to verify. Verification runs until the map stops changing (matched entries take their
-confidence from their origin, so origins settle first). The determinism test re-runs the whole
-pipeline and expects the committed map back.
+versions to verify. A pass runs every match step, then verification until it settles; passes
+repeat until one changes nothing, because later steps add function pairs that earlier steps use
+as evidence. Re-running the pipeline on its own output therefore changes nothing, and the
+determinism test checks exactly that.
+
+## Validation rules that catch mislabels
+
+`sampmap validate` also rejects:
+
+- two functions or two globals at the same address in one build;
+- two members of one type at the same offset in one build, unless one is nested in the other
+  (`m_head` / `m_head.m_direction`), they are bitfields, or they are declared union
+  alternatives with `overlaps`.
+
+Both rules found errors that the per-entry checks had marked verified.
 
 ## The 0.3.7-R1 / R2 protector
 
@@ -122,7 +173,7 @@ R1 and R2 ship with a code protector (`.poop0`–`.poop2` sections). The tooling
 
 ## Hand-made entries and corrections
 
-When the automatic checks show a source is wrong, the value is corrected by hand: `source:
+When the automatic checks show a source is wrong, the value is corrected by hand (or by a `challenge` step, for layouts): `source:
 analysis`, evidence **without** the `auto:` prefix (so the tooling never overwrites it), and a
 `note` saying what the source had. Corrections to SAMP-API found so far:
 
@@ -131,9 +182,20 @@ analysis`, evidence **without** the `auto:` prefix (so the tooling never overwri
 | `CDialog::GetTextScreenLength` | 0.3.7-R1 | `0x6B0D0` | `0x6B090` | SAMP-API's address is a loop target inside the function; `0x6B090` has 3 callers and is identical to SAMP-API's R3-1 function. |
 | `CPlayerPool::SetPing` | 0.3.7-R1 | `0xB705` | `0xB6F0` | SAMP-API's address is the remote-player branch inside the function (jumped to from `0xB6F9`). |
 | `sizeof(CDialog)` | 0.3.7-R1 | `0x85` | `0x29D` (likely) | The constructor clears `this+0x89 .. this+0x28D`; SAMP-API's R1 header lacks the trailing `pad[536]` its R3-1 header has. |
-| `CRemotePlayer::Update_PassengerData` signature | R1, R3-1, R5 | `(PassengerData*, TICK)` | `(PassengerData*)` | Every build ends with `ret 4`: only one stack argument. |
+| `CRemotePlayer::Update_PassengerData` signature | R1, R3-1, R5, DL | `(PassengerData*, TICK)` | `(PassengerData*)` | Every build ends with `ret 4`: only one stack argument. |
 | `CPlayerPool::IsDisconnected` | R3-1, R5 | `IsDisconnected` at `0x10D0` | `GetAt` | The code returns `m_pObject[nId]` (or NULL), and is identical to R1's `GetAt` at the same address; SAMP-API's R1 `IsDisconnected` is inline code. Merged into `GetAt`, old name kept in `aliases`. |
 | `CRemotePlayer::SurfingOnVehicle` (R3-1, R5) | R1 | `Surfing` | same function | Matched by code; merged with the R1 name. |
+| `CNetGame::ResetLabelPool` / `ResetActorPool` | R5 | swapped (`0x9490` / `0x93F0`) | `0x93F0` / `0x9490` | `0x93F0` stores into `m_pPools->m_pLabel` (R5 `+0x18`) and allocates `0x10800` bytes like ResetLabelPool in every other build; `0x9490` stores `m_pActor` (`+0x10`) and allocates `0x4E24`. |
+| `CNetGame::GetRakClient` | R5 | `0xBBC0` | `0x1A50` | `mov eax, [ecx]; ret` reads `m_pRakClient` (offset 0 in R5) right after `CPlayerPool::GetLocalPlayer`, as in R1/R3-1; `0xBBC0` is another getter (its twin sits at the same place in R3-1). |
+| `CNetGame::LastPlayersUpdateRequest` | R3-1, R5, DL | same address as `PickupPoolProcessFlag` | `0x1189F8`, `0x118A18`, `0x156B38` | The instructions aligned with R1's uses of it use these addresses, 8 bytes after `PickupPoolProcessFlag` as in R1. |
+| `CPlayerPool::GetLocalPlayerName` | R1 | `0x13CD0` | `0xA000` | `0xA000` reads `m_localInfo.m_szName` (0xA) and is byte-identical to R5's; `0x13CD0` reads a string at `this+0xC` (another class). |
+| `CPlayerPool::SetLocalPlayerName` | R5, DL | `0xB8A0`, `0xB580` | `0xB900`, `0xB5E0` | The real function does `add ecx, <m_szName>` before `std::string::assign`; SAMP-API's addresses are the assign helper. |
+| `CRemotePlayer::UpdateOnfootSpeedAndPosition` | R1 | `0x11840` | `0x11670` | Identical (1.00) to R3-1/R5 and called once; `0x11840` is the next function. |
+| `CLocalPlayer::UpdateWeapons` | DL | `0x5F40` (= `ProcessClassSelection`) | `0x60D0` | Identical (1.00) to R3-1's. |
+| `CLocalPlayer::m_head.*` | R1 | `0x1B8`, `0x1C4`, `0x1C8` | `0x1BC`, `0x1C8`, `0x1CC` | SAMP-API's R1 header lacks `m_lastCameraTargetUpdate` (written at `0x1B8` in `ResetData`, aligned with R3-1 `0x127`); its `m_lastHeadUpdate` is `m_head.m_lastLook`. |
+| `CGame` checkpoints, cursor, clock, frame limiter | DL | header order | R3-1 offsets | DL's `SetCheckpoint`, `SetRacingCheckpoint`, `SetCursorMode`, `EnableClock` and `SetFrameLimiter` use exactly R3-1's offsets (17 members overruled by `challenge`). |
+| `CRemotePlayer` layout, `sizeof` | DL | members from `0x250`, size `0x2BD` | R3-1 offsets, `0x1FD` | DL allocates `0x1FD` bytes; aligned code uses R3-1's offsets (18 members overruled by `challenge`). |
+| `sizeof(CDialog)` | DL | `0x85` | `0x29D` | `push 0x29D; call <alloc>` before the constructor (as in R1). |
 
 ## Reproducing
 
@@ -145,3 +207,6 @@ SAMPAPI_DIR=path/to/SAMP-API pytest -q               # includes a determinism ch
 ```
 
 The SAMP-API checkout should be at the revision pinned in `data/sources.yaml`.
+
+Corrections that drop a field SAMP-API sets (a wrong per-version name or signature) are listed
+in [`data/corrections.yaml`](../data/corrections.yaml) and re-applied after every import.

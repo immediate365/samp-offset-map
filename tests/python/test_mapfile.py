@@ -116,3 +116,42 @@ def test_names_unique_across_sections(sample_doc, versions):
     clash["name"] = "AddEntry"  # same as the function: both would be CExample::AddEntry
     sample_doc["members"].append(clash)
     assert any("also in functions" in p for p in problems(sample_doc, versions))
+
+
+def _members(versions, *specs):
+    out = []
+    for name, off, extra in specs:
+        per = {v: {"status": "unknown"} for v in versions}
+        per[versions[0]] = {"offset": off, "confidence": "unverified", "method": "manual"}
+        out.append({"name": name, "description": "d", "type": "int", "versions": per} | extra)
+    return {"name": "CExample", "members": out}
+
+
+def test_two_members_at_one_offset_are_reported(versions):
+    from sampmap.mapfile import _shared_values
+
+    doc = _members(versions, ("m_a", 4, {}), ("m_b", 4, {}))
+    assert _shared_values(doc, "x.yaml", {})
+    # nested members and declared unions may share an offset
+    doc = _members(versions, ("m_s", 4, {}), ("m_s.m_x", 4, {}))
+    assert not _shared_values(doc, "x.yaml", {})
+    doc = _members(versions, ("m_a", 4, {"overlaps": ["m_b"]}), ("m_b", 4, {"overlaps": ["m_a"]}))
+    assert not _shared_values(doc, "x.yaml", {})
+
+
+def test_changes_report_lists_confirmed_differences(versions):
+    from sampmap.build import render_changes
+
+    a, b = versions[0], versions[1]
+    per = {v: {"status": "unknown"} for v in versions}
+    per[a] = {"offset": 4, "confidence": "verified"}
+    per[b] = {"offset": 8, "confidence": "verified", "name": "m_new"}
+    model = {
+        "versions": [{"id": v, "branch": "0.3.7"} for v in versions],
+        "types": {"CExample": {"kind": "class"}},
+        "items": {"CExample::m_x": {"type_name": "CExample", "section": "members",
+                                     "name": "m_x", "type": "int", "versions": per}},
+    }  # fmt: skip
+    text = render_changes(model)
+    assert f"## {a} → {b}" in text
+    assert "`m_x`: offset `0x4` → `0x8`; named `m_x` → `m_new`" in text

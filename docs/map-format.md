@@ -109,9 +109,13 @@ in a debugger; describe them in `note`).
 | Changed signature or layout | Per-version `signature:` / `type:` overrides; members that moved just have different offsets; new members are `absent` in older versions. |
 | Added | `status: absent` in the versions before it appears. The build derives `added_in`. |
 | Removed | `status: absent` from the version it was dropped in. The build derives `removed_in`. |
+| Union alternatives | Members that share storage on purpose list each other in `overlaps:`; otherwise two members at one offset are a validation error. |
 
 `added_in` / `removed_in` are computed per **branch** (0.3.7 and 0.3.DL are separate lines of
 development) in registry order, and appear in `offsets.json` and the docs.
+
+The generated [docs/reference/changes.md](reference/changes.md) lists the confirmed
+differences between consecutive builds: moved members, size changes, renames, signature changes.
 
 ## Formatting
 

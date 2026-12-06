@@ -11,13 +11,13 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x63EA` ?? | ? | `0x63EA` | `0x63EA` | ? | `0x63EA` | ? |
+| sizeof | `0x63EA` ?? | ? | `0x63EA` | `0x63EA` | `0x63EA` | `0x63EA` | `0x63EA` |
 
 ## Globals
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `Instance` | `0x21A0E4` | ? | `0x26E8C8` | `0x26E8C8` | ? | `0x26EB80` | ? |
+| `Instance` | `0x21A0E4` | `0x21A0EC` | `0x26E8C8` | `0x26E8C8` | `0x26E9F8` | `0x26EB80` | `0x2ACA10` |
 
 <details><summary>Details</summary>
 
@@ -30,12 +30,12 @@ Type: `CChat*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x21A0E4` | verified | xref | sampapi | auto: in .data; 97 instruction(s) use it; 15 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1021a0e4] at 0xC0FD -> ecx -> call CChat::AddMessage |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x21A0EC` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0E4: 19/19 aligned instruction(s) use 0x21A0EC; in .data; 96 instruction(s) use it; 15 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1021a0ec] at 0xC0FD -> ecx -> call CChat::AddMessage |
 | 0.3.7-R3 | `0x26E8C8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8C8: 22/22 aligned instruction(s) use 0x26E8C8; in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026e8c8] at 0xECFD -> ecx -> call CChat::AddMessage |
 | 0.3.7-R3-1 | `0x26E8C8` | verified | xref | sampapi | auto: in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026e8c8] at 0xECFD -> ecx -> call CChat::AddMessage |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x26E9F8` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB80: 22/22 aligned instruction(s) use 0x26E9F8; in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026e9f8] at 0xF00D -> ecx -> call CChat::AddMessage |
 | 0.3.7-R5 | `0x26EB80` | verified | xref | sampapi | auto: in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026eb80] at 0xF03D -> ecx -> call CChat::AddMessage |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x2ACA10` | verified | xref | sampapi | auto: in .data; 138 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x102aca10] at 0xEF0D -> ecx -> call CChat::AddMessage |
 
 </details>
 
@@ -43,30 +43,30 @@ Type: `CChat*`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `GetMode` | `0x5D7A0` | ? | `0x60B40` | `0x60B40` | ? | `0x612B0` | ? |
-| `CChat` | `0x647B0` | ? | `0x67C00` | `0x67C00` | ? | `0x68380` | ? |
-| `~CChat` | `0x63840` ~ | ? | `0x66C90` | `0x66C90` | ? | `0x67410` | ? |
-| `SwitchMode` | `0x5D7B0` | ? | `0x60B50` | `0x60B50` | ? | `0x612C0` | ? |
-| `RecalcFontSize` | `0x63550` | ? | `0x669A0` | `0x669A0` | ? | `0x67120` | ? |
-| `OnLostDevice` | `0x635D0` | ? | `0x66A20` | `0x66A20` | ? | `0x671A0` | ? |
-| `OnResetDevice` | `0x64600` | ? | `0x67A50` | `0x67A50` | ? | `0x681D0` | ? |
-| `UpdateScrollbar` | `0x63630` | ? | `0x66A80` | `0x66A80` | ? | `0x67200` | ? |
-| `SetPageSize` | `0x636D0` | ? | `0x66B20` | `0x66B20` | ? | `0x672A0` | ? |
-| `PageUp` | `0x63700` | ? | `0x66B50` | `0x66B50` | ? | `0x672D0` | ? |
-| `PageDown` | `0x63760` | ? | `0x66BB0` | `0x66BB0` | ? | `0x67330` | ? |
-| `RenderEntry` | `0x638A0` | ? | `0x66CF0` | `0x66CF0` | ? | `0x67470` | ? |
-| `Log` | `0x63C00` | ? | `0x67050` | `0x67050` | ? | `0x677D0` | ? |
-| `ResetDialogControls` | `0x63CD0` | ? | `0x67120` | `0x67120` | ? | `0x678A0` | ? |
-| `Render` | `0x63D70` | ? | `0x671C0` | `0x671C0` | ? | `0x67940` | ? |
-| `AddEntry` | `0x64010` | ? | `0x67460` | `0x67460` | ? | `0x67BE0` | ? |
-| `Draw` | `0x64230` | ? | `0x67680` | `0x67680` | ? | `0x67E00` | ? |
-| `RenderToSurface` | `0x64300` | ? | `0x67750` | `0x67750` | ? | `0x67ED0` | ? |
-| `AddChatMessage` | `0x64450` | ? | `0x678A0` | `0x678A0` | ? | `0x68020` | ? |
-| `AddMessage` | `0x645A0` | ? | `0x679F0` | `0x679F0` | ? | `0x68170` | ? |
-| `ScrollToBottom` | `0x637C0` | ? | `0x66C10` | `0x66C10` | ? | `0x67390` | ? |
-| `Scroll` | `0x637F0` | ? | `0x66C40` | `0x66C40` | ? | `0x673C0` | ? |
-| `FilterOutInvalidChars` | `0x63850` | ? | `0x66CA0` | `0x66CA0` | ? | `0x67420` | ? |
-| `PushBack` | `0x63880` | ? | `0x66CD0` | `0x66CD0` | ? | `0x67450` | ? |
+| `GetMode` | `0x5D7A0` | `0x5D870` | `0x60B40` | `0x60B40` | ? | `0x612B0` | `0x60D30` |
+| `CChat` | `0x647B0` | `0x64880` | `0x67C00` | `0x67C00` | `0x68340` | `0x68380` | `0x67DF0` |
+| `~CChat` | `0x63840` | `0x63910` | `0x66C90` | `0x66C90` | `0x673D0` | `0x67410` | `0x66E80` |
+| `SwitchMode` | `0x5D7B0` | `0x5D880` | `0x60B50` | `0x60B50` | `0x61280` | `0x612C0` | `0x60D40` |
+| `RecalcFontSize` | `0x63550` | `0x63620` | `0x669A0` | `0x669A0` | `0x670E0` | `0x67120` | `0x66B90` |
+| `OnLostDevice` | `0x635D0` | `0x636A0` | `0x66A20` | `0x66A20` | `0x67160` | `0x671A0` | `0x66C10` |
+| `OnResetDevice` | `0x64600` | `0x646D0` | `0x67A50` | `0x67A50` | `0x68190` | `0x681D0` | `0x67C40` |
+| `UpdateScrollbar` | `0x63630` | `0x63700` | `0x66A80` | `0x66A80` | `0x671C0` | `0x67200` | `0x66C70` |
+| `SetPageSize` | `0x636D0` | `0x637A0` | `0x66B20` | `0x66B20` | `0x67260` | `0x672A0` | `0x66D10` |
+| `PageUp` | `0x63700` | `0x637D0` | `0x66B50` | `0x66B50` | `0x67290` | `0x672D0` | `0x66D40` |
+| `PageDown` | `0x63760` | `0x63830` | `0x66BB0` | `0x66BB0` | `0x672F0` | `0x67330` | `0x66DA0` |
+| `RenderEntry` | `0x638A0` | `0x63970` | `0x66CF0` | `0x66CF0` | `0x67430` | `0x67470` | `0x66EE0` |
+| `Log` | `0x63C00` | `0x63CD0` | `0x67050` | `0x67050` | `0x67790` | `0x677D0` | `0x67240` |
+| `ResetDialogControls` | `0x63CD0` | `0x63DA0` | `0x67120` | `0x67120` | `0x67860` | `0x678A0` | `0x67310` |
+| `Render` | `0x63D70` | `0x63E40` | `0x671C0` | `0x671C0` | `0x67900` | `0x67940` | `0x673B0` |
+| `AddEntry` | `0x64010` | `0x640E0` | `0x67460` | `0x67460` | `0x67BA0` | `0x67BE0` | `0x67650` |
+| `Draw` | `0x64230` | `0x64300` | `0x67680` | `0x67680` | `0x67DC0` | `0x67E00` | `0x67870` |
+| `RenderToSurface` | `0x64300` | `0x643D0` | `0x67750` | `0x67750` | `0x67E90` | `0x67ED0` | `0x67940` |
+| `AddChatMessage` | `0x64450` | `0x64520` | `0x678A0` | `0x678A0` | `0x67FE0` | `0x68020` | `0x67A90` |
+| `AddMessage` | `0x645A0` | `0x64670` | `0x679F0` | `0x679F0` | `0x68130` | `0x68170` | `0x67BE0` |
+| `ScrollToBottom` | `0x637C0` | `0x63890` | `0x66C10` | `0x66C10` | `0x67350` | `0x67390` | `0x66E00` |
+| `Scroll` | `0x637F0` | `0x638C0` | `0x66C40` | `0x66C40` | `0x67380` | `0x673C0` | `0x66E30` |
+| `FilterOutInvalidChars` | `0x63850` | `0x63920` | `0x66CA0` | `0x66CA0` | `0x673E0` | `0x67420` | `0x66E90` |
+| `PushBack` | `0x63880` | `0x63950` | `0x66CD0` | `0x66CD0` | `0x67410` | `0x67450` | `0x66EC0` |
 
 <details><summary>Details</summary>
 
@@ -78,13 +78,13 @@ Signature: `int __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x5D7A0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x60B40 (1.00), 0.3.7-R3-1 0x60B40 (1.00), 0.3.7-R5 0x612B0 (1.00), 0.3.DL 0x60D30 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x60B40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x60B40 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7A0 (1.00), 0.3.7-R3-1 0x60B40 (1.00), 0.3.7-R5 0x612B0 (1.00), 0.3.DL 0x60D30 (1.00) |
+| 0.3.7-R1 | `0x5D7A0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x5D870 (1.00), 0.3.7-R3 0x60B40 (1.00), 0.3.7-R3-1 0x60B40 (1.00), 0.3.7-R5 0x612B0 (1.00), 0.3.DL 0x60D30 (1.00) |
+| 0.3.7-R2 | `0x5D870` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x60B40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7A0 (1.00), 0.3.7-R3 0x60B40 (1.00), 0.3.7-R3-1 0x60B40 (1.00), 0.3.7-R5 0x612B0 (1.00), 0.3.DL 0x60D30 (1.00) |
+| 0.3.7-R3 | `0x60B40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x60B40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7A0 (1.00), 0.3.7-R2 0x5D870 (1.00), 0.3.7-R3-1 0x60B40 (1.00), 0.3.7-R5 0x612B0 (1.00), 0.3.DL 0x60D30 (1.00) |
 | 0.3.7-R3-1 | `0x60B40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7A0 (1.00), 0.3.7-R5 0x612B0 (1.00), 0.3.DL 0x60D30 (1.00) |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x612B0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7A0 (1.00), 0.3.7-R3 0x60B40 (1.00), 0.3.7-R3-1 0x60B40 (1.00), 0.3.DL 0x60D30 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R5 | `0x612B0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7A0 (1.00), 0.3.7-R2 0x5D870 (1.00), 0.3.7-R3 0x60B40 (1.00), 0.3.7-R3-1 0x60B40 (1.00), 0.3.DL 0x60D30 (1.00) |
+| 0.3.DL | `0x60D30` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7A0 (1.00), 0.3.7-R2 0x5D870 (1.00), 0.3.7-R3 0x60B40 (1.00), 0.3.7-R3-1 0x60B40 (1.00), 0.3.7-R5 0x612B0 (1.00) |
 
 ### `CChat::CChat`
 
@@ -94,13 +94,13 @@ Signature: `void __thiscall(CChat* this, IDirect3DDevice9* pDevice, CFonts* pFon
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x647B0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x67C00 (0.99), 0.3.7-R3-1 0x67C00 (0.99), 0.3.7-R5 0x68380 (0.99), 0.3.DL 0x67DF0 (0.99) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x67C00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67C00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x647B0 (0.99), 0.3.7-R3-1 0x67C00 (1.00), 0.3.7-R5 0x68380 (1.00), 0.3.DL 0x67DF0 (1.00) |
-| 0.3.7-R3-1 | `0x67C00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x647B0 (0.99), 0.3.7-R5 0x68380 (1.00), 0.3.DL 0x67DF0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x68380` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x647B0 (0.99), 0.3.7-R3 0x67C00 (1.00), 0.3.7-R3-1 0x67C00 (1.00), 0.3.DL 0x67DF0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x647B0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x67C00 (0.99), 0.3.7-R3-1 0x67C00 (0.99), 0.3.7-R4 0x68340 (0.99), 0.3.7-R5 0x68380 (0.99), 0.3.DL 0x67DF0 (0.99) |
+| 0.3.7-R2 | `0x64880` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x647B0 (similarity 0.99); start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x647B0 (0.99), 0.3.7-R3 0x67C00 (1.00), 0.3.7-R3-1 0x67C00 (1.00), 0.3.7-R4 0x68340 (1.00), 0.3.7-R5 0x68380 (1.00), 0.3.DL 0x67DF0 (1.00) |
+| 0.3.7-R3 | `0x67C00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67C00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x647B0 (0.99), 0.3.7-R2 0x64880 (1.00), 0.3.7-R3-1 0x67C00 (1.00), 0.3.7-R4 0x68340 (1.00), 0.3.7-R5 0x68380 (1.00), 0.3.DL 0x67DF0 (1.00) |
+| 0.3.7-R3-1 | `0x67C00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x647B0 (0.99), 0.3.7-R2 0x64880 (1.00), 0.3.7-R4 0x68340 (1.00), 0.3.7-R5 0x68380 (1.00), 0.3.DL 0x67DF0 (1.00) |
+| 0.3.7-R4 | `0x68340` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x68380 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x647B0 (0.99), 0.3.7-R2 0x64880 (1.00), 0.3.7-R3 0x67C00 (1.00), 0.3.7-R3-1 0x67C00 (1.00), 0.3.7-R5 0x68380 (1.00), 0.3.DL 0x67DF0 (1.00) |
+| 0.3.7-R5 | `0x68380` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x647B0 (0.99), 0.3.7-R2 0x64880 (1.00), 0.3.7-R3 0x67C00 (1.00), 0.3.7-R3-1 0x67C00 (1.00), 0.3.DL 0x67DF0 (1.00) |
+| 0.3.DL | `0x67DF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x647B0 (0.99), 0.3.7-R2 0x64880 (1.00), 0.3.7-R3 0x67C00 (1.00), 0.3.7-R3-1 0x67C00 (1.00), 0.3.7-R4 0x68340 (1.00), 0.3.7-R5 0x68380 (1.00) |
 
 ### `CChat::~CChat`
 
@@ -110,13 +110,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63840` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R3 0x66C90 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66C90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C90 (similarity 1.00); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.7-R5 0x67410 (1.00) |
-| 0.3.7-R3-1 | `0x66C90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (similarity 1.00); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R5 0x67410 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67410` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (similarity 1.00); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R3 0x66C90 (1.00), 0.3.7-R3-1 0x66C90 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63840` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R3 0x66C90 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.DL 0x66E80 (1.00) |
+| 0.3.7-R2 | `0x63910` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R3 0x66C90 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.7-R5 0x67410 (1.00), 0.3.DL 0x66E80 (1.00) |
+| 0.3.7-R3 | `0x66C90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.7-R5 0x67410 (1.00), 0.3.DL 0x66E80 (1.00) |
+| 0.3.7-R3-1 | `0x66C90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.7-R5 0x67410 (1.00) |
+| 0.3.7-R4 | `0x673D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67410 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R3 0x66C90 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.7-R5 0x67410 (1.00), 0.3.DL 0x66E80 (1.00) |
+| 0.3.7-R5 | `0x67410` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R3 0x66C90 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.DL 0x66E80 (1.00) |
+| 0.3.DL | `0x66E80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R3 0x66C90 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.7-R5 0x67410 (1.00) |
 
 ### `CChat::SwitchMode`
 
@@ -126,13 +126,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x5D7B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x60B50 (1.00), 0.3.7-R3-1 0x60B50 (1.00), 0.3.7-R5 0x612C0 (1.00), 0.3.DL 0x60D40 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x60B50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x60B50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7B0 (1.00), 0.3.7-R3-1 0x60B50 (1.00), 0.3.7-R5 0x612C0 (1.00), 0.3.DL 0x60D40 (1.00) |
-| 0.3.7-R3-1 | `0x60B50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7B0 (1.00), 0.3.7-R5 0x612C0 (1.00), 0.3.DL 0x60D40 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x612C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7B0 (1.00), 0.3.7-R3 0x60B50 (1.00), 0.3.7-R3-1 0x60B50 (1.00), 0.3.DL 0x60D40 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x5D7B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x60B50 (1.00), 0.3.7-R3-1 0x60B50 (1.00), 0.3.7-R4 0x61280 (1.00), 0.3.7-R5 0x612C0 (1.00), 0.3.DL 0x60D40 (1.00) |
+| 0.3.7-R2 | `0x5D880` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x5D7B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7B0 (1.00), 0.3.7-R3 0x60B50 (1.00), 0.3.7-R3-1 0x60B50 (1.00), 0.3.7-R4 0x61280 (1.00), 0.3.7-R5 0x612C0 (1.00), 0.3.DL 0x60D40 (1.00) |
+| 0.3.7-R3 | `0x60B50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x60B50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7B0 (1.00), 0.3.7-R2 0x5D880 (1.00), 0.3.7-R3-1 0x60B50 (1.00), 0.3.7-R4 0x61280 (1.00), 0.3.7-R5 0x612C0 (1.00), 0.3.DL 0x60D40 (1.00) |
+| 0.3.7-R3-1 | `0x60B50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7B0 (1.00), 0.3.7-R2 0x5D880 (1.00), 0.3.7-R4 0x61280 (1.00), 0.3.7-R5 0x612C0 (1.00), 0.3.DL 0x60D40 (1.00) |
+| 0.3.7-R4 | `0x61280` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x612C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7B0 (1.00), 0.3.7-R2 0x5D880 (1.00), 0.3.7-R3 0x60B50 (1.00), 0.3.7-R3-1 0x60B50 (1.00), 0.3.7-R5 0x612C0 (1.00), 0.3.DL 0x60D40 (1.00) |
+| 0.3.7-R5 | `0x612C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7B0 (1.00), 0.3.7-R2 0x5D880 (1.00), 0.3.7-R3 0x60B50 (1.00), 0.3.7-R3-1 0x60B50 (1.00), 0.3.DL 0x60D40 (1.00) |
+| 0.3.DL | `0x60D40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x5D7B0 (1.00), 0.3.7-R2 0x5D880 (1.00), 0.3.7-R3 0x60B50 (1.00), 0.3.7-R3-1 0x60B50 (1.00), 0.3.7-R4 0x61280 (1.00), 0.3.7-R5 0x612C0 (1.00) |
 
 ### `CChat::RecalcFontSize`
 
@@ -142,13 +142,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63550` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x669A0 (1.00), 0.3.7-R3-1 0x669A0 (1.00), 0.3.7-R5 0x67120 (1.00), 0.3.DL 0x66B90 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x669A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x669A0 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63550 (1.00), 0.3.7-R3-1 0x669A0 (1.00), 0.3.7-R5 0x67120 (1.00), 0.3.DL 0x66B90 (1.00) |
-| 0.3.7-R3-1 | `0x669A0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63550 (1.00), 0.3.7-R5 0x67120 (1.00), 0.3.DL 0x66B90 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67120` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63550 (1.00), 0.3.7-R3 0x669A0 (1.00), 0.3.7-R3-1 0x669A0 (1.00), 0.3.DL 0x66B90 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63550` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x669A0 (1.00), 0.3.7-R3-1 0x669A0 (1.00), 0.3.7-R4 0x670E0 (1.00), 0.3.7-R5 0x67120 (1.00), 0.3.DL 0x66B90 (1.00) |
+| 0.3.7-R2 | `0x63620` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63550 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63550 (1.00), 0.3.7-R3 0x669A0 (1.00), 0.3.7-R3-1 0x669A0 (1.00), 0.3.7-R4 0x670E0 (1.00), 0.3.7-R5 0x67120 (1.00), 0.3.DL 0x66B90 (1.00) |
+| 0.3.7-R3 | `0x669A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x669A0 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63550 (1.00), 0.3.7-R2 0x63620 (1.00), 0.3.7-R3-1 0x669A0 (1.00), 0.3.7-R4 0x670E0 (1.00), 0.3.7-R5 0x67120 (1.00), 0.3.DL 0x66B90 (1.00) |
+| 0.3.7-R3-1 | `0x669A0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63550 (1.00), 0.3.7-R2 0x63620 (1.00), 0.3.7-R4 0x670E0 (1.00), 0.3.7-R5 0x67120 (1.00), 0.3.DL 0x66B90 (1.00) |
+| 0.3.7-R4 | `0x670E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67120 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63550 (1.00), 0.3.7-R2 0x63620 (1.00), 0.3.7-R3 0x669A0 (1.00), 0.3.7-R3-1 0x669A0 (1.00), 0.3.7-R5 0x67120 (1.00), 0.3.DL 0x66B90 (1.00) |
+| 0.3.7-R5 | `0x67120` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63550 (1.00), 0.3.7-R2 0x63620 (1.00), 0.3.7-R3 0x669A0 (1.00), 0.3.7-R3-1 0x669A0 (1.00), 0.3.DL 0x66B90 (1.00) |
+| 0.3.DL | `0x66B90` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63550 (1.00), 0.3.7-R2 0x63620 (1.00), 0.3.7-R3 0x669A0 (1.00), 0.3.7-R3-1 0x669A0 (1.00), 0.3.7-R4 0x670E0 (1.00), 0.3.7-R5 0x67120 (1.00) |
 
 ### `CChat::OnLostDevice`
 
@@ -158,13 +158,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x635D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66A20 (1.00), 0.3.7-R3-1 0x66A20 (1.00), 0.3.7-R5 0x671A0 (1.00), 0.3.DL 0x66C10 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66A20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66A20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x635D0 (1.00), 0.3.7-R3-1 0x66A20 (1.00), 0.3.7-R5 0x671A0 (1.00), 0.3.DL 0x66C10 (1.00) |
-| 0.3.7-R3-1 | `0x66A20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x635D0 (1.00), 0.3.7-R5 0x671A0 (1.00), 0.3.DL 0x66C10 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x671A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x635D0 (1.00), 0.3.7-R3 0x66A20 (1.00), 0.3.7-R3-1 0x66A20 (1.00), 0.3.DL 0x66C10 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x635D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66A20 (1.00), 0.3.7-R3-1 0x66A20 (1.00), 0.3.7-R4 0x67160 (1.00), 0.3.7-R5 0x671A0 (1.00), 0.3.DL 0x66C10 (1.00) |
+| 0.3.7-R2 | `0x636A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x635D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x635D0 (1.00), 0.3.7-R3 0x66A20 (1.00), 0.3.7-R3-1 0x66A20 (1.00), 0.3.7-R4 0x67160 (1.00), 0.3.7-R5 0x671A0 (1.00), 0.3.DL 0x66C10 (1.00) |
+| 0.3.7-R3 | `0x66A20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66A20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x635D0 (1.00), 0.3.7-R2 0x636A0 (1.00), 0.3.7-R3-1 0x66A20 (1.00), 0.3.7-R4 0x67160 (1.00), 0.3.7-R5 0x671A0 (1.00), 0.3.DL 0x66C10 (1.00) |
+| 0.3.7-R3-1 | `0x66A20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x635D0 (1.00), 0.3.7-R2 0x636A0 (1.00), 0.3.7-R4 0x67160 (1.00), 0.3.7-R5 0x671A0 (1.00), 0.3.DL 0x66C10 (1.00) |
+| 0.3.7-R4 | `0x67160` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x671A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x635D0 (1.00), 0.3.7-R2 0x636A0 (1.00), 0.3.7-R3 0x66A20 (1.00), 0.3.7-R3-1 0x66A20 (1.00), 0.3.7-R5 0x671A0 (1.00), 0.3.DL 0x66C10 (1.00) |
+| 0.3.7-R5 | `0x671A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x635D0 (1.00), 0.3.7-R2 0x636A0 (1.00), 0.3.7-R3 0x66A20 (1.00), 0.3.7-R3-1 0x66A20 (1.00), 0.3.DL 0x66C10 (1.00) |
+| 0.3.DL | `0x66C10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x635D0 (1.00), 0.3.7-R2 0x636A0 (1.00), 0.3.7-R3 0x66A20 (1.00), 0.3.7-R3-1 0x66A20 (1.00), 0.3.7-R4 0x67160 (1.00), 0.3.7-R5 0x671A0 (1.00) |
 
 ### `CChat::OnResetDevice`
 
@@ -174,13 +174,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x64600` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x67A50 (1.00), 0.3.7-R3-1 0x67A50 (1.00), 0.3.7-R5 0x681D0 (1.00), 0.3.DL 0x67C40 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x67A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67A50 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64600 (1.00), 0.3.7-R3-1 0x67A50 (1.00), 0.3.7-R5 0x681D0 (1.00), 0.3.DL 0x67C40 (1.00) |
-| 0.3.7-R3-1 | `0x67A50` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64600 (1.00), 0.3.7-R5 0x681D0 (1.00), 0.3.DL 0x67C40 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x681D0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64600 (1.00), 0.3.7-R3 0x67A50 (1.00), 0.3.7-R3-1 0x67A50 (1.00), 0.3.DL 0x67C40 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x64600` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x67A50 (1.00), 0.3.7-R3-1 0x67A50 (1.00), 0.3.7-R4 0x68190 (1.00), 0.3.7-R5 0x681D0 (1.00), 0.3.DL 0x67C40 (1.00) |
+| 0.3.7-R2 | `0x646D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x64600 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64600 (1.00), 0.3.7-R3 0x67A50 (1.00), 0.3.7-R3-1 0x67A50 (1.00), 0.3.7-R4 0x68190 (1.00), 0.3.7-R5 0x681D0 (1.00), 0.3.DL 0x67C40 (1.00) |
+| 0.3.7-R3 | `0x67A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67A50 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64600 (1.00), 0.3.7-R2 0x646D0 (1.00), 0.3.7-R3-1 0x67A50 (1.00), 0.3.7-R4 0x68190 (1.00), 0.3.7-R5 0x681D0 (1.00), 0.3.DL 0x67C40 (1.00) |
+| 0.3.7-R3-1 | `0x67A50` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64600 (1.00), 0.3.7-R2 0x646D0 (1.00), 0.3.7-R4 0x68190 (1.00), 0.3.7-R5 0x681D0 (1.00), 0.3.DL 0x67C40 (1.00) |
+| 0.3.7-R4 | `0x68190` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x681D0 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64600 (1.00), 0.3.7-R2 0x646D0 (1.00), 0.3.7-R3 0x67A50 (1.00), 0.3.7-R3-1 0x67A50 (1.00), 0.3.7-R5 0x681D0 (1.00), 0.3.DL 0x67C40 (1.00) |
+| 0.3.7-R5 | `0x681D0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64600 (1.00), 0.3.7-R2 0x646D0 (1.00), 0.3.7-R3 0x67A50 (1.00), 0.3.7-R3-1 0x67A50 (1.00), 0.3.DL 0x67C40 (1.00) |
+| 0.3.DL | `0x67C40` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64600 (1.00), 0.3.7-R2 0x646D0 (1.00), 0.3.7-R3 0x67A50 (1.00), 0.3.7-R3-1 0x67A50 (1.00), 0.3.7-R4 0x68190 (1.00), 0.3.7-R5 0x681D0 (1.00) |
 
 ### `CChat::UpdateScrollbar`
 
@@ -190,13 +190,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63630` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66A80 (1.00), 0.3.7-R3-1 0x66A80 (1.00), 0.3.7-R5 0x67200 (1.00), 0.3.DL 0x66C70 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66A80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66A80 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63630 (1.00), 0.3.7-R3-1 0x66A80 (1.00), 0.3.7-R5 0x67200 (1.00), 0.3.DL 0x66C70 (1.00) |
-| 0.3.7-R3-1 | `0x66A80` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63630 (1.00), 0.3.7-R5 0x67200 (1.00), 0.3.DL 0x66C70 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67200` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63630 (1.00), 0.3.7-R3 0x66A80 (1.00), 0.3.7-R3-1 0x66A80 (1.00), 0.3.DL 0x66C70 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63630` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66A80 (1.00), 0.3.7-R3-1 0x66A80 (1.00), 0.3.7-R4 0x671C0 (1.00), 0.3.7-R5 0x67200 (1.00), 0.3.DL 0x66C70 (1.00) |
+| 0.3.7-R2 | `0x63700` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63630 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63630 (1.00), 0.3.7-R3 0x66A80 (1.00), 0.3.7-R3-1 0x66A80 (1.00), 0.3.7-R4 0x671C0 (1.00), 0.3.7-R5 0x67200 (1.00), 0.3.DL 0x66C70 (1.00) |
+| 0.3.7-R3 | `0x66A80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66A80 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63630 (1.00), 0.3.7-R2 0x63700 (1.00), 0.3.7-R3-1 0x66A80 (1.00), 0.3.7-R4 0x671C0 (1.00), 0.3.7-R5 0x67200 (1.00), 0.3.DL 0x66C70 (1.00) |
+| 0.3.7-R3-1 | `0x66A80` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63630 (1.00), 0.3.7-R2 0x63700 (1.00), 0.3.7-R4 0x671C0 (1.00), 0.3.7-R5 0x67200 (1.00), 0.3.DL 0x66C70 (1.00) |
+| 0.3.7-R4 | `0x671C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67200 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63630 (1.00), 0.3.7-R2 0x63700 (1.00), 0.3.7-R3 0x66A80 (1.00), 0.3.7-R3-1 0x66A80 (1.00), 0.3.7-R5 0x67200 (1.00), 0.3.DL 0x66C70 (1.00) |
+| 0.3.7-R5 | `0x67200` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63630 (1.00), 0.3.7-R2 0x63700 (1.00), 0.3.7-R3 0x66A80 (1.00), 0.3.7-R3-1 0x66A80 (1.00), 0.3.DL 0x66C70 (1.00) |
+| 0.3.DL | `0x66C70` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63630 (1.00), 0.3.7-R2 0x63700 (1.00), 0.3.7-R3 0x66A80 (1.00), 0.3.7-R3-1 0x66A80 (1.00), 0.3.7-R4 0x671C0 (1.00), 0.3.7-R5 0x67200 (1.00) |
 
 ### `CChat::SetPageSize`
 
@@ -206,13 +206,13 @@ Signature: `void __thiscall(CChat* this, int nPageSize)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x636D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x66B20 (1.00), 0.3.7-R3-1 0x66B20 (1.00), 0.3.7-R5 0x672A0 (1.00), 0.3.DL 0x66D10 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66B20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66B20 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x636D0 (1.00), 0.3.7-R3-1 0x66B20 (1.00), 0.3.7-R5 0x672A0 (1.00), 0.3.DL 0x66D10 (1.00) |
-| 0.3.7-R3-1 | `0x66B20` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x636D0 (1.00), 0.3.7-R5 0x672A0 (1.00), 0.3.DL 0x66D10 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x672A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x636D0 (1.00), 0.3.7-R3 0x66B20 (1.00), 0.3.7-R3-1 0x66B20 (1.00), 0.3.DL 0x66D10 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x636D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x66B20 (1.00), 0.3.7-R3-1 0x66B20 (1.00), 0.3.7-R4 0x67260 (1.00), 0.3.7-R5 0x672A0 (1.00), 0.3.DL 0x66D10 (1.00) |
+| 0.3.7-R2 | `0x637A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x636D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x636D0 (1.00), 0.3.7-R3 0x66B20 (1.00), 0.3.7-R3-1 0x66B20 (1.00), 0.3.7-R4 0x67260 (1.00), 0.3.7-R5 0x672A0 (1.00), 0.3.DL 0x66D10 (1.00) |
+| 0.3.7-R3 | `0x66B20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66B20 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x636D0 (1.00), 0.3.7-R2 0x637A0 (1.00), 0.3.7-R3-1 0x66B20 (1.00), 0.3.7-R4 0x67260 (1.00), 0.3.7-R5 0x672A0 (1.00), 0.3.DL 0x66D10 (1.00) |
+| 0.3.7-R3-1 | `0x66B20` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x636D0 (1.00), 0.3.7-R2 0x637A0 (1.00), 0.3.7-R4 0x67260 (1.00), 0.3.7-R5 0x672A0 (1.00), 0.3.DL 0x66D10 (1.00) |
+| 0.3.7-R4 | `0x67260` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x672A0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x636D0 (1.00), 0.3.7-R2 0x637A0 (1.00), 0.3.7-R3 0x66B20 (1.00), 0.3.7-R3-1 0x66B20 (1.00), 0.3.7-R5 0x672A0 (1.00), 0.3.DL 0x66D10 (1.00) |
+| 0.3.7-R5 | `0x672A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x636D0 (1.00), 0.3.7-R2 0x637A0 (1.00), 0.3.7-R3 0x66B20 (1.00), 0.3.7-R3-1 0x66B20 (1.00), 0.3.DL 0x66D10 (1.00) |
+| 0.3.DL | `0x66D10` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x636D0 (1.00), 0.3.7-R2 0x637A0 (1.00), 0.3.7-R3 0x66B20 (1.00), 0.3.7-R3-1 0x66B20 (1.00), 0.3.7-R4 0x67260 (1.00), 0.3.7-R5 0x672A0 (1.00) |
 
 ### `CChat::PageUp`
 
@@ -222,13 +222,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63700` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66B50 (1.00), 0.3.7-R3-1 0x66B50 (1.00), 0.3.7-R5 0x672D0 (1.00), 0.3.DL 0x66D40 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66B50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66B50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63700 (1.00), 0.3.7-R3-1 0x66B50 (1.00), 0.3.7-R5 0x672D0 (1.00), 0.3.DL 0x66D40 (1.00) |
-| 0.3.7-R3-1 | `0x66B50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63700 (1.00), 0.3.7-R5 0x672D0 (1.00), 0.3.DL 0x66D40 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x672D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63700 (1.00), 0.3.7-R3 0x66B50 (1.00), 0.3.7-R3-1 0x66B50 (1.00), 0.3.DL 0x66D40 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63700` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66B50 (1.00), 0.3.7-R3-1 0x66B50 (1.00), 0.3.7-R4 0x67290 (1.00), 0.3.7-R5 0x672D0 (1.00), 0.3.DL 0x66D40 (1.00) |
+| 0.3.7-R2 | `0x637D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63700 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63700 (1.00), 0.3.7-R3 0x66B50 (1.00), 0.3.7-R3-1 0x66B50 (1.00), 0.3.7-R4 0x67290 (1.00), 0.3.7-R5 0x672D0 (1.00), 0.3.DL 0x66D40 (1.00) |
+| 0.3.7-R3 | `0x66B50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66B50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63700 (1.00), 0.3.7-R2 0x637D0 (1.00), 0.3.7-R3-1 0x66B50 (1.00), 0.3.7-R4 0x67290 (1.00), 0.3.7-R5 0x672D0 (1.00), 0.3.DL 0x66D40 (1.00) |
+| 0.3.7-R3-1 | `0x66B50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63700 (1.00), 0.3.7-R2 0x637D0 (1.00), 0.3.7-R4 0x67290 (1.00), 0.3.7-R5 0x672D0 (1.00), 0.3.DL 0x66D40 (1.00) |
+| 0.3.7-R4 | `0x67290` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x672D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63700 (1.00), 0.3.7-R2 0x637D0 (1.00), 0.3.7-R3 0x66B50 (1.00), 0.3.7-R3-1 0x66B50 (1.00), 0.3.7-R5 0x672D0 (1.00), 0.3.DL 0x66D40 (1.00) |
+| 0.3.7-R5 | `0x672D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63700 (1.00), 0.3.7-R2 0x637D0 (1.00), 0.3.7-R3 0x66B50 (1.00), 0.3.7-R3-1 0x66B50 (1.00), 0.3.DL 0x66D40 (1.00) |
+| 0.3.DL | `0x66D40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63700 (1.00), 0.3.7-R2 0x637D0 (1.00), 0.3.7-R3 0x66B50 (1.00), 0.3.7-R3-1 0x66B50 (1.00), 0.3.7-R4 0x67290 (1.00), 0.3.7-R5 0x672D0 (1.00) |
 
 ### `CChat::PageDown`
 
@@ -238,13 +238,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63760` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66BB0 (1.00), 0.3.7-R3-1 0x66BB0 (1.00), 0.3.7-R5 0x67330 (1.00), 0.3.DL 0x66DA0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66BB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66BB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63760 (1.00), 0.3.7-R3-1 0x66BB0 (1.00), 0.3.7-R5 0x67330 (1.00), 0.3.DL 0x66DA0 (1.00) |
-| 0.3.7-R3-1 | `0x66BB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63760 (1.00), 0.3.7-R5 0x67330 (1.00), 0.3.DL 0x66DA0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67330` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63760 (1.00), 0.3.7-R3 0x66BB0 (1.00), 0.3.7-R3-1 0x66BB0 (1.00), 0.3.DL 0x66DA0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63760` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66BB0 (1.00), 0.3.7-R3-1 0x66BB0 (1.00), 0.3.7-R4 0x672F0 (1.00), 0.3.7-R5 0x67330 (1.00), 0.3.DL 0x66DA0 (1.00) |
+| 0.3.7-R2 | `0x63830` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63760 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63760 (1.00), 0.3.7-R3 0x66BB0 (1.00), 0.3.7-R3-1 0x66BB0 (1.00), 0.3.7-R4 0x672F0 (1.00), 0.3.7-R5 0x67330 (1.00), 0.3.DL 0x66DA0 (1.00) |
+| 0.3.7-R3 | `0x66BB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66BB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63760 (1.00), 0.3.7-R2 0x63830 (1.00), 0.3.7-R3-1 0x66BB0 (1.00), 0.3.7-R4 0x672F0 (1.00), 0.3.7-R5 0x67330 (1.00), 0.3.DL 0x66DA0 (1.00) |
+| 0.3.7-R3-1 | `0x66BB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63760 (1.00), 0.3.7-R2 0x63830 (1.00), 0.3.7-R4 0x672F0 (1.00), 0.3.7-R5 0x67330 (1.00), 0.3.DL 0x66DA0 (1.00) |
+| 0.3.7-R4 | `0x672F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67330 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63760 (1.00), 0.3.7-R2 0x63830 (1.00), 0.3.7-R3 0x66BB0 (1.00), 0.3.7-R3-1 0x66BB0 (1.00), 0.3.7-R5 0x67330 (1.00), 0.3.DL 0x66DA0 (1.00) |
+| 0.3.7-R5 | `0x67330` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63760 (1.00), 0.3.7-R2 0x63830 (1.00), 0.3.7-R3 0x66BB0 (1.00), 0.3.7-R3-1 0x66BB0 (1.00), 0.3.DL 0x66DA0 (1.00) |
+| 0.3.DL | `0x66DA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63760 (1.00), 0.3.7-R2 0x63830 (1.00), 0.3.7-R3 0x66BB0 (1.00), 0.3.7-R3-1 0x66BB0 (1.00), 0.3.7-R4 0x672F0 (1.00), 0.3.7-R5 0x67330 (1.00) |
 
 ### `CChat::RenderEntry`
 
@@ -254,13 +254,13 @@ Signature: `void __thiscall(CChat* this, const char* szText, CRect rect, D3DCOLO
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x638A0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R3 0x66CF0 (1.00), 0.3.7-R3-1 0x66CF0 (1.00), 0.3.7-R5 0x67470 (1.00), 0.3.DL 0x66EE0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66CF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66CF0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R1 0x638A0 (1.00), 0.3.7-R3-1 0x66CF0 (1.00), 0.3.7-R5 0x67470 (1.00), 0.3.DL 0x66EE0 (1.00) |
-| 0.3.7-R3-1 | `0x66CF0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R1 0x638A0 (1.00), 0.3.7-R5 0x67470 (1.00), 0.3.DL 0x66EE0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67470` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R1 0x638A0 (1.00), 0.3.7-R3 0x66CF0 (1.00), 0.3.7-R3-1 0x66CF0 (1.00), 0.3.DL 0x66EE0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x638A0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R3 0x66CF0 (1.00), 0.3.7-R3-1 0x66CF0 (1.00), 0.3.7-R4 0x67430 (1.00), 0.3.7-R5 0x67470 (1.00), 0.3.DL 0x66EE0 (1.00) |
+| 0.3.7-R2 | `0x63970` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x638A0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R1 0x638A0 (1.00), 0.3.7-R3 0x66CF0 (1.00), 0.3.7-R3-1 0x66CF0 (1.00), 0.3.7-R4 0x67430 (1.00), 0.3.7-R5 0x67470 (1.00), 0.3.DL 0x66EE0 (1.00) |
+| 0.3.7-R3 | `0x66CF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66CF0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R1 0x638A0 (1.00), 0.3.7-R2 0x63970 (1.00), 0.3.7-R3-1 0x66CF0 (1.00), 0.3.7-R4 0x67430 (1.00), 0.3.7-R5 0x67470 (1.00), 0.3.DL 0x66EE0 (1.00) |
+| 0.3.7-R3-1 | `0x66CF0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R1 0x638A0 (1.00), 0.3.7-R2 0x63970 (1.00), 0.3.7-R4 0x67430 (1.00), 0.3.7-R5 0x67470 (1.00), 0.3.DL 0x66EE0 (1.00) |
+| 0.3.7-R4 | `0x67430` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67470 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R1 0x638A0 (1.00), 0.3.7-R2 0x63970 (1.00), 0.3.7-R3 0x66CF0 (1.00), 0.3.7-R3-1 0x66CF0 (1.00), 0.3.7-R5 0x67470 (1.00), 0.3.DL 0x66EE0 (1.00) |
+| 0.3.7-R5 | `0x67470` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R1 0x638A0 (1.00), 0.3.7-R2 0x63970 (1.00), 0.3.7-R3 0x66CF0 (1.00), 0.3.7-R3-1 0x66CF0 (1.00), 0.3.DL 0x66EE0 (1.00) |
+| 0.3.DL | `0x66EE0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 3 stack arg(s); same code as 0.3.7-R1 0x638A0 (1.00), 0.3.7-R2 0x63970 (1.00), 0.3.7-R3 0x66CF0 (1.00), 0.3.7-R3-1 0x66CF0 (1.00), 0.3.7-R4 0x67430 (1.00), 0.3.7-R5 0x67470 (1.00) |
 
 ### `CChat::Log`
 
@@ -270,13 +270,13 @@ Signature: `void __thiscall(CChat* this, int nType, const char* szText, const ch
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63C00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x67050 (1.00), 0.3.7-R3-1 0x67050 (1.00), 0.3.7-R5 0x677D0 (1.00), 0.3.DL 0x67240 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x67050` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67050 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x63C00 (1.00), 0.3.7-R3-1 0x67050 (1.00), 0.3.7-R5 0x677D0 (1.00), 0.3.DL 0x67240 (1.00) |
-| 0.3.7-R3-1 | `0x67050` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x63C00 (1.00), 0.3.7-R5 0x677D0 (1.00), 0.3.DL 0x67240 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x677D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x63C00 (1.00), 0.3.7-R3 0x67050 (1.00), 0.3.7-R3-1 0x67050 (1.00), 0.3.DL 0x67240 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63C00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x67050 (1.00), 0.3.7-R3-1 0x67050 (1.00), 0.3.7-R4 0x67790 (1.00), 0.3.7-R5 0x677D0 (1.00), 0.3.DL 0x67240 (1.00) |
+| 0.3.7-R2 | `0x63CD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63C00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x63C00 (1.00), 0.3.7-R3 0x67050 (1.00), 0.3.7-R3-1 0x67050 (1.00), 0.3.7-R4 0x67790 (1.00), 0.3.7-R5 0x677D0 (1.00), 0.3.DL 0x67240 (1.00) |
+| 0.3.7-R3 | `0x67050` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67050 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x63C00 (1.00), 0.3.7-R2 0x63CD0 (1.00), 0.3.7-R3-1 0x67050 (1.00), 0.3.7-R4 0x67790 (1.00), 0.3.7-R5 0x677D0 (1.00), 0.3.DL 0x67240 (1.00) |
+| 0.3.7-R3-1 | `0x67050` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x63C00 (1.00), 0.3.7-R2 0x63CD0 (1.00), 0.3.7-R4 0x67790 (1.00), 0.3.7-R5 0x677D0 (1.00), 0.3.DL 0x67240 (1.00) |
+| 0.3.7-R4 | `0x67790` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x677D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x63C00 (1.00), 0.3.7-R2 0x63CD0 (1.00), 0.3.7-R3 0x67050 (1.00), 0.3.7-R3-1 0x67050 (1.00), 0.3.7-R5 0x677D0 (1.00), 0.3.DL 0x67240 (1.00) |
+| 0.3.7-R5 | `0x677D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x63C00 (1.00), 0.3.7-R2 0x63CD0 (1.00), 0.3.7-R3 0x67050 (1.00), 0.3.7-R3-1 0x67050 (1.00), 0.3.DL 0x67240 (1.00) |
+| 0.3.DL | `0x67240` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x63C00 (1.00), 0.3.7-R2 0x63CD0 (1.00), 0.3.7-R3 0x67050 (1.00), 0.3.7-R3-1 0x67050 (1.00), 0.3.7-R4 0x67790 (1.00), 0.3.7-R5 0x677D0 (1.00) |
 
 ### `CChat::ResetDialogControls`
 
@@ -286,13 +286,13 @@ Signature: `void __thiscall(CChat* this, CDXUTDialog* pGameUI)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63CD0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x67120 (1.00), 0.3.7-R3-1 0x67120 (1.00), 0.3.7-R5 0x678A0 (1.00), 0.3.DL 0x67310 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x67120` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67120 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63CD0 (1.00), 0.3.7-R3-1 0x67120 (1.00), 0.3.7-R5 0x678A0 (1.00), 0.3.DL 0x67310 (1.00) |
-| 0.3.7-R3-1 | `0x67120` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63CD0 (1.00), 0.3.7-R5 0x678A0 (1.00), 0.3.DL 0x67310 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x678A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63CD0 (1.00), 0.3.7-R3 0x67120 (1.00), 0.3.7-R3-1 0x67120 (1.00), 0.3.DL 0x67310 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63CD0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x67120 (1.00), 0.3.7-R3-1 0x67120 (1.00), 0.3.7-R4 0x67860 (1.00), 0.3.7-R5 0x678A0 (1.00), 0.3.DL 0x67310 (1.00) |
+| 0.3.7-R2 | `0x63DA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63CD0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63CD0 (1.00), 0.3.7-R3 0x67120 (1.00), 0.3.7-R3-1 0x67120 (1.00), 0.3.7-R4 0x67860 (1.00), 0.3.7-R5 0x678A0 (1.00), 0.3.DL 0x67310 (1.00) |
+| 0.3.7-R3 | `0x67120` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67120 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63CD0 (1.00), 0.3.7-R2 0x63DA0 (1.00), 0.3.7-R3-1 0x67120 (1.00), 0.3.7-R4 0x67860 (1.00), 0.3.7-R5 0x678A0 (1.00), 0.3.DL 0x67310 (1.00) |
+| 0.3.7-R3-1 | `0x67120` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63CD0 (1.00), 0.3.7-R2 0x63DA0 (1.00), 0.3.7-R4 0x67860 (1.00), 0.3.7-R5 0x678A0 (1.00), 0.3.DL 0x67310 (1.00) |
+| 0.3.7-R4 | `0x67860` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x678A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63CD0 (1.00), 0.3.7-R2 0x63DA0 (1.00), 0.3.7-R3 0x67120 (1.00), 0.3.7-R3-1 0x67120 (1.00), 0.3.7-R5 0x678A0 (1.00), 0.3.DL 0x67310 (1.00) |
+| 0.3.7-R5 | `0x678A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63CD0 (1.00), 0.3.7-R2 0x63DA0 (1.00), 0.3.7-R3 0x67120 (1.00), 0.3.7-R3-1 0x67120 (1.00), 0.3.DL 0x67310 (1.00) |
+| 0.3.DL | `0x67310` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63CD0 (1.00), 0.3.7-R2 0x63DA0 (1.00), 0.3.7-R3 0x67120 (1.00), 0.3.7-R3-1 0x67120 (1.00), 0.3.7-R4 0x67860 (1.00), 0.3.7-R5 0x678A0 (1.00) |
 
 ### `CChat::Render`
 
@@ -302,13 +302,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63D70` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x671C0 (1.00), 0.3.7-R3-1 0x671C0 (1.00), 0.3.7-R5 0x67940 (1.00), 0.3.DL 0x673B0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x671C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x671C0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63D70 (1.00), 0.3.7-R3-1 0x671C0 (1.00), 0.3.7-R5 0x67940 (1.00), 0.3.DL 0x673B0 (1.00) |
-| 0.3.7-R3-1 | `0x671C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63D70 (1.00), 0.3.7-R5 0x67940 (1.00), 0.3.DL 0x673B0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67940` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63D70 (1.00), 0.3.7-R3 0x671C0 (1.00), 0.3.7-R3-1 0x671C0 (1.00), 0.3.DL 0x673B0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63D70` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x671C0 (1.00), 0.3.7-R3-1 0x671C0 (1.00), 0.3.7-R4 0x67900 (1.00), 0.3.7-R5 0x67940 (1.00), 0.3.DL 0x673B0 (1.00) |
+| 0.3.7-R2 | `0x63E40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63D70 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63D70 (1.00), 0.3.7-R3 0x671C0 (1.00), 0.3.7-R3-1 0x671C0 (1.00), 0.3.7-R4 0x67900 (1.00), 0.3.7-R5 0x67940 (1.00), 0.3.DL 0x673B0 (1.00) |
+| 0.3.7-R3 | `0x671C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x671C0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63D70 (1.00), 0.3.7-R2 0x63E40 (1.00), 0.3.7-R3-1 0x671C0 (1.00), 0.3.7-R4 0x67900 (1.00), 0.3.7-R5 0x67940 (1.00), 0.3.DL 0x673B0 (1.00) |
+| 0.3.7-R3-1 | `0x671C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63D70 (1.00), 0.3.7-R2 0x63E40 (1.00), 0.3.7-R4 0x67900 (1.00), 0.3.7-R5 0x67940 (1.00), 0.3.DL 0x673B0 (1.00) |
+| 0.3.7-R4 | `0x67900` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67940 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63D70 (1.00), 0.3.7-R2 0x63E40 (1.00), 0.3.7-R3 0x671C0 (1.00), 0.3.7-R3-1 0x671C0 (1.00), 0.3.7-R5 0x67940 (1.00), 0.3.DL 0x673B0 (1.00) |
+| 0.3.7-R5 | `0x67940` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63D70 (1.00), 0.3.7-R2 0x63E40 (1.00), 0.3.7-R3 0x671C0 (1.00), 0.3.7-R3-1 0x671C0 (1.00), 0.3.DL 0x673B0 (1.00) |
+| 0.3.DL | `0x673B0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63D70 (1.00), 0.3.7-R2 0x63E40 (1.00), 0.3.7-R3 0x671C0 (1.00), 0.3.7-R3-1 0x671C0 (1.00), 0.3.7-R4 0x67900 (1.00), 0.3.7-R5 0x67940 (1.00) |
 
 ### `CChat::AddEntry`
 
@@ -318,13 +318,13 @@ Signature: `void __thiscall(CChat* this, int nType, const char* szText, const ch
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x64010` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R3 0x67460 (1.00), 0.3.7-R3-1 0x67460 (1.00), 0.3.7-R5 0x67BE0 (1.00), 0.3.DL 0x67650 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x67460` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67460 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x64010 (1.00), 0.3.7-R3-1 0x67460 (1.00), 0.3.7-R5 0x67BE0 (1.00), 0.3.DL 0x67650 (1.00) |
-| 0.3.7-R3-1 | `0x67460` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x64010 (1.00), 0.3.7-R5 0x67BE0 (1.00), 0.3.DL 0x67650 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67BE0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x64010 (1.00), 0.3.7-R3 0x67460 (1.00), 0.3.7-R3-1 0x67460 (1.00), 0.3.DL 0x67650 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x64010` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R3 0x67460 (1.00), 0.3.7-R3-1 0x67460 (1.00), 0.3.7-R4 0x67BA0 (1.00), 0.3.7-R5 0x67BE0 (1.00), 0.3.DL 0x67650 (1.00) |
+| 0.3.7-R2 | `0x640E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x64010 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x64010 (1.00), 0.3.7-R3 0x67460 (1.00), 0.3.7-R3-1 0x67460 (1.00), 0.3.7-R4 0x67BA0 (1.00), 0.3.7-R5 0x67BE0 (1.00), 0.3.DL 0x67650 (1.00) |
+| 0.3.7-R3 | `0x67460` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67460 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x64010 (1.00), 0.3.7-R2 0x640E0 (1.00), 0.3.7-R3-1 0x67460 (1.00), 0.3.7-R4 0x67BA0 (1.00), 0.3.7-R5 0x67BE0 (1.00), 0.3.DL 0x67650 (1.00) |
+| 0.3.7-R3-1 | `0x67460` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x64010 (1.00), 0.3.7-R2 0x640E0 (1.00), 0.3.7-R4 0x67BA0 (1.00), 0.3.7-R5 0x67BE0 (1.00), 0.3.DL 0x67650 (1.00) |
+| 0.3.7-R4 | `0x67BA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67BE0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x64010 (1.00), 0.3.7-R2 0x640E0 (1.00), 0.3.7-R3 0x67460 (1.00), 0.3.7-R3-1 0x67460 (1.00), 0.3.7-R5 0x67BE0 (1.00), 0.3.DL 0x67650 (1.00) |
+| 0.3.7-R5 | `0x67BE0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x64010 (1.00), 0.3.7-R2 0x640E0 (1.00), 0.3.7-R3 0x67460 (1.00), 0.3.7-R3-1 0x67460 (1.00), 0.3.DL 0x67650 (1.00) |
+| 0.3.DL | `0x67650` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x64010 (1.00), 0.3.7-R2 0x640E0 (1.00), 0.3.7-R3 0x67460 (1.00), 0.3.7-R3-1 0x67460 (1.00), 0.3.7-R4 0x67BA0 (1.00), 0.3.7-R5 0x67BE0 (1.00) |
 
 ### `CChat::Draw`
 
@@ -334,13 +334,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x64230` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x67680 (1.00), 0.3.7-R3-1 0x67680 (1.00), 0.3.7-R5 0x67E00 (1.00), 0.3.DL 0x67870 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x67680` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67680 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64230 (1.00), 0.3.7-R3-1 0x67680 (1.00), 0.3.7-R5 0x67E00 (1.00), 0.3.DL 0x67870 (1.00) |
-| 0.3.7-R3-1 | `0x67680` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64230 (1.00), 0.3.7-R5 0x67E00 (1.00), 0.3.DL 0x67870 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67E00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64230 (1.00), 0.3.7-R3 0x67680 (1.00), 0.3.7-R3-1 0x67680 (1.00), 0.3.DL 0x67870 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x64230` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x67680 (1.00), 0.3.7-R3-1 0x67680 (1.00), 0.3.7-R4 0x67DC0 (1.00), 0.3.7-R5 0x67E00 (1.00), 0.3.DL 0x67870 (1.00) |
+| 0.3.7-R2 | `0x64300` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x64230 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64230 (1.00), 0.3.7-R3 0x67680 (1.00), 0.3.7-R3-1 0x67680 (1.00), 0.3.7-R4 0x67DC0 (1.00), 0.3.7-R5 0x67E00 (1.00), 0.3.DL 0x67870 (1.00) |
+| 0.3.7-R3 | `0x67680` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67680 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64230 (1.00), 0.3.7-R2 0x64300 (1.00), 0.3.7-R3-1 0x67680 (1.00), 0.3.7-R4 0x67DC0 (1.00), 0.3.7-R5 0x67E00 (1.00), 0.3.DL 0x67870 (1.00) |
+| 0.3.7-R3-1 | `0x67680` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64230 (1.00), 0.3.7-R2 0x64300 (1.00), 0.3.7-R4 0x67DC0 (1.00), 0.3.7-R5 0x67E00 (1.00), 0.3.DL 0x67870 (1.00) |
+| 0.3.7-R4 | `0x67DC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67E00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64230 (1.00), 0.3.7-R2 0x64300 (1.00), 0.3.7-R3 0x67680 (1.00), 0.3.7-R3-1 0x67680 (1.00), 0.3.7-R5 0x67E00 (1.00), 0.3.DL 0x67870 (1.00) |
+| 0.3.7-R5 | `0x67E00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64230 (1.00), 0.3.7-R2 0x64300 (1.00), 0.3.7-R3 0x67680 (1.00), 0.3.7-R3-1 0x67680 (1.00), 0.3.DL 0x67870 (1.00) |
+| 0.3.DL | `0x67870` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64230 (1.00), 0.3.7-R2 0x64300 (1.00), 0.3.7-R3 0x67680 (1.00), 0.3.7-R3-1 0x67680 (1.00), 0.3.7-R4 0x67DC0 (1.00), 0.3.7-R5 0x67E00 (1.00) |
 
 ### `CChat::RenderToSurface`
 
@@ -350,13 +350,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x64300` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x67750 (0.95), 0.3.7-R3-1 0x67750 (0.95), 0.3.7-R5 0x67ED0 (0.95), 0.3.DL 0x67940 (0.95) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x67750` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67750 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64300 (0.82), 0.3.7-R3-1 0x67750 (1.00), 0.3.7-R5 0x67ED0 (1.00), 0.3.DL 0x67940 (1.00) |
-| 0.3.7-R3-1 | `0x67750` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64300 (0.82), 0.3.7-R5 0x67ED0 (1.00), 0.3.DL 0x67940 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67ED0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64300 (0.82), 0.3.7-R3 0x67750 (1.00), 0.3.7-R3-1 0x67750 (1.00), 0.3.DL 0x67940 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x64300` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x67750 (0.95), 0.3.7-R3-1 0x67750 (0.95), 0.3.7-R4 0x67E90 (0.95), 0.3.7-R5 0x67ED0 (0.95), 0.3.DL 0x67940 (0.95) |
+| 0.3.7-R2 | `0x643D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x64300 (similarity 0.82); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64300 (0.82), 0.3.7-R3 0x67750 (0.99), 0.3.7-R3-1 0x67750 (0.99), 0.3.7-R4 0x67E90 (0.99), 0.3.7-R5 0x67ED0 (0.99), 0.3.DL 0x67940 (0.99) |
+| 0.3.7-R3 | `0x67750` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x67750 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64300 (0.82), 0.3.7-R2 0x643D0 (0.99), 0.3.7-R3-1 0x67750 (1.00), 0.3.7-R4 0x67E90 (1.00), 0.3.7-R5 0x67ED0 (1.00), 0.3.DL 0x67940 (1.00) |
+| 0.3.7-R3-1 | `0x67750` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64300 (0.82), 0.3.7-R2 0x643D0 (0.99), 0.3.7-R4 0x67E90 (1.00), 0.3.7-R5 0x67ED0 (1.00), 0.3.DL 0x67940 (1.00) |
+| 0.3.7-R4 | `0x67E90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67ED0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64300 (0.82), 0.3.7-R2 0x643D0 (0.99), 0.3.7-R3 0x67750 (1.00), 0.3.7-R3-1 0x67750 (1.00), 0.3.7-R5 0x67ED0 (1.00), 0.3.DL 0x67940 (1.00) |
+| 0.3.7-R5 | `0x67ED0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64300 (0.82), 0.3.7-R2 0x643D0 (0.99), 0.3.7-R3 0x67750 (1.00), 0.3.7-R3-1 0x67750 (1.00), 0.3.DL 0x67940 (1.00) |
+| 0.3.DL | `0x67940` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x64300 (0.82), 0.3.7-R2 0x643D0 (0.99), 0.3.7-R3 0x67750 (1.00), 0.3.7-R3-1 0x67750 (1.00), 0.3.7-R4 0x67E90 (1.00), 0.3.7-R5 0x67ED0 (1.00) |
 
 ### `CChat::AddChatMessage`
 
@@ -366,13 +366,13 @@ Signature: `void __thiscall(CChat* this, const char* pNick, D3DCOLOR dwNickColor
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x64450` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x678A0 (1.00), 0.3.7-R3-1 0x678A0 (1.00), 0.3.7-R5 0x68020 (1.00), 0.3.DL 0x67A90 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x678A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x678A0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x64450 (1.00), 0.3.7-R3-1 0x678A0 (1.00), 0.3.7-R5 0x68020 (1.00), 0.3.DL 0x67A90 (1.00) |
-| 0.3.7-R3-1 | `0x678A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x64450 (1.00), 0.3.7-R5 0x68020 (1.00), 0.3.DL 0x67A90 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x68020` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x64450 (1.00), 0.3.7-R3 0x678A0 (1.00), 0.3.7-R3-1 0x678A0 (1.00), 0.3.DL 0x67A90 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x64450` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x678A0 (1.00), 0.3.7-R3-1 0x678A0 (1.00), 0.3.7-R4 0x67FE0 (1.00), 0.3.7-R5 0x68020 (1.00), 0.3.DL 0x67A90 (1.00) |
+| 0.3.7-R2 | `0x64520` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x64450 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x64450 (1.00), 0.3.7-R3 0x678A0 (1.00), 0.3.7-R3-1 0x678A0 (1.00), 0.3.7-R4 0x67FE0 (1.00), 0.3.7-R5 0x68020 (1.00), 0.3.DL 0x67A90 (1.00) |
+| 0.3.7-R3 | `0x678A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x678A0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x64450 (1.00), 0.3.7-R2 0x64520 (1.00), 0.3.7-R3-1 0x678A0 (1.00), 0.3.7-R4 0x67FE0 (1.00), 0.3.7-R5 0x68020 (1.00), 0.3.DL 0x67A90 (1.00) |
+| 0.3.7-R3-1 | `0x678A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x64450 (1.00), 0.3.7-R2 0x64520 (1.00), 0.3.7-R4 0x67FE0 (1.00), 0.3.7-R5 0x68020 (1.00), 0.3.DL 0x67A90 (1.00) |
+| 0.3.7-R4 | `0x67FE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x68020 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x64450 (1.00), 0.3.7-R2 0x64520 (1.00), 0.3.7-R3 0x678A0 (1.00), 0.3.7-R3-1 0x678A0 (1.00), 0.3.7-R5 0x68020 (1.00), 0.3.DL 0x67A90 (1.00) |
+| 0.3.7-R5 | `0x68020` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x64450 (1.00), 0.3.7-R2 0x64520 (1.00), 0.3.7-R3 0x678A0 (1.00), 0.3.7-R3-1 0x678A0 (1.00), 0.3.DL 0x67A90 (1.00) |
+| 0.3.DL | `0x67A90` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x64450 (1.00), 0.3.7-R2 0x64520 (1.00), 0.3.7-R3 0x678A0 (1.00), 0.3.7-R3-1 0x678A0 (1.00), 0.3.7-R4 0x67FE0 (1.00), 0.3.7-R5 0x68020 (1.00) |
 
 ### `CChat::AddMessage`
 
@@ -382,13 +382,13 @@ Signature: `void __thiscall(CChat* this, D3DCOLOR color, const char* szText)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x645A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x679F0 (1.00), 0.3.7-R3-1 0x679F0 (1.00), 0.3.7-R5 0x68170 (1.00), 0.3.DL 0x67BE0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x679F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x679F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x645A0 (1.00), 0.3.7-R3-1 0x679F0 (1.00), 0.3.7-R5 0x68170 (1.00), 0.3.DL 0x67BE0 (1.00) |
-| 0.3.7-R3-1 | `0x679F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x645A0 (1.00), 0.3.7-R5 0x68170 (1.00), 0.3.DL 0x67BE0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x68170` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x645A0 (1.00), 0.3.7-R3 0x679F0 (1.00), 0.3.7-R3-1 0x679F0 (1.00), 0.3.DL 0x67BE0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x645A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x679F0 (1.00), 0.3.7-R3-1 0x679F0 (1.00), 0.3.7-R4 0x68130 (1.00), 0.3.7-R5 0x68170 (1.00), 0.3.DL 0x67BE0 (1.00) |
+| 0.3.7-R2 | `0x64670` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x645A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x645A0 (1.00), 0.3.7-R3 0x679F0 (1.00), 0.3.7-R3-1 0x679F0 (1.00), 0.3.7-R4 0x68130 (1.00), 0.3.7-R5 0x68170 (1.00), 0.3.DL 0x67BE0 (1.00) |
+| 0.3.7-R3 | `0x679F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x679F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x645A0 (1.00), 0.3.7-R2 0x64670 (1.00), 0.3.7-R3-1 0x679F0 (1.00), 0.3.7-R4 0x68130 (1.00), 0.3.7-R5 0x68170 (1.00), 0.3.DL 0x67BE0 (1.00) |
+| 0.3.7-R3-1 | `0x679F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x645A0 (1.00), 0.3.7-R2 0x64670 (1.00), 0.3.7-R4 0x68130 (1.00), 0.3.7-R5 0x68170 (1.00), 0.3.DL 0x67BE0 (1.00) |
+| 0.3.7-R4 | `0x68130` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x68170 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x645A0 (1.00), 0.3.7-R2 0x64670 (1.00), 0.3.7-R3 0x679F0 (1.00), 0.3.7-R3-1 0x679F0 (1.00), 0.3.7-R5 0x68170 (1.00), 0.3.DL 0x67BE0 (1.00) |
+| 0.3.7-R5 | `0x68170` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x645A0 (1.00), 0.3.7-R2 0x64670 (1.00), 0.3.7-R3 0x679F0 (1.00), 0.3.7-R3-1 0x679F0 (1.00), 0.3.DL 0x67BE0 (1.00) |
+| 0.3.DL | `0x67BE0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x645A0 (1.00), 0.3.7-R2 0x64670 (1.00), 0.3.7-R3 0x679F0 (1.00), 0.3.7-R3-1 0x679F0 (1.00), 0.3.7-R4 0x68130 (1.00), 0.3.7-R5 0x68170 (1.00) |
 
 ### `CChat::ScrollToBottom`
 
@@ -398,13 +398,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x637C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66C10 (1.00), 0.3.7-R3-1 0x66C10 (1.00), 0.3.7-R5 0x67390 (1.00), 0.3.DL 0x66E00 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66C10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x637C0 (1.00), 0.3.7-R3-1 0x66C10 (1.00), 0.3.7-R5 0x67390 (1.00), 0.3.DL 0x66E00 (1.00) |
-| 0.3.7-R3-1 | `0x66C10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x637C0 (1.00), 0.3.7-R5 0x67390 (1.00), 0.3.DL 0x66E00 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67390` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x637C0 (1.00), 0.3.7-R3 0x66C10 (1.00), 0.3.7-R3-1 0x66C10 (1.00), 0.3.DL 0x66E00 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x637C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66C10 (1.00), 0.3.7-R3-1 0x66C10 (1.00), 0.3.7-R4 0x67350 (1.00), 0.3.7-R5 0x67390 (1.00), 0.3.DL 0x66E00 (1.00) |
+| 0.3.7-R2 | `0x63890` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x637C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x637C0 (1.00), 0.3.7-R3 0x66C10 (1.00), 0.3.7-R3-1 0x66C10 (1.00), 0.3.7-R4 0x67350 (1.00), 0.3.7-R5 0x67390 (1.00), 0.3.DL 0x66E00 (1.00) |
+| 0.3.7-R3 | `0x66C10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x637C0 (1.00), 0.3.7-R2 0x63890 (1.00), 0.3.7-R3-1 0x66C10 (1.00), 0.3.7-R4 0x67350 (1.00), 0.3.7-R5 0x67390 (1.00), 0.3.DL 0x66E00 (1.00) |
+| 0.3.7-R3-1 | `0x66C10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x637C0 (1.00), 0.3.7-R2 0x63890 (1.00), 0.3.7-R4 0x67350 (1.00), 0.3.7-R5 0x67390 (1.00), 0.3.DL 0x66E00 (1.00) |
+| 0.3.7-R4 | `0x67350` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67390 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x637C0 (1.00), 0.3.7-R2 0x63890 (1.00), 0.3.7-R3 0x66C10 (1.00), 0.3.7-R3-1 0x66C10 (1.00), 0.3.7-R5 0x67390 (1.00), 0.3.DL 0x66E00 (1.00) |
+| 0.3.7-R5 | `0x67390` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x637C0 (1.00), 0.3.7-R2 0x63890 (1.00), 0.3.7-R3 0x66C10 (1.00), 0.3.7-R3-1 0x66C10 (1.00), 0.3.DL 0x66E00 (1.00) |
+| 0.3.DL | `0x66E00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x637C0 (1.00), 0.3.7-R2 0x63890 (1.00), 0.3.7-R3 0x66C10 (1.00), 0.3.7-R3-1 0x66C10 (1.00), 0.3.7-R4 0x67350 (1.00), 0.3.7-R5 0x67390 (1.00) |
 
 ### `CChat::Scroll`
 
@@ -414,13 +414,13 @@ Signature: `void __thiscall(CChat* this, int nDelta)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x637F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x66C40 (0.98), 0.3.7-R3-1 0x66C40 (0.98), 0.3.7-R5 0x673C0 (0.98), 0.3.DL 0x66E30 (0.98) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66C40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C40 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x637F0 (0.98), 0.3.7-R3-1 0x66C40 (1.00), 0.3.7-R5 0x673C0 (1.00), 0.3.DL 0x66E30 (1.00) |
-| 0.3.7-R3-1 | `0x66C40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x637F0 (0.98), 0.3.7-R5 0x673C0 (1.00), 0.3.DL 0x66E30 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x673C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x637F0 (0.98), 0.3.7-R3 0x66C40 (1.00), 0.3.7-R3-1 0x66C40 (1.00), 0.3.DL 0x66E30 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x637F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x66C40 (0.98), 0.3.7-R3-1 0x66C40 (0.98), 0.3.7-R4 0x67380 (0.98), 0.3.7-R5 0x673C0 (0.98), 0.3.DL 0x66E30 (0.98) |
+| 0.3.7-R2 | `0x638C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x637F0 (similarity 0.94); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x637F0 (0.94), 0.3.7-R3 0x66C40 (0.96), 0.3.7-R3-1 0x66C40 (0.96), 0.3.7-R4 0x67380 (0.96), 0.3.7-R5 0x673C0 (0.96), 0.3.DL 0x66E30 (0.96) |
+| 0.3.7-R3 | `0x66C40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C40 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x637F0 (0.98), 0.3.7-R2 0x638C0 (0.96), 0.3.7-R3-1 0x66C40 (1.00), 0.3.7-R4 0x67380 (1.00), 0.3.7-R5 0x673C0 (1.00), 0.3.DL 0x66E30 (1.00) |
+| 0.3.7-R3-1 | `0x66C40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x637F0 (0.98), 0.3.7-R2 0x638C0 (0.96), 0.3.7-R4 0x67380 (1.00), 0.3.7-R5 0x673C0 (1.00), 0.3.DL 0x66E30 (1.00) |
+| 0.3.7-R4 | `0x67380` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x673C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x637F0 (0.98), 0.3.7-R2 0x638C0 (0.96), 0.3.7-R3 0x66C40 (1.00), 0.3.7-R3-1 0x66C40 (1.00), 0.3.7-R5 0x673C0 (1.00), 0.3.DL 0x66E30 (1.00) |
+| 0.3.7-R5 | `0x673C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x637F0 (0.98), 0.3.7-R2 0x638C0 (0.96), 0.3.7-R3 0x66C40 (1.00), 0.3.7-R3-1 0x66C40 (1.00), 0.3.DL 0x66E30 (1.00) |
+| 0.3.DL | `0x66E30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x637F0 (0.98), 0.3.7-R2 0x638C0 (0.96), 0.3.7-R3 0x66C40 (1.00), 0.3.7-R3-1 0x66C40 (1.00), 0.3.7-R4 0x67380 (1.00), 0.3.7-R5 0x673C0 (1.00) |
 
 ### `CChat::FilterOutInvalidChars`
 
@@ -430,13 +430,13 @@ Signature: `void __thiscall(CChat* this, char* szText)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63850` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x66CA0 (1.00), 0.3.7-R3-1 0x66CA0 (1.00), 0.3.7-R5 0x67420 (1.00), 0.3.DL 0x66E90 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66CA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66CA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63850 (1.00), 0.3.7-R3-1 0x66CA0 (1.00), 0.3.7-R5 0x67420 (1.00), 0.3.DL 0x66E90 (1.00) |
-| 0.3.7-R3-1 | `0x66CA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63850 (1.00), 0.3.7-R5 0x67420 (1.00), 0.3.DL 0x66E90 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67420` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63850 (1.00), 0.3.7-R3 0x66CA0 (1.00), 0.3.7-R3-1 0x66CA0 (1.00), 0.3.DL 0x66E90 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63850` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x66CA0 (1.00), 0.3.7-R3-1 0x66CA0 (1.00), 0.3.7-R4 0x673E0 (1.00), 0.3.7-R5 0x67420 (1.00), 0.3.DL 0x66E90 (1.00) |
+| 0.3.7-R2 | `0x63920` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63850 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63850 (1.00), 0.3.7-R3 0x66CA0 (1.00), 0.3.7-R3-1 0x66CA0 (1.00), 0.3.7-R4 0x673E0 (1.00), 0.3.7-R5 0x67420 (1.00), 0.3.DL 0x66E90 (1.00) |
+| 0.3.7-R3 | `0x66CA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66CA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63850 (1.00), 0.3.7-R2 0x63920 (1.00), 0.3.7-R3-1 0x66CA0 (1.00), 0.3.7-R4 0x673E0 (1.00), 0.3.7-R5 0x67420 (1.00), 0.3.DL 0x66E90 (1.00) |
+| 0.3.7-R3-1 | `0x66CA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63850 (1.00), 0.3.7-R2 0x63920 (1.00), 0.3.7-R4 0x673E0 (1.00), 0.3.7-R5 0x67420 (1.00), 0.3.DL 0x66E90 (1.00) |
+| 0.3.7-R4 | `0x673E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67420 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63850 (1.00), 0.3.7-R2 0x63920 (1.00), 0.3.7-R3 0x66CA0 (1.00), 0.3.7-R3-1 0x66CA0 (1.00), 0.3.7-R5 0x67420 (1.00), 0.3.DL 0x66E90 (1.00) |
+| 0.3.7-R5 | `0x67420` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63850 (1.00), 0.3.7-R2 0x63920 (1.00), 0.3.7-R3 0x66CA0 (1.00), 0.3.7-R3-1 0x66CA0 (1.00), 0.3.DL 0x66E90 (1.00) |
+| 0.3.DL | `0x66E90` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x63850 (1.00), 0.3.7-R2 0x63920 (1.00), 0.3.7-R3 0x66CA0 (1.00), 0.3.7-R3-1 0x66CA0 (1.00), 0.3.7-R4 0x673E0 (1.00), 0.3.7-R5 0x67420 (1.00) |
 
 ### `CChat::PushBack`
 
@@ -446,13 +446,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63880` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66CD0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66CD0 (1.00), 0.3.7-R3-1 0x66CD0 (1.00), 0.3.7-R5 0x67450 (1.00), 0.3.DL 0x66EC0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x66CD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66CD0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63880 (1.00), 0.3.7-R3-1 0x66CD0 (1.00), 0.3.7-R5 0x67450 (1.00), 0.3.DL 0x66EC0 (1.00) |
-| 0.3.7-R3-1 | `0x66CD0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0x67450 (1.00), 0.3.DL 0x66EC0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x67450` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63880 (1.00), 0.3.7-R3 0x66CD0 (1.00), 0.3.7-R3-1 0x66CD0 (1.00), 0.3.DL 0x66EC0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x63880` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66CD0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66CD0 (1.00), 0.3.7-R3-1 0x66CD0 (1.00), 0.3.7-R4 0x67410 (1.00), 0.3.7-R5 0x67450 (1.00), 0.3.DL 0x66EC0 (1.00) |
+| 0.3.7-R2 | `0x63950` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63880 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63880 (1.00), 0.3.7-R3 0x66CD0 (1.00), 0.3.7-R3-1 0x66CD0 (1.00), 0.3.7-R4 0x67410 (1.00), 0.3.7-R5 0x67450 (1.00), 0.3.DL 0x66EC0 (1.00) |
+| 0.3.7-R3 | `0x66CD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66CD0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63880 (1.00), 0.3.7-R2 0x63950 (1.00), 0.3.7-R3-1 0x66CD0 (1.00), 0.3.7-R4 0x67410 (1.00), 0.3.7-R5 0x67450 (1.00), 0.3.DL 0x66EC0 (1.00) |
+| 0.3.7-R3-1 | `0x66CD0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x63950 (1.00), 0.3.7-R4 0x67410 (1.00), 0.3.7-R5 0x67450 (1.00), 0.3.DL 0x66EC0 (1.00) |
+| 0.3.7-R4 | `0x67410` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67450 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63880 (1.00), 0.3.7-R2 0x63950 (1.00), 0.3.7-R3 0x66CD0 (1.00), 0.3.7-R3-1 0x66CD0 (1.00), 0.3.7-R5 0x67450 (1.00), 0.3.DL 0x66EC0 (1.00) |
+| 0.3.7-R5 | `0x67450` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63880 (1.00), 0.3.7-R2 0x63950 (1.00), 0.3.7-R3 0x66CD0 (1.00), 0.3.7-R3-1 0x66CD0 (1.00), 0.3.DL 0x66EC0 (1.00) |
+| 0.3.DL | `0x66EC0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63880 (1.00), 0.3.7-R2 0x63950 (1.00), 0.3.7-R3 0x66CD0 (1.00), 0.3.7-R3-1 0x66CD0 (1.00), 0.3.7-R4 0x67410 (1.00), 0.3.7-R5 0x67450 (1.00) |
 
 </details>
 
@@ -460,34 +460,34 @@ Signature: `void __thiscall(CChat* this)`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_nPageSize` | `0x0` | ? | `0x0` | `0x0` | ? | `0x0` | ? |
-| `m_szLastMessage` | `0x4` ?? | ? | `0x4` ?? | `0x4` ?? | ? | `0x4` ?? | ? |
-| `m_nMode` | `0x8` | ? | `0x8` | `0x8` | ? | `0x8` | ? |
-| `m_bTimestamps` | `0xC` | ? | `0xC` | `0xC` | ? | `0xC` | ? |
-| `m_bDoesLogExist` | `0xD` | ? | `0xD` | `0xD` | ? | `0xD` | ? |
-| `m_szLogPath` | `0x11` ~ | ? | `0x11` ~ | `0x11` ~ | ? | `0x11` ~ | ? |
-| `m_pGameUi` | `0x116` | ? | `0x116` | `0x116` | ? | `0x116` | ? |
-| `m_pEditbox` | `0x11A` | ? | `0x11A` | `0x11A` | ? | `0x11A` | ? |
-| `m_pScrollbar` | `0x11E` | ? | `0x11E` | `0x11E` | ? | `0x11E` | ? |
-| `m_textColor` | `0x122` | ? | `0x122` | `0x122` | ? | `0x122` | ? |
-| `m_infoColor` | `0x126` | ? | `0x126` | `0x126` | ? | `0x126` | ? |
-| `m_debugColor` | `0x12A` | ? | `0x12A` | `0x12A` | ? | `0x12A` | ? |
-| `m_nWindowBottom` | `0x12E` | ? | `0x12E` | `0x12E` | ? | `0x12E` | ? |
-| `m_entry` | `0x132` ~ | ? | `0x132` ~ | `0x132` ~ | ? | `0x132` ~ | ? |
-| `m_pFontRenderer` | `0x63A2` | ? | `0x63A2` | `0x63A2` | ? | `0x63A2` | ? |
-| `m_pTextSprite` | `0x63A6` | ? | `0x63A6` | `0x63A6` | ? | `0x63A6` | ? |
-| `m_pSprite` | `0x63AA` | ? | `0x63AA` | `0x63AA` | ? | `0x63AA` | ? |
-| `m_pDevice` | `0x63AE` | ? | `0x63AE` | `0x63AE` | ? | `0x63AE` | ? |
-| `m_bRenderToSurface` | `0x63B2` | ? | `0x63B2` | `0x63B2` | ? | `0x63B2` | ? |
-| `m_pRenderToSurface` | `0x63B6` | ? | `0x63B6` | `0x63B6` | ? | `0x63B6` | ? |
-| `m_pTexture` | `0x63BA` | ? | `0x63BA` | `0x63BA` | ? | `0x63BA` | ? |
-| `m_pSurface` | `0x63BE` | ? | `0x63BE` | `0x63BE` | ? | `0x63BE` | ? |
-| `m_displayMode` | `0x63C2` ~ | ? | `0x63C2` ~ | `0x63C2` ~ | ? | `0x63C2` ~ | ? |
-| `pad_` | `0x63D2` | ? | `0x63D2` | `0x63D2` | ? | `0x63D2` | ? |
-| `m_bRedraw` | `0x63DA` | ? | `0x63DA` | `0x63DA` | ? | `0x63DA` | ? |
-| `m_nScrollbarPos` | `0x63DE` | ? | `0x63DE` | `0x63DE` | ? | `0x63DE` | ? |
-| `m_nCharHeight` | `0x63E2` | ? | `0x63E2` | `0x63E2` | ? | `0x63E2` | ? |
-| `m_nTimestampWidth` | `0x63E6` | ? | `0x63E6` | `0x63E6` | ? | `0x63E6` | ? |
+| `m_nPageSize` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` |
+| `m_szLastMessage` | `0x4` ?? | ? | `0x4` ?? | `0x4` ?? | `0x4` ?? | `0x4` ?? | `0x4` ?? |
+| `m_nMode` | `0x8` | `0x8` | `0x8` | `0x8` | `0x8` | `0x8` | `0x8` |
+| `m_bTimestamps` | `0xC` | `0xC` | `0xC` | `0xC` | `0xC` | `0xC` | `0xC` |
+| `m_bDoesLogExist` | `0xD` | `0xD` | `0xD` | `0xD` | `0xD` | `0xD` | `0xD` |
+| `m_szLogPath` | `0x11` ~ | `0x11` ~ | `0x11` ~ | `0x11` ~ | `0x11` ~ | `0x11` ~ | `0x11` ~ |
+| `m_pGameUi` | `0x116` | `0x116` | `0x116` | `0x116` | `0x116` | `0x116` | `0x116` |
+| `m_pEditbox` | `0x11A` | `0x11A` | `0x11A` | `0x11A` | `0x11A` | `0x11A` | `0x11A` |
+| `m_pScrollbar` | `0x11E` | `0x11E` | `0x11E` | `0x11E` | `0x11E` | `0x11E` | `0x11E` |
+| `m_textColor` | `0x122` | `0x122` | `0x122` | `0x122` | `0x122` | `0x122` | `0x122` |
+| `m_infoColor` | `0x126` | `0x126` | `0x126` | `0x126` | `0x126` | `0x126` | `0x126` |
+| `m_debugColor` | `0x12A` | `0x12A` | `0x12A` | `0x12A` | `0x12A` | `0x12A` | `0x12A` |
+| `m_nWindowBottom` | `0x12E` | `0x12E` | `0x12E` | `0x12E` | `0x12E` | `0x12E` | `0x12E` |
+| `m_entry` | `0x132` ~ | `0x132` ~ | `0x132` ~ | `0x132` ~ | `0x132` ~ | `0x132` ~ | `0x132` ~ |
+| `m_pFontRenderer` | `0x63A2` | `0x63A2` | `0x63A2` | `0x63A2` | `0x63A2` | `0x63A2` | `0x63A2` |
+| `m_pTextSprite` | `0x63A6` | `0x63A6` | `0x63A6` | `0x63A6` | `0x63A6` | `0x63A6` | `0x63A6` |
+| `m_pSprite` | `0x63AA` | `0x63AA` | `0x63AA` | `0x63AA` | `0x63AA` | `0x63AA` | `0x63AA` |
+| `m_pDevice` | `0x63AE` | `0x63AE` | `0x63AE` | `0x63AE` | `0x63AE` | `0x63AE` | `0x63AE` |
+| `m_bRenderToSurface` | `0x63B2` | `0x63B2` | `0x63B2` | `0x63B2` | `0x63B2` | `0x63B2` | `0x63B2` |
+| `m_pRenderToSurface` | `0x63B6` | `0x63B6` | `0x63B6` | `0x63B6` | `0x63B6` | `0x63B6` | `0x63B6` |
+| `m_pTexture` | `0x63BA` | `0x63BA` | `0x63BA` | `0x63BA` | `0x63BA` | `0x63BA` | `0x63BA` |
+| `m_pSurface` | `0x63BE` | `0x63BE` | `0x63BE` | `0x63BE` | `0x63BE` | `0x63BE` | `0x63BE` |
+| `m_displayMode` | `0x63C2` ~ | `0x63C2` ~ | `0x63C2` ~ | `0x63C2` ~ | `0x63C2` ~ | `0x63C2` ~ | `0x63C2` ~ |
+| `pad_` | `0x63D2` | `0x63D2` | `0x63D2` | `0x63D2` | `0x63D2` | `0x63D2` | `0x63D2` |
+| `m_bRedraw` | `0x63DA` | `0x63DA` | `0x63DA` | `0x63DA` | `0x63DA` | `0x63DA` | `0x63DA` |
+| `m_nScrollbarPos` | `0x63DE` | `0x63DE` | `0x63DE` | `0x63DE` | `0x63DE` | `0x63DE` | `0x63DE` |
+| `m_nCharHeight` | `0x63E2` | `0x63E2` | `0x63E2` | `0x63E2` | `0x63E2` | `0x63E2` | `0x63E2` |
+| `m_nTimestampWidth` | `0x63E6` | `0x63E6` | `0x63E6` | `0x63E6` | `0x63E6` | `0x63E6` | `0x63E6` |
 
 <details><summary>Details</summary>
 
@@ -500,12 +500,12 @@ Type: `unsigned int`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x63664 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 12/12 aligned access(es) use 0x0; 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x63734 |
 | 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 12/12 aligned access(es) use 0x0; 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x66AB4 |
 | 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x66AB4 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 12/12 aligned access(es) use 0x0; 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x671F4 |
 | 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x67234 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x66CA4 |
 
 ### `CChat::m_szLastMessage`
 
@@ -519,9 +519,9 @@ Type: `char*`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x4` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: no aligned access, but every aligned access in CChat kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x4` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: no aligned access, but every aligned access in CChat kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CChat::m_nMode`
 
@@ -532,12 +532,12 @@ Type: `int`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x5D7A0 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x8: 12/12 aligned access(es) use 0x8; 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x5D870 |
 | 0.3.7-R3 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8: 12/12 aligned access(es) use 0x8; 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x60B40 |
 | 0.3.7-R3-1 | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x60B40 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x8: 11/11 aligned access(es) use 0x8; 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::SwitchMode at 0x61280 |
 | 0.3.7-R5 | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x612B0 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x60D30 |
 
 ### `CChat::m_bTimestamps`
 
@@ -548,12 +548,12 @@ Type: `bool`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x63E05 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xC: 4/4 aligned access(es) use 0xC; 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x63ED5 |
 | 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 4/4 aligned access(es) use 0xC; 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67255 |
 | 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67255 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xC: 4/4 aligned access(es) use 0xC; 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67995 |
 | 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x679D5 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67445 |
 
 ### `CChat::m_bDoesLogExist`
 
@@ -564,12 +564,12 @@ Type: `BOOL`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x63C11 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0xD` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xD: 2/2 aligned access(es) use 0xD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x63CE1 |
 | 0.3.7-R3 | `0xD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xD: 2/2 aligned access(es) use 0xD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x67061 |
 | 0.3.7-R3-1 | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x67061 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0xD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xD: 2/2 aligned access(es) use 0xD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x677A1 |
 | 0.3.7-R5 | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x677E1 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x67251 |
 
 ### `CChat::m_szLogPath`
 
@@ -580,12 +580,12 @@ Type: `char[261]`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x11` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x11]` in CChat::CChat at 0x64840 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x11` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x11: 1/1 aligned access(es) use 0x11; 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x11]` in CChat::CChat at 0x64910 |
 | 0.3.7-R3 | `0x11` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11: 1/1 aligned access(es) use 0x11; 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x11]` in CChat::CChat at 0x67C90 |
 | 0.3.7-R3-1 | `0x11` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x11]` in CChat::CChat at 0x67C90 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x11` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x11: 1/1 aligned access(es) use 0x11; 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x11]` in CChat::CChat at 0x683D0 |
 | 0.3.7-R5 | `0x11` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x11]` in CChat::CChat at 0x68410 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x11` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x11]` in CChat::CChat at 0x67E80 |
 
 ### `CChat::m_pGameUi`
 
@@ -596,12 +596,12 @@ Type: `CDXUTDialog*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x63CEF |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x116` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x116: 2/2 aligned access(es) use 0x116; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x63DBF |
 | 0.3.7-R3 | `0x116` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x116: 2/2 aligned access(es) use 0x116; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6713F |
 | 0.3.7-R3-1 | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6713F |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x116` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x116: 2/2 aligned access(es) use 0x116; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6787F |
 | 0.3.7-R5 | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x678BF |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6732F |
 
 ### `CChat::m_pEditbox`
 
@@ -612,12 +612,12 @@ Type: `CDXUTEditBox*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x648B4 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x11A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x11A: 1/1 aligned access(es) use 0x11A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x64984 |
 | 0.3.7-R3 | `0x11A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11A: 1/1 aligned access(es) use 0x11A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x67D04 |
 | 0.3.7-R3-1 | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x67D04 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x11A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x11A: 1/1 aligned access(es) use 0x11A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x68444 |
 | 0.3.7-R5 | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x68484 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x67EF4 |
 
 ### `CChat::m_pScrollbar`
 
@@ -628,12 +628,12 @@ Type: `CDXUTScrollBar*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x63633 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x11E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x11E: 21/21 aligned access(es) use 0x11E; 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x63703 |
 | 0.3.7-R3 | `0x11E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11E: 21/21 aligned access(es) use 0x11E; 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x66A83 |
 | 0.3.7-R3-1 | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x66A83 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x11E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x11E: 21/21 aligned access(es) use 0x11E; 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x671C3 |
 | 0.3.7-R5 | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x67203 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x66C73 |
 
 ### `CChat::m_textColor`
 
@@ -644,12 +644,12 @@ Type: `D3DCOLOR`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6447A |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x122` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x122: 2/2 aligned access(es) use 0x122; 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6454A |
 | 0.3.7-R3 | `0x122` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x122: 2/2 aligned access(es) use 0x122; 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x678CA |
 | 0.3.7-R3-1 | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x678CA |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x122` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x122: 2/2 aligned access(es) use 0x122; 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6800A |
 | 0.3.7-R5 | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6804A |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x67ABA |
 
 ### `CChat::m_infoColor`
 
@@ -660,12 +660,12 @@ Type: `D3DCOLOR`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x6480B |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x126` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x126: 1/1 aligned access(es) use 0x126; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x648DB |
 | 0.3.7-R3 | `0x126` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x126: 1/1 aligned access(es) use 0x126; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x67C5B |
 | 0.3.7-R3-1 | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x67C5B |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x126` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x126: 1/1 aligned access(es) use 0x126; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x6839B |
 | 0.3.7-R5 | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x683DB |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x67E4B |
 
 ### `CChat::m_debugColor`
 
@@ -676,12 +676,12 @@ Type: `D3DCOLOR`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x64815 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x12A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x12A: 1/1 aligned access(es) use 0x12A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x648E5 |
 | 0.3.7-R3 | `0x12A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12A: 1/1 aligned access(es) use 0x12A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x67C65 |
 | 0.3.7-R3-1 | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x67C65 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x12A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x12A: 1/1 aligned access(es) use 0x12A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x683A5 |
 | 0.3.7-R5 | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x683E5 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x67E55 |
 
 ### `CChat::m_nWindowBottom`
 
@@ -692,12 +692,12 @@ Type: `long`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x63FE6 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x12E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x12E: 1/1 aligned access(es) use 0x12E; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x640B6 |
 | 0.3.7-R3 | `0x12E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12E: 1/1 aligned access(es) use 0x12E; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67436 |
 | 0.3.7-R3-1 | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67436 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x12E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x12E: 1/1 aligned access(es) use 0x12E; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67B76 |
 | 0.3.7-R5 | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67BB6 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67626 |
 
 ### `CChat::m_entry`
 
@@ -708,12 +708,12 @@ Type: `ChatEntry[100]`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x132` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `lea edi, [ecx + 0x132]` in CChat::PushBack at 0x63882 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x132` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x132: 4/4 aligned access(es) use 0x132; 4 access(es) at/inside the member, e.g. `lea edi, [ecx + 0x132]` in CChat::PushBack at 0x63952 |
 | 0.3.7-R3 | `0x132` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x132: 4/4 aligned access(es) use 0x132; 4 access(es) at/inside the member, e.g. `lea edi, [ecx + 0x132]` in CChat::PushBack at 0x66CD2 |
 | 0.3.7-R3-1 | `0x132` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `lea edi, [ecx + 0x132]` in CChat::PushBack at 0x66CD2 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x132` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x132: 4/4 aligned access(es) use 0x132; 4 access(es) at/inside the member, e.g. `lea edi, [ecx + 0x132]` in CChat::PushBack at 0x67412 |
 | 0.3.7-R5 | `0x132` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `lea edi, [ecx + 0x132]` in CChat::PushBack at 0x67452 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x132` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `lea edi, [ecx + 0x132]` in CChat::PushBack at 0x66EC2 |
 
 ### `CChat::m_pFontRenderer`
 
@@ -724,12 +724,12 @@ Type: `CFonts*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x63567 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63A2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63A2: 6/6 aligned access(es) use 0x63A2; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x63637 |
 | 0.3.7-R3 | `0x63A2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63A2: 6/6 aligned access(es) use 0x63A2; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x669B7 |
 | 0.3.7-R3-1 | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x669B7 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63A2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63A2: 6/6 aligned access(es) use 0x63A2; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x670F7 |
 | 0.3.7-R5 | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x67137 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x66BA7 |
 
 ### `CChat::m_pTextSprite`
 
@@ -740,12 +740,12 @@ Type: `ID3DXSprite*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x6394F |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63A6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63A6: 14/14 aligned access(es) use 0x63A6; 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x63A1F |
 | 0.3.7-R3 | `0x63A6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63A6: 14/14 aligned access(es) use 0x63A6; 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x66D9F |
 | 0.3.7-R3-1 | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x66D9F |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63A6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63A6: 14/14 aligned access(es) use 0x63A6; 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x674DF |
 | 0.3.7-R5 | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x6751F |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x66F8F |
 
 ### `CChat::m_pSprite`
 
@@ -756,12 +756,12 @@ Type: `ID3DXSprite*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x642A0 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63AA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63AA: 4/4 aligned access(es) use 0x63AA; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x64370 |
 | 0.3.7-R3 | `0x63AA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63AA: 4/4 aligned access(es) use 0x63AA; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x676F0 |
 | 0.3.7-R3-1 | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x676F0 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63AA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63AA: 4/4 aligned access(es) use 0x63AA; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x67E30 |
 | 0.3.7-R5 | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x67E70 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x678E0 |
 
 ### `CChat::m_pDevice`
 
@@ -772,12 +772,12 @@ Type: `IDirect3DDevice9*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x64311 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63AE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63AE: 3/3 aligned access(es) use 0x63AE; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x643E1 |
 | 0.3.7-R3 | `0x63AE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63AE: 3/3 aligned access(es) use 0x63AE; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67761 |
 | 0.3.7-R3-1 | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67761 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63AE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63AE: 3/3 aligned access(es) use 0x63AE; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67EA1 |
 | 0.3.7-R5 | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67EE1 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67951 |
 
 ### `CChat::m_bRenderToSurface`
 
@@ -788,12 +788,12 @@ Type: `BOOL`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x6428C |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63B2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63B2: 4/4 aligned access(es) use 0x63B2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x6435C |
 | 0.3.7-R3 | `0x63B2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63B2: 4/4 aligned access(es) use 0x63B2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x676DC |
 | 0.3.7-R3-1 | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x676DC |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63B2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63B2: 4/4 aligned access(es) use 0x63B2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x67E1C |
 | 0.3.7-R5 | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x67E5C |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x678CC |
 
 ### `CChat::m_pRenderToSurface`
 
@@ -804,12 +804,12 @@ Type: `ID3DXRenderToSurface*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x63607 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63B6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63B6: 6/6 aligned access(es) use 0x63B6; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x636D7 |
 | 0.3.7-R3 | `0x63B6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63B6: 6/6 aligned access(es) use 0x63B6; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x66A57 |
 | 0.3.7-R3-1 | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x66A57 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63B6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63B6: 6/6 aligned access(es) use 0x63B6; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x67197 |
 | 0.3.7-R5 | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x671D7 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x66C47 |
 
 ### `CChat::m_pTexture`
 
@@ -820,12 +820,12 @@ Type: `IDirect3DTexture9*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x635ED |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63BA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63BA: 7/7 aligned access(es) use 0x63BA; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x636BD |
 | 0.3.7-R3 | `0x63BA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63BA: 7/7 aligned access(es) use 0x63BA; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x66A3D |
 | 0.3.7-R3-1 | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x66A3D |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63BA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63BA: 7/7 aligned access(es) use 0x63BA; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x6717D |
 | 0.3.7-R5 | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x671BD |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x66C2D |
 
 ### `CChat::m_pSurface`
 
@@ -836,12 +836,12 @@ Type: `IDirect3DSurface9*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x635D3 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63BE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63BE: 6/6 aligned access(es) use 0x63BE; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x636A3 |
 | 0.3.7-R3 | `0x63BE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63BE: 6/6 aligned access(es) use 0x63BE; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x66A23 |
 | 0.3.7-R3-1 | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x66A23 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63BE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63BE: 6/6 aligned access(es) use 0x63BE; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x67163 |
 | 0.3.7-R5 | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x671A3 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x66C13 |
 
 ### `CChat::m_displayMode`
 
@@ -852,12 +852,12 @@ Type: `unsigned int[4]`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63C2` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x63c2]` in CChat::OnResetDevice at 0x6466D |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63C2` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x63C2: 1/1 aligned access(es) use 0x63C2; 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x63c2]` in CChat::OnResetDevice at 0x6473D |
 | 0.3.7-R3 | `0x63C2` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63C2: 1/1 aligned access(es) use 0x63C2; 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x63c2]` in CChat::OnResetDevice at 0x67ABD |
 | 0.3.7-R3-1 | `0x63C2` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x63c2]` in CChat::OnResetDevice at 0x67ABD |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63C2` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x63C2: 1/1 aligned access(es) use 0x63C2; 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x63c2]` in CChat::OnResetDevice at 0x681FD |
 | 0.3.7-R5 | `0x63C2` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x63c2]` in CChat::OnResetDevice at 0x6823D |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63C2` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x63c2]` in CChat::OnResetDevice at 0x67CAD |
 
 ### `CChat::pad_`
 
@@ -868,12 +868,12 @@ Type: `int[2]`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x64898 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63D2: 1/1 aligned access(es) use 0x63D2; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x64968 |
 | 0.3.7-R3 | `0x63D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63D2: 1/1 aligned access(es) use 0x63D2; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x67CE8 |
 | 0.3.7-R3-1 | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x67CE8 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63D2: 1/1 aligned access(es) use 0x63D2; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x68428 |
 | 0.3.7-R5 | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x68468 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x67ED8 |
 
 ### `CChat::m_bRedraw`
 
@@ -884,12 +884,12 @@ Type: `BOOL`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x5D7BA |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63DA: 4/4 aligned access(es) use 0x63DA; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x5D88A |
 | 0.3.7-R3 | `0x63DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63DA: 4/4 aligned access(es) use 0x63DA; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x60B5A |
 | 0.3.7-R3-1 | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x60B5A |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63DA: 4/4 aligned access(es) use 0x63DA; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x6128A |
 | 0.3.7-R5 | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x612CA |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x60D4A |
 
 ### `CChat::m_nScrollbarPos`
 
@@ -900,12 +900,12 @@ Type: `long`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6489E |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63DE: 1/1 aligned access(es) use 0x63DE; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6496E |
 | 0.3.7-R3 | `0x63DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63DE: 1/1 aligned access(es) use 0x63DE; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x67CEE |
 | 0.3.7-R3-1 | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x67CEE |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63DE: 1/1 aligned access(es) use 0x63DE; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6842E |
 | 0.3.7-R5 | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6846E |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x67EDE |
 
 ### `CChat::m_nCharHeight`
 
@@ -916,12 +916,12 @@ Type: `long`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x63596 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63E2: 3/3 aligned access(es) use 0x63E2; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x63666 |
 | 0.3.7-R3 | `0x63E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63E2: 3/3 aligned access(es) use 0x63E2; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x669E6 |
 | 0.3.7-R3-1 | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x669E6 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63E2: 3/3 aligned access(es) use 0x63E2; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x67126 |
 | 0.3.7-R5 | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x67166 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x66BD6 |
 
 ### `CChat::m_nTimestampWidth`
 
@@ -932,11 +932,11 @@ Type: `long`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x635BA |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x63E6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63E6: 3/3 aligned access(es) use 0x63E6; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x6368A |
 | 0.3.7-R3 | `0x63E6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63E6: 3/3 aligned access(es) use 0x63E6; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x66A0A |
 | 0.3.7-R3-1 | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x66A0A |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x63E6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63E6: 3/3 aligned access(es) use 0x63E6; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x6714A |
 | 0.3.7-R5 | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x6718A |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x66BFA |
 
 </details>

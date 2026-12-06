@@ -1,13 +1,19 @@
 # How the map is (re)generated from imported data, in order. `sampmap pipeline` runs it.
 # Imports (sampmap import-sampapi) are run separately: they need clang and a SAMP-API checkout.
 #
-# match: [SRC, DST]  fill DST entries that are unknown by code matching against SRC
-# verify:            then every listed version is re-verified until nothing changes
-#                    (matched entries inherit confidence from their origin, so origins
-#                    must settle first).
+# match: [SRC, DST]  fill DST entries that are unknown by code matching against SRC.
+#        [SRC, DST, challenge]  also overrule DST member offsets and sizes taken from SAMP-API
+#        where the code matched from SRC unanimously disagrees (see docs/verification.md).
+# verify: then every listed version is re-verified until nothing changes (matched entries
+#         inherit confidence from their origin, so origins must settle first).
 match:
 - [0.3.7-R1, 0.3.7-R3-1]    # items SAMP-API names only in R1
 - [0.3.7-R1, 0.3.7-R5]
 - [0.3.7-R3-1, 0.3.7-R1]    # items SAMP-API names only in R3-1/R5
 - [0.3.7-R3-1, 0.3.7-R3]    # 0.3.7-R3 is not covered by SAMP-API: derived from R3-1
-verify: [0.3.7-R1, 0.3.7-R3-1, 0.3.7-R5, 0.3.7-R3]
+- [0.3.7-R3-1, 0.3.DL, challenge]  # SAMP-API's DL CGame/CRemotePlayer layouts are wrong
+- [0.3.7-R5, 0.3.7-R4]      # 0.3.7-R4 is not covered by SAMP-API; closest to R5
+- [0.3.7-R3-1, 0.3.7-R4]
+- [0.3.7-R1, 0.3.7-R2]      # 0.3.7-R2 is not covered by SAMP-API; protected like R1
+- [0.3.7-R3-1, 0.3.7-R2]
+verify: [0.3.7-R1, 0.3.7-R3-1, 0.3.7-R5, 0.3.DL, 0.3.7-R3, 0.3.7-R4, 0.3.7-R2]

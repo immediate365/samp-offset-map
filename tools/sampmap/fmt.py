@@ -18,7 +18,9 @@ from .mapfile import SECTIONS, load, map_files
 from .versions import version_ids
 
 TOP_KEYS = ["name", "kind", "description", "aliases", "sources", "notes", "size", *SECTIONS]
-ITEM_KEYS = ["name", "description", "aliases", "type", "signature", "notes", "versions"]
+ITEM_KEYS = [
+    "name", "description", "aliases", "type", "signature", "overlaps", "notes", "versions"
+]  # fmt: skip
 ENTRY_KEYS = [
     "status",
     "rva",

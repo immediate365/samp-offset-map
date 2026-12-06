@@ -140,6 +140,92 @@ def coverage_table(model: dict, vids: list[str]) -> list[str]:
     return lines + [""]
 
 
+def change_pairs(model: dict) -> list[tuple[str, str]]:
+    """Consecutive builds of each release line; a line with a single build is compared with the
+    build of another line whose member layout is closest (most equal offsets)."""
+    vers = model["versions"]
+    branches: dict[str, list[str]] = {}
+    for v in vers:
+        branches.setdefault(v["branch"], []).append(v["id"])
+    pairs = []
+    for ids in branches.values():
+        pairs += list(zip(ids, ids[1:], strict=False))
+    for branch, ids in branches.items():
+        if len(ids) != 1:
+            continue
+        only = ids[0]
+        others = [v["id"] for v in vers if v["branch"] != branch]
+
+        def same(o: str, only: str = only) -> int:
+            n = 0
+            for it in model["items"].values():
+                a, b = it["versions"].get(o, {}), it["versions"].get(only, {})
+                if it["section"] == "members" and "offset" in a and a["offset"] == b.get("offset"):
+                    n += 1
+            return n
+
+        if others:
+            pairs.append((max(others, key=lambda o: (same(o), o)), only))
+    return pairs
+
+
+def _differences(it: dict, ea: dict, eb: dict) -> list[str]:
+    if ea.get("status") == "absent" and "status" not in eb:
+        return ["added"]
+    if eb.get("status") == "absent" and "status" not in ea:
+        return ["removed"]
+    if "status" in ea or "status" in eb:
+        return []
+    what = []
+    if it["section"] == "members" and ea["offset"] != eb["offset"]:
+        what.append(f"offset `0x{ea['offset']:X}` → `0x{eb['offset']:X}`")
+    na, nb = ea.get("name", it["name"]), eb.get("name", it["name"])
+    if na != nb:
+        what.append(f"named `{na}` → `{nb}`")
+    for k in ("signature", "type"):
+        va, vb = ea.get(k, it.get(k)), eb.get(k, it.get(k))
+        if va != vb:
+            what.append(f"{k} `{va}` → `{vb}`")
+    return what
+
+
+def render_changes(model: dict) -> str:
+    out = [
+        f"<!-- {GENERATED_NOTE} -->",
+        "# What changes between builds",
+        "",
+        "Confirmed differences only: both builds have a value and the values differ, or the item "
+        "is marked absent in one. Entries not mapped yet in either build (`?`) are not compared; "
+        "their number is given per pair. Function and global addresses change in every build "
+        "and are not listed. See the [reference](README.md) for all values.",
+        "",
+    ]
+    for a, b in change_pairs(model):
+        rows: dict[str, list[str]] = {}
+        skipped = 0
+        for tname, t in sorted(model["types"].items()):
+            sa, sb = t.get("size", {}).get(a, {}), t.get("size", {}).get(b, {})
+            if "value" in sa and "value" in sb and sa["value"] != sb["value"]:
+                rows.setdefault(tname, []).append(f"size `0x{sa['value']:X}` → `0x{sb['value']:X}`")
+        for ident, it in sorted(model["items"].items()):
+            ea, eb = it["versions"].get(a, {}), it["versions"].get(b, {})
+            if ea.get("status") == "unknown" or eb.get("status") == "unknown":
+                skipped += 1
+                continue
+            what = _differences(it, ea, eb)
+            if what:
+                member = ident.split("::", 1)[1]
+                rows.setdefault(it["type_name"], []).append(f"`{member}`: " + "; ".join(what))
+        out += [f"## {a} → {b}", ""]
+        if not rows:
+            out.append("No confirmed differences.")
+        for tname, lines in rows.items():
+            out.append(f"- **[{tname}]({tname}.md)**")
+            out += [f"  - {line}" for line in lines]
+        out += ["", f"_{skipped} item(s) not compared (not mapped in one of the two)._", ""]
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
 def render_docs(model: dict) -> dict[str, str]:
     vids = [v["id"] for v in model["versions"]]
     head = "| Name | " + " | ".join(vids) + " |\n|---|" + "---|" * len(vids) + "\n"
@@ -150,6 +236,7 @@ def render_docs(model: dict) -> dict[str, str]:
     pages: dict[str, str] = {}
     index = [f"<!-- {GENERATED_NOTE} -->", "# Offset map reference", ""]
     index += coverage_table(model, vids)
+    index += ["What differs from one build to the next: [changes.md](changes.md).", ""]
     index += ["## Types", "", legend]
     index += ["| Type | Kind | Description |", "|---|---|---|"]
     for tname in sorted(model["types"]):
@@ -205,6 +292,7 @@ def render_docs(model: dict) -> dict[str, str]:
     if not model["types"]:
         index.append("| _(no entries yet)_ | | |")
     pages["README.md"] = "\n".join(index) + "\n"
+    pages["changes.md"] = render_changes(model)
     return pages
 
 

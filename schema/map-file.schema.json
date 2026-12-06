@@ -135,6 +135,10 @@
       "required": ["type"],
       "properties": {
         "type": { "type": "string" },
+        "overlaps": {
+          "description": "Other members of this type that share its storage on purpose (a union), so the same offset is not an error.",
+          "type": "array", "items": { "type": "string" }
+        },
         "versions": { "$ref": "#/$defs/perVersion_offset" }
       }
     },

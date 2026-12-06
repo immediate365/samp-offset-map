@@ -5,252 +5,252 @@ description: "Server-defined gameplay settings received on connect (reached thro
 sources: [sampapi]
 size:
   0.3.7-R1: {value: 0x3A, confidence: unverified, method: reference, source: sampapi}
-  0.3.7-R2: {status: unknown}
+  0.3.7-R2: {value: 0x3A, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 (size): every aligned access to this nested struct kept its offset"}
   0.3.7-R3: {value: 0x3A, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): every aligned access to this nested struct kept its offset; `push 0x3A; call <alloc>` before `mov dword ptr [esi + 0x3d5], eax` (m_pSettings) in CNetGame::CNetGame at 0xB5FF"}
   0.3.7-R3-1: {value: 0x3A, confidence: verified, method: xref, source: sampapi, evidence: "auto: `push 0x3A; call <alloc>` before `mov dword ptr [esi + 0x3d5], eax` (m_pSettings) in CNetGame::CNetGame at 0xB5FF"}
-  0.3.7-R4: {status: unknown}
+  0.3.7-R4: {value: 0x3A, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): every aligned access to this nested struct kept its offset; `push 0x3A; call <alloc>` before `mov dword ptr [esi + 0x3d5], eax` (m_pSettings) in CNetGame::CNetGame at 0xB92F"}
   0.3.7-R5: {value: 0x3A, confidence: verified, method: xref, source: sampapi, evidence: "auto: `push 0x3A; call <alloc>` before `mov dword ptr [esi + 0x3d5], eax` (m_pSettings) in CNetGame::CNetGame at 0xB93F"}
-  0.3.DL: {status: unknown}
+  0.3.DL: {value: 0x3A, confidence: verified, method: xref, source: sampapi, evidence: "auto: `push 0x3A; call <alloc>` before `mov dword ptr [esi + 0x3d5], eax` (m_pSettings) in CNetGame::CNetGame at 0xB61F"}
 members:
 - name: m_bUseCJWalk
   description: "Field m_bUseCJWalk of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA180"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA171"}
     0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA309"}
     0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA309"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA654"}
     0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA667"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [ecx], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA351"}
 - name: m_nDeadDropsMoney
   description: "Field m_nDeadDropsMoney of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: unsigned int
   versions:
     0.3.7-R1: {offset: 0x1, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA195"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x1, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1: 1/1 aligned access(es) use 0x1; 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA186"}
     0.3.7-R3: {offset: 0x1, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1: 2/2 aligned access(es) use 0x1; 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA31E"}
     0.3.7-R3-1: {offset: 0x1, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA31E"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x1, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1: 2/2 aligned access(es) use 0x1; 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA669"}
     0.3.7-R5: {offset: 0x1, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA67C"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x1, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 1], ebx` in CNetGame::ShutdownForRestart via m_pSettings at 0xA366"}
 - name: m_fWorldBoundaries
   description: "Field m_fWorldBoundaries of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: "float[4]"
   versions:
     0.3.7-R1: {offset: 0x5, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x8530"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x5, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x5: 1/1 aligned access(es) use 0x5; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x8540"}
     0.3.7-R3: {offset: 0x5, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x5: 1/1 aligned access(es) use 0x5; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x85A0"}
     0.3.7-R3-1: {offset: 0x5, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x85A0"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x5, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x5: 1/1 aligned access(es) use 0x5; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x8900"}
     0.3.7-R5: {offset: 0x5, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x8910"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x5, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 5], ecx` in CNetGame::InitializeGameLogic via m_pSettings at 0x8600"}
 - name: m_bAllowWeapons
   description: "Field m_bAllowWeapons of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x15, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x15, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x15, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x15, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x15, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x15, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x15, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_fGravity
   description: "Field m_fGravity of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: float
   versions:
     0.3.7-R1: {offset: 0x16, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA188"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x16, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x16: 2/2 aligned access(es) use 0x16; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA179"}
     0.3.7-R3: {offset: 0x16, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x16: 3/3 aligned access(es) use 0x16; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA311"}
     0.3.7-R3-1: {offset: 0x16, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA311"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x16, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x16: 3/3 aligned access(es) use 0x16; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA65C"}
     0.3.7-R5: {offset: 0x16, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA66F"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x16, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x16], 0x3c03126f` in CNetGame::ShutdownForRestart via m_pSettings at 0xA359"}
 - name: m_bEnterExit
   description: "Field m_bEnterExit of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x1A, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x1a]` in CNetGame::ProcessGameStuff via m_pSettings at 0x86B1"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x1A, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1A: 2/2 aligned access(es) use 0x1A; 2 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x1a]` in CNetGame::ProcessGameStuff via m_pSettings at 0x86C1"}
     0.3.7-R3: {offset: 0x1A, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1A: 3/3 aligned access(es) use 0x1A; 3 access(es) of width 1, e.g. `cmp byte ptr [ecx + 0x1a], bl` in CNetGame::ProcessGameStuff via m_pSettings at 0x885A"}
     0.3.7-R3-1: {offset: 0x1A, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `cmp byte ptr [ecx + 0x1a], bl` in CNetGame::ProcessGameStuff via m_pSettings at 0x885A"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x1A, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1A: 3/3 aligned access(es) use 0x1A; 3 access(es) of width 1, e.g. `cmp byte ptr [ecx + 0x1a], bl` in CNetGame::ProcessGameStuff via m_pSettings at 0x8BB7"}
     0.3.7-R5: {offset: 0x1A, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `cmp byte ptr [ecx + 0x1a], bl` in CNetGame::ProcessGameStuff via m_pSettings at 0x8BC7"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x1A, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `cmp byte ptr [ecx + 0x1a], bl` in CNetGame::ProcessGameStuff via m_pSettings at 0x88B7"}
 - name: m_bVehicleFriendlyFire
   description: "Field m_bVehicleFriendlyFire of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: BOOL
   versions:
     0.3.7-R1: {offset: 0x1B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x1B, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x1B, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x1B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x1B, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x1B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x1B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_bHoldTime
   description: "Field m_bHoldTime of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x1F, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA16E"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x1F, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1F: 1/1 aligned access(es) use 0x1F; 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA15F"}
     0.3.7-R3: {offset: 0x1F, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1F: 3/3 aligned access(es) use 0x1F; 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2F7"}
     0.3.7-R3-1: {offset: 0x1F, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2F7"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x1F, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1F: 3/3 aligned access(es) use 0x1F; 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA642"}
     0.3.7-R5: {offset: 0x1F, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA655"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x1F, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x1f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA33F"}
 - name: m_bInstagib
   description: "Field m_bInstagib of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x20, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x20, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x20: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x20, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x20: 1/1 aligned access(es) use 0x20; 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x20], bl` in CNetGame::CNetGame via m_pSettings at 0xB724"}
     0.3.7-R3-1: {offset: 0x20, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x20], bl` in CNetGame::CNetGame via m_pSettings at 0xB724"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x20, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x20: 1/1 aligned access(es) use 0x20; 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x20], bl` in CNetGame::CNetGame via m_pSettings at 0xBA51"}
     0.3.7-R5: {offset: 0x20, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x20], bl` in CNetGame::CNetGame via m_pSettings at 0xBA5E"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x20, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x20], bl` in CNetGame::CNetGame via m_pSettings at 0xB741"}
 - name: m_bZoneNames
   description: "Field m_bZoneNames of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x21, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA200"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x21, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x21: 1/1 aligned access(es) use 0x21; 1 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA1F1"}
     0.3.7-R3: {offset: 0x21, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x21: 2/2 aligned access(es) use 0x21; 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA389"}
     0.3.7-R3-1: {offset: 0x21, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA389"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x21, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x21: 2/2 aligned access(es) use 0x21; 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA6D4"}
     0.3.7-R5: {offset: 0x21, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA6E7"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x21, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x21], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA3D1"}
 - name: m_bFriendlyFire
   description: "Field m_bFriendlyFire of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x22, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x22, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x22: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x22, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x22: 1/1 aligned access(es) use 0x22; 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x22], 1` in CNetGame::CNetGame via m_pSettings at 0xB73A"}
     0.3.7-R3-1: {offset: 0x22, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x22], 1` in CNetGame::CNetGame via m_pSettings at 0xB73A"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x22, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x22: 1/1 aligned access(es) use 0x22; 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x22], 1` in CNetGame::CNetGame via m_pSettings at 0xBA67"}
     0.3.7-R5: {offset: 0x22, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x22], 1` in CNetGame::CNetGame via m_pSettings at 0xBA74"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x22, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x22], 1` in CNetGame::CNetGame via m_pSettings at 0xB757"}
 - name: m_bClassesAvailable
   description: "Field m_bClassesAvailable of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: BOOL
   versions:
     0.3.7-R1: {offset: 0x23, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x23, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x23: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x23, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x23: 1/1 aligned access(es) use 0x23; 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x23], ebx` in CNetGame::CNetGame via m_pSettings at 0xB6ED"}
     0.3.7-R3-1: {offset: 0x23, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x23], ebx` in CNetGame::CNetGame via m_pSettings at 0xB6ED"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x23, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x23: 1/1 aligned access(es) use 0x23; 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x23], ebx` in CNetGame::CNetGame via m_pSettings at 0xBA1A"}
     0.3.7-R5: {offset: 0x23, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x23], ebx` in CNetGame::CNetGame via m_pSettings at 0xBA27"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x23, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x23], ebx` in CNetGame::CNetGame via m_pSettings at 0xB70A"}
 - name: m_fNameTagsDrawDist
   description: "Field m_fNameTagsDrawDist of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: float
   versions:
     0.3.7-R1: {offset: 0x27, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA140"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x27, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x27: 1/1 aligned access(es) use 0x27; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA131"}
     0.3.7-R3: {offset: 0x27, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x27: 2/2 aligned access(es) use 0x27; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2C9"}
     0.3.7-R3-1: {offset: 0x27, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2C9"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x27, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x27: 2/2 aligned access(es) use 0x27; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA614"}
     0.3.7-R5: {offset: 0x27, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA627"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x27, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x27], 0x42700000` in CNetGame::ShutdownForRestart via m_pSettings at 0xA311"}
 - name: m_bManualVehicleEngineAndLight
   description: "Field m_bManualVehicleEngineAndLight of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x2B, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x8519"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x2B, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x2B: 1/1 aligned access(es) use 0x2B; 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x8529"}
     0.3.7-R3: {offset: 0x2B, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2B: 1/1 aligned access(es) use 0x2B; 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x8589"}
     0.3.7-R3-1: {offset: 0x2B, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x8589"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x2B, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x2B: 1/1 aligned access(es) use 0x2B; 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x88E9"}
     0.3.7-R5: {offset: 0x2B, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x88F9"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x2B, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov cl, byte ptr [eax + 0x2b]` in CNetGame::InitializeGameLogic via m_pSettings at 0x85E9"}
 - name: m_nWorldTimeHour
   description: "Field m_nWorldTimeHour of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: unsigned char
   versions:
     0.3.7-R1: {offset: 0x2C, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA14D"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x2C, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x2C: 1/1 aligned access(es) use 0x2C; 1 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA13E"}
     0.3.7-R3: {offset: 0x2C, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2D6"}
     0.3.7-R3-1: {offset: 0x2C, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2D6"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x2C, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA621"}
     0.3.7-R5: {offset: 0x2C, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA634"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x2C, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov byte ptr [eax + 0x2c], 0xc` in CNetGame::ShutdownForRestart via m_pSettings at 0xA31E"}
 - name: m_nWorldTimeMinute
   description: "Field m_nWorldTimeMinute of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: unsigned char
   versions:
     0.3.7-R1: {offset: 0x2D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA157"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x2D, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x2D: 1/1 aligned access(es) use 0x2D; 1 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA148"}
     0.3.7-R3: {offset: 0x2D, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2D: 3/3 aligned access(es) use 0x2D; 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2E0"}
     0.3.7-R3-1: {offset: 0x2D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2E0"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x2D, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x2D: 3/3 aligned access(es) use 0x2D; 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA62B"}
     0.3.7-R5: {offset: 0x2D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA63E"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x2D, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov byte ptr [ecx + 0x2d], bl` in CNetGame::ShutdownForRestart via m_pSettings at 0xA328"}
 - name: m_nWeather
   description: "Field m_nWeather of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: unsigned char
   versions:
     0.3.7-R1: {offset: 0x2E, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA165"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x2E, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x2E: 1/1 aligned access(es) use 0x2E; 1 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA156"}
     0.3.7-R3: {offset: 0x2E, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2E: 2/2 aligned access(es) use 0x2E; 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2EE"}
     0.3.7-R3-1: {offset: 0x2E, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA2EE"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x2E, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x2E: 2/2 aligned access(es) use 0x2E; 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA639"}
     0.3.7-R5: {offset: 0x2E, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA64C"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x2E, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2e], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA336"}
 - name: m_bNoNametagsBehindWalls
   description: "Field m_bNoNametagsBehindWalls of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x2F, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA177"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x2F, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x2F: 1/1 aligned access(es) use 0x2F; 1 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA168"}
     0.3.7-R3: {offset: 0x2F, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2F: 2/2 aligned access(es) use 0x2F; 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA300"}
     0.3.7-R3-1: {offset: 0x2F, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA300"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x2F, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x2F: 2/2 aligned access(es) use 0x2F; 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA64B"}
     0.3.7-R5: {offset: 0x2F, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA65E"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x2F, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [edx + 0x2f], al` in CNetGame::ShutdownForRestart via m_pSettings at 0xA348"}
 - name: m_nPlayerMarkersMode
   description: "Field m_nPlayerMarkersMode of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: int
   versions:
     0.3.7-R1: {offset: 0x30, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x30, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x30, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x30, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x30, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x30, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x30, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_fChatRadius
   description: "Field m_fChatRadius of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: float
   versions:
     0.3.7-R1: {offset: 0x34, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x34, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x34, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x34, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x34, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x34, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x34, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_bNameTags
   description: "Field m_bNameTags of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x38, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x38, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x38, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x38, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x38, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x38, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x38, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_bLtdChatRadius
   description: "Field m_bLtdChatRadius of CNetGame::Settings. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x39, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x39, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x39, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x39, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x39, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x39, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x39, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}

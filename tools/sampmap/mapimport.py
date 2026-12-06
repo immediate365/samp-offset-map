@@ -89,9 +89,19 @@ def default_description(kind: str, owner: str, name: str, extra: str = "") -> st
 
 def _merge_items(doc: dict, section: str, items: list[dict], vid: str, versions: list[str]):
     existing = {it["name"]: it for it in doc.get(section) or []}
-    # Names that differ only in case (m_pGameUi / m_pGameUI) are the same item; the name used
-    # in this build is kept as a per-version `name`.
-    folded = {it["name"].lower(): it for it in doc.get(section) or []}
+    # Names that differ only in case (m_pGameUi / m_pGameUI) and aliases recorded by earlier
+    # merges (`sampmap match`) are the same item; the name used in this build is kept as a
+    # per-version `name`.
+    folded: dict[str, dict] = {}
+    alias_count = Counter(
+        n.lower() for it in doc.get(section) or [] for n in it.get("aliases") or []
+    )
+    for it in doc.get(section) or []:
+        for n in it.get("aliases") or []:
+            if alias_count[n.lower()] == 1:  # overloads share their base name: ambiguous
+                folded[n.lower()] = it
+    for it in doc.get(section) or []:
+        folded[it["name"].lower()] = it
     out = list(doc.get(section) or [])
     for new in items:
         cur = existing.get(new["name"]) or folded.get(new["name"].lower())
@@ -113,11 +123,30 @@ def _merge_items(doc: dict, section: str, items: list[dict], vid: str, versions:
                 if k in new and k in cur and new[k] != cur[k]:
                     entry[k] = new[k]
             cur["versions"][vid] = entry
-        for k in ("signature", "type"):  # fill, never overwrite
+        for k in ("signature", "type", "overlaps"):  # fill, never overwrite
             if k in new and k not in cur:
                 cur[k] = new[k]
     if out:
         doc[section] = out
+
+
+def corrections() -> list[dict]:
+    path = DATA_DIR / "corrections.yaml"
+    if not path.exists():
+        return []
+    return yaml.safe_load(path.read_text(encoding="utf-8")).get("corrections") or []
+
+
+def apply_corrections(doc: dict, source: str, rules: list[dict] | None = None) -> None:
+    """Drop per-version fields a source is known to get wrong (data/corrections.yaml)."""
+    for c in corrections() if rules is None else rules:
+        if c["type"] != doc["name"] or c["source"] != source:
+            continue
+        for it in doc.get(c["section"]) or []:
+            if it["name"] == c["item"]:
+                for entry in it["versions"].values():
+                    for k in c["drop"]:
+                        entry.pop(k, None)
 
 
 def _doc_for(name: str, kind: str, description: str, versions: list[str]) -> tuple[Path, dict]:
@@ -146,6 +175,18 @@ def _record_items(rec: Record, owner: str, vid: str) -> list[dict]:
         if f.bits:
             item["versions"][vid]["note"] = f"bitfield bits {f.bits}"
         items.append(item)
+    # members at the same offset that do not nest are union alternatives
+    by_off: dict[int, list[dict]] = {}
+    for f, item in zip([f for f in rec.fields if f.type != "(anonymous)"], items, strict=True):
+        if not f.bits:
+            by_off.setdefault(f.offset, []).append(item)
+    for group in by_off.values():
+        names = [i["name"] for i in group]
+        flat = [n for n in names if not any(n.startswith(o + ".") for o in names if o != n)]
+        if len(flat) > 1:
+            for i in group:
+                if i["name"] in flat:
+                    i["overlaps"] = [n for n in flat if n != i["name"]]
     return items
 
 
@@ -225,6 +266,7 @@ def import_sampapi(
             _merge_items(target, "members", _record_items(rec, rname, vid), vid, versions)
 
     for path, doc in docs.values():
+        apply_corrections(doc, "sampapi")
         path.parent.mkdir(parents=True, exist_ok=True)
         text = format_doc(doc, versions, schema_ref_for(path))
         if not path.exists() or path.read_text(encoding="utf-8") != text:

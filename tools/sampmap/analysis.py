@@ -529,6 +529,41 @@ def shape(fn: Function) -> list[str]:
     return toks
 
 
+def detail(fn: Function) -> list[str]:
+    """Like `shape`, but keeps struct displacements and small immediates exactly (addresses
+    still become `A`). Separates look-alike functions such as `mov eax, [ecx+X]; ret` getters."""
+    toks = []
+    for insn in fn.insns:
+        if insn.id == X.X86_INS_CALL:
+            toks.append("call X")
+            continue
+        if X.X86_GRP_JUMP in insn.groups and insn.operands[0].type == CS_OP_IMM:
+            toks.append(f"{insn.mnemonic} A")  # branch target: an address
+            continue
+        parts = [insn.mnemonic]
+        for op in insn.operands:
+            if op.type == CS_OP_REG:
+                parts.append(insn.reg_name(op.reg))
+            elif op.type == CS_OP_IMM:
+                v = op.imm & 0xFFFFFFFF
+                parts.append(f"i{v:x}" if v < 0x10000 else "A")
+            elif op.type == CS_OP_MEM:
+                base = insn.reg_name(op.mem.base) if op.mem.base else "-"
+                idx = insn.reg_name(op.mem.index) if op.mem.index else "-"
+                disp = op.mem.disp & 0xFFFFFFFF
+                d = f"{disp:x}" if op.mem.base and disp < 0x10000 or disp >= 0xFFFF0000 else "A"
+                parts.append(f"[{base}+{idx}*{op.mem.scale}+{d}]{op.size}")
+        toks.append(" ".join(parts))
+    return toks
+
+
+def detail_similarity(a: Function, b: Function) -> float:
+    da, db = detail(a), detail(b)
+    if not da or not db:
+        return 0.0
+    return SequenceMatcher(None, da, db, autojunk=False).ratio()
+
+
 def similarity(a: Function, b: Function) -> float:
     sa, sb = shape(a), shape(b)
     if not sa or not sb:

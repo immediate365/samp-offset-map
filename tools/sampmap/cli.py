@@ -28,6 +28,14 @@ def main(argv: list[str] | None = None) -> int:
     mt = sub.add_parser("match", help="carry entries from one build to another by code matching")
     mt.add_argument("src", help="version that has the values, e.g. 0.3.7-R3-1")
     mt.add_argument("dst", help="version to fill, e.g. 0.3.7-R3")
+    mt.add_argument(
+        "--challenge", action="store_true",
+        help="also overrule SAMP-API member offsets/sizes in DST that the code contradicts",
+    )  # fmt: skip
+    mt.add_argument(
+        "--evaluate", action="store_true",
+        help="change nothing: re-derive DST's verified values from SRC and report accuracy",
+    )  # fmt: skip
     pl = sub.add_parser("pipeline", help="run data/pipeline.yaml (match + verify to fixpoint)")
     pl.add_argument("--sampapi", type=Path, help="SAMP-API checkout, for cross-build matching")
     sub.add_parser("validate", help="validate every map file against the schema and rules")
@@ -76,12 +84,16 @@ def main(argv: list[str] | None = None) -> int:
         for kind, counts in verify(args.version, args.sampapi).items():
             print(f"{kind:<10} " + ", ".join(f"{k}: {n}" for k, n in sorted(counts.items())))
     elif args.cmd == "match":
-        from .match import match
+        from .match import evaluate, match
 
-        for kind, counts in match(args.src, args.dst).items():
-            if kind == "merged":
+        if args.evaluate:
+            result = evaluate(args.src, args.dst)
+        else:
+            result = match(args.src, args.dst, challenge=args.challenge)
+        for kind, counts in result.items():
+            if kind in ("merged", "wrong"):
                 for what in counts:
-                    print(f"merged     {what}")
+                    print(f"{kind:<10} {what}")
             else:
                 print(f"{kind:<10} " + ", ".join(f"{k}: {n}" for k, n in sorted(counts.items())))
     elif args.cmd == "pipeline":

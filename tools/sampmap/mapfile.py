@@ -121,6 +121,7 @@ def validate_all(root: Path = MAP_DIR) -> list[Problem]:
     versions, sources = version_ids(), load_sources()
     problems: list[Problem] = []
     names: dict[str, str] = {}
+    owners: dict[tuple[str, str, int], list[tuple[str, str]]] = {}  # (version, section, value)
     for path in map_files(root):
         rel = path.relative_to(root.parent).as_posix()
         try:
@@ -133,4 +134,36 @@ def validate_all(root: Path = MAP_DIR) -> list[Problem]:
         if name in names:
             problems.append(Problem(rel, "name", f"{name!r} already defined in {names[name]}"))
         names[name] = rel
+        if not any(pr.file == rel for pr in problems):
+            problems += _shared_values(doc, rel, owners)
+    for (v, section, value), ids in sorted(owners.items()):
+        if section != "members" and len(ids) > 1:
+            msg = f"{v}: {', '.join(i for _, i in ids)} all at 0x{value:X}"
+            problems.append(Problem(ids[0][0], section, msg))
     return problems
+
+
+def _shared_values(doc: dict, rel: str, owners: dict) -> list[Problem]:
+    """Record function/global addresses (checked across files by the caller) and report two
+    members of one type at the same offset in one build: one of them is mislabelled. Members
+    that nest (`m_head` / `m_head.m_direction`) and bitfields may share an offset."""
+    out = []
+    for section, key in SECTIONS.items():
+        for item in doc.get(section) or []:
+            for v, e in (item.get("versions") or {}).items():
+                if key in e and "bitfield" not in str(e.get("note", "")):
+                    owners.setdefault((v, section, e[key]), []).append(
+                        (rel, f"{doc['name']}::{item['name']}")
+                    )
+    for (v, section, value), ids in owners.items():
+        if section != "members" or len(ids) < 2 or ids[-1][0] != rel:
+            continue
+        names = [i.split("::", 1)[1] for r, i in ids if r == rel]
+        nested = {n for n in names for o in names if o != n and n.startswith(o + ".")}
+        flat = [n for n in names if n not in nested]
+        unions = {n: set(m.get("overlaps") or []) for m in doc.get("members") or []
+                  for n in [m["name"]]}  # fmt: skip
+        flat = [n for n in flat if not unions.get(n, set()) & set(flat)]
+        if len(flat) > 1:
+            out.append(Problem(rel, "members", f"{v}: {', '.join(flat)} all at offset 0x{value:X}"))
+    return out

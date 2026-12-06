@@ -5,390 +5,390 @@ description: "All server vehicles: slots, GTA references, the creation waiting l
 sources: [sampapi]
 size:
   0.3.7-R1: {value: 0x17898, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x17898; call <alloc> before CVehiclePool::CVehiclePool call at 0x82E9"}
-  0.3.7-R2: {status: unknown}
+  0.3.7-R2: {value: 0x17898, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R1 (size): `push 0x17898; push 0x17898; call <alloc> before CVehiclePool::CVehiclePool call at 0x82F8"}
   0.3.7-R3: {value: 0x17898, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): `push 0x17898; push 0x17898; call <alloc> before CVehiclePool::CVehiclePool call at 0x8358"}
   0.3.7-R3-1: {value: 0x17898, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x17898; call <alloc> before CVehiclePool::CVehiclePool call at 0x8358"}
-  0.3.7-R4: {status: unknown}
+  0.3.7-R4: {value: 0x17898, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): `push 0x17898; push 0x17898; call <alloc> before CVehiclePool::CVehiclePool call at 0x86B8"}
   0.3.7-R5: {value: 0x17898, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x17898; call <alloc> before CVehiclePool::CVehiclePool call at 0x86C9"}
-  0.3.DL: {status: unknown}
+  0.3.DL: {value: 0x17898, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x17898; call <alloc> before CVehiclePool::CVehiclePool call at 0x83B8"}
 functions:
 - name: CVehiclePool
   description: Constructor.
   signature: void __thiscall(CVehiclePool* this)
   versions:
-    0.3.7-R1: {rva: 0x1AF20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E2C0 (0.92), 0.3.7-R3-1 0x1E2C0 (0.92), 0.3.7-R5 0x1EA10 (0.92), 0.3.DL 0x1E4D0 (0.92)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E2C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E2C0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R3-1 0x1E2C0 (1.00), 0.3.7-R5 0x1EA10 (1.00), 0.3.DL 0x1E4D0 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E2C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R5 0x1EA10 (1.00), 0.3.DL 0x1E4D0 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EA10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R3 0x1E2C0 (1.00), 0.3.7-R3-1 0x1E2C0 (1.00), 0.3.DL 0x1E4D0 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1AF20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E2C0 (0.92), 0.3.7-R3-1 0x1E2C0 (0.92), 0.3.7-R4 0x1E9C0 (0.92), 0.3.7-R5 0x1EA10 (0.92), 0.3.DL 0x1E4D0 (0.92)"}
+    0.3.7-R2: {rva: 0x1B000, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1AF20 (similarity 0.94); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.94), 0.3.7-R3 0x1E2C0 (0.96), 0.3.7-R3-1 0x1E2C0 (0.96), 0.3.7-R4 0x1E9C0 (0.96), 0.3.7-R5 0x1EA10 (0.96), 0.3.DL 0x1E4D0 (0.96)"}
+    0.3.7-R3: {rva: 0x1E2C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E2C0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R2 0x1B000 (0.96), 0.3.7-R3-1 0x1E2C0 (1.00), 0.3.7-R4 0x1E9C0 (1.00), 0.3.7-R5 0x1EA10 (1.00), 0.3.DL 0x1E4D0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E2C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R2 0x1B000 (0.96), 0.3.7-R4 0x1E9C0 (1.00), 0.3.7-R5 0x1EA10 (1.00), 0.3.DL 0x1E4D0 (1.00)"}
+    0.3.7-R4: {rva: 0x1E9C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EA10 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R2 0x1B000 (0.96), 0.3.7-R3 0x1E2C0 (1.00), 0.3.7-R3-1 0x1E2C0 (1.00), 0.3.7-R5 0x1EA10 (1.00), 0.3.DL 0x1E4D0 (1.00)"}
+    0.3.7-R5: {rva: 0x1EA10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R2 0x1B000 (0.96), 0.3.7-R3 0x1E2C0 (1.00), 0.3.7-R3-1 0x1E2C0 (1.00), 0.3.DL 0x1E4D0 (1.00)"}
+    0.3.DL: {rva: 0x1E4D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AF20 (0.92), 0.3.7-R2 0x1B000 (0.96), 0.3.7-R3 0x1E2C0 (1.00), 0.3.7-R3-1 0x1E2C0 (1.00), 0.3.7-R4 0x1E9C0 (1.00), 0.3.7-R5 0x1EA10 (1.00)"}
 - name: "~CVehiclePool"
   description: Destructor.
   signature: void __thiscall(CVehiclePool* this)
   versions:
-    0.3.7-R1: {rva: 0x1B570, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E910 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E910, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E910 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E910, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1F060, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R3 0x1E910 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.DL 0x1EB20 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B570, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E910 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.7-R4 0x1F010 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00)"}
+    0.3.7-R2: {rva: 0x1B650, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B570 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R3 0x1E910 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.7-R4 0x1F010 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00)"}
+    0.3.7-R3: {rva: 0x1E910, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E910 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R2 0x1B650 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.7-R4 0x1F010 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E910, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R2 0x1B650 (1.00), 0.3.7-R4 0x1F010 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00)"}
+    0.3.7-R4: {rva: 0x1F010, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1F060 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R2 0x1B650 (1.00), 0.3.7-R3 0x1E910 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.7-R5 0x1F060 (1.00), 0.3.DL 0x1EB20 (1.00)"}
+    0.3.7-R5: {rva: 0x1F060, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R2 0x1B650 (1.00), 0.3.7-R3 0x1E910 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.DL 0x1EB20 (1.00)"}
+    0.3.DL: {rva: 0x1EB20, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B570 (1.00), 0.3.7-R2 0x1B650 (1.00), 0.3.7-R3 0x1E910 (1.00), 0.3.7-R3-1 0x1E910 (1.00), 0.3.7-R4 0x1F010 (1.00), 0.3.7-R5 0x1F060 (1.00)"}
 - name: Create
   description: Creates a vehicle from VehicleInfo.
   signature: BOOL __thiscall(CVehiclePool* this, VehicleInfo* pVehicle)
   versions:
-    0.3.7-R1: {rva: 0x1B590, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E930 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E930, signature: "BOOL __thiscall(CVehiclePool* this, VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E930 (similarity 1.00); start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E930, signature: "BOOL __thiscall(CVehiclePool* this, VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1F080, signature: "BOOL __thiscall(CVehiclePool* this, VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R3 0x1E930 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.DL 0x1EB40 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B590, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E930 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.7-R4 0x1F030 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00)"}
+    0.3.7-R2: {rva: 0x1B670, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B590 (similarity 1.00); start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R3 0x1E930 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.7-R4 0x1F030 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00)"}
+    0.3.7-R3: {rva: 0x1E930, signature: "BOOL __thiscall(CVehiclePool* this, VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E930 (similarity 1.00); start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R2 0x1B670 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.7-R4 0x1F030 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E930, signature: "BOOL __thiscall(CVehiclePool* this, VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R2 0x1B670 (1.00), 0.3.7-R4 0x1F030 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00)"}
+    0.3.7-R4: {rva: 0x1F030, signature: "BOOL __thiscall(CVehiclePool* this, VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1F080 (similarity 1.00); start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R2 0x1B670 (1.00), 0.3.7-R3 0x1E930 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.7-R5 0x1F080 (1.00), 0.3.DL 0x1EB40 (1.00)"}
+    0.3.7-R5: {rva: 0x1F080, signature: "BOOL __thiscall(CVehiclePool* this, VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R2 0x1B670 (1.00), 0.3.7-R3 0x1E930 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.DL 0x1EB40 (1.00)"}
+    0.3.DL: {rva: 0x1EB40, signature: "BOOL __thiscall(CVehiclePool* this, VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B590 (1.00), 0.3.7-R2 0x1B670 (1.00), 0.3.7-R3 0x1E930 (1.00), 0.3.7-R3-1 0x1E930 (1.00), 0.3.7-R4 0x1F030 (1.00), 0.3.7-R5 0x1F080 (1.00)"}
 - name: Delete
   description: Deletes a vehicle by id.
   signature: BOOL __thiscall(CVehiclePool* this, ID nId)
   versions:
-    0.3.7-R1: {rva: 0x1AF90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E330 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E330, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E330 (similarity 1.00); start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E330, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EA80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R3 0x1E330 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.DL 0x1E540 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1AF90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E330 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.7-R4 0x1EA30 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00)"}
+    0.3.7-R2: {rva: 0x1B070, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1AF90 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R3 0x1E330 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.7-R4 0x1EA30 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00)"}
+    0.3.7-R3: {rva: 0x1E330, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E330 (similarity 1.00); start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R2 0x1B070 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.7-R4 0x1EA30 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E330, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R2 0x1B070 (1.00), 0.3.7-R4 0x1EA30 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00)"}
+    0.3.7-R4: {rva: 0x1EA30, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EA80 (similarity 1.00); start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R2 0x1B070 (1.00), 0.3.7-R3 0x1E330 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.7-R5 0x1EA80 (1.00), 0.3.DL 0x1E540 (1.00)"}
+    0.3.7-R5: {rva: 0x1EA80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R2 0x1B070 (1.00), 0.3.7-R3 0x1E330 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.DL 0x1E540 (1.00)"}
+    0.3.DL: {rva: 0x1E540, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1AF90 (1.00), 0.3.7-R2 0x1B070 (1.00), 0.3.7-R3 0x1E330 (1.00), 0.3.7-R3-1 0x1E330 (1.00), 0.3.7-R4 0x1EA30 (1.00), 0.3.7-R5 0x1EA80 (1.00)"}
 - name: AddToWaitingList
   description: "CVehiclePool::AddToWaitingList. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CVehiclePool* this, const VehicleInfo* pVehicle)
   versions:
-    0.3.7-R1: {rva: 0x1B220, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E5C0 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E5C0, signature: "void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E5C0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E5C0, signature: "void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1ED10, signature: "void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R3 0x1E5C0 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B220, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E5C0 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.7-R4 0x1ECC0 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
+    0.3.7-R2: {rva: 0x1B300, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B220 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R3 0x1E5C0 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.7-R4 0x1ECC0 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
+    0.3.7-R3: {rva: 0x1E5C0, signature: "void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E5C0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R2 0x1B300 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.7-R4 0x1ECC0 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E5C0, signature: "void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R2 0x1B300 (1.00), 0.3.7-R4 0x1ECC0 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
+    0.3.7-R4: {rva: 0x1ECC0, signature: "void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1ED10 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R2 0x1B300 (1.00), 0.3.7-R3 0x1E5C0 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.7-R5 0x1ED10 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
+    0.3.7-R5: {rva: 0x1ED10, signature: "void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R2 0x1B300 (1.00), 0.3.7-R3 0x1E5C0 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.DL 0x1E7D0 (1.00)"}
+    0.3.DL: {rva: 0x1E7D0, signature: "void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B220 (1.00), 0.3.7-R2 0x1B300 (1.00), 0.3.7-R3 0x1E5C0 (1.00), 0.3.7-R3-1 0x1E5C0 (1.00), 0.3.7-R4 0x1ECC0 (1.00), 0.3.7-R5 0x1ED10 (1.00)"}
 - name: ProcessWaitingList
   description: "CVehiclePool::ProcessWaitingList. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CVehiclePool* this)
   versions:
-    0.3.7-R1: {rva: 0x1B810, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1EBC0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1EBC0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1EBC0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1EBC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1F300, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R3 0x1EBC0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B810, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1EBC0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.7-R4 0x1F2B0 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
+    0.3.7-R2: {rva: 0x1B8F0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B810 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R3 0x1EBC0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.7-R4 0x1F2B0 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
+    0.3.7-R3: {rva: 0x1EBC0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1EBC0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R2 0x1B8F0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.7-R4 0x1F2B0 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1EBC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R2 0x1B8F0 (1.00), 0.3.7-R4 0x1F2B0 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
+    0.3.7-R4: {rva: 0x1F2B0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1F300 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R2 0x1B8F0 (1.00), 0.3.7-R3 0x1EBC0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.7-R5 0x1F300 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
+    0.3.7-R5: {rva: 0x1F300, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R2 0x1B8F0 (1.00), 0.3.7-R3 0x1EBC0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.DL 0x1EDC0 (1.00)"}
+    0.3.DL: {rva: 0x1EDC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B810 (1.00), 0.3.7-R2 0x1B8F0 (1.00), 0.3.7-R3 0x1EBC0 (1.00), 0.3.7-R3-1 0x1EBC0 (1.00), 0.3.7-R4 0x1F2B0 (1.00), 0.3.7-R5 0x1F300 (1.00)"}
 - name: SendDestroyNotification
   description: "CVehiclePool::SendDestroyNotification. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CVehiclePool* this, ID nId)
   versions:
-    0.3.7-R1: {rva: 0x1B740, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1EAE0 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1EAE0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1EAE0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1EAE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1F230, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R3 0x1EAE0 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B740, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1EAE0 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.7-R4 0x1F1E0 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
+    0.3.7-R2: {rva: 0x1B820, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B740 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R3 0x1EAE0 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.7-R4 0x1F1E0 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
+    0.3.7-R3: {rva: 0x1EAE0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1EAE0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R2 0x1B820 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.7-R4 0x1F1E0 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1EAE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R2 0x1B820 (1.00), 0.3.7-R4 0x1F1E0 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
+    0.3.7-R4: {rva: 0x1F1E0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1F230 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R2 0x1B820 (1.00), 0.3.7-R3 0x1EAE0 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.7-R5 0x1F230 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
+    0.3.7-R5: {rva: 0x1F230, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R2 0x1B820 (1.00), 0.3.7-R3 0x1EAE0 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.DL 0x1ECF0 (1.00)"}
+    0.3.DL: {rva: 0x1ECF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B740 (1.00), 0.3.7-R2 0x1B820 (1.00), 0.3.7-R3 0x1EAE0 (1.00), 0.3.7-R3-1 0x1EAE0 (1.00), 0.3.7-R4 0x1F1E0 (1.00), 0.3.7-R5 0x1F230 (1.00)"}
 - name: GetNearest
   description: Returns the id of the vehicle nearest to the local player.
   signature: ID __thiscall(CVehiclePool* this)
   versions:
-    0.3.7-R1: {rva: 0x1B110, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E4B0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E4B0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E4B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E4B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EC00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R3 0x1E4B0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B110, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E4B0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.7-R4 0x1EBB0 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
+    0.3.7-R2: {rva: 0x1B1F0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B110 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R3 0x1E4B0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.7-R4 0x1EBB0 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
+    0.3.7-R3: {rva: 0x1E4B0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E4B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R2 0x1B1F0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.7-R4 0x1EBB0 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E4B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R2 0x1B1F0 (1.00), 0.3.7-R4 0x1EBB0 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
+    0.3.7-R4: {rva: 0x1EBB0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EC00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R2 0x1B1F0 (1.00), 0.3.7-R3 0x1E4B0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.7-R5 0x1EC00 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
+    0.3.7-R5: {rva: 0x1EC00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R2 0x1B1F0 (1.00), 0.3.7-R3 0x1E4B0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.DL 0x1E6C0 (1.00)"}
+    0.3.DL: {rva: 0x1E6C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B110 (1.00), 0.3.7-R2 0x1B1F0 (1.00), 0.3.7-R3 0x1E4B0 (1.00), 0.3.7-R3-1 0x1E4B0 (1.00), 0.3.7-R4 0x1EBB0 (1.00), 0.3.7-R5 0x1EC00 (1.00)"}
 - name: Find
   description: Returns the id of the vehicle owning a GTA vehicle, or -1.
   signature: "ID __thiscall(CVehiclePool* this, ::CVehicle* pGameObject)"
   versions:
-    0.3.7-R1: {rva: 0x1B0A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (23 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E440 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E440, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E440 (similarity 1.00); start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E440, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EB90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R3 0x1E440 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.DL 0x1E650 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B0A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (23 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E440 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.7-R4 0x1EB40 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00)"}
+    0.3.7-R2: {rva: 0x1B180, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B0A0 (similarity 1.00); start (23 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R3 0x1E440 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.7-R4 0x1EB40 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00)"}
+    0.3.7-R3: {rva: 0x1E440, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E440 (similarity 1.00); start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R2 0x1B180 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.7-R4 0x1EB40 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E440, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R2 0x1B180 (1.00), 0.3.7-R4 0x1EB40 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00)"}
+    0.3.7-R4: {rva: 0x1EB40, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EB90 (similarity 1.00); start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R2 0x1B180 (1.00), 0.3.7-R3 0x1E440 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.7-R5 0x1EB90 (1.00), 0.3.DL 0x1E650 (1.00)"}
+    0.3.7-R5: {rva: 0x1EB90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R2 0x1B180 (1.00), 0.3.7-R3 0x1E440 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.DL 0x1E650 (1.00)"}
+    0.3.DL: {rva: 0x1E650, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (29 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0A0 (1.00), 0.3.7-R2 0x1B180 (1.00), 0.3.7-R3 0x1E440 (1.00), 0.3.7-R3-1 0x1E440 (1.00), 0.3.7-R4 0x1EB40 (1.00), 0.3.7-R5 0x1EB90 (1.00)"}
 - name: GetRef_int
   description: Returns the GTA script handle of a vehicle id.
   aliases: [GetRef]
   signature: GTAREF __thiscall(CVehiclePool* this, int nId)
   versions:
-    0.3.7-R1: {rva: 0x1B0D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E470 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E470, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E470 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E470, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EBC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R3 0x1E470 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.DL 0x1E680 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B0D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E470 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.7-R4 0x1EB70 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00)"}
+    0.3.7-R2: {rva: 0x1B1B0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B0D0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R3 0x1E470 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.7-R4 0x1EB70 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00)"}
+    0.3.7-R3: {rva: 0x1E470, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E470 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R2 0x1B1B0 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.7-R4 0x1EB70 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E470, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R2 0x1B1B0 (1.00), 0.3.7-R4 0x1EB70 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00)"}
+    0.3.7-R4: {rva: 0x1EB70, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EBC0 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R2 0x1B1B0 (1.00), 0.3.7-R3 0x1E470 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.7-R5 0x1EBC0 (1.00), 0.3.DL 0x1E680 (1.00)"}
+    0.3.7-R5: {rva: 0x1EBC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R2 0x1B1B0 (1.00), 0.3.7-R3 0x1E470 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.DL 0x1E680 (1.00)"}
+    0.3.DL: {rva: 0x1E680, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0D0 (1.00), 0.3.7-R2 0x1B1B0 (1.00), 0.3.7-R3 0x1E470 (1.00), 0.3.7-R3-1 0x1E470 (1.00), 0.3.7-R4 0x1EB70 (1.00), 0.3.7-R5 0x1EBC0 (1.00)"}
 - name: GetRef_CVehicle
   description: Returns the GTA script handle of a GTA vehicle.
   aliases: [GetRef]
   signature: "GTAREF __thiscall(CVehiclePool* this, ::CVehicle* pGameObject)"
   versions:
-    0.3.7-R1: {rva: 0x1B0F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E490 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E490, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E490 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E490, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EBE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R3 0x1E490 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B0F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1E490 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.7-R4 0x1EB90 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
+    0.3.7-R2: {rva: 0x1B1D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B0F0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R3 0x1E490 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.7-R4 0x1EB90 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
+    0.3.7-R3: {rva: 0x1E490, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E490 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R2 0x1B1D0 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.7-R4 0x1EB90 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E490, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R2 0x1B1D0 (1.00), 0.3.7-R4 0x1EB90 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
+    0.3.7-R4: {rva: 0x1EB90, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EBE0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R2 0x1B1D0 (1.00), 0.3.7-R3 0x1E490 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.7-R5 0x1EBE0 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
+    0.3.7-R5: {rva: 0x1EBE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R2 0x1B1D0 (1.00), 0.3.7-R3 0x1E490 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.DL 0x1E6A0 (1.00)"}
+    0.3.DL: {rva: 0x1E6A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1B0F0 (1.00), 0.3.7-R2 0x1B1D0 (1.00), 0.3.7-R3 0x1E490 (1.00), 0.3.7-R3-1 0x1E490 (1.00), 0.3.7-R4 0x1EB90 (1.00), 0.3.7-R5 0x1EBE0 (1.00)"}
 - name: Process
   description: Per-frame update of all vehicles.
   signature: void __thiscall(CVehiclePool* this)
   versions:
-    0.3.7-R1: {rva: 0x1B8D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1EC80 (0.99), 0.3.7-R3-1 0x1EC80 (0.99), 0.3.7-R5 0x1F3C0 (0.99), 0.3.DL 0x1EE80 (0.99)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1EC80, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1EC80 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R3-1 0x1EC80 (1.00), 0.3.7-R5 0x1F3C0 (0.99), 0.3.DL 0x1EE80 (0.99)"}
-    0.3.7-R3-1: {rva: 0x1EC80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R5 0x1F3C0 (0.99), 0.3.DL 0x1EE80 (0.99)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1F3C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R3 0x1EC80 (0.99), 0.3.7-R3-1 0x1EC80 (0.99), 0.3.DL 0x1EE80 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B8D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1EC80 (0.99), 0.3.7-R3-1 0x1EC80 (0.99), 0.3.7-R4 0x1F370 (0.99), 0.3.7-R5 0x1F3C0 (0.99), 0.3.DL 0x1EE80 (0.99)"}
+    0.3.7-R2: {rva: 0x1B9B0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B8D0 (similarity 0.98); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.98), 0.3.7-R3 0x1EC80 (0.98), 0.3.7-R3-1 0x1EC80 (0.98), 0.3.7-R4 0x1F370 (0.98), 0.3.7-R5 0x1F3C0 (0.98), 0.3.DL 0x1EE80 (0.98)"}
+    0.3.7-R3: {rva: 0x1EC80, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1EC80 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R2 0x1B9B0 (0.98), 0.3.7-R3-1 0x1EC80 (1.00), 0.3.7-R4 0x1F370 (0.99), 0.3.7-R5 0x1F3C0 (0.99), 0.3.DL 0x1EE80 (0.99)"}
+    0.3.7-R3-1: {rva: 0x1EC80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R2 0x1B9B0 (0.98), 0.3.7-R4 0x1F370 (0.99), 0.3.7-R5 0x1F3C0 (0.99), 0.3.DL 0x1EE80 (0.99)"}
+    0.3.7-R4: {rva: 0x1F370, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1F3C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R2 0x1B9B0 (0.98), 0.3.7-R3 0x1EC80 (0.99), 0.3.7-R3-1 0x1EC80 (0.99), 0.3.7-R5 0x1F3C0 (1.00), 0.3.DL 0x1EE80 (1.00)"}
+    0.3.7-R5: {rva: 0x1F3C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R2 0x1B9B0 (0.98), 0.3.7-R3 0x1EC80 (0.99), 0.3.7-R3-1 0x1EC80 (0.99), 0.3.DL 0x1EE80 (1.00)"}
+    0.3.DL: {rva: 0x1EE80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B8D0 (0.99), 0.3.7-R2 0x1B9B0 (0.98), 0.3.7-R3 0x1EC80 (0.99), 0.3.7-R3-1 0x1EC80 (0.99), 0.3.7-R4 0x1F370 (1.00), 0.3.7-R5 0x1F3C0 (1.00)"}
 - name: ChangeInterior
   description: "CVehiclePool::ChangeInterior. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CVehiclePool* this, ID nId, char nInteriorId)
   versions:
-    0.3.7-R1: {rva: 0x1B010, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x1E3B0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E3B0, signature: "void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E3B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E3B0, signature: "void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EB00, signature: "void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R3 0x1E3B0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B010, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x1E3B0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.7-R4 0x1EAB0 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
+    0.3.7-R2: {rva: 0x1B0F0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B010 (similarity 1.00); start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R3 0x1E3B0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.7-R4 0x1EAB0 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
+    0.3.7-R3: {rva: 0x1E3B0, signature: "void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E3B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R2 0x1B0F0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.7-R4 0x1EAB0 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E3B0, signature: "void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R2 0x1B0F0 (1.00), 0.3.7-R4 0x1EAB0 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
+    0.3.7-R4: {rva: 0x1EAB0, signature: "void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EB00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R2 0x1B0F0 (1.00), 0.3.7-R3 0x1E3B0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.7-R5 0x1EB00 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
+    0.3.7-R5: {rva: 0x1EB00, signature: "void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R2 0x1B0F0 (1.00), 0.3.7-R3 0x1E3B0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.DL 0x1E5C0 (1.00)"}
+    0.3.DL: {rva: 0x1E5C0, signature: "void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x1B010 (1.00), 0.3.7-R2 0x1B0F0 (1.00), 0.3.7-R3 0x1E3B0 (1.00), 0.3.7-R3-1 0x1E3B0 (1.00), 0.3.7-R4 0x1EAB0 (1.00), 0.3.7-R5 0x1EB00 (1.00)"}
 - name: GetNearest_CVector
   description: Returns the id of the vehicle nearest to a point.
   aliases: [GetNearest]
   signature: ID __thiscall(CVehiclePool* this, CVector point)
   versions:
-    0.3.7-R1: {rva: 0x1B180, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R3 0x1E520 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E520, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E520 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E520, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EC70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R3 0x1E520 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.DL 0x1E730 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B180, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R3 0x1E520 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.7-R4 0x1EC20 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00)"}
+    0.3.7-R2: {rva: 0x1B260, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B180 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R3 0x1E520 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.7-R4 0x1EC20 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00)"}
+    0.3.7-R3: {rva: 0x1E520, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E520 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R2 0x1B260 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.7-R4 0x1EC20 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E520, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R2 0x1B260 (1.00), 0.3.7-R4 0x1EC20 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00)"}
+    0.3.7-R4: {rva: 0x1EC20, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EC70 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R2 0x1B260 (1.00), 0.3.7-R3 0x1E520 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.7-R5 0x1EC70 (1.00), 0.3.DL 0x1E730 (1.00)"}
+    0.3.7-R5: {rva: 0x1EC70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R2 0x1B260 (1.00), 0.3.7-R3 0x1E520 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.DL 0x1E730 (1.00)"}
+    0.3.DL: {rva: 0x1E730, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding, standard prologue); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x1B180 (1.00), 0.3.7-R2 0x1B260 (1.00), 0.3.7-R3 0x1E520 (1.00), 0.3.7-R3-1 0x1E520 (1.00), 0.3.7-R4 0x1EC20 (1.00), 0.3.7-R5 0x1EC70 (1.00)"}
 - name: ConstructLicensePlates
   description: "CVehiclePool::ConstructLicensePlates. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CVehiclePool* this)
   versions:
-    0.3.7-R1: {rva: 0x1B280, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E620 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E620, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E620 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E620, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1ED70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R3 0x1E620 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.DL 0x1E830 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B280, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E620 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.7-R4 0x1ED20 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00)"}
+    0.3.7-R2: {rva: 0x1B360, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B280 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R3 0x1E620 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.7-R4 0x1ED20 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00)"}
+    0.3.7-R3: {rva: 0x1E620, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E620 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R2 0x1B360 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.7-R4 0x1ED20 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E620, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R2 0x1B360 (1.00), 0.3.7-R4 0x1ED20 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00)"}
+    0.3.7-R4: {rva: 0x1ED20, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1ED70 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R2 0x1B360 (1.00), 0.3.7-R3 0x1E620 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.7-R5 0x1ED70 (1.00), 0.3.DL 0x1E830 (1.00)"}
+    0.3.7-R5: {rva: 0x1ED70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R2 0x1B360 (1.00), 0.3.7-R3 0x1E620 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.DL 0x1E830 (1.00)"}
+    0.3.DL: {rva: 0x1E830, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B280 (1.00), 0.3.7-R2 0x1B360 (1.00), 0.3.7-R3 0x1E620 (1.00), 0.3.7-R3-1 0x1E620 (1.00), 0.3.7-R4 0x1ED20 (1.00), 0.3.7-R5 0x1ED70 (1.00)"}
 - name: ShutdownLicensePlates
   description: "CVehiclePool::ShutdownLicensePlates. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CVehiclePool* this)
   versions:
-    0.3.7-R1: {rva: 0x1B2F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E690 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E690, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E690 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E690, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EDE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R3 0x1E690 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B2F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E690 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.7-R4 0x1ED90 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
+    0.3.7-R2: {rva: 0x1B3D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B2F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R3 0x1E690 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.7-R4 0x1ED90 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
+    0.3.7-R3: {rva: 0x1E690, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E690 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R2 0x1B3D0 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.7-R4 0x1ED90 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E690, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R2 0x1B3D0 (1.00), 0.3.7-R4 0x1ED90 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
+    0.3.7-R4: {rva: 0x1ED90, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EDE0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R2 0x1B3D0 (1.00), 0.3.7-R3 0x1E690 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.7-R5 0x1EDE0 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
+    0.3.7-R5: {rva: 0x1EDE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R2 0x1B3D0 (1.00), 0.3.7-R3 0x1E690 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.DL 0x1E8A0 (1.00)"}
+    0.3.DL: {rva: 0x1E8A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1B2F0 (1.00), 0.3.7-R2 0x1B3D0 (1.00), 0.3.7-R3 0x1E690 (1.00), 0.3.7-R3-1 0x1E690 (1.00), 0.3.7-R4 0x1ED90 (1.00), 0.3.7-R5 0x1EDE0 (1.00)"}
 - name: DoesExist
   description: Returns whether a vehicle id exists.
   signature: BOOL __thiscall(CVehiclePool* this, ID nId)
   versions:
-    0.3.7-R1: {rva: 0x1140, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1140, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1140 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1140, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1150, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R3 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.DL 0x1150 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1140, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.7-R4 0x1150 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00)"}
+    0.3.7-R2: {rva: 0x1150, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1140 (similarity 1.00; start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R3 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.7-R4 0x1150 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00)"}
+    0.3.7-R3: {rva: 0x1140, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1140 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R2 0x1150 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.7-R4 0x1150 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1140, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R2 0x1150 (1.00), 0.3.7-R4 0x1150 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00)"}
+    0.3.7-R4: {rva: 0x1150, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1150 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R2 0x1150 (1.00), 0.3.7-R3 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.7-R5 0x1150 (1.00), 0.3.DL 0x1150 (1.00)"}
+    0.3.7-R5: {rva: 0x1150, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R2 0x1150 (1.00), 0.3.7-R3 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.DL 0x1150 (1.00)"}
+    0.3.DL: {rva: 0x1150, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1140 (1.00), 0.3.7-R2 0x1150 (1.00), 0.3.7-R3 0x1140 (1.00), 0.3.7-R3-1 0x1140 (1.00), 0.3.7-R4 0x1150 (1.00), 0.3.7-R5 0x1150 (1.00)"}
 - name: Get
   description: Returns the CVehicle for an id.
   signature: CVehicle* __thiscall(CVehiclePool* this, ID nId)
   versions:
-    0.3.7-R1: {rva: 0x1110, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (20 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1110, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1110 (similarity 1.00); start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1110, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1120, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R3 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.DL 0x1120 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1110, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (20 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.7-R4 0x1120 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00)"}
+    0.3.7-R2: {rva: 0x1120, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1110 (similarity 1.00; start (19 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R3 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.7-R4 0x1120 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00)"}
+    0.3.7-R3: {rva: 0x1110, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1110 (identical code at the same place between matched neighbours); start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R2 0x1120 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.7-R4 0x1120 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1110, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R2 0x1120 (1.00), 0.3.7-R4 0x1120 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00)"}
+    0.3.7-R4: {rva: 0x1120, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1120 (identical code at the same place between matched neighbours); start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R2 0x1120 (1.00), 0.3.7-R3 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.7-R5 0x1120 (1.00), 0.3.DL 0x1120 (1.00)"}
+    0.3.7-R5: {rva: 0x1120, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R2 0x1120 (1.00), 0.3.7-R3 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.DL 0x1120 (1.00)"}
+    0.3.DL: {rva: 0x1120, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (22 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x1110 (1.00), 0.3.7-R2 0x1120 (1.00), 0.3.7-R3 0x1110 (1.00), 0.3.7-R3-1 0x1110 (1.00), 0.3.7-R4 0x1120 (1.00), 0.3.7-R5 0x1120 (1.00)"}
 - name: SetParams
   description: "CVehiclePool::SetParams. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CVehiclePool* this, ID nVehicle, bool bIsObjective, bool bIsLocked)
   versions:
-    0.3.7-R1: {rva: 0x1B040, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x1E3E0 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E3E0, signature: "void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E3E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E3E0, signature: "void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1EB30, signature: "void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R3 0x1E3E0 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1B040, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0x1E3E0 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.7-R4 0x1EAE0 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
+    0.3.7-R2: {rva: 0x1B120, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1B040 (similarity 1.00); start (16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R3 0x1E3E0 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.7-R4 0x1EAE0 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
+    0.3.7-R3: {rva: 0x1E3E0, signature: "void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E3E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R2 0x1B120 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.7-R4 0x1EAE0 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E3E0, signature: "void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R2 0x1B120 (1.00), 0.3.7-R4 0x1EAE0 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
+    0.3.7-R4: {rva: 0x1EAE0, signature: "void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1EB30 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R2 0x1B120 (1.00), 0.3.7-R3 0x1E3E0 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.7-R5 0x1EB30 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
+    0.3.7-R5: {rva: 0x1EB30, signature: "void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R2 0x1B120 (1.00), 0.3.7-R3 0x1E3E0 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.DL 0x1E5F0 (1.00)"}
+    0.3.DL: {rva: 0x1E5F0, signature: "void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0x1B040 (1.00), 0.3.7-R2 0x1B120 (1.00), 0.3.7-R3 0x1E3E0 (1.00), 0.3.7-R3-1 0x1E3E0 (1.00), 0.3.7-R4 0x1EAE0 (1.00), 0.3.7-R5 0x1EB30 (1.00)"}
 - name: UpdateCount
   description: "CVehiclePool::UpdateCount. (Imported from SAMP-API; description pending.)"
   signature: void __thiscall(CVehiclePool* this)
   versions:
-    0.3.7-R1: {rva: 0x1AEC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E260 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00)"}
-    0.3.7-R2: {status: unknown}
-    0.3.7-R3: {rva: 0x1E260, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E260 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00)"}
-    0.3.7-R3-1: {rva: 0x1E260, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00)"}
-    0.3.7-R4: {status: unknown}
-    0.3.7-R5: {rva: 0x1E9B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R3 0x1E260 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.DL 0x1E470 (1.00)"}
-    0.3.DL: {status: unknown}
+    0.3.7-R1: {rva: 0x1AEC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1E260 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.7-R4 0x1E960 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00)"}
+    0.3.7-R2: {rva: 0x1AFA0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1AEC0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R3 0x1E260 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.7-R4 0x1E960 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00)"}
+    0.3.7-R3: {rva: 0x1E260, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1E260 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R2 0x1AFA0 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.7-R4 0x1E960 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00)"}
+    0.3.7-R3-1: {rva: 0x1E260, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R2 0x1AFA0 (1.00), 0.3.7-R4 0x1E960 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00)"}
+    0.3.7-R4: {rva: 0x1E960, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1E9B0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R2 0x1AFA0 (1.00), 0.3.7-R3 0x1E260 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.7-R5 0x1E9B0 (1.00), 0.3.DL 0x1E470 (1.00)"}
+    0.3.7-R5: {rva: 0x1E9B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R2 0x1AFA0 (1.00), 0.3.7-R3 0x1E260 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.DL 0x1E470 (1.00)"}
+    0.3.DL: {rva: 0x1E470, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1AEC0 (1.00), 0.3.7-R2 0x1AFA0 (1.00), 0.3.7-R3 0x1E260 (1.00), 0.3.7-R3-1 0x1E260 (1.00), 0.3.7-R4 0x1E960 (1.00), 0.3.7-R5 0x1E9B0 (1.00)"}
 members:
 - name: m_nCount
   description: "Field m_nCount of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: int
   versions:
     0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1AF11"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1AFF1"}
     0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E2B1"}
     0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E2B1"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E9B1"}
     0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1EA01"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E4C1"}
 - name: m_waiting.m_entry
   description: "Field m_waiting.m_entry of CVehiclePool. (Imported from SAMP-API; description pending.)"
   aliases: [m_waitingList.m_entry]
   type: "VehicleInfo[100]"
   versions:
     0.3.7-R1: {offset: 0x4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1B81C"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1B8FC"}
     0.3.7-R3: {offset: 0x4, name: m_waitingList.m_entry, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1EBCC"}
     0.3.7-R3-1: {offset: 0x4, name: m_waitingList.m_entry, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1EBCC"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x4, name: m_waitingList.m_entry, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1F2BC"}
     0.3.7-R5: {offset: 0x4, name: m_waitingList.m_entry, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1F30C"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList at 0x1EDCC"}
 - name: m_waiting.m_bNotEmpty
   description: "Field m_waiting.m_bNotEmpty of CVehiclePool. (Imported from SAMP-API; description pending.)"
   aliases: [m_waitingList.m_bNotEmpty]
   type: "BOOL[100]"
   versions:
     0.3.7-R1: {offset: 0xFA4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1B222"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0xFA4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xFA4: 2/2 aligned access(es) use 0xFA4; 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1B302"}
     0.3.7-R3: {offset: 0xFA4, name: m_waitingList.m_bNotEmpty, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xFA4: 2/2 aligned access(es) use 0xFA4; 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1E5C2"}
     0.3.7-R3-1: {offset: 0xFA4, name: m_waitingList.m_bNotEmpty, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1E5C2"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0xFA4, name: m_waitingList.m_bNotEmpty, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xFA4: 2/2 aligned access(es) use 0xFA4; 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1ECC2"}
     0.3.7-R5: {offset: 0xFA4, name: m_waitingList.m_bNotEmpty, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1ED12"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0xFA4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [ecx + 0xfa4]` in CVehiclePool::AddToWaitingList at 0x1E7D2"}
 - name: m_pObject
   description: "Field m_pObject of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "CVehicle*[2000]"
   versions:
     0.3.7-R1: {offset: 0x1134, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 19 access(es) at/inside the member, e.g. `mov eax, dword ptr [ecx + eax*4 + 0x1134]` in CVehiclePool::Get at 0x1129"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x1134, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1134: 19/19 aligned access(es) use 0x1134; 19 access(es) at/inside the member, e.g. `mov eax, dword ptr [ecx + eax*4 + 0x1134]` in CVehiclePool::Get at 0x1139"}
     0.3.7-R3: {offset: 0x1134, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1134: 20/20 aligned access(es) use 0x1134; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x1134]` in CVehiclePool::CVehiclePool at 0x1E2CF"}
     0.3.7-R3-1: {offset: 0x1134, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x1134]` in CVehiclePool::CVehiclePool at 0x1E2CF"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x1134, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1134: 20/20 aligned access(es) use 0x1134; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x1134]` in CVehiclePool::CVehiclePool at 0x1E9CF"}
     0.3.7-R5: {offset: 0x1134, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x1134]` in CVehiclePool::CVehiclePool at 0x1EA1F"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x1134, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x1134]` in CVehiclePool::CVehiclePool at 0x1E4DF"}
 - name: m_bNotEmpty
   description: "Field m_bNotEmpty of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "BOOL[2000]"
   versions:
     0.3.7-R1: {offset: 0x3074, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x111E"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x3074, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x3074: 13/13 aligned access(es) use 0x3074; 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x112E"}
     0.3.7-R3: {offset: 0x3074, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x3074: 13/13 aligned access(es) use 0x3074; 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x111E"}
     0.3.7-R3-1: {offset: 0x3074, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x111E"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x3074, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x3074: 13/13 aligned access(es) use 0x3074; 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x112E"}
     0.3.7-R5: {offset: 0x3074, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x112E"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x3074, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 14 access(es) at/inside the member, e.g. `mov edx, dword ptr [ecx + eax*4 + 0x3074]` in CVehiclePool::Get at 0x112E"}
 - name: m_pGameObject
   description: "Field m_pGameObject of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "::CVehicle*[2000]"
   versions:
     0.3.7-R1: {offset: 0x4FB4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1AFE6"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x4FB4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x4FB4: 5/5 aligned access(es) use 0x4FB4; 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1B0C6"}
     0.3.7-R3: {offset: 0x4FB4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4FB4: 5/5 aligned access(es) use 0x4FB4; 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1E386"}
     0.3.7-R3-1: {offset: 0x4FB4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1E386"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x4FB4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x4FB4: 5/5 aligned access(es) use 0x4FB4; 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1EA86"}
     0.3.7-R5: {offset: 0x4FB4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1EAD6"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x4FB4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x4fb4], 0` in CVehiclePool::Delete at 0x1E596"}
 - name: pad_6ef4
   description: "Field pad_6ef4 of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "int[2000]"
   versions:
     0.3.7-R1: {offset: 0x6EF4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x6EF4, type: "unsigned int[2000]", confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6EF4: no aligned access, but every aligned access in CVehiclePool kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x6EF4, type: "unsigned int[2000]", confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6EF4: no aligned access, but every aligned access in CVehiclePool kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x6EF4, type: "unsigned int[2000]", confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x6EF4, type: "unsigned int[2000]", confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6EF4: no aligned access, but every aligned access in CVehiclePool kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x6EF4, type: "unsigned int[2000]", confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x6EF4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_nLastUndrivenId
   description: "Field m_nLastUndrivenId of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "ID[2000]"
   versions:
     0.3.7-R1: {offset: 0x8E34, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x8E34, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x8E34: no aligned access, but every aligned access in CVehiclePool kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x8E34, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x8E34: no aligned access, but every aligned access in CVehiclePool kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x8E34, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x8E34, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x8E34: no aligned access, but every aligned access in CVehiclePool kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x8E34, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x8E34, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_lastUndrivenProcessTick
   description: "Field m_lastUndrivenProcessTick of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "TICK[2000]"
   versions:
     0.3.7-R1: {offset: 0x9DD4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1BA38"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x9DD4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x9DD4: 1/1 aligned access(es) use 0x9DD4; 1 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1BB18"}
     0.3.7-R3: {offset: 0x9DD4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9DD4: 2/2 aligned access(es) use 0x9DD4; 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1EDE8"}
     0.3.7-R3-1: {offset: 0x9DD4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1EDE8"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x9DD4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x9DD4: 2/2 aligned access(es) use 0x9DD4; 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1F4D8"}
     0.3.7-R5: {offset: 0x9DD4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1F528"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x9DD4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `sub edx, dword ptr [edi + ebx*4 + 0x9dd4]` in CVehiclePool::Process at 0x1EFE8"}
 - name: m_bIsActive
   description: "Field m_bIsActive of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "BOOL[2000]"
   versions:
     0.3.7-R1: {offset: 0xBD14, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1B065"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0xBD14, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xBD14: 5/5 aligned access(es) use 0xBD14; 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1B145"}
     0.3.7-R3: {offset: 0xBD14, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xBD14: 5/5 aligned access(es) use 0xBD14; 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1E405"}
     0.3.7-R3-1: {offset: 0xBD14, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1E405"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0xBD14, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xBD14: 5/5 aligned access(es) use 0xBD14; 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1EB05"}
     0.3.7-R5: {offset: 0xBD14, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1EB55"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0xBD14, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `mov esi, dword ptr [ecx + eax*4 + 0xbd14]` in CVehiclePool::SetParams at 0x1E615"}
 - name: m_bIsDestroyed
   description: "Field m_bIsDestroyed of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "BOOL[2000]"
   versions:
     0.3.7-R1: {offset: 0xDC54, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1B701"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0xDC54, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xDC54: 4/4 aligned access(es) use 0xDC54; 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1B7E1"}
     0.3.7-R3: {offset: 0xDC54, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xDC54: 4/4 aligned access(es) use 0xDC54; 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1EAA1"}
     0.3.7-R3-1: {offset: 0xDC54, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1EAA1"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0xDC54, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xDC54: 4/4 aligned access(es) use 0xDC54; 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1F1A1"}
     0.3.7-R5: {offset: 0xDC54, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1F1F1"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0xDC54, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0xdc54], 0` in CVehiclePool::Create at 0x1ECB1"}
 - name: m_tickWhenDestroyed
   description: "Field m_tickWhenDestroyed of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "TICK[2000]"
   versions:
     0.3.7-R1: {offset: 0xFB94, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1B711"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0xFB94, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xFB94: 3/3 aligned access(es) use 0xFB94; 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1B7F1"}
     0.3.7-R3: {offset: 0xFB94, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xFB94: 3/3 aligned access(es) use 0xFB94; 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1EAB1"}
     0.3.7-R3-1: {offset: 0xFB94, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1EAB1"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0xFB94, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xFB94: 3/3 aligned access(es) use 0xFB94; 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1F1B1"}
     0.3.7-R5: {offset: 0xFB94, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1F201"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0xFB94, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `mov dword ptr [edi + edx*4 + 0xfb94], 0` in CVehiclePool::Create at 0x1ECC1"}
 - name: m_spawnedAt
   description: "Field m_spawnedAt of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: "CVector[2000]"
   versions:
     0.3.7-R1: {offset: 0x11AD4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1B65F"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x11AD4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x11AD4: 1/1 aligned access(es) use 0x11AD4; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1B73F"}
     0.3.7-R3: {offset: 0x11AD4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x11AD4: 1/1 aligned access(es) use 0x11AD4; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1E9FF"}
     0.3.7-R3-1: {offset: 0x11AD4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1E9FF"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x11AD4, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x11AD4: 1/1 aligned access(es) use 0x11AD4; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1F0FF"}
     0.3.7-R5: {offset: 0x11AD4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1F14F"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x11AD4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + ecx*4 + 0x11ad4], edx` in CVehiclePool::Create at 0x1EC0F"}
 - name: m_bNeedsToInitializeLicensePlates
   description: "Field m_bNeedsToInitializeLicensePlates of CVehiclePool. (Imported from SAMP-API; description pending.)"
   type: BOOL
   versions:
     0.3.7-R1: {offset: 0x17894, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1B283"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x17894, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1B363"}
     0.3.7-R3: {offset: 0x17894, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E623"}
     0.3.7-R3-1: {offset: 0x17894, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E623"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x17894, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1ED23"}
     0.3.7-R5: {offset: 0x17894, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1ED73"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x17894, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E833"}

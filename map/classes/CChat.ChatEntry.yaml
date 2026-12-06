@@ -5,87 +5,87 @@ description: "One line in the chat history (CChat::m_entry)."
 sources: [sampapi]
 size:
   0.3.7-R1: {value: 0xFC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CChat::m_entry at 0x132 and the next member m_pFontRenderer at 0x63A2 leave exactly 100 x 0xFC bytes"}
-  0.3.7-R2: {status: unknown}
+  0.3.7-R2: {value: 0xFC, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 (size): every aligned access to this nested struct kept its offset; CChat::m_entry at 0x132 and the next member m_pFontRenderer at 0x63A2 leave exactly 100 x 0xFC bytes"}
   0.3.7-R3: {value: 0xFC, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): every aligned access to this nested struct kept its offset; CChat::m_entry at 0x132 and the next member m_pFontRenderer at 0x63A2 leave exactly 100 x 0xFC bytes"}
   0.3.7-R3-1: {value: 0xFC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CChat::m_entry at 0x132 and the next member m_pFontRenderer at 0x63A2 leave exactly 100 x 0xFC bytes"}
-  0.3.7-R4: {status: unknown}
+  0.3.7-R4: {value: 0xFC, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): every aligned access to this nested struct kept its offset; CChat::m_entry at 0x132 and the next member m_pFontRenderer at 0x63A2 leave exactly 100 x 0xFC bytes"}
   0.3.7-R5: {value: 0xFC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CChat::m_entry at 0x132 and the next member m_pFontRenderer at 0x63A2 leave exactly 100 x 0xFC bytes"}
-  0.3.DL: {status: unknown}
+  0.3.DL: {value: 0xFC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CChat::m_entry at 0x132 and the next member m_pFontRenderer at 0x63A2 leave exactly 100 x 0xFC bytes"}
 members:
 - name: m_timestamp
   description: "Field m_timestamp of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
   type: int
   versions:
     0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x64072"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 8/8 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x64142"}
     0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 8/8 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x674C2"}
     0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x674C2"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 8/8 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x67C02"}
     0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x67C42"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x62a6], eax` in CChat::AddEntry via m_entry at 0x676B2"}
 - name: m_szPrefix
   description: "Field m_szPrefix of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
   type: "char[28]"
   versions:
     0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x640A9"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x4: 4/4 aligned access(es) use 0x4; 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x64179"}
     0.3.7-R3: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4: 4/4 aligned access(es) use 0x4; 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x674F9"}
     0.3.7-R3-1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x674F9"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x4: 4/4 aligned access(es) use 0x4; 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x67C39"}
     0.3.7-R5: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x67C79"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 1, e.g. `mov byte ptr [ebp + 0x62aa], 0` in CChat::AddEntry via m_entry at 0x676E9"}
 - name: m_szText
   description: "Field m_szText of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
   type: "char[144]"
   versions:
     0.3.7-R1: {offset: 0x20, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x64111"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x20, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x20: 1/1 aligned access(es) use 0x20; 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x641E1"}
     0.3.7-R3: {offset: 0x20, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x20: 1/1 aligned access(es) use 0x20; 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x67561"}
     0.3.7-R3-1: {offset: 0x20, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x67561"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x20, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x20: 1/1 aligned access(es) use 0x20; 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x67CA1"}
     0.3.7-R5: {offset: 0x20, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x67CE1"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x20, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ebx, [ebp + 0x62c6]` in CChat::AddEntry via m_entry at 0x67751"}
 - name: unused
   description: "Field unused of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
   type: "char[64]"
   versions:
     0.3.7-R1: {offset: 0xB0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0xB0, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xB0: no aligned access, but every aligned access in CChat.ChatEntry kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0xB0, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xB0: no aligned access, but every aligned access in CChat.ChatEntry kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0xB0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0xB0, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xB0: no aligned access, but every aligned access in CChat.ChatEntry kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0xB0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0xB0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_nType
   description: "Field m_nType of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
   type: int
   versions:
     0.3.7-R1: {offset: 0xF0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x64056"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0xF0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xF0: 3/3 aligned access(es) use 0xF0; 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x64126"}
     0.3.7-R3: {offset: 0xF0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xF0: 3/3 aligned access(es) use 0xF0; 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x674A6"}
     0.3.7-R3-1: {offset: 0xF0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x674A6"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0xF0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xF0: 3/3 aligned access(es) use 0xF0; 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x67BE6"}
     0.3.7-R5: {offset: 0xF0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x67C26"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0xF0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x6396], ebx` in CChat::AddEntry via m_entry at 0x67696"}
 - name: m_textColor
   description: "Field m_textColor of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
   type: D3DCOLOR
   versions:
     0.3.7-R1: {offset: 0xF4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x6405C"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0xF4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xF4: 2/2 aligned access(es) use 0xF4; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x6412C"}
     0.3.7-R3: {offset: 0xF4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xF4: 2/2 aligned access(es) use 0xF4; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x674AC"}
     0.3.7-R3-1: {offset: 0xF4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x674AC"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0xF4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xF4: 2/2 aligned access(es) use 0xF4; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x67BEC"}
     0.3.7-R5: {offset: 0xF4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x67C2C"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0xF4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639a], eax` in CChat::AddEntry via m_entry at 0x6769C"}
 - name: m_prefixColor
   description: "Field m_prefixColor of CChat::ChatEntry. (Imported from SAMP-API; description pending.)"
   type: D3DCOLOR
   versions:
     0.3.7-R1: {offset: 0xF8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x64062"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0xF8, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xF8: 2/2 aligned access(es) use 0xF8; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x64132"}
     0.3.7-R3: {offset: 0xF8, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xF8: 2/2 aligned access(es) use 0xF8; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x674B2"}
     0.3.7-R3-1: {offset: 0xF8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x674B2"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0xF8, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xF8: 2/2 aligned access(es) use 0xF8; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x67BF2"}
     0.3.7-R5: {offset: 0xF8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x67C32"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0xF8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x639e], ecx` in CChat::AddEntry via m_entry at 0x676A2"}

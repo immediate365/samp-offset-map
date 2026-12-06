@@ -5,153 +5,153 @@ description: Creation parameters of a vehicle waiting to be spawned (CVehiclePoo
 sources: [sampapi]
 size:
   0.3.7-R1: {value: 0x28, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CVehiclePool::m_waiting.m_entry at 0x4 and the next member m_waiting.m_bNotEmpty at 0xFA4 leave exactly 100 x 0x28 bytes"}
-  0.3.7-R2: {status: unknown}
+  0.3.7-R2: {value: 0x28, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 (size): every aligned access to this nested struct kept its offset; CVehiclePool::m_waiting.m_entry at 0x4 and the next member m_waiting.m_bNotEmpty at 0xFA4 leave exactly 100 x 0x28 bytes"}
   0.3.7-R3: {value: 0x28, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): every aligned access to this nested struct kept its offset; CVehiclePool::m_waiting.m_entry at 0x4 and the next member m_waiting.m_bNotEmpty at 0xFA4 leave exactly 100 x 0x28 bytes"}
   0.3.7-R3-1: {value: 0x28, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CVehiclePool::m_waiting.m_entry at 0x4 and the next member m_waiting.m_bNotEmpty at 0xFA4 leave exactly 100 x 0x28 bytes"}
-  0.3.7-R4: {status: unknown}
+  0.3.7-R4: {value: 0x28, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): every aligned access to this nested struct kept its offset; CVehiclePool::m_waiting.m_entry at 0x4 and the next member m_waiting.m_bNotEmpty at 0xFA4 leave exactly 100 x 0x28 bytes"}
   0.3.7-R5: {value: 0x28, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CVehiclePool::m_waiting.m_entry at 0x4 and the next member m_waiting.m_bNotEmpty at 0xFA4 leave exactly 100 x 0x28 bytes"}
-  0.3.DL: {status: unknown}
+  0.3.DL: {value: 0x28, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CVehiclePool::m_waiting.m_entry at 0x4 and the next member m_waiting.m_bNotEmpty at 0xFA4 leave exactly 100 x 0x28 bytes"}
 members:
 - name: m_nId
   description: "Field m_nId of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: ID
   versions:
     0.3.7-R1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1B81C"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1B8FC"}
     0.3.7-R3: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1EBCC"}
     0.3.7-R3-1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1EBCC"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1F2BC"}
     0.3.7-R5: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1F30C"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [edi + 4]` in CVehiclePool::ProcessWaitingList via m_waiting.m_entry at 0x1EDCC"}
 - name: m_nType
   description: "Field m_nType of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: int
   versions:
     0.3.7-R1: {offset: 0x2, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x2, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x2: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x2, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x2, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x2, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x2: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x2, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x2, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_position
   description: "Field m_position of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: CVector
   versions:
     0.3.7-R1: {offset: 0x6, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x6, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x6: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x6, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x6, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x6, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x6: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x6, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x6, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_fRotation
   description: "Field m_fRotation of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: float
   versions:
     0.3.7-R1: {offset: 0x12, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x12, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x12: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x12, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x12: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x12, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x12, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x12: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x12, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x12, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_nPrimaryColor
   description: "Field m_nPrimaryColor of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: NUMBER
   versions:
     0.3.7-R1: {offset: 0x16, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x16, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x16: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x16, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x16: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x16, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x16, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x16: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x16, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x16, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_nSecondaryColor
   description: "Field m_nSecondaryColor of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: NUMBER
   versions:
     0.3.7-R1: {offset: 0x17, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x17, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x17: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x17, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x17: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x17, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x17, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x17: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x17, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x17, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_fHealth
   description: "Field m_fHealth of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: float
   versions:
     0.3.7-R1: {offset: 0x18, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x18, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x18: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x18, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x18: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x18, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x18, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x18: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x18, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x18, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_nInterior
   description: "Field m_nInterior of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: char
   versions:
     0.3.7-R1: {offset: 0x1C, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x1C, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1C: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x1C, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1C: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x1C, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x1C, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1C: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x1C, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x1C, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_nDoorDamageStatus
   description: "Field m_nDoorDamageStatus of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: int
   versions:
     0.3.7-R1: {offset: 0x1D, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x1D, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1D: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x1D, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1D: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x1D, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x1D, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1D: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x1D, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x1D, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_nPanelDamageStatus
   description: "Field m_nPanelDamageStatus of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: int
   versions:
     0.3.7-R1: {offset: 0x21, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x21, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x21: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x21, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x21: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x21, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x21, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x21: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x21, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x21, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_nLightDamageStatus
   description: "Field m_nLightDamageStatus of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: char
   versions:
     0.3.7-R1: {offset: 0x25, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x25, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x25: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x25, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x25: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x25, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x25, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x25: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x25, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x25, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_bDoorsLocked
   description: "Field m_bDoorsLocked of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x26, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x26, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x26: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x26, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x26: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x26, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x26, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x26: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x26, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x26, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
 - name: m_bHasSiren
   description: "Field m_bHasSiren of CVehiclePool::VehicleInfo. (Imported from SAMP-API; description pending.)"
   type: bool
   versions:
     0.3.7-R1: {offset: 0x27, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R2: {status: unknown}
+    0.3.7-R2: {offset: 0x27, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x27: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3: {offset: 0x27, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x27: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x27, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.7-R4: {status: unknown}
+    0.3.7-R4: {offset: 0x27, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x27: no aligned access, but every aligned access in CVehiclePool.VehicleInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R5: {offset: 0x27, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {status: unknown}
+    0.3.DL: {offset: 0x27, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}

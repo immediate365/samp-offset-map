@@ -18,17 +18,32 @@ def snapshot(root: Path) -> dict[Path, str]:
 
 
 def run(sampapi: Path | None, root: Path = MAP_DIR, log=print) -> None:
+    """Match steps then verification, repeated until a whole pass changes nothing. Later steps
+    add function pairs that earlier steps use as evidence, so one pass is not a fixed point;
+    repeating makes the result idempotent (re-running on it changes nothing)."""
     plan = yaml.safe_load((DATA_DIR / "pipeline.yaml").read_text(encoding="utf-8"))
-    for src, dst in plan.get("match") or []:
-        stats = match(src, dst, root)
-        log(f"match {src} -> {dst}: " + _summary(stats))
+    for npass in range(1, MAX_ROUNDS + 1):
+        start = snapshot(root)
+        for step in plan.get("match") or []:
+            src, dst = step[0], step[1]
+            challenge = "challenge" in step[2:]
+            stats = match(src, dst, root, challenge)
+            log(f"pass {npass}: match {src} -> {dst}{' (challenge)' if challenge else ''}: "
+                + _summary(stats))  # fmt: skip
+        _verify_to_fixpoint(plan, sampapi, root, log, npass)
+        if snapshot(root) == start:
+            log(f"stable after {npass} pass(es)")
+            return
+    raise SystemExit(f"the pipeline did not stabilise in {MAX_ROUNDS} passes")
+
+
+def _verify_to_fixpoint(plan: dict, sampapi: Path | None, root: Path, log, npass: int) -> None:
     for rnd in range(1, MAX_ROUNDS + 1):
         before = snapshot(root)
         for vid in plan.get("verify") or []:
             stats = verify(vid, sampapi, root)
-            log(f"verify {vid} (round {rnd}): " + _summary(stats))
+            log(f"pass {npass}: verify {vid} (round {rnd}): " + _summary(stats))
         if snapshot(root) == before:
-            log(f"stable after {rnd} round(s)")
             return
     raise SystemExit(f"verification did not stabilise in {MAX_ROUNDS} rounds")
 

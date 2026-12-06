@@ -11,16 +11,16 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| sizeof | `0x3D1` ?? | ? | `0x3E2` | `0x3E2` | ? | `0x3E2` | ? |
+| sizeof | `0x3D1` ?? | ? | `0x3E2` | `0x3E2` | `0x3E2` | `0x3E2` | `0x3E2` |
 
 ## Globals
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `Instance` | `0x21A0F8` | ? | `0x26E8DC` | `0x26E8DC` | ? | `0x26EB94` | ? |
-| `VehiclePoolProcessFlag` | `0x10496C` | ? | `0x1189EC` | `0x1189EC` | ? | `0x118A0C` | ? |
-| `PickupPoolProcessFlag` | `0x104970` | ? | `0x1189F0` | `0x1189F0` | ? | `0x118A10` | ? |
-| `LastPlayersUpdateRequest` | `0x104978` | ? | `0x1189F0` | `0x1189F0` | ? | `0x118A10` | ? |
+| `Instance` | `0x21A0F8` | `0x21A100` | `0x26E8DC` | `0x26E8DC` | `0x26EA0C` | `0x26EB94` | `0x2ACA24` |
+| `VehiclePoolProcessFlag` | `0x10496C` | `0x10496C` | `0x1189EC` | `0x1189EC` | `0x118A0C` | `0x118A0C` | `0x156B2C` |
+| `PickupPoolProcessFlag` | `0x104970` | `0x104970` | `0x1189F0` | `0x1189F0` | `0x118A10` | `0x118A10` | `0x156B30` |
+| `LastPlayersUpdateRequest` | `0x104978` | `0x104978` | `0x1189F8` | `0x1189F8` | `0x118A18` | `0x118A18` | `0x156B38` |
 
 <details><summary>Details</summary>
 
@@ -33,12 +33,12 @@ Type: `CNetGame*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x21A0F8` | verified | xref | sampapi | auto: in .data; 292 instruction(s) use it; 12 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a0f8] at 0x12908 -> ecx -> call CNetGame::GetCounter |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x21A100` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0F8: 80/80 aligned instruction(s) use 0x21A100; in .data; 300 instruction(s) use it; 13 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a100] at 0x12A2C -> ecx -> call CNetGame::GetCounter |
 | 0.3.7-R3 | `0x26E8DC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8DC: 83/83 aligned instruction(s) use 0x26E8DC; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic |
 | 0.3.7-R3-1 | `0x26E8DC` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x26EA0C` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB94: 83/83 aligned instruction(s) use 0x26EA0C; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026ea0c] at 0x109E3 -> ecx -> call CNetGame::InitializeGameLogic |
 | 0.3.7-R5 | `0x26EB94` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026eb94] at 0x10A03 -> ecx -> call CNetGame::InitializeGameLogic |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x2ACA24` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x102aca24] at 0x108D2 -> ecx -> call CNetGame::InitializeGameLogic |
 
 ### `CNetGame::VehiclePoolProcessFlag`
 
@@ -49,12 +49,12 @@ Type: `int`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x10496C` | verified | xref | sampapi | auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x10496C` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x10496C: 3/3 aligned instruction(s) use 0x10496C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
 | 0.3.7-R3 | `0x1189EC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189EC: 3/3 aligned instruction(s) use 0x1189EC; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
 | 0.3.7-R3-1 | `0x1189EC` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x10496C: 2/2 aligned instruction(s) use 0x1189EC; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x118A0C` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x118A0C: 3/3 aligned instruction(s) use 0x118A0C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
 | 0.3.7-R5 | `0x118A0C` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x10496C: 2/2 aligned instruction(s) use 0x118A0C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x156B2C` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189EC: 3/3 aligned instruction(s) use 0x156B2C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
 
 ### `CNetGame::PickupPoolProcessFlag`
 
@@ -65,12 +65,12 @@ Type: `int`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x104970` | verified | xref | sampapi | auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x104970` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104970: 3/3 aligned instruction(s) use 0x104970; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
 | 0.3.7-R3 | `0x1189F0` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F0: 3/3 aligned instruction(s) use 0x1189F0; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
 | 0.3.7-R3-1 | `0x1189F0` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104970: 2/2 aligned instruction(s) use 0x1189F0; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x118A10` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x118A10: 3/3 aligned instruction(s) use 0x118A10; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
 | 0.3.7-R5 | `0x118A10` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104970: 2/2 aligned instruction(s) use 0x118A10; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x156B30` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F0: 3/3 aligned instruction(s) use 0x156B30; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
 
 ### `CNetGame::LastPlayersUpdateRequest`
 
@@ -81,12 +81,12 @@ Type: `TICK`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x104978` | verified | xref | sampapi | auto: in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x1189F0` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F0: 3/3 aligned instruction(s) use 0x1189F0; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R3-1 | `0x1189F0` | verified | xref | sampapi | auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x118A10` | verified | xref | sampapi | auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R2 | `0x104978` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104978: 2/2 aligned instruction(s) use 0x104978; in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers |
+| 0.3.7-R3 | `0x1189F8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F8: 2/2 aligned instruction(s) use 0x1189F8; in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers |
+| 0.3.7-R3-1 | `0x1189F8` | verified | xref | analysis | the instructions aligned with R1's uses of 0x104978 (2/2) use 0x1189F8; SAMP-API's 0x1189F0 is PickupPoolProcessFlag; SAMP-API has 0x1189F0 |
+| 0.3.7-R4 | `0x118A18` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x118A18: 2/2 aligned instruction(s) use 0x118A18; in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers |
+| 0.3.7-R5 | `0x118A18` | verified | xref | analysis | the instructions aligned with R1's uses of 0x104978 (2/2) use 0x118A18; SAMP-API's 0x118A10 is PickupPoolProcessFlag; SAMP-API has 0x118A10 |
+| 0.3.DL | `0x156B38` | verified | xref | analysis | the instructions aligned with R1's uses of 0x104978 (2/2) use 0x156B38; SAMP-API's 0x156B30 is PickupPoolProcessFlag; SAMP-API has 0x156B30 |
 
 </details>
 
@@ -94,60 +94,60 @@ Type: `TICK`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `InitializeGameLogic` | `0x8510` | ? | `0x8580` | `0x8580` | ? | `0x88F0` | ? |
-| `Packet_DisconnectionNotification` | `0x88E0` | ? | `0x8A70` | `0x8A70` | ? | `0x8DE0` | ? |
-| `DeleteMarker` | `0x8AB0` | ? | `0x8C40` | `0x8C40` | ? | `0x8FB0` | ? |
-| `ResetVehiclePool` | `0x8B80` | ? | `0x8D10` | `0x8D10` | ? | `0x9080` | ? |
-| `ResetTextDrawPool` | `0x8C20` | ? | `0x8DB0` | `0x8DB0` | ? | `0x9110` | ? |
-| `ResetObjectPool` | `0x8CC0` | ? | `0x8E50` | `0x8E50` | ? | `0x91B0` | ? |
-| `ResetGangZonePool` | `0x8D60` | ? | `0x8EF0` | `0x8EF0` | ? | `0x9250` | ? |
-| `ResetPickupPool` | `0x8E00` | ? | `0x8F90` | `0x8F90` | ? | `0x92F0` | ? |
-| `ResetMenuPool` | `0x8E60` | ? | `0x8FF0` | `0x8FF0` | ? | `0x9350` | ? |
-| `ResetLabelPool` | `0x8F00` | ? | `0x9080` | `0x9080` | ? | `0x9490` | ? |
-| `ResetActorPool` | `0x8FA0` | ? | `0x9120` | `0x9120` | ? | `0x93F0` | ? |
-| `~CNetGame` | `0x9380` | ? | `0x9510` | `0x9510` | ? | `0x9880` | ? |
-| `Packet_UnoccupiedSync` | `0x9550` | ? | `0x96D0` | `0x96D0` | ? | `0x9A40` | ? |
-| `Packet_BulletSync` | `0x9650` | ? | `0x97D0` | `0x97D0` | ? | `0x9B40` | ? |
-| `Packet_AimSync` | `0x9750` | ? | `0x98D0` | `0x98D0` | ? | `0x9C40` | ? |
-| `Packet_PassengerSync` | `0x9840` | ? | `0x99C0` | `0x99C0` | ? | `0x9D30` | ? |
-| `Packet_TrailerSync` | `0x9930` | ? | `0x9AB0` | `0x9AB0` | ? | `0x9E20` | ? |
-| `Packet_MarkersSync` | `0x9A20` | ? | `0x9BA0` | `0x9BA0` | ? | `0x9F10` | ? |
-| `Packet_AuthKey` | `0x9C10` ~ | ? | `0x9D90` | `0x9D90` | ? | `0xA100` | ? |
-| `Packet_PlayerSync` | `0xA250` | ? | `0xA3E0` | `0xA3E0` | ? | `0xA740` | ? |
-| `Packet_VehicleSync` | `0xA520` | ? | `0xA6B0` | `0xA6B0` | ? | `0xAA10` | ? |
-| `Packet_ConnectionLost` | `0xA800` | ? | `0xA990` | `0xA990` | ? | `0xACF0` | ? |
-| `Packet_ConnectionSucceeded` | `0xA890` ~ | ? | `0xAA20` | `0xAA20` | ? | `0xAD80` | ? |
-| `UpdateNetwork` | `0xAD70` | ? | `0xAF20` | `0xAF20` | ? | `0xB260` | ? |
-| `ShutdownForRestart` | `0xA060` | ? | `0xA1E0` | `0xA1E0` | ? | `0xA540` | ? |
-| `CreateMarker` | `0x9E20` | ? | `0x9F90` | `0x9F90` | ? | `0xA300` | ? |
-| `ResetMarkers` | `0x9DE0` | ? | `0x9F50` | `0x9F50` | ? | `0xA2C0` | ? |
-| `GetPlayerPool` | `0x1160` | ? | `0x1160` | `0x1160` | ? | `0x1170` | ? |
-| `GetObjectPool` | `0x2E00` | ? | `0x2DF0` | `0x2DF0` | ? | `0x2E10` | ? |
-| `GetActorPool` | `0x2E10` | ? | `0x2E00` | `0x2E00` | ? | `0x2E20` | ? |
-| `GetVehiclePool` | `0x1170` | ? | `0x1170` | `0x1170` | ? | `0x1180` | ? |
-| `GetPickupPool` | `0x8130` | ? | `0x8170` | `0x8170` | ? | `0x84E0` | ? |
-| `GetMenuPool` | `0x8140` | ? | `0x8180` | `0x8180` | ? | `0x84F0` | ? |
-| `SetState` | `0x8150` | ? | `0x8190` | `0x8190` | ? | `0x8500` | ? |
-| `GetState` | `0x2E20` | ? | `0x2E10` | `0x2E10` | ? | `0x2E30` | ? |
-| `LanMode` | `0x2E30` | ? | `0x2E20` | `0x2E20` | ? | `0x2E40` | ? |
-| `ProcessGameStuff` | `0x8680` ?? | ? | `0x87B0` | `0x87B0` | ? | `0x8B20` | ? |
-| `Packet_RSAPublicKeyMismatch` | `0x8850` | ? | `0x89E0` | `0x89E0` | ? | `0x8D50` | ? |
-| `Packet_ConnectionBanned` | `0x8870` | ? | `0x8A00` | `0x8A00` | ? | `0x8D70` | ? |
-| `Packet_NoFreeIncomingConnections` | `0x88B0` | ? | `0x8A40` | `0x8A40` | ? | `0x8DB0` | ? |
-| `Packet_InvalidPassword` | `0x8920` | ? | `0x8AB0` | `0x8AB0` | ? | `0x8E20` | ? |
-| `Packet_ConnectionAttemptFailed` | `0x8960` | ? | `0x8AF0` | `0x8AF0` | ? | `0x8E60` | ? |
-| `UpdatePlayers` | `0x8A10` | ? | `0x8BA0` | `0x8BA0` | ? | `0x8F10` | ? |
-| `InitializePools` | `0x8160` | ? | `0x81D0` | `0x81D0` | ? | `0x8540` | ? |
-| `InitialNotification` | `0x8380` | ? | `0x83F0` | `0x83F0` | ? | `0x8760` | ? |
-| `GetRakClient` | `0x1A40` | ? | `0x1A40` | `0x1A40` | ? | `0xBBC0` | ? |
-| `GetCounter` | `0x8500` | ? | `0x8570` | `0x8570` | ? | `0x88E0` | ? |
-| `ResetPlayerPool` | `0x8AE0` | ? | `0x8C70` | `0x8C70` | ? | `0x8FE0` | ? |
-| `Packet_ConnectionRequestAcepted` | `0x8890` | ? | `0x8A20` | `0x8A20` | ? | `0x8D90` | ? |
-| `ResetPools` | `0xA010` | ? | `0xA190` | `0xA190` | ? | `0xA4F0` | ? |
-| `CNetGame` | ? | ? | `0xB5F0` | `0xB5F0` | ? | `0xB930` | ? |
-| `Connect` | ? | ? | `0x85D0` | `0x85D0` | ? | `0x8940` | ? |
-| `SpawnScreen` | ? | ? | `0x8640` | `0x8640` | ? | `0x89B0` | ? |
-| `Process` | ? | ? | `0xB270` | `0xB270` | ? | `0xB5B0` | ? |
+| `InitializeGameLogic` | `0x8510` | `0x8520` | `0x8580` | `0x8580` | `0x88E0` | `0x88F0` | `0x85E0` |
+| `Packet_DisconnectionNotification` | `0x88E0` | `0x88F0` | `0x8A70` | `0x8A70` | `0x8DD0` | `0x8DE0` | `0x8AD0` |
+| `DeleteMarker` | `0x8AB0` | `0x8AC0` | `0x8C40` | `0x8C40` | `0x8FA0` | `0x8FB0` | `0x8CA0` |
+| `ResetVehiclePool` | `0x8B80` | `0x8B90` | `0x8D10` | `0x8D10` | `0x9070` | `0x9080` | `0x8D70` |
+| `ResetTextDrawPool` | `0x8C20` | `0x8C30` | `0x8DB0` | `0x8DB0` | `0x9110` | `0x9110` | `0x8E10` |
+| `ResetObjectPool` | `0x8CC0` | `0x8CD0` | `0x8E50` | `0x8E50` | `0x91B0` | `0x91B0` | `0x8EB0` |
+| `ResetGangZonePool` | `0x8D60` | `0x8D70` | `0x8EF0` | `0x8EF0` | `0x9250` | `0x9250` | `0x8F50` |
+| `ResetPickupPool` | `0x8E00` | `0x8E10` | `0x8F90` | `0x8F90` | `0x92F0` | `0x92F0` | `0x8FF0` |
+| `ResetMenuPool` | `0x8E60` | `0x8E70` | `0x8FF0` | `0x8FF0` | `0x9350` | `0x9350` | `0x9050` |
+| `ResetLabelPool` | `0x8F00` | `0x8F00` | `0x9080` | `0x9080` | `0x93E0` | `0x93F0` | `0x90E0` |
+| `ResetActorPool` | `0x8FA0` | `0x8FA0` | `0x9120` | `0x9120` | `0x9480` | `0x9490` | `0x9180` |
+| `~CNetGame` | `0x9380` | `0x9390` | `0x9510` | `0x9510` | `0x9870` | `0x9880` | `0x9570` |
+| `Packet_UnoccupiedSync` | `0x9550` | `0x9550` | `0x96D0` | `0x96D0` | `0x9A30` | `0x9A40` | `0x9730` |
+| `Packet_BulletSync` | `0x9650` | `0x9650` | `0x97D0` | `0x97D0` | `0x9B30` | `0x9B40` | `0x9830` |
+| `Packet_AimSync` | `0x9750` | `0x9750` | `0x98D0` | `0x98D0` | `0x9C30` | `0x9C40` | `0x9930` |
+| `Packet_PassengerSync` | `0x9840` | `0x9840` | `0x99C0` | `0x99C0` | `0x9D20` | `0x9D30` | `0x9A20` |
+| `Packet_TrailerSync` | `0x9930` | `0x9930` | `0x9AB0` | `0x9AB0` | `0x9E10` | `0x9E20` | `0x9B10` |
+| `Packet_MarkersSync` | `0x9A20` | `0x9A20` | `0x9BA0` | `0x9BA0` | `0x9F00` | `0x9F10` | `0x9C00` |
+| `Packet_AuthKey` | `0x9C10` ~ | ? | `0x9D90` | `0x9D90` | `0xA0F0` | `0xA100` | `0x9DF0` |
+| `Packet_PlayerSync` | `0xA250` | `0xA240` | `0xA3E0` | `0xA3E0` | `0xA730` | `0xA740` | `0xA420` |
+| `Packet_VehicleSync` | `0xA520` | `0xA510` | `0xA6B0` | `0xA6B0` | `0xAA00` | `0xAA10` | `0xA6F0` |
+| `Packet_ConnectionLost` | `0xA800` | `0xA7F0` | `0xA990` | `0xA990` | `0xACE0` | `0xACF0` | `0xA9D0` |
+| `Packet_ConnectionSucceeded` | `0xA890` ~ | ? | `0xAA20` | `0xAA20` | `0xAD70` | `0xAD80` | `0xAA60` |
+| `UpdateNetwork` | `0xAD70` | `0xAD60` | `0xAF20` | `0xAF20` | `0xB250` | `0xB260` | `0xAF40` |
+| `ShutdownForRestart` | `0xA060` | `0xA050` | `0xA1E0` | `0xA1E0` | `0xA530` | `0xA540` | `0xA230` |
+| `CreateMarker` | `0x9E20` | `0x9E10` | `0x9F90` | `0x9F90` | `0xA2F0` | `0xA300` | `0x9FF0` |
+| `ResetMarkers` | `0x9DE0` | `0x9DD0` | `0x9F50` | `0x9F50` | `0xA2B0` | `0xA2C0` | `0x9FB0` |
+| `GetPlayerPool` | `0x1160` | `0x1170` | `0x1160` | `0x1160` | `0x1170` | `0x1170` | `0x1170` |
+| `GetObjectPool` | `0x2E00` | `0x2E00` | `0x2DF0` | `0x2DF0` | `0x2E10` | `0x2E10` | `0x2E40` |
+| `GetActorPool` | `0x2E10` | `0x2E10` | `0x2E00` | `0x2E00` | `0x2E20` | `0x2E20` | `0x2E50` |
+| `GetVehiclePool` | `0x1170` | `0x1180` | `0x1170` | `0x1170` | `0x1180` | `0x1180` | `0x1180` |
+| `GetPickupPool` | `0x8130` | `0x8140` | `0x8170` | `0x8170` | `0x84D0` | `0x84E0` | `0x81D0` |
+| `GetMenuPool` | `0x8140` | `0x8150` | `0x8180` | `0x8180` | `0x84E0` | `0x84F0` | `0x81E0` |
+| `SetState` | `0x8150` | `0x8160` | `0x8190` | `0x8190` | `0x84F0` | `0x8500` | `0x81F0` |
+| `GetState` | `0x2E20` | `0x2E20` | `0x2E10` | `0x2E10` | `0x2E30` | `0x2E30` | `0x2E60` |
+| `LanMode` | `0x2E30` | ? | `0x2E20` | `0x2E20` | `0x2E40` | `0x2E40` | `0x2E70` |
+| `ProcessGameStuff` | `0x8680` ?? | `0x8690` ~ | `0x87B0` | `0x87B0` | `0x8B10` | `0x8B20` | `0x8810` |
+| `Packet_RSAPublicKeyMismatch` | `0x8850` | `0x8860` | `0x89E0` | `0x89E0` | `0x8D40` | `0x8D50` | `0x8A40` |
+| `Packet_ConnectionBanned` | `0x8870` | `0x8880` | `0x8A00` | `0x8A00` | `0x8D60` | `0x8D70` | `0x8A60` |
+| `Packet_NoFreeIncomingConnections` | `0x88B0` | `0x88C0` | `0x8A40` | `0x8A40` | `0x8DA0` | `0x8DB0` | `0x8AA0` |
+| `Packet_InvalidPassword` | `0x8920` | `0x8930` | `0x8AB0` | `0x8AB0` | `0x8E10` | `0x8E20` | `0x8B10` |
+| `Packet_ConnectionAttemptFailed` | `0x8960` | `0x8970` | `0x8AF0` | `0x8AF0` | `0x8E50` | `0x8E60` | `0x8B50` |
+| `UpdatePlayers` | `0x8A10` | `0x8A20` | `0x8BA0` | `0x8BA0` | `0x8F00` | `0x8F10` | `0x8C00` |
+| `InitializePools` | `0x8160` | `0x8170` | `0x81D0` | `0x81D0` | `0x8530` | `0x8540` | `0x8230` |
+| `InitialNotification` | `0x8380` | `0x8390` | `0x83F0` | `0x83F0` | `0x8750` | `0x8760` | `0x8450` |
+| `GetRakClient` | `0x1A40` | `0x1A50` | `0x1A40` | `0x1A40` | `0x1A50` | `0x1A50` | `0x1A90` |
+| `GetCounter` | `0x8500` | `0x8510` | `0x8570` | `0x8570` | `0x88D0` | `0x88E0` | `0x85D0` |
+| `ResetPlayerPool` | `0x8AE0` | `0x8AF0` | `0x8C70` | `0x8C70` | `0x8FD0` | `0x8FE0` | `0x8CD0` |
+| `Packet_ConnectionRequestAcepted` | `0x8890` | `0x88A0` | `0x8A20` | `0x8A20` | `0x8D80` | `0x8D90` | `0x8A80` |
+| `ResetPools` | `0xA010` | `0xA000` | `0xA190` | `0xA190` | `0xA4E0` | `0xA4F0` | `0xA1E0` |
+| `CNetGame` | ? | ? | `0xB5F0` | `0xB5F0` | `0xB920` | `0xB930` | `0xB610` |
+| `Connect` | ? | ? | `0x85D0` | `0x85D0` | `0x8930` | `0x8940` | `0x8630` |
+| `SpawnScreen` | ? | ? | `0x8640` | `0x8640` | `0x89A0` | `0x89B0` | `0x86A0` |
+| `Process` | ? | ? | `0xB270` | `0xB270` | `0xB5A0` | `0xB5B0` | `0xB290` |
 
 <details><summary>Details</summary>
 
@@ -159,13 +159,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8510` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8580 (1.00), 0.3.7-R3-1 0x8580 (1.00), 0.3.7-R5 0x88F0 (1.00), 0.3.DL 0x85E0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8580` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8580 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8510 (1.00), 0.3.7-R3-1 0x8580 (1.00), 0.3.7-R5 0x88F0 (1.00), 0.3.DL 0x85E0 (1.00) |
-| 0.3.7-R3-1 | `0x8580` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8510 (1.00), 0.3.7-R5 0x88F0 (1.00), 0.3.DL 0x85E0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x88F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8510 (1.00), 0.3.7-R3 0x8580 (1.00), 0.3.7-R3-1 0x8580 (1.00), 0.3.DL 0x85E0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8510` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8580 (1.00), 0.3.7-R3-1 0x8580 (1.00), 0.3.7-R4 0x88E0 (1.00), 0.3.7-R5 0x88F0 (1.00), 0.3.DL 0x85E0 (1.00) |
+| 0.3.7-R2 | `0x8520` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8510 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8510 (1.00), 0.3.7-R3 0x8580 (1.00), 0.3.7-R3-1 0x8580 (1.00), 0.3.7-R4 0x88E0 (1.00), 0.3.7-R5 0x88F0 (1.00), 0.3.DL 0x85E0 (1.00) |
+| 0.3.7-R3 | `0x8580` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8580 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8510 (1.00), 0.3.7-R2 0x8520 (1.00), 0.3.7-R3-1 0x8580 (1.00), 0.3.7-R4 0x88E0 (1.00), 0.3.7-R5 0x88F0 (1.00), 0.3.DL 0x85E0 (1.00) |
+| 0.3.7-R3-1 | `0x8580` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8510 (1.00), 0.3.7-R2 0x8520 (1.00), 0.3.7-R4 0x88E0 (1.00), 0.3.7-R5 0x88F0 (1.00), 0.3.DL 0x85E0 (1.00) |
+| 0.3.7-R4 | `0x88E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x88F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8510 (1.00), 0.3.7-R2 0x8520 (1.00), 0.3.7-R3 0x8580 (1.00), 0.3.7-R3-1 0x8580 (1.00), 0.3.7-R5 0x88F0 (1.00), 0.3.DL 0x85E0 (1.00) |
+| 0.3.7-R5 | `0x88F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8510 (1.00), 0.3.7-R2 0x8520 (1.00), 0.3.7-R3 0x8580 (1.00), 0.3.7-R3-1 0x8580 (1.00), 0.3.DL 0x85E0 (1.00) |
+| 0.3.DL | `0x85E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8510 (1.00), 0.3.7-R2 0x8520 (1.00), 0.3.7-R3 0x8580 (1.00), 0.3.7-R3-1 0x8580 (1.00), 0.3.7-R4 0x88E0 (1.00), 0.3.7-R5 0x88F0 (1.00) |
 
 ### `CNetGame::Packet_DisconnectionNotification`
 
@@ -175,13 +175,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x88E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8A70 (1.00), 0.3.7-R3-1 0x8A70 (1.00), 0.3.7-R5 0x8DE0 (1.00), 0.3.DL 0x8AD0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8A70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A70 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88E0 (1.00), 0.3.7-R3-1 0x8A70 (1.00), 0.3.7-R5 0x8DE0 (1.00), 0.3.DL 0x8AD0 (1.00) |
-| 0.3.7-R3-1 | `0x8A70` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88E0 (1.00), 0.3.7-R5 0x8DE0 (1.00), 0.3.DL 0x8AD0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8DE0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88E0 (1.00), 0.3.7-R3 0x8A70 (1.00), 0.3.7-R3-1 0x8A70 (1.00), 0.3.DL 0x8AD0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x88E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8A70 (1.00), 0.3.7-R3-1 0x8A70 (1.00), 0.3.7-R4 0x8DD0 (1.00), 0.3.7-R5 0x8DE0 (1.00), 0.3.DL 0x8AD0 (1.00) |
+| 0.3.7-R2 | `0x88F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x88E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88E0 (1.00), 0.3.7-R3 0x8A70 (1.00), 0.3.7-R3-1 0x8A70 (1.00), 0.3.7-R4 0x8DD0 (1.00), 0.3.7-R5 0x8DE0 (1.00), 0.3.DL 0x8AD0 (1.00) |
+| 0.3.7-R3 | `0x8A70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A70 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88E0 (1.00), 0.3.7-R2 0x88F0 (1.00), 0.3.7-R3-1 0x8A70 (1.00), 0.3.7-R4 0x8DD0 (1.00), 0.3.7-R5 0x8DE0 (1.00), 0.3.DL 0x8AD0 (1.00) |
+| 0.3.7-R3-1 | `0x8A70` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88E0 (1.00), 0.3.7-R2 0x88F0 (1.00), 0.3.7-R4 0x8DD0 (1.00), 0.3.7-R5 0x8DE0 (1.00), 0.3.DL 0x8AD0 (1.00) |
+| 0.3.7-R4 | `0x8DD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8DE0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88E0 (1.00), 0.3.7-R2 0x88F0 (1.00), 0.3.7-R3 0x8A70 (1.00), 0.3.7-R3-1 0x8A70 (1.00), 0.3.7-R5 0x8DE0 (1.00), 0.3.DL 0x8AD0 (1.00) |
+| 0.3.7-R5 | `0x8DE0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88E0 (1.00), 0.3.7-R2 0x88F0 (1.00), 0.3.7-R3 0x8A70 (1.00), 0.3.7-R3-1 0x8A70 (1.00), 0.3.DL 0x8AD0 (1.00) |
+| 0.3.DL | `0x8AD0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88E0 (1.00), 0.3.7-R2 0x88F0 (1.00), 0.3.7-R3 0x8A70 (1.00), 0.3.7-R3-1 0x8A70 (1.00), 0.3.7-R4 0x8DD0 (1.00), 0.3.7-R5 0x8DE0 (1.00) |
 
 ### `CNetGame::DeleteMarker`
 
@@ -191,13 +191,13 @@ Signature: `void __thiscall(CNetGame* this, NUMBER nIndex)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8AB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8C40 (1.00), 0.3.7-R3-1 0x8C40 (1.00), 0.3.7-R5 0x8FB0 (1.00), 0.3.DL 0x8CA0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8C40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8C40 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8AB0 (1.00), 0.3.7-R3-1 0x8C40 (1.00), 0.3.7-R5 0x8FB0 (1.00), 0.3.DL 0x8CA0 (1.00) |
-| 0.3.7-R3-1 | `0x8C40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8AB0 (1.00), 0.3.7-R5 0x8FB0 (1.00), 0.3.DL 0x8CA0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8FB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8AB0 (1.00), 0.3.7-R3 0x8C40 (1.00), 0.3.7-R3-1 0x8C40 (1.00), 0.3.DL 0x8CA0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8AB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8C40 (1.00), 0.3.7-R3-1 0x8C40 (1.00), 0.3.7-R4 0x8FA0 (1.00), 0.3.7-R5 0x8FB0 (1.00), 0.3.DL 0x8CA0 (1.00) |
+| 0.3.7-R2 | `0x8AC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8AB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8AB0 (1.00), 0.3.7-R3 0x8C40 (1.00), 0.3.7-R3-1 0x8C40 (1.00), 0.3.7-R4 0x8FA0 (1.00), 0.3.7-R5 0x8FB0 (1.00), 0.3.DL 0x8CA0 (1.00) |
+| 0.3.7-R3 | `0x8C40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8C40 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8AB0 (1.00), 0.3.7-R2 0x8AC0 (1.00), 0.3.7-R3-1 0x8C40 (1.00), 0.3.7-R4 0x8FA0 (1.00), 0.3.7-R5 0x8FB0 (1.00), 0.3.DL 0x8CA0 (1.00) |
+| 0.3.7-R3-1 | `0x8C40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8AB0 (1.00), 0.3.7-R2 0x8AC0 (1.00), 0.3.7-R4 0x8FA0 (1.00), 0.3.7-R5 0x8FB0 (1.00), 0.3.DL 0x8CA0 (1.00) |
+| 0.3.7-R4 | `0x8FA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8FB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8AB0 (1.00), 0.3.7-R2 0x8AC0 (1.00), 0.3.7-R3 0x8C40 (1.00), 0.3.7-R3-1 0x8C40 (1.00), 0.3.7-R5 0x8FB0 (1.00), 0.3.DL 0x8CA0 (1.00) |
+| 0.3.7-R5 | `0x8FB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8AB0 (1.00), 0.3.7-R2 0x8AC0 (1.00), 0.3.7-R3 0x8C40 (1.00), 0.3.7-R3-1 0x8C40 (1.00), 0.3.DL 0x8CA0 (1.00) |
+| 0.3.DL | `0x8CA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8AB0 (1.00), 0.3.7-R2 0x8AC0 (1.00), 0.3.7-R3 0x8C40 (1.00), 0.3.7-R3-1 0x8C40 (1.00), 0.3.7-R4 0x8FA0 (1.00), 0.3.7-R5 0x8FB0 (1.00) |
 
 ### `CNetGame::ResetVehiclePool`
 
@@ -207,13 +207,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8B80` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8D10 (1.00), 0.3.7-R3-1 0x8D10 (1.00), 0.3.7-R5 0x9080 (1.00), 0.3.DL 0x8D70 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8D10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8D10 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8B80 (1.00), 0.3.7-R3-1 0x8D10 (1.00), 0.3.7-R5 0x9080 (1.00), 0.3.DL 0x8D70 (1.00) |
-| 0.3.7-R3-1 | `0x8D10` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8B80 (1.00), 0.3.7-R5 0x9080 (1.00), 0.3.DL 0x8D70 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9080` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8B80 (1.00), 0.3.7-R3 0x8D10 (1.00), 0.3.7-R3-1 0x8D10 (1.00), 0.3.DL 0x8D70 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8B80` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8D10 (1.00), 0.3.7-R3-1 0x8D10 (1.00), 0.3.7-R4 0x9070 (1.00), 0.3.7-R5 0x9080 (1.00), 0.3.DL 0x8D70 (1.00) |
+| 0.3.7-R2 | `0x8B90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8B80 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8B80 (1.00), 0.3.7-R3 0x8D10 (1.00), 0.3.7-R3-1 0x8D10 (1.00), 0.3.7-R4 0x9070 (1.00), 0.3.7-R5 0x9080 (1.00), 0.3.DL 0x8D70 (1.00) |
+| 0.3.7-R3 | `0x8D10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8D10 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8B80 (1.00), 0.3.7-R2 0x8B90 (1.00), 0.3.7-R3-1 0x8D10 (1.00), 0.3.7-R4 0x9070 (1.00), 0.3.7-R5 0x9080 (1.00), 0.3.DL 0x8D70 (1.00) |
+| 0.3.7-R3-1 | `0x8D10` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8B80 (1.00), 0.3.7-R2 0x8B90 (1.00), 0.3.7-R4 0x9070 (1.00), 0.3.7-R5 0x9080 (1.00), 0.3.DL 0x8D70 (1.00) |
+| 0.3.7-R4 | `0x9070` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9080 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8B80 (1.00), 0.3.7-R2 0x8B90 (1.00), 0.3.7-R3 0x8D10 (1.00), 0.3.7-R3-1 0x8D10 (1.00), 0.3.7-R5 0x9080 (1.00), 0.3.DL 0x8D70 (1.00) |
+| 0.3.7-R5 | `0x9080` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8B80 (1.00), 0.3.7-R2 0x8B90 (1.00), 0.3.7-R3 0x8D10 (1.00), 0.3.7-R3-1 0x8D10 (1.00), 0.3.DL 0x8D70 (1.00) |
+| 0.3.DL | `0x8D70` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8B80 (1.00), 0.3.7-R2 0x8B90 (1.00), 0.3.7-R3 0x8D10 (1.00), 0.3.7-R3-1 0x8D10 (1.00), 0.3.7-R4 0x9070 (1.00), 0.3.7-R5 0x9080 (1.00) |
 
 ### `CNetGame::ResetTextDrawPool`
 
@@ -223,13 +223,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8C20` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8DB0 (1.00), 0.3.7-R3-1 0x8DB0 (1.00), 0.3.7-R5 0x9110 (1.00), 0.3.DL 0x8E10 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8DB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8DB0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8C20 (1.00), 0.3.7-R3-1 0x8DB0 (1.00), 0.3.7-R5 0x9110 (1.00), 0.3.DL 0x8E10 (1.00) |
-| 0.3.7-R3-1 | `0x8DB0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8C20 (1.00), 0.3.7-R5 0x9110 (1.00), 0.3.DL 0x8E10 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9110` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8C20 (1.00), 0.3.7-R3 0x8DB0 (1.00), 0.3.7-R3-1 0x8DB0 (1.00), 0.3.DL 0x8E10 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8C20` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8DB0 (1.00), 0.3.7-R3-1 0x8DB0 (1.00), 0.3.7-R4 0x9110 (1.00), 0.3.7-R5 0x9110 (1.00), 0.3.DL 0x8E10 (1.00) |
+| 0.3.7-R2 | `0x8C30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8C20 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8C20 (1.00), 0.3.7-R3 0x8DB0 (1.00), 0.3.7-R3-1 0x8DB0 (1.00), 0.3.7-R4 0x9110 (1.00), 0.3.7-R5 0x9110 (1.00), 0.3.DL 0x8E10 (1.00) |
+| 0.3.7-R3 | `0x8DB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8DB0 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8C20 (1.00), 0.3.7-R2 0x8C30 (1.00), 0.3.7-R3-1 0x8DB0 (1.00), 0.3.7-R4 0x9110 (1.00), 0.3.7-R5 0x9110 (1.00), 0.3.DL 0x8E10 (1.00) |
+| 0.3.7-R3-1 | `0x8DB0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8C20 (1.00), 0.3.7-R2 0x8C30 (1.00), 0.3.7-R4 0x9110 (1.00), 0.3.7-R5 0x9110 (1.00), 0.3.DL 0x8E10 (1.00) |
+| 0.3.7-R4 | `0x9110` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9110 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8C20 (1.00), 0.3.7-R2 0x8C30 (1.00), 0.3.7-R3 0x8DB0 (1.00), 0.3.7-R3-1 0x8DB0 (1.00), 0.3.7-R5 0x9110 (1.00), 0.3.DL 0x8E10 (1.00) |
+| 0.3.7-R5 | `0x9110` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8C20 (1.00), 0.3.7-R2 0x8C30 (1.00), 0.3.7-R3 0x8DB0 (1.00), 0.3.7-R3-1 0x8DB0 (1.00), 0.3.DL 0x8E10 (1.00) |
+| 0.3.DL | `0x8E10` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8C20 (1.00), 0.3.7-R2 0x8C30 (1.00), 0.3.7-R3 0x8DB0 (1.00), 0.3.7-R3-1 0x8DB0 (1.00), 0.3.7-R4 0x9110 (1.00), 0.3.7-R5 0x9110 (1.00) |
 
 ### `CNetGame::ResetObjectPool`
 
@@ -239,13 +239,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8CC0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8E50 (1.00), 0.3.7-R3-1 0x8E50 (1.00), 0.3.7-R5 0x91B0 (1.00), 0.3.DL 0x8EB0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8E50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8E50 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8CC0 (1.00), 0.3.7-R3-1 0x8E50 (1.00), 0.3.7-R5 0x91B0 (1.00), 0.3.DL 0x8EB0 (1.00) |
-| 0.3.7-R3-1 | `0x8E50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8CC0 (1.00), 0.3.7-R5 0x91B0 (1.00), 0.3.DL 0x8EB0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x91B0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8CC0 (1.00), 0.3.7-R3 0x8E50 (1.00), 0.3.7-R3-1 0x8E50 (1.00), 0.3.DL 0x8EB0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8CC0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8E50 (1.00), 0.3.7-R3-1 0x8E50 (1.00), 0.3.7-R4 0x91B0 (1.00), 0.3.7-R5 0x91B0 (1.00), 0.3.DL 0x8EB0 (1.00) |
+| 0.3.7-R2 | `0x8CD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8CC0 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8CC0 (1.00), 0.3.7-R3 0x8E50 (1.00), 0.3.7-R3-1 0x8E50 (1.00), 0.3.7-R4 0x91B0 (1.00), 0.3.7-R5 0x91B0 (1.00), 0.3.DL 0x8EB0 (1.00) |
+| 0.3.7-R3 | `0x8E50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8E50 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8CC0 (1.00), 0.3.7-R2 0x8CD0 (1.00), 0.3.7-R3-1 0x8E50 (1.00), 0.3.7-R4 0x91B0 (1.00), 0.3.7-R5 0x91B0 (1.00), 0.3.DL 0x8EB0 (1.00) |
+| 0.3.7-R3-1 | `0x8E50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8CC0 (1.00), 0.3.7-R2 0x8CD0 (1.00), 0.3.7-R4 0x91B0 (1.00), 0.3.7-R5 0x91B0 (1.00), 0.3.DL 0x8EB0 (1.00) |
+| 0.3.7-R4 | `0x91B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x91B0 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8CC0 (1.00), 0.3.7-R2 0x8CD0 (1.00), 0.3.7-R3 0x8E50 (1.00), 0.3.7-R3-1 0x8E50 (1.00), 0.3.7-R5 0x91B0 (1.00), 0.3.DL 0x8EB0 (1.00) |
+| 0.3.7-R5 | `0x91B0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8CC0 (1.00), 0.3.7-R2 0x8CD0 (1.00), 0.3.7-R3 0x8E50 (1.00), 0.3.7-R3-1 0x8E50 (1.00), 0.3.DL 0x8EB0 (1.00) |
+| 0.3.DL | `0x8EB0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8CC0 (1.00), 0.3.7-R2 0x8CD0 (1.00), 0.3.7-R3 0x8E50 (1.00), 0.3.7-R3-1 0x8E50 (1.00), 0.3.7-R4 0x91B0 (1.00), 0.3.7-R5 0x91B0 (1.00) |
 
 ### `CNetGame::ResetGangZonePool`
 
@@ -255,13 +255,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8D60` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8EF0 (1.00), 0.3.7-R3-1 0x8EF0 (1.00), 0.3.7-R5 0x9250 (1.00), 0.3.DL 0x8F50 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8EF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8EF0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8D60 (1.00), 0.3.7-R3-1 0x8EF0 (1.00), 0.3.7-R5 0x9250 (1.00), 0.3.DL 0x8F50 (1.00) |
-| 0.3.7-R3-1 | `0x8EF0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8D60 (1.00), 0.3.7-R5 0x9250 (1.00), 0.3.DL 0x8F50 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9250` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8D60 (1.00), 0.3.7-R3 0x8EF0 (1.00), 0.3.7-R3-1 0x8EF0 (1.00), 0.3.DL 0x8F50 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8D60` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8EF0 (1.00), 0.3.7-R3-1 0x8EF0 (1.00), 0.3.7-R4 0x9250 (1.00), 0.3.7-R5 0x9250 (1.00), 0.3.DL 0x8F50 (1.00) |
+| 0.3.7-R2 | `0x8D70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8D60 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8D60 (1.00), 0.3.7-R3 0x8EF0 (1.00), 0.3.7-R3-1 0x8EF0 (1.00), 0.3.7-R4 0x9250 (1.00), 0.3.7-R5 0x9250 (1.00), 0.3.DL 0x8F50 (1.00) |
+| 0.3.7-R3 | `0x8EF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8EF0 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8D60 (1.00), 0.3.7-R2 0x8D70 (1.00), 0.3.7-R3-1 0x8EF0 (1.00), 0.3.7-R4 0x9250 (1.00), 0.3.7-R5 0x9250 (1.00), 0.3.DL 0x8F50 (1.00) |
+| 0.3.7-R3-1 | `0x8EF0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8D60 (1.00), 0.3.7-R2 0x8D70 (1.00), 0.3.7-R4 0x9250 (1.00), 0.3.7-R5 0x9250 (1.00), 0.3.DL 0x8F50 (1.00) |
+| 0.3.7-R4 | `0x9250` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9250 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8D60 (1.00), 0.3.7-R2 0x8D70 (1.00), 0.3.7-R3 0x8EF0 (1.00), 0.3.7-R3-1 0x8EF0 (1.00), 0.3.7-R5 0x9250 (1.00), 0.3.DL 0x8F50 (1.00) |
+| 0.3.7-R5 | `0x9250` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8D60 (1.00), 0.3.7-R2 0x8D70 (1.00), 0.3.7-R3 0x8EF0 (1.00), 0.3.7-R3-1 0x8EF0 (1.00), 0.3.DL 0x8F50 (1.00) |
+| 0.3.DL | `0x8F50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8D60 (1.00), 0.3.7-R2 0x8D70 (1.00), 0.3.7-R3 0x8EF0 (1.00), 0.3.7-R3-1 0x8EF0 (1.00), 0.3.7-R4 0x9250 (1.00), 0.3.7-R5 0x9250 (1.00) |
 
 ### `CNetGame::ResetPickupPool`
 
@@ -271,13 +271,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8E00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8F90 (1.00), 0.3.7-R3-1 0x8F90 (1.00), 0.3.7-R5 0x92F0 (1.00), 0.3.DL 0x8FF0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8F90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8F90 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E00 (1.00), 0.3.7-R3-1 0x8F90 (1.00), 0.3.7-R5 0x92F0 (1.00), 0.3.DL 0x8FF0 (1.00) |
-| 0.3.7-R3-1 | `0x8F90` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E00 (1.00), 0.3.7-R5 0x92F0 (1.00), 0.3.DL 0x8FF0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x92F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E00 (1.00), 0.3.7-R3 0x8F90 (1.00), 0.3.7-R3-1 0x8F90 (1.00), 0.3.DL 0x8FF0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8E00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8F90 (1.00), 0.3.7-R3-1 0x8F90 (1.00), 0.3.7-R4 0x92F0 (1.00), 0.3.7-R5 0x92F0 (1.00), 0.3.DL 0x8FF0 (1.00) |
+| 0.3.7-R2 | `0x8E10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8E00 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E00 (1.00), 0.3.7-R3 0x8F90 (1.00), 0.3.7-R3-1 0x8F90 (1.00), 0.3.7-R4 0x92F0 (1.00), 0.3.7-R5 0x92F0 (1.00), 0.3.DL 0x8FF0 (1.00) |
+| 0.3.7-R3 | `0x8F90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8F90 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E00 (1.00), 0.3.7-R2 0x8E10 (1.00), 0.3.7-R3-1 0x8F90 (1.00), 0.3.7-R4 0x92F0 (1.00), 0.3.7-R5 0x92F0 (1.00), 0.3.DL 0x8FF0 (1.00) |
+| 0.3.7-R3-1 | `0x8F90` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E00 (1.00), 0.3.7-R2 0x8E10 (1.00), 0.3.7-R4 0x92F0 (1.00), 0.3.7-R5 0x92F0 (1.00), 0.3.DL 0x8FF0 (1.00) |
+| 0.3.7-R4 | `0x92F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x92F0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E00 (1.00), 0.3.7-R2 0x8E10 (1.00), 0.3.7-R3 0x8F90 (1.00), 0.3.7-R3-1 0x8F90 (1.00), 0.3.7-R5 0x92F0 (1.00), 0.3.DL 0x8FF0 (1.00) |
+| 0.3.7-R5 | `0x92F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E00 (1.00), 0.3.7-R2 0x8E10 (1.00), 0.3.7-R3 0x8F90 (1.00), 0.3.7-R3-1 0x8F90 (1.00), 0.3.DL 0x8FF0 (1.00) |
+| 0.3.DL | `0x8FF0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E00 (1.00), 0.3.7-R2 0x8E10 (1.00), 0.3.7-R3 0x8F90 (1.00), 0.3.7-R3-1 0x8F90 (1.00), 0.3.7-R4 0x92F0 (1.00), 0.3.7-R5 0x92F0 (1.00) |
 
 ### `CNetGame::ResetMenuPool`
 
@@ -287,13 +287,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8E60` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8FF0 (1.00), 0.3.7-R3-1 0x8FF0 (1.00), 0.3.7-R5 0x9350 (1.00), 0.3.DL 0x9050 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8FF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8FF0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E60 (1.00), 0.3.7-R3-1 0x8FF0 (1.00), 0.3.7-R5 0x9350 (1.00), 0.3.DL 0x9050 (1.00) |
-| 0.3.7-R3-1 | `0x8FF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E60 (1.00), 0.3.7-R5 0x9350 (1.00), 0.3.DL 0x9050 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9350` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E60 (1.00), 0.3.7-R3 0x8FF0 (1.00), 0.3.7-R3-1 0x8FF0 (1.00), 0.3.DL 0x9050 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8E60` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8FF0 (1.00), 0.3.7-R3-1 0x8FF0 (1.00), 0.3.7-R4 0x9350 (1.00), 0.3.7-R5 0x9350 (1.00), 0.3.DL 0x9050 (1.00) |
+| 0.3.7-R2 | `0x8E70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8E60 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E60 (1.00), 0.3.7-R3 0x8FF0 (1.00), 0.3.7-R3-1 0x8FF0 (1.00), 0.3.7-R4 0x9350 (1.00), 0.3.7-R5 0x9350 (1.00), 0.3.DL 0x9050 (1.00) |
+| 0.3.7-R3 | `0x8FF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8FF0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E60 (1.00), 0.3.7-R2 0x8E70 (1.00), 0.3.7-R3-1 0x8FF0 (1.00), 0.3.7-R4 0x9350 (1.00), 0.3.7-R5 0x9350 (1.00), 0.3.DL 0x9050 (1.00) |
+| 0.3.7-R3-1 | `0x8FF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E60 (1.00), 0.3.7-R2 0x8E70 (1.00), 0.3.7-R4 0x9350 (1.00), 0.3.7-R5 0x9350 (1.00), 0.3.DL 0x9050 (1.00) |
+| 0.3.7-R4 | `0x9350` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9350 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E60 (1.00), 0.3.7-R2 0x8E70 (1.00), 0.3.7-R3 0x8FF0 (1.00), 0.3.7-R3-1 0x8FF0 (1.00), 0.3.7-R5 0x9350 (1.00), 0.3.DL 0x9050 (1.00) |
+| 0.3.7-R5 | `0x9350` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E60 (1.00), 0.3.7-R2 0x8E70 (1.00), 0.3.7-R3 0x8FF0 (1.00), 0.3.7-R3-1 0x8FF0 (1.00), 0.3.DL 0x9050 (1.00) |
+| 0.3.DL | `0x9050` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8E60 (1.00), 0.3.7-R2 0x8E70 (1.00), 0.3.7-R3 0x8FF0 (1.00), 0.3.7-R3-1 0x8FF0 (1.00), 0.3.7-R4 0x9350 (1.00), 0.3.7-R5 0x9350 (1.00) |
 
 ### `CNetGame::ResetLabelPool`
 
@@ -303,13 +303,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8F00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9080 (1.00), 0.3.7-R3-1 0x9080 (1.00), 0.3.7-R5 0x9490 (1.00), 0.3.DL 0x90E0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x9080` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9080 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8F00 (1.00), 0.3.7-R3-1 0x9080 (1.00), 0.3.7-R5 0x9490 (1.00), 0.3.DL 0x90E0 (1.00) |
-| 0.3.7-R3-1 | `0x9080` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8F00 (1.00), 0.3.7-R5 0x9490 (1.00), 0.3.DL 0x90E0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9490` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8F00 (1.00), 0.3.7-R3 0x9080 (1.00), 0.3.7-R3-1 0x9080 (1.00), 0.3.DL 0x90E0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8F00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9080 (1.00), 0.3.7-R3-1 0x9080 (1.00), 0.3.7-R4 0x93E0 (1.00), 0.3.7-R5 0x93F0 (1.00), 0.3.DL 0x90E0 (1.00) |
+| 0.3.7-R2 | `0x8F00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8F00 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8F00 (1.00), 0.3.7-R3 0x9080 (1.00), 0.3.7-R3-1 0x9080 (1.00), 0.3.7-R4 0x93E0 (1.00), 0.3.7-R5 0x93F0 (1.00), 0.3.DL 0x90E0 (1.00) |
+| 0.3.7-R3 | `0x9080` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9080 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8F00 (1.00), 0.3.7-R2 0x8F00 (1.00), 0.3.7-R3-1 0x9080 (1.00), 0.3.7-R4 0x93E0 (1.00), 0.3.7-R5 0x93F0 (1.00), 0.3.DL 0x90E0 (1.00) |
+| 0.3.7-R3-1 | `0x9080` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8F00 (1.00), 0.3.7-R2 0x8F00 (1.00), 0.3.7-R4 0x93E0 (1.00), 0.3.7-R5 0x93F0 (1.00), 0.3.DL 0x90E0 (1.00) |
+| 0.3.7-R4 | `0x93E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x93F0 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8F00 (1.00), 0.3.7-R2 0x8F00 (1.00), 0.3.7-R3 0x9080 (1.00), 0.3.7-R3-1 0x9080 (1.00), 0.3.7-R5 0x93F0 (1.00), 0.3.DL 0x90E0 (1.00) |
+| 0.3.7-R5 | `0x93F0` | verified | call-pattern | analysis | stores the new pool into m_pPools->m_pLabel (`mov [ecx+0x18], eax`, the R5 offset) and allocates 0x10800 bytes like ResetLabelPool in R1, R3-1 and 0.3.DL; SAMP-API swapped it with ResetActorPool; SAMP-API has 0x9490 |
+| 0.3.DL | `0x90E0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8F00 (1.00), 0.3.7-R2 0x8F00 (1.00), 0.3.7-R3 0x9080 (1.00), 0.3.7-R3-1 0x9080 (1.00), 0.3.7-R4 0x93E0 (1.00), 0.3.7-R5 0x93F0 (1.00) |
 
 ### `CNetGame::ResetActorPool`
 
@@ -319,13 +319,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8FA0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9120 (1.00), 0.3.7-R3-1 0x9120 (1.00), 0.3.7-R5 0x93F0 (1.00), 0.3.DL 0x9180 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x9120` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9120 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8FA0 (1.00), 0.3.7-R3-1 0x9120 (1.00), 0.3.7-R5 0x93F0 (1.00), 0.3.DL 0x9180 (1.00) |
-| 0.3.7-R3-1 | `0x9120` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8FA0 (1.00), 0.3.7-R5 0x93F0 (1.00), 0.3.DL 0x9180 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x93F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8FA0 (1.00), 0.3.7-R3 0x9120 (1.00), 0.3.7-R3-1 0x9120 (1.00), 0.3.DL 0x9180 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8FA0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9120 (1.00), 0.3.7-R3-1 0x9120 (1.00), 0.3.7-R4 0x9480 (1.00), 0.3.7-R5 0x9490 (1.00), 0.3.DL 0x9180 (1.00) |
+| 0.3.7-R2 | `0x8FA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8FA0 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8FA0 (1.00), 0.3.7-R3 0x9120 (1.00), 0.3.7-R3-1 0x9120 (1.00), 0.3.7-R4 0x9480 (1.00), 0.3.7-R5 0x9490 (1.00), 0.3.DL 0x9180 (1.00) |
+| 0.3.7-R3 | `0x9120` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9120 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8FA0 (1.00), 0.3.7-R2 0x8FA0 (1.00), 0.3.7-R3-1 0x9120 (1.00), 0.3.7-R4 0x9480 (1.00), 0.3.7-R5 0x9490 (1.00), 0.3.DL 0x9180 (1.00) |
+| 0.3.7-R3-1 | `0x9120` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8FA0 (1.00), 0.3.7-R2 0x8FA0 (1.00), 0.3.7-R4 0x9480 (1.00), 0.3.7-R5 0x9490 (1.00), 0.3.DL 0x9180 (1.00) |
+| 0.3.7-R4 | `0x9480` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9490 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8FA0 (1.00), 0.3.7-R2 0x8FA0 (1.00), 0.3.7-R3 0x9120 (1.00), 0.3.7-R3-1 0x9120 (1.00), 0.3.7-R5 0x9490 (1.00), 0.3.DL 0x9180 (1.00) |
+| 0.3.7-R5 | `0x9490` | verified | call-pattern | analysis | stores into m_pPools->m_pActor (`mov [ecx+0x10], eax`, the R5 offset) and allocates 0x4E24 bytes like ResetActorPool in R1, R3-1 and 0.3.DL; SAMP-API swapped it with ResetLabelPool; SAMP-API has 0x93F0 |
+| 0.3.DL | `0x9180` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8FA0 (1.00), 0.3.7-R2 0x8FA0 (1.00), 0.3.7-R3 0x9120 (1.00), 0.3.7-R3-1 0x9120 (1.00), 0.3.7-R4 0x9480 (1.00), 0.3.7-R5 0x9490 (1.00) |
 
 ### `CNetGame::~CNetGame`
 
@@ -335,13 +335,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9380` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9510 (1.00), 0.3.7-R3-1 0x9510 (1.00), 0.3.7-R5 0x9880 (1.00), 0.3.DL 0x9570 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x9510` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9510 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9380 (1.00), 0.3.7-R3-1 0x9510 (1.00), 0.3.7-R5 0x9880 (1.00), 0.3.DL 0x9570 (1.00) |
-| 0.3.7-R3-1 | `0x9510` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9380 (1.00), 0.3.7-R5 0x9880 (1.00), 0.3.DL 0x9570 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9880` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9380 (1.00), 0.3.7-R3 0x9510 (1.00), 0.3.7-R3-1 0x9510 (1.00), 0.3.DL 0x9570 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x9380` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9510 (1.00), 0.3.7-R3-1 0x9510 (1.00), 0.3.7-R4 0x9870 (1.00), 0.3.7-R5 0x9880 (1.00), 0.3.DL 0x9570 (1.00) |
+| 0.3.7-R2 | `0x9390` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9380 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9380 (1.00), 0.3.7-R3 0x9510 (1.00), 0.3.7-R3-1 0x9510 (1.00), 0.3.7-R4 0x9870 (1.00), 0.3.7-R5 0x9880 (1.00), 0.3.DL 0x9570 (1.00) |
+| 0.3.7-R3 | `0x9510` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9510 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9380 (1.00), 0.3.7-R2 0x9390 (1.00), 0.3.7-R3-1 0x9510 (1.00), 0.3.7-R4 0x9870 (1.00), 0.3.7-R5 0x9880 (1.00), 0.3.DL 0x9570 (1.00) |
+| 0.3.7-R3-1 | `0x9510` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9380 (1.00), 0.3.7-R2 0x9390 (1.00), 0.3.7-R4 0x9870 (1.00), 0.3.7-R5 0x9880 (1.00), 0.3.DL 0x9570 (1.00) |
+| 0.3.7-R4 | `0x9870` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9880 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9380 (1.00), 0.3.7-R2 0x9390 (1.00), 0.3.7-R3 0x9510 (1.00), 0.3.7-R3-1 0x9510 (1.00), 0.3.7-R5 0x9880 (1.00), 0.3.DL 0x9570 (1.00) |
+| 0.3.7-R5 | `0x9880` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9380 (1.00), 0.3.7-R2 0x9390 (1.00), 0.3.7-R3 0x9510 (1.00), 0.3.7-R3-1 0x9510 (1.00), 0.3.DL 0x9570 (1.00) |
+| 0.3.DL | `0x9570` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9380 (1.00), 0.3.7-R2 0x9390 (1.00), 0.3.7-R3 0x9510 (1.00), 0.3.7-R3-1 0x9510 (1.00), 0.3.7-R4 0x9870 (1.00), 0.3.7-R5 0x9880 (1.00) |
 
 ### `CNetGame::Packet_UnoccupiedSync`
 
@@ -351,13 +351,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9550` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x96D0 (0.99), 0.3.7-R3-1 0x96D0 (0.99), 0.3.7-R5 0x9A40 (0.99), 0.3.DL 0x9730 (0.99) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x96D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x96D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9550 (0.99), 0.3.7-R3-1 0x96D0 (1.00), 0.3.7-R5 0x9A40 (1.00), 0.3.DL 0x9730 (1.00) |
-| 0.3.7-R3-1 | `0x96D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9550 (0.99), 0.3.7-R5 0x9A40 (1.00), 0.3.DL 0x9730 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9A40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9550 (0.99), 0.3.7-R3 0x96D0 (1.00), 0.3.7-R3-1 0x96D0 (1.00), 0.3.DL 0x9730 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x9550` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x96D0 (0.99), 0.3.7-R3-1 0x96D0 (0.99), 0.3.7-R4 0x9A30 (0.99), 0.3.7-R5 0x9A40 (0.99), 0.3.DL 0x9730 (0.99) |
+| 0.3.7-R2 | `0x9550` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9550 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9550 (1.00), 0.3.7-R3 0x96D0 (0.99), 0.3.7-R3-1 0x96D0 (0.99), 0.3.7-R4 0x9A30 (0.99), 0.3.7-R5 0x9A40 (0.99), 0.3.DL 0x9730 (0.99) |
+| 0.3.7-R3 | `0x96D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x96D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9550 (0.99), 0.3.7-R2 0x9550 (0.99), 0.3.7-R3-1 0x96D0 (1.00), 0.3.7-R4 0x9A30 (1.00), 0.3.7-R5 0x9A40 (1.00), 0.3.DL 0x9730 (1.00) |
+| 0.3.7-R3-1 | `0x96D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9550 (0.99), 0.3.7-R2 0x9550 (0.99), 0.3.7-R4 0x9A30 (1.00), 0.3.7-R5 0x9A40 (1.00), 0.3.DL 0x9730 (1.00) |
+| 0.3.7-R4 | `0x9A30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9A40 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9550 (0.99), 0.3.7-R2 0x9550 (0.99), 0.3.7-R3 0x96D0 (1.00), 0.3.7-R3-1 0x96D0 (1.00), 0.3.7-R5 0x9A40 (1.00), 0.3.DL 0x9730 (1.00) |
+| 0.3.7-R5 | `0x9A40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9550 (0.99), 0.3.7-R2 0x9550 (0.99), 0.3.7-R3 0x96D0 (1.00), 0.3.7-R3-1 0x96D0 (1.00), 0.3.DL 0x9730 (1.00) |
+| 0.3.DL | `0x9730` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9550 (0.99), 0.3.7-R2 0x9550 (0.99), 0.3.7-R3 0x96D0 (1.00), 0.3.7-R3-1 0x96D0 (1.00), 0.3.7-R4 0x9A30 (1.00), 0.3.7-R5 0x9A40 (1.00) |
 
 ### `CNetGame::Packet_BulletSync`
 
@@ -367,13 +367,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9650` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x97D0 (0.95), 0.3.7-R3-1 0x97D0 (0.95), 0.3.7-R5 0x9B40 (0.98), 0.3.DL 0x9830 (0.98) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x97D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x97D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9650 (0.95), 0.3.7-R3-1 0x97D0 (1.00), 0.3.7-R5 0x9B40 (0.96), 0.3.DL 0x9830 (0.96) |
-| 0.3.7-R3-1 | `0x97D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9650 (0.95), 0.3.7-R5 0x9B40 (0.96), 0.3.DL 0x9830 (0.96) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9B40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9650 (0.98), 0.3.7-R3 0x97D0 (0.96), 0.3.7-R3-1 0x97D0 (0.96), 0.3.DL 0x9830 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x9650` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x97D0 (0.95), 0.3.7-R3-1 0x97D0 (0.95), 0.3.7-R4 0x9B30 (0.98), 0.3.7-R5 0x9B40 (0.98), 0.3.DL 0x9830 (0.98) |
+| 0.3.7-R2 | `0x9650` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9650 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9650 (1.00), 0.3.7-R3 0x97D0 (0.95), 0.3.7-R3-1 0x97D0 (0.95), 0.3.7-R4 0x9B30 (0.98), 0.3.7-R5 0x9B40 (0.98), 0.3.DL 0x9830 (0.98) |
+| 0.3.7-R3 | `0x97D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x97D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9650 (0.95), 0.3.7-R2 0x9650 (0.95), 0.3.7-R3-1 0x97D0 (1.00), 0.3.7-R4 0x9B30 (0.96), 0.3.7-R5 0x9B40 (0.96), 0.3.DL 0x9830 (0.96) |
+| 0.3.7-R3-1 | `0x97D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9650 (0.95), 0.3.7-R2 0x9650 (0.95), 0.3.7-R4 0x9B30 (0.96), 0.3.7-R5 0x9B40 (0.96), 0.3.DL 0x9830 (0.96) |
+| 0.3.7-R4 | `0x9B30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9B40 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9650 (0.98), 0.3.7-R2 0x9650 (0.98), 0.3.7-R3 0x97D0 (0.96), 0.3.7-R3-1 0x97D0 (0.96), 0.3.7-R5 0x9B40 (1.00), 0.3.DL 0x9830 (1.00) |
+| 0.3.7-R5 | `0x9B40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9650 (0.98), 0.3.7-R2 0x9650 (0.98), 0.3.7-R3 0x97D0 (0.96), 0.3.7-R3-1 0x97D0 (0.96), 0.3.DL 0x9830 (1.00) |
+| 0.3.DL | `0x9830` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9650 (0.98), 0.3.7-R2 0x9650 (0.98), 0.3.7-R3 0x97D0 (0.96), 0.3.7-R3-1 0x97D0 (0.96), 0.3.7-R4 0x9B30 (1.00), 0.3.7-R5 0x9B40 (1.00) |
 
 ### `CNetGame::Packet_AimSync`
 
@@ -383,13 +383,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9750` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x98D0 (0.98), 0.3.7-R3-1 0x98D0 (0.98), 0.3.7-R5 0x9C40 (0.98), 0.3.DL 0x9930 (0.98) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x98D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x98D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9750 (0.98), 0.3.7-R3-1 0x98D0 (1.00), 0.3.7-R5 0x9C40 (1.00), 0.3.DL 0x9930 (1.00) |
-| 0.3.7-R3-1 | `0x98D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9750 (0.98), 0.3.7-R5 0x9C40 (1.00), 0.3.DL 0x9930 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9C40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9750 (0.98), 0.3.7-R3 0x98D0 (1.00), 0.3.7-R3-1 0x98D0 (1.00), 0.3.DL 0x9930 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x9750` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x98D0 (0.98), 0.3.7-R3-1 0x98D0 (0.98), 0.3.7-R4 0x9C30 (0.98), 0.3.7-R5 0x9C40 (0.98), 0.3.DL 0x9930 (0.98) |
+| 0.3.7-R2 | `0x9750` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9750 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9750 (1.00), 0.3.7-R3 0x98D0 (0.98), 0.3.7-R3-1 0x98D0 (0.98), 0.3.7-R4 0x9C30 (0.98), 0.3.7-R5 0x9C40 (0.98), 0.3.DL 0x9930 (0.98) |
+| 0.3.7-R3 | `0x98D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x98D0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9750 (0.98), 0.3.7-R2 0x9750 (0.98), 0.3.7-R3-1 0x98D0 (1.00), 0.3.7-R4 0x9C30 (1.00), 0.3.7-R5 0x9C40 (1.00), 0.3.DL 0x9930 (1.00) |
+| 0.3.7-R3-1 | `0x98D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9750 (0.98), 0.3.7-R2 0x9750 (0.98), 0.3.7-R4 0x9C30 (1.00), 0.3.7-R5 0x9C40 (1.00), 0.3.DL 0x9930 (1.00) |
+| 0.3.7-R4 | `0x9C30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9C40 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9750 (0.98), 0.3.7-R2 0x9750 (0.98), 0.3.7-R3 0x98D0 (1.00), 0.3.7-R3-1 0x98D0 (1.00), 0.3.7-R5 0x9C40 (1.00), 0.3.DL 0x9930 (1.00) |
+| 0.3.7-R5 | `0x9C40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9750 (0.98), 0.3.7-R2 0x9750 (0.98), 0.3.7-R3 0x98D0 (1.00), 0.3.7-R3-1 0x98D0 (1.00), 0.3.DL 0x9930 (1.00) |
+| 0.3.DL | `0x9930` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9750 (0.98), 0.3.7-R2 0x9750 (0.98), 0.3.7-R3 0x98D0 (1.00), 0.3.7-R3-1 0x98D0 (1.00), 0.3.7-R4 0x9C30 (1.00), 0.3.7-R5 0x9C40 (1.00) |
 
 ### `CNetGame::Packet_PassengerSync`
 
@@ -399,13 +399,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9840` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x99C0 (0.98), 0.3.7-R3-1 0x99C0 (0.98), 0.3.7-R5 0x9D30 (0.98), 0.3.DL 0x9A20 (0.98) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x99C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x99C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9840 (0.98), 0.3.7-R3-1 0x99C0 (1.00), 0.3.7-R5 0x9D30 (1.00), 0.3.DL 0x9A20 (1.00) |
-| 0.3.7-R3-1 | `0x99C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9840 (0.98), 0.3.7-R5 0x9D30 (1.00), 0.3.DL 0x9A20 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9D30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9840 (0.98), 0.3.7-R3 0x99C0 (1.00), 0.3.7-R3-1 0x99C0 (1.00), 0.3.DL 0x9A20 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x9840` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x99C0 (0.98), 0.3.7-R3-1 0x99C0 (0.98), 0.3.7-R4 0x9D20 (0.98), 0.3.7-R5 0x9D30 (0.98), 0.3.DL 0x9A20 (0.98) |
+| 0.3.7-R2 | `0x9840` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9840 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9840 (1.00), 0.3.7-R3 0x99C0 (0.98), 0.3.7-R3-1 0x99C0 (0.98), 0.3.7-R4 0x9D20 (0.98), 0.3.7-R5 0x9D30 (0.98), 0.3.DL 0x9A20 (0.98) |
+| 0.3.7-R3 | `0x99C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x99C0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9840 (0.98), 0.3.7-R2 0x9840 (0.98), 0.3.7-R3-1 0x99C0 (1.00), 0.3.7-R4 0x9D20 (1.00), 0.3.7-R5 0x9D30 (1.00), 0.3.DL 0x9A20 (1.00) |
+| 0.3.7-R3-1 | `0x99C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9840 (0.98), 0.3.7-R2 0x9840 (0.98), 0.3.7-R4 0x9D20 (1.00), 0.3.7-R5 0x9D30 (1.00), 0.3.DL 0x9A20 (1.00) |
+| 0.3.7-R4 | `0x9D20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9D30 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9840 (0.98), 0.3.7-R2 0x9840 (0.98), 0.3.7-R3 0x99C0 (1.00), 0.3.7-R3-1 0x99C0 (1.00), 0.3.7-R5 0x9D30 (1.00), 0.3.DL 0x9A20 (1.00) |
+| 0.3.7-R5 | `0x9D30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9840 (0.98), 0.3.7-R2 0x9840 (0.98), 0.3.7-R3 0x99C0 (1.00), 0.3.7-R3-1 0x99C0 (1.00), 0.3.DL 0x9A20 (1.00) |
+| 0.3.DL | `0x9A20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9840 (0.98), 0.3.7-R2 0x9840 (0.98), 0.3.7-R3 0x99C0 (1.00), 0.3.7-R3-1 0x99C0 (1.00), 0.3.7-R4 0x9D20 (1.00), 0.3.7-R5 0x9D30 (1.00) |
 
 ### `CNetGame::Packet_TrailerSync`
 
@@ -415,13 +415,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9930` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9AB0 (0.98), 0.3.7-R3-1 0x9AB0 (0.98), 0.3.7-R5 0x9E20 (0.98), 0.3.DL 0x9B10 (0.98) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x9AB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9AB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9930 (0.98), 0.3.7-R3-1 0x9AB0 (1.00), 0.3.7-R5 0x9E20 (1.00), 0.3.DL 0x9B10 (1.00) |
-| 0.3.7-R3-1 | `0x9AB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9930 (0.98), 0.3.7-R5 0x9E20 (1.00), 0.3.DL 0x9B10 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9E20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9930 (0.98), 0.3.7-R3 0x9AB0 (1.00), 0.3.7-R3-1 0x9AB0 (1.00), 0.3.DL 0x9B10 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x9930` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9AB0 (0.98), 0.3.7-R3-1 0x9AB0 (0.98), 0.3.7-R4 0x9E10 (0.98), 0.3.7-R5 0x9E20 (0.98), 0.3.DL 0x9B10 (0.98) |
+| 0.3.7-R2 | `0x9930` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9930 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9930 (1.00), 0.3.7-R3 0x9AB0 (0.98), 0.3.7-R3-1 0x9AB0 (0.98), 0.3.7-R4 0x9E10 (0.98), 0.3.7-R5 0x9E20 (0.98), 0.3.DL 0x9B10 (0.98) |
+| 0.3.7-R3 | `0x9AB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9AB0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9930 (0.98), 0.3.7-R2 0x9930 (0.98), 0.3.7-R3-1 0x9AB0 (1.00), 0.3.7-R4 0x9E10 (1.00), 0.3.7-R5 0x9E20 (1.00), 0.3.DL 0x9B10 (1.00) |
+| 0.3.7-R3-1 | `0x9AB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9930 (0.98), 0.3.7-R2 0x9930 (0.98), 0.3.7-R4 0x9E10 (1.00), 0.3.7-R5 0x9E20 (1.00), 0.3.DL 0x9B10 (1.00) |
+| 0.3.7-R4 | `0x9E10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9E20 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9930 (0.98), 0.3.7-R2 0x9930 (0.98), 0.3.7-R3 0x9AB0 (1.00), 0.3.7-R3-1 0x9AB0 (1.00), 0.3.7-R5 0x9E20 (1.00), 0.3.DL 0x9B10 (1.00) |
+| 0.3.7-R5 | `0x9E20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9930 (0.98), 0.3.7-R2 0x9930 (0.98), 0.3.7-R3 0x9AB0 (1.00), 0.3.7-R3-1 0x9AB0 (1.00), 0.3.DL 0x9B10 (1.00) |
+| 0.3.DL | `0x9B10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9930 (0.98), 0.3.7-R2 0x9930 (0.98), 0.3.7-R3 0x9AB0 (1.00), 0.3.7-R3-1 0x9AB0 (1.00), 0.3.7-R4 0x9E10 (1.00), 0.3.7-R5 0x9E20 (1.00) |
 
 ### `CNetGame::Packet_MarkersSync`
 
@@ -431,13 +431,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9A20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9BA0 (0.95), 0.3.7-R3-1 0x9BA0 (0.95), 0.3.7-R5 0x9F10 (0.99), 0.3.DL 0x9C00 (0.99) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x9BA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9BA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9A20 (0.95), 0.3.7-R3-1 0x9BA0 (1.00), 0.3.7-R5 0x9F10 (0.95), 0.3.DL 0x9C00 (0.95) |
-| 0.3.7-R3-1 | `0x9BA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9A20 (0.95), 0.3.7-R5 0x9F10 (0.95), 0.3.DL 0x9C00 (0.95) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x9F10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9A20 (0.99), 0.3.7-R3 0x9BA0 (0.95), 0.3.7-R3-1 0x9BA0 (0.95), 0.3.DL 0x9C00 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x9A20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9BA0 (0.95), 0.3.7-R3-1 0x9BA0 (0.95), 0.3.7-R4 0x9F00 (0.99), 0.3.7-R5 0x9F10 (0.99), 0.3.DL 0x9C00 (0.99) |
+| 0.3.7-R2 | `0x9A20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9A20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9A20 (1.00), 0.3.7-R3 0x9BA0 (0.95), 0.3.7-R3-1 0x9BA0 (0.95), 0.3.7-R4 0x9F00 (0.99), 0.3.7-R5 0x9F10 (0.99), 0.3.DL 0x9C00 (0.99) |
+| 0.3.7-R3 | `0x9BA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9BA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9A20 (0.95), 0.3.7-R2 0x9A20 (0.95), 0.3.7-R3-1 0x9BA0 (1.00), 0.3.7-R4 0x9F00 (0.95), 0.3.7-R5 0x9F10 (0.95), 0.3.DL 0x9C00 (0.95) |
+| 0.3.7-R3-1 | `0x9BA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9A20 (0.95), 0.3.7-R2 0x9A20 (0.95), 0.3.7-R4 0x9F00 (0.95), 0.3.7-R5 0x9F10 (0.95), 0.3.DL 0x9C00 (0.95) |
+| 0.3.7-R4 | `0x9F00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9F10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9A20 (0.99), 0.3.7-R2 0x9A20 (0.99), 0.3.7-R3 0x9BA0 (0.95), 0.3.7-R3-1 0x9BA0 (0.95), 0.3.7-R5 0x9F10 (1.00), 0.3.DL 0x9C00 (1.00) |
+| 0.3.7-R5 | `0x9F10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9A20 (0.99), 0.3.7-R2 0x9A20 (0.99), 0.3.7-R3 0x9BA0 (0.95), 0.3.7-R3-1 0x9BA0 (0.95), 0.3.DL 0x9C00 (1.00) |
+| 0.3.DL | `0x9C00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9A20 (0.99), 0.3.7-R2 0x9A20 (0.99), 0.3.7-R3 0x9BA0 (0.95), 0.3.7-R3-1 0x9BA0 (0.95), 0.3.7-R4 0x9F00 (1.00), 0.3.7-R5 0x9F10 (1.00) |
 
 ### `CNetGame::Packet_AuthKey`
 
@@ -449,11 +449,11 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x9C10` | likely | xref | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); entry is a jmp into the protector section .poop1; body is obfuscated; identity not checked |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x9D90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9D90 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3-1 0x9D90 (1.00), 0.3.7-R5 0xA100 (1.00), 0.3.DL 0x9DF0 (1.00) |
-| 0.3.7-R3-1 | `0x9D90` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R5 0xA100 (1.00), 0.3.DL 0x9DF0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R3 | `0x9D90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9D90 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3-1 0x9D90 (1.00), 0.3.7-R4 0xA0F0 (1.00), 0.3.7-R5 0xA100 (1.00), 0.3.DL 0x9DF0 (1.00) |
+| 0.3.7-R3-1 | `0x9D90` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R4 0xA0F0 (1.00), 0.3.7-R5 0xA100 (1.00), 0.3.DL 0x9DF0 (1.00) |
+| 0.3.7-R4 | `0xA0F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xA100 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9D90 (1.00), 0.3.7-R3-1 0x9D90 (1.00), 0.3.7-R5 0xA100 (1.00), 0.3.DL 0x9DF0 (1.00) |
 | 0.3.7-R5 | `0xA100` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9D90 (1.00), 0.3.7-R3-1 0x9D90 (1.00), 0.3.DL 0x9DF0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x9DF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9D90 (1.00), 0.3.7-R3-1 0x9D90 (1.00), 0.3.7-R4 0xA0F0 (1.00), 0.3.7-R5 0xA100 (1.00) |
 
 ### `CNetGame::Packet_PlayerSync`
 
@@ -463,13 +463,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xA250` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA3E0 (1.00), 0.3.7-R3-1 0xA3E0 (1.00), 0.3.7-R5 0xA740 (1.00), 0.3.DL 0xA420 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xA3E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA3E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA250 (1.00), 0.3.7-R3-1 0xA3E0 (1.00), 0.3.7-R5 0xA740 (1.00), 0.3.DL 0xA420 (1.00) |
-| 0.3.7-R3-1 | `0xA3E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA250 (1.00), 0.3.7-R5 0xA740 (1.00), 0.3.DL 0xA420 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0xA740` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA250 (1.00), 0.3.7-R3 0xA3E0 (1.00), 0.3.7-R3-1 0xA3E0 (1.00), 0.3.DL 0xA420 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0xA250` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA3E0 (1.00), 0.3.7-R3-1 0xA3E0 (1.00), 0.3.7-R4 0xA730 (1.00), 0.3.7-R5 0xA740 (1.00), 0.3.DL 0xA420 (1.00) |
+| 0.3.7-R2 | `0xA240` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA250 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA250 (1.00), 0.3.7-R3 0xA3E0 (1.00), 0.3.7-R3-1 0xA3E0 (1.00), 0.3.7-R4 0xA730 (1.00), 0.3.7-R5 0xA740 (1.00), 0.3.DL 0xA420 (1.00) |
+| 0.3.7-R3 | `0xA3E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA3E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA250 (1.00), 0.3.7-R2 0xA240 (1.00), 0.3.7-R3-1 0xA3E0 (1.00), 0.3.7-R4 0xA730 (1.00), 0.3.7-R5 0xA740 (1.00), 0.3.DL 0xA420 (1.00) |
+| 0.3.7-R3-1 | `0xA3E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA250 (1.00), 0.3.7-R2 0xA240 (1.00), 0.3.7-R4 0xA730 (1.00), 0.3.7-R5 0xA740 (1.00), 0.3.DL 0xA420 (1.00) |
+| 0.3.7-R4 | `0xA730` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xA740 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA250 (1.00), 0.3.7-R2 0xA240 (1.00), 0.3.7-R3 0xA3E0 (1.00), 0.3.7-R3-1 0xA3E0 (1.00), 0.3.7-R5 0xA740 (1.00), 0.3.DL 0xA420 (1.00) |
+| 0.3.7-R5 | `0xA740` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA250 (1.00), 0.3.7-R2 0xA240 (1.00), 0.3.7-R3 0xA3E0 (1.00), 0.3.7-R3-1 0xA3E0 (1.00), 0.3.DL 0xA420 (1.00) |
+| 0.3.DL | `0xA420` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA250 (1.00), 0.3.7-R2 0xA240 (1.00), 0.3.7-R3 0xA3E0 (1.00), 0.3.7-R3-1 0xA3E0 (1.00), 0.3.7-R4 0xA730 (1.00), 0.3.7-R5 0xA740 (1.00) |
 
 ### `CNetGame::Packet_VehicleSync`
 
@@ -479,13 +479,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xA520` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA6B0 (1.00), 0.3.7-R3-1 0xA6B0 (1.00), 0.3.7-R5 0xAA10 (1.00), 0.3.DL 0xA6F0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xA6B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA520 (1.00), 0.3.7-R3-1 0xA6B0 (1.00), 0.3.7-R5 0xAA10 (1.00), 0.3.DL 0xA6F0 (1.00) |
-| 0.3.7-R3-1 | `0xA6B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA520 (1.00), 0.3.7-R5 0xAA10 (1.00), 0.3.DL 0xA6F0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0xAA10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA520 (1.00), 0.3.7-R3 0xA6B0 (1.00), 0.3.7-R3-1 0xA6B0 (1.00), 0.3.DL 0xA6F0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0xA520` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA6B0 (1.00), 0.3.7-R3-1 0xA6B0 (1.00), 0.3.7-R4 0xAA00 (1.00), 0.3.7-R5 0xAA10 (1.00), 0.3.DL 0xA6F0 (1.00) |
+| 0.3.7-R2 | `0xA510` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA520 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA520 (1.00), 0.3.7-R3 0xA6B0 (1.00), 0.3.7-R3-1 0xA6B0 (1.00), 0.3.7-R4 0xAA00 (1.00), 0.3.7-R5 0xAA10 (1.00), 0.3.DL 0xA6F0 (1.00) |
+| 0.3.7-R3 | `0xA6B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA520 (1.00), 0.3.7-R2 0xA510 (1.00), 0.3.7-R3-1 0xA6B0 (1.00), 0.3.7-R4 0xAA00 (1.00), 0.3.7-R5 0xAA10 (1.00), 0.3.DL 0xA6F0 (1.00) |
+| 0.3.7-R3-1 | `0xA6B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA520 (1.00), 0.3.7-R2 0xA510 (1.00), 0.3.7-R4 0xAA00 (1.00), 0.3.7-R5 0xAA10 (1.00), 0.3.DL 0xA6F0 (1.00) |
+| 0.3.7-R4 | `0xAA00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAA10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA520 (1.00), 0.3.7-R2 0xA510 (1.00), 0.3.7-R3 0xA6B0 (1.00), 0.3.7-R3-1 0xA6B0 (1.00), 0.3.7-R5 0xAA10 (1.00), 0.3.DL 0xA6F0 (1.00) |
+| 0.3.7-R5 | `0xAA10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA520 (1.00), 0.3.7-R2 0xA510 (1.00), 0.3.7-R3 0xA6B0 (1.00), 0.3.7-R3-1 0xA6B0 (1.00), 0.3.DL 0xA6F0 (1.00) |
+| 0.3.DL | `0xA6F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA520 (1.00), 0.3.7-R2 0xA510 (1.00), 0.3.7-R3 0xA6B0 (1.00), 0.3.7-R3-1 0xA6B0 (1.00), 0.3.7-R4 0xAA00 (1.00), 0.3.7-R5 0xAA10 (1.00) |
 
 ### `CNetGame::Packet_ConnectionLost`
 
@@ -495,13 +495,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xA800` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA990 (0.97), 0.3.7-R3-1 0xA990 (0.97), 0.3.7-R5 0xACF0 (0.97), 0.3.DL 0xA9D0 (0.97) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xA990` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA990 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA800 (0.97), 0.3.7-R3-1 0xA990 (1.00), 0.3.7-R5 0xACF0 (0.98), 0.3.DL 0xA9D0 (1.00) |
-| 0.3.7-R3-1 | `0xA990` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA800 (0.97), 0.3.7-R5 0xACF0 (0.98), 0.3.DL 0xA9D0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0xACF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA800 (0.97), 0.3.7-R3 0xA990 (0.98), 0.3.7-R3-1 0xA990 (0.98), 0.3.DL 0xA9D0 (0.98) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0xA800` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA990 (0.97), 0.3.7-R3-1 0xA990 (0.97), 0.3.7-R4 0xACE0 (0.97), 0.3.7-R5 0xACF0 (0.97), 0.3.DL 0xA9D0 (0.97) |
+| 0.3.7-R2 | `0xA7F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA800 (similarity 0.99); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA800 (0.99), 0.3.7-R3 0xA990 (0.98), 0.3.7-R3-1 0xA990 (0.98), 0.3.7-R4 0xACE0 (0.98), 0.3.7-R5 0xACF0 (0.96), 0.3.DL 0xA9D0 (0.98) |
+| 0.3.7-R3 | `0xA990` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA990 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA800 (0.97), 0.3.7-R2 0xA7F0 (0.98), 0.3.7-R3-1 0xA990 (1.00), 0.3.7-R4 0xACE0 (1.00), 0.3.7-R5 0xACF0 (0.98), 0.3.DL 0xA9D0 (1.00) |
+| 0.3.7-R3-1 | `0xA990` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA800 (0.97), 0.3.7-R2 0xA7F0 (0.98), 0.3.7-R4 0xACE0 (1.00), 0.3.7-R5 0xACF0 (0.98), 0.3.DL 0xA9D0 (1.00) |
+| 0.3.7-R4 | `0xACE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xACF0 (similarity 0.98); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA800 (0.97), 0.3.7-R2 0xA7F0 (0.98), 0.3.7-R3 0xA990 (1.00), 0.3.7-R3-1 0xA990 (1.00), 0.3.7-R5 0xACF0 (0.98), 0.3.DL 0xA9D0 (1.00) |
+| 0.3.7-R5 | `0xACF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA800 (0.97), 0.3.7-R2 0xA7F0 (0.96), 0.3.7-R3 0xA990 (0.98), 0.3.7-R3-1 0xA990 (0.98), 0.3.DL 0xA9D0 (0.98) |
+| 0.3.DL | `0xA9D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA800 (0.97), 0.3.7-R2 0xA7F0 (0.98), 0.3.7-R3 0xA990 (1.00), 0.3.7-R3-1 0xA990 (1.00), 0.3.7-R4 0xACE0 (1.00), 0.3.7-R5 0xACF0 (0.98) |
 
 ### `CNetGame::Packet_ConnectionSucceeded`
 
@@ -513,11 +513,11 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0xA890` | likely | xref | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); entry is a jmp into the protector section .poop1; body is obfuscated; identity not checked |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xAA20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAA20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3-1 0xAA20 (1.00), 0.3.7-R5 0xAD80 (0.99), 0.3.DL 0xAA60 (0.96) |
-| 0.3.7-R3-1 | `0xAA20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R5 0xAD80 (0.99), 0.3.DL 0xAA60 (0.96) |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R3 | `0xAA20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAA20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3-1 0xAA20 (1.00), 0.3.7-R4 0xAD70 (0.99), 0.3.7-R5 0xAD80 (0.99), 0.3.DL 0xAA60 (0.96) |
+| 0.3.7-R3-1 | `0xAA20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R4 0xAD70 (0.99), 0.3.7-R5 0xAD80 (0.99), 0.3.DL 0xAA60 (0.96) |
+| 0.3.7-R4 | `0xAD70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD80 (similarity 0.99); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAA20 (0.99), 0.3.7-R3-1 0xAA20 (0.99), 0.3.7-R5 0xAD80 (0.99), 0.3.DL 0xAA60 (0.96) |
 | 0.3.7-R5 | `0xAD80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAA20 (0.99), 0.3.7-R3-1 0xAA20 (0.99), 0.3.DL 0xAA60 (0.96) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0xAA60` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAA20 (0.96), 0.3.7-R3-1 0xAA20 (0.96), 0.3.7-R4 0xAD70 (0.96), 0.3.7-R5 0xAD80 (0.96) |
 
 ### `CNetGame::UpdateNetwork`
 
@@ -527,13 +527,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xAD70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAF20 (0.97), 0.3.7-R3-1 0xAF20 (0.97), 0.3.7-R5 0xB260 (0.97), 0.3.DL 0xAF40 (0.97) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xAF20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAF20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAD70 (0.97), 0.3.7-R3-1 0xAF20 (1.00), 0.3.7-R5 0xB260 (1.00), 0.3.DL 0xAF40 (1.00) |
-| 0.3.7-R3-1 | `0xAF20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAD70 (0.97), 0.3.7-R5 0xB260 (1.00), 0.3.DL 0xAF40 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0xB260` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAD70 (0.97), 0.3.7-R3 0xAF20 (1.00), 0.3.7-R3-1 0xAF20 (1.00), 0.3.DL 0xAF40 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0xAD70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAF20 (0.97), 0.3.7-R3-1 0xAF20 (0.97), 0.3.7-R4 0xB250 (0.97), 0.3.7-R5 0xB260 (0.97), 0.3.DL 0xAF40 (0.97) |
+| 0.3.7-R2 | `0xAD60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAD70 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAD70 (1.00), 0.3.7-R3 0xAF20 (0.97), 0.3.7-R3-1 0xAF20 (0.97), 0.3.7-R4 0xB250 (0.97), 0.3.7-R5 0xB260 (0.97), 0.3.DL 0xAF40 (0.97) |
+| 0.3.7-R3 | `0xAF20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAF20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAD70 (0.97), 0.3.7-R2 0xAD60 (0.97), 0.3.7-R3-1 0xAF20 (1.00), 0.3.7-R4 0xB250 (1.00), 0.3.7-R5 0xB260 (1.00), 0.3.DL 0xAF40 (1.00) |
+| 0.3.7-R3-1 | `0xAF20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAD70 (0.97), 0.3.7-R2 0xAD60 (0.97), 0.3.7-R4 0xB250 (1.00), 0.3.7-R5 0xB260 (1.00), 0.3.DL 0xAF40 (1.00) |
+| 0.3.7-R4 | `0xB250` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB260 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAD70 (0.97), 0.3.7-R2 0xAD60 (0.97), 0.3.7-R3 0xAF20 (1.00), 0.3.7-R3-1 0xAF20 (1.00), 0.3.7-R5 0xB260 (1.00), 0.3.DL 0xAF40 (1.00) |
+| 0.3.7-R5 | `0xB260` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAD70 (0.97), 0.3.7-R2 0xAD60 (0.97), 0.3.7-R3 0xAF20 (1.00), 0.3.7-R3-1 0xAF20 (1.00), 0.3.DL 0xAF40 (1.00) |
+| 0.3.DL | `0xAF40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAD70 (0.97), 0.3.7-R2 0xAD60 (0.97), 0.3.7-R3 0xAF20 (1.00), 0.3.7-R3-1 0xAF20 (1.00), 0.3.7-R4 0xB250 (1.00), 0.3.7-R5 0xB260 (1.00) |
 
 ### `CNetGame::ShutdownForRestart`
 
@@ -543,13 +543,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xA060` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA1E0 (0.99), 0.3.7-R3-1 0xA1E0 (0.99), 0.3.7-R5 0xA540 (0.99), 0.3.DL 0xA230 (0.99) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xA1E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA1E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA060 (0.99), 0.3.7-R3-1 0xA1E0 (1.00), 0.3.7-R5 0xA540 (1.00), 0.3.DL 0xA230 (1.00) |
-| 0.3.7-R3-1 | `0xA1E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA060 (0.99), 0.3.7-R5 0xA540 (1.00), 0.3.DL 0xA230 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0xA540` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA060 (0.99), 0.3.7-R3 0xA1E0 (1.00), 0.3.7-R3-1 0xA1E0 (1.00), 0.3.DL 0xA230 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0xA060` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xA1E0 (0.99), 0.3.7-R3-1 0xA1E0 (0.99), 0.3.7-R4 0xA530 (0.99), 0.3.7-R5 0xA540 (0.99), 0.3.DL 0xA230 (0.99) |
+| 0.3.7-R2 | `0xA050` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA060 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA060 (1.00), 0.3.7-R3 0xA1E0 (0.99), 0.3.7-R3-1 0xA1E0 (0.99), 0.3.7-R4 0xA530 (0.99), 0.3.7-R5 0xA540 (0.99), 0.3.DL 0xA230 (0.99) |
+| 0.3.7-R3 | `0xA1E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA1E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA060 (0.99), 0.3.7-R2 0xA050 (0.99), 0.3.7-R3-1 0xA1E0 (1.00), 0.3.7-R4 0xA530 (1.00), 0.3.7-R5 0xA540 (1.00), 0.3.DL 0xA230 (1.00) |
+| 0.3.7-R3-1 | `0xA1E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA060 (0.99), 0.3.7-R2 0xA050 (0.99), 0.3.7-R4 0xA530 (1.00), 0.3.7-R5 0xA540 (1.00), 0.3.DL 0xA230 (1.00) |
+| 0.3.7-R4 | `0xA530` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xA540 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA060 (0.99), 0.3.7-R2 0xA050 (0.99), 0.3.7-R3 0xA1E0 (1.00), 0.3.7-R3-1 0xA1E0 (1.00), 0.3.7-R5 0xA540 (1.00), 0.3.DL 0xA230 (1.00) |
+| 0.3.7-R5 | `0xA540` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA060 (0.99), 0.3.7-R2 0xA050 (0.99), 0.3.7-R3 0xA1E0 (1.00), 0.3.7-R3-1 0xA1E0 (1.00), 0.3.DL 0xA230 (1.00) |
+| 0.3.DL | `0xA230` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA060 (0.99), 0.3.7-R2 0xA050 (0.99), 0.3.7-R3 0xA1E0 (1.00), 0.3.7-R3-1 0xA1E0 (1.00), 0.3.7-R4 0xA530 (1.00), 0.3.7-R5 0xA540 (1.00) |
 
 ### `CNetGame::CreateMarker`
 
@@ -559,13 +559,13 @@ Signature: `void __thiscall(CNetGame* this, NUMBER nIndex, CVector position, cha
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R3 0x9F90 (1.00), 0.3.7-R3-1 0x9F90 (1.00), 0.3.7-R5 0xA300 (1.00), 0.3.DL 0x9FF0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x9F90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9F90 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9E20 (1.00), 0.3.7-R3-1 0x9F90 (1.00), 0.3.7-R5 0xA300 (1.00), 0.3.DL 0x9FF0 (1.00) |
-| 0.3.7-R3-1 | `0x9F90` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9E20 (1.00), 0.3.7-R5 0xA300 (1.00), 0.3.DL 0x9FF0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0xA300` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9E20 (1.00), 0.3.7-R3 0x9F90 (1.00), 0.3.7-R3-1 0x9F90 (1.00), 0.3.DL 0x9FF0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x9E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R3 0x9F90 (1.00), 0.3.7-R3-1 0x9F90 (1.00), 0.3.7-R4 0xA2F0 (1.00), 0.3.7-R5 0xA300 (1.00), 0.3.DL 0x9FF0 (1.00) |
+| 0.3.7-R2 | `0x9E10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9E20 (similarity 1.00); start (16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9E20 (1.00), 0.3.7-R3 0x9F90 (1.00), 0.3.7-R3-1 0x9F90 (1.00), 0.3.7-R4 0xA2F0 (1.00), 0.3.7-R5 0xA300 (1.00), 0.3.DL 0x9FF0 (1.00) |
+| 0.3.7-R3 | `0x9F90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9F90 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9E20 (1.00), 0.3.7-R2 0x9E10 (1.00), 0.3.7-R3-1 0x9F90 (1.00), 0.3.7-R4 0xA2F0 (1.00), 0.3.7-R5 0xA300 (1.00), 0.3.DL 0x9FF0 (1.00) |
+| 0.3.7-R3-1 | `0x9F90` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9E20 (1.00), 0.3.7-R2 0x9E10 (1.00), 0.3.7-R4 0xA2F0 (1.00), 0.3.7-R5 0xA300 (1.00), 0.3.DL 0x9FF0 (1.00) |
+| 0.3.7-R4 | `0xA2F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xA300 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9E20 (1.00), 0.3.7-R2 0x9E10 (1.00), 0.3.7-R3 0x9F90 (1.00), 0.3.7-R3-1 0x9F90 (1.00), 0.3.7-R5 0xA300 (1.00), 0.3.DL 0x9FF0 (1.00) |
+| 0.3.7-R5 | `0xA300` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9E20 (1.00), 0.3.7-R2 0x9E10 (1.00), 0.3.7-R3 0x9F90 (1.00), 0.3.7-R3-1 0x9F90 (1.00), 0.3.DL 0x9FF0 (1.00) |
+| 0.3.DL | `0x9FF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x1C matches 5 stack arg(s); same code as 0.3.7-R1 0x9E20 (1.00), 0.3.7-R2 0x9E10 (1.00), 0.3.7-R3 0x9F90 (1.00), 0.3.7-R3-1 0x9F90 (1.00), 0.3.7-R4 0xA2F0 (1.00), 0.3.7-R5 0xA300 (1.00) |
 
 ### `CNetGame::ResetMarkers`
 
@@ -575,13 +575,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9DE0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9F50 (1.00), 0.3.7-R3-1 0x9F50 (1.00), 0.3.7-R5 0xA2C0 (1.00), 0.3.DL 0x9FB0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x9F50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9F50 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9DE0 (1.00), 0.3.7-R3-1 0x9F50 (1.00), 0.3.7-R5 0xA2C0 (1.00), 0.3.DL 0x9FB0 (1.00) |
-| 0.3.7-R3-1 | `0x9F50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9DE0 (1.00), 0.3.7-R5 0xA2C0 (1.00), 0.3.DL 0x9FB0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0xA2C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9DE0 (1.00), 0.3.7-R3 0x9F50 (1.00), 0.3.7-R3-1 0x9F50 (1.00), 0.3.DL 0x9FB0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x9DE0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9F50 (1.00), 0.3.7-R3-1 0x9F50 (1.00), 0.3.7-R4 0xA2B0 (1.00), 0.3.7-R5 0xA2C0 (1.00), 0.3.DL 0x9FB0 (1.00) |
+| 0.3.7-R2 | `0x9DD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9DE0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9DE0 (1.00), 0.3.7-R3 0x9F50 (1.00), 0.3.7-R3-1 0x9F50 (1.00), 0.3.7-R4 0xA2B0 (1.00), 0.3.7-R5 0xA2C0 (1.00), 0.3.DL 0x9FB0 (1.00) |
+| 0.3.7-R3 | `0x9F50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9F50 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9DE0 (1.00), 0.3.7-R2 0x9DD0 (1.00), 0.3.7-R3-1 0x9F50 (1.00), 0.3.7-R4 0xA2B0 (1.00), 0.3.7-R5 0xA2C0 (1.00), 0.3.DL 0x9FB0 (1.00) |
+| 0.3.7-R3-1 | `0x9F50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9DE0 (1.00), 0.3.7-R2 0x9DD0 (1.00), 0.3.7-R4 0xA2B0 (1.00), 0.3.7-R5 0xA2C0 (1.00), 0.3.DL 0x9FB0 (1.00) |
+| 0.3.7-R4 | `0xA2B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xA2C0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9DE0 (1.00), 0.3.7-R2 0x9DD0 (1.00), 0.3.7-R3 0x9F50 (1.00), 0.3.7-R3-1 0x9F50 (1.00), 0.3.7-R5 0xA2C0 (1.00), 0.3.DL 0x9FB0 (1.00) |
+| 0.3.7-R5 | `0xA2C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9DE0 (1.00), 0.3.7-R2 0x9DD0 (1.00), 0.3.7-R3 0x9F50 (1.00), 0.3.7-R3-1 0x9F50 (1.00), 0.3.DL 0x9FB0 (1.00) |
+| 0.3.DL | `0x9FB0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9DE0 (1.00), 0.3.7-R2 0x9DD0 (1.00), 0.3.7-R3 0x9F50 (1.00), 0.3.7-R3-1 0x9F50 (1.00), 0.3.7-R4 0xA2B0 (1.00), 0.3.7-R5 0xA2C0 (1.00) |
 
 ### `CNetGame::GetPlayerPool`
 
@@ -591,13 +591,13 @@ Signature: `CPlayerPool* __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1160` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1160 (1.00), 0.3.7-R3-1 0x1160 (1.00), 0.3.7-R5 0x1170 (1.00), 0.3.DL 0x1170 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x1160` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1160 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1160 (1.00), 0.3.7-R3-1 0x1160 (1.00), 0.3.7-R5 0x1170 (1.00), 0.3.DL 0x1170 (1.00) |
+| 0.3.7-R1 | `0x1160` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x1170 (1.00), 0.3.7-R3 0x1160 (1.00), 0.3.7-R3-1 0x1160 (1.00), 0.3.7-R4 0x1170 (1.00), 0.3.7-R5 0x1170 (1.00), 0.3.DL 0x1170 (1.00) |
+| 0.3.7-R2 | `0x1170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1160 (same code once the class layout is translated to this build); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1160 (1.00), 0.3.7-R3 0x1160 (1.00), 0.3.7-R3-1 0x1160 (1.00), 0.3.7-R4 0x1170 (1.00), 0.3.7-R5 0x1170 (1.00), 0.3.DL 0x1170 (1.00) |
+| 0.3.7-R3 | `0x1160` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1160 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1160 (1.00), 0.3.7-R2 0x1170 (1.00), 0.3.7-R3-1 0x1160 (1.00), 0.3.7-R4 0x1170 (1.00), 0.3.7-R5 0x1170 (1.00), 0.3.DL 0x1170 (1.00) |
 | 0.3.7-R3-1 | `0x1160` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1160 (1.00), 0.3.7-R5 0x1170 (1.00), 0.3.DL 0x1170 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x1170` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1160 (1.00), 0.3.7-R3 0x1160 (1.00), 0.3.7-R3-1 0x1160 (1.00), 0.3.DL 0x1170 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R4 | `0x1170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1160 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1160 (1.00), 0.3.7-R2 0x1170 (1.00), 0.3.7-R3 0x1160 (1.00), 0.3.7-R3-1 0x1160 (1.00), 0.3.7-R5 0x1170 (1.00), 0.3.DL 0x1170 (1.00) |
+| 0.3.7-R5 | `0x1170` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1160 (1.00), 0.3.7-R2 0x1170 (1.00), 0.3.7-R3 0x1160 (1.00), 0.3.7-R3-1 0x1160 (1.00), 0.3.7-R4 0x1170 (1.00), 0.3.DL 0x1170 (1.00) |
+| 0.3.DL | `0x1170` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1160 (1.00), 0.3.7-R2 0x1170 (1.00), 0.3.7-R3 0x1160 (1.00), 0.3.7-R3-1 0x1160 (1.00), 0.3.7-R4 0x1170 (1.00), 0.3.7-R5 0x1170 (1.00) |
 
 ### `CNetGame::GetObjectPool`
 
@@ -607,13 +607,13 @@ Signature: `CObjectPool* __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2E00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2DF0 (1.00), 0.3.7-R3-1 0x2DF0 (1.00), 0.3.7-R5 0x2E10 (1.00), 0.3.DL 0x2E40 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x2DF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2DF0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E00 (1.00), 0.3.7-R3-1 0x2DF0 (1.00), 0.3.7-R5 0x2E10 (1.00), 0.3.DL 0x2E40 (1.00) |
+| 0.3.7-R1 | `0x2E00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x2E00 (1.00), 0.3.7-R3 0x2DF0 (1.00), 0.3.7-R3-1 0x2DF0 (1.00), 0.3.7-R4 0x2E10 (1.00), 0.3.7-R5 0x2E10 (1.00), 0.3.DL 0x2E40 (1.00) |
+| 0.3.7-R2 | `0x2E00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2DF0 (same code once the class layout is translated to this build); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E00 (1.00), 0.3.7-R3 0x2DF0 (1.00), 0.3.7-R3-1 0x2DF0 (1.00), 0.3.7-R4 0x2E10 (1.00), 0.3.7-R5 0x2E10 (1.00), 0.3.DL 0x2E40 (1.00) |
+| 0.3.7-R3 | `0x2DF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2DF0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E00 (1.00), 0.3.7-R2 0x2E00 (1.00), 0.3.7-R3-1 0x2DF0 (1.00), 0.3.7-R4 0x2E10 (1.00), 0.3.7-R5 0x2E10 (1.00), 0.3.DL 0x2E40 (1.00) |
 | 0.3.7-R3-1 | `0x2DF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E00 (1.00), 0.3.7-R5 0x2E10 (1.00), 0.3.DL 0x2E40 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x2E10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E00 (1.00), 0.3.7-R3 0x2DF0 (1.00), 0.3.7-R3-1 0x2DF0 (1.00), 0.3.DL 0x2E40 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R4 | `0x2E10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2DF0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E00 (1.00), 0.3.7-R2 0x2E00 (1.00), 0.3.7-R3 0x2DF0 (1.00), 0.3.7-R3-1 0x2DF0 (1.00), 0.3.7-R5 0x2E10 (1.00), 0.3.DL 0x2E40 (1.00) |
+| 0.3.7-R5 | `0x2E10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E00 (1.00), 0.3.7-R2 0x2E00 (1.00), 0.3.7-R3 0x2DF0 (1.00), 0.3.7-R3-1 0x2DF0 (1.00), 0.3.7-R4 0x2E10 (1.00), 0.3.DL 0x2E40 (1.00) |
+| 0.3.DL | `0x2E40` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E00 (1.00), 0.3.7-R2 0x2E00 (1.00), 0.3.7-R3 0x2DF0 (1.00), 0.3.7-R3-1 0x2DF0 (1.00), 0.3.7-R4 0x2E10 (1.00), 0.3.7-R5 0x2E10 (1.00) |
 
 ### `CNetGame::GetActorPool`
 
@@ -623,13 +623,13 @@ Signature: `CActorPool* __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2E10` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2E00 (1.00), 0.3.7-R3-1 0x2E00 (1.00), 0.3.7-R5 0x2E20 (1.00), 0.3.DL 0x2E50 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x2E00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2E00 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E10 (1.00), 0.3.7-R3-1 0x2E00 (1.00), 0.3.7-R5 0x2E20 (1.00), 0.3.DL 0x2E50 (1.00) |
+| 0.3.7-R1 | `0x2E10` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x2E10 (1.00), 0.3.7-R3 0x2E00 (1.00), 0.3.7-R3-1 0x2E00 (1.00), 0.3.7-R4 0x2E20 (1.00), 0.3.7-R5 0x2E20 (1.00), 0.3.DL 0x2E50 (1.00) |
+| 0.3.7-R2 | `0x2E10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2E00 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E10 (1.00), 0.3.7-R3 0x2E00 (1.00), 0.3.7-R3-1 0x2E00 (1.00), 0.3.7-R4 0x2E20 (1.00), 0.3.7-R5 0x2E20 (1.00), 0.3.DL 0x2E50 (1.00) |
+| 0.3.7-R3 | `0x2E00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2E00 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E10 (1.00), 0.3.7-R2 0x2E10 (1.00), 0.3.7-R3-1 0x2E00 (1.00), 0.3.7-R4 0x2E20 (1.00), 0.3.7-R5 0x2E20 (1.00), 0.3.DL 0x2E50 (1.00) |
 | 0.3.7-R3-1 | `0x2E00` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E10 (1.00), 0.3.7-R5 0x2E20 (1.00), 0.3.DL 0x2E50 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x2E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E10 (1.00), 0.3.7-R3 0x2E00 (1.00), 0.3.7-R3-1 0x2E00 (1.00), 0.3.DL 0x2E50 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R4 | `0x2E20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2E00 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E10 (1.00), 0.3.7-R2 0x2E10 (1.00), 0.3.7-R3 0x2E00 (1.00), 0.3.7-R3-1 0x2E00 (1.00), 0.3.7-R5 0x2E20 (1.00), 0.3.DL 0x2E50 (1.00) |
+| 0.3.7-R5 | `0x2E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E10 (1.00), 0.3.7-R2 0x2E10 (1.00), 0.3.7-R3 0x2E00 (1.00), 0.3.7-R3-1 0x2E00 (1.00), 0.3.7-R4 0x2E20 (1.00), 0.3.DL 0x2E50 (1.00) |
+| 0.3.DL | `0x2E50` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E10 (1.00), 0.3.7-R2 0x2E10 (1.00), 0.3.7-R3 0x2E00 (1.00), 0.3.7-R3-1 0x2E00 (1.00), 0.3.7-R4 0x2E20 (1.00), 0.3.7-R5 0x2E20 (1.00) |
 
 ### `CNetGame::GetVehiclePool`
 
@@ -639,13 +639,13 @@ Signature: `CVehiclePool* __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1170` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1170 (1.00), 0.3.7-R3-1 0x1170 (1.00), 0.3.7-R5 0x1180 (1.00), 0.3.DL 0x1180 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x1170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1170 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1170 (1.00), 0.3.7-R3-1 0x1170 (1.00), 0.3.7-R5 0x1180 (1.00), 0.3.DL 0x1180 (1.00) |
+| 0.3.7-R1 | `0x1170` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x1180 (1.00), 0.3.7-R3 0x1170 (1.00), 0.3.7-R3-1 0x1170 (1.00), 0.3.7-R4 0x1180 (1.00), 0.3.7-R5 0x1180 (1.00), 0.3.DL 0x1180 (1.00) |
+| 0.3.7-R2 | `0x1180` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1170 (same code once the class layout is translated to this build); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1170 (1.00), 0.3.7-R3 0x1170 (1.00), 0.3.7-R3-1 0x1170 (1.00), 0.3.7-R4 0x1180 (1.00), 0.3.7-R5 0x1180 (1.00), 0.3.DL 0x1180 (1.00) |
+| 0.3.7-R3 | `0x1170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1170 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1170 (1.00), 0.3.7-R2 0x1180 (1.00), 0.3.7-R3-1 0x1170 (1.00), 0.3.7-R4 0x1180 (1.00), 0.3.7-R5 0x1180 (1.00), 0.3.DL 0x1180 (1.00) |
 | 0.3.7-R3-1 | `0x1170` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1170 (1.00), 0.3.7-R5 0x1180 (1.00), 0.3.DL 0x1180 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x1180` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1170 (1.00), 0.3.7-R3 0x1170 (1.00), 0.3.7-R3-1 0x1170 (1.00), 0.3.DL 0x1180 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R4 | `0x1180` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1170 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1170 (1.00), 0.3.7-R2 0x1180 (1.00), 0.3.7-R3 0x1170 (1.00), 0.3.7-R3-1 0x1170 (1.00), 0.3.7-R5 0x1180 (1.00), 0.3.DL 0x1180 (1.00) |
+| 0.3.7-R5 | `0x1180` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1170 (1.00), 0.3.7-R2 0x1180 (1.00), 0.3.7-R3 0x1170 (1.00), 0.3.7-R3-1 0x1170 (1.00), 0.3.7-R4 0x1180 (1.00), 0.3.DL 0x1180 (1.00) |
+| 0.3.DL | `0x1180` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1170 (1.00), 0.3.7-R2 0x1180 (1.00), 0.3.7-R3 0x1170 (1.00), 0.3.7-R3-1 0x1170 (1.00), 0.3.7-R4 0x1180 (1.00), 0.3.7-R5 0x1180 (1.00) |
 
 ### `CNetGame::GetPickupPool`
 
@@ -655,13 +655,13 @@ Signature: `CPickupPool* __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8130` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8170 (1.00), 0.3.7-R3-1 0x8170 (1.00), 0.3.7-R5 0x84E0 (1.00), 0.3.DL 0x81D0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8170 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8130 (1.00), 0.3.7-R3-1 0x8170 (1.00), 0.3.7-R5 0x84E0 (1.00), 0.3.DL 0x81D0 (1.00) |
-| 0.3.7-R3-1 | `0x8170` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8130 (1.00), 0.3.7-R5 0x84E0 (1.00), 0.3.DL 0x81D0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x84E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8130 (1.00), 0.3.7-R3 0x8170 (1.00), 0.3.7-R3-1 0x8170 (1.00), 0.3.DL 0x81D0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8130` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x8140 (1.00), 0.3.7-R3 0x8170 (1.00), 0.3.7-R3-1 0x8170 (1.00), 0.3.7-R4 0x84D0 (1.00), 0.3.7-R5 0x84E0 (1.00), 0.3.DL 0x81D0 (1.00) |
+| 0.3.7-R2 | `0x8140` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8170 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8130 (1.00), 0.3.7-R3 0x8170 (1.00), 0.3.7-R3-1 0x8170 (1.00), 0.3.7-R4 0x84D0 (1.00), 0.3.7-R5 0x84E0 (1.00), 0.3.DL 0x81D0 (1.00) |
+| 0.3.7-R3 | `0x8170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8170 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8130 (1.00), 0.3.7-R2 0x8140 (1.00), 0.3.7-R3-1 0x8170 (1.00), 0.3.7-R4 0x84D0 (1.00), 0.3.7-R5 0x84E0 (1.00), 0.3.DL 0x81D0 (1.00) |
+| 0.3.7-R3-1 | `0x8170` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8130 (1.00), 0.3.7-R4 0x84D0 (1.00), 0.3.7-R5 0x84E0 (1.00), 0.3.DL 0x81D0 (1.00) |
+| 0.3.7-R4 | `0x84D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x84E0 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8130 (1.00), 0.3.7-R2 0x8140 (1.00), 0.3.7-R3 0x8170 (1.00), 0.3.7-R3-1 0x8170 (1.00), 0.3.7-R5 0x84E0 (1.00), 0.3.DL 0x81D0 (1.00) |
+| 0.3.7-R5 | `0x84E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8130 (1.00), 0.3.7-R2 0x8140 (1.00), 0.3.7-R3 0x8170 (1.00), 0.3.7-R3-1 0x8170 (1.00), 0.3.DL 0x81D0 (1.00) |
+| 0.3.DL | `0x81D0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8130 (1.00), 0.3.7-R2 0x8140 (1.00), 0.3.7-R3 0x8170 (1.00), 0.3.7-R3-1 0x8170 (1.00), 0.3.7-R4 0x84D0 (1.00), 0.3.7-R5 0x84E0 (1.00) |
 
 ### `CNetGame::GetMenuPool`
 
@@ -671,13 +671,13 @@ Signature: `CMenuPool* __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8140` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8180 (1.00), 0.3.7-R3-1 0x8180 (1.00), 0.3.7-R5 0x84F0 (1.00), 0.3.DL 0x81E0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8180` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8180 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8140 (1.00), 0.3.7-R3-1 0x8180 (1.00), 0.3.7-R5 0x84F0 (1.00), 0.3.DL 0x81E0 (1.00) |
+| 0.3.7-R1 | `0x8140` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x8150 (1.00), 0.3.7-R3 0x8180 (1.00), 0.3.7-R3-1 0x8180 (1.00), 0.3.7-R4 0x84E0 (1.00), 0.3.7-R5 0x84F0 (1.00), 0.3.DL 0x81E0 (1.00) |
+| 0.3.7-R2 | `0x8150` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8180 (same code once the class layout is translated to this build); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8140 (1.00), 0.3.7-R3 0x8180 (1.00), 0.3.7-R3-1 0x8180 (1.00), 0.3.7-R4 0x84E0 (1.00), 0.3.7-R5 0x84F0 (1.00), 0.3.DL 0x81E0 (1.00) |
+| 0.3.7-R3 | `0x8180` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8180 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8140 (1.00), 0.3.7-R2 0x8150 (1.00), 0.3.7-R3-1 0x8180 (1.00), 0.3.7-R4 0x84E0 (1.00), 0.3.7-R5 0x84F0 (1.00), 0.3.DL 0x81E0 (1.00) |
 | 0.3.7-R3-1 | `0x8180` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8140 (1.00), 0.3.7-R5 0x84F0 (1.00), 0.3.DL 0x81E0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x84F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8140 (1.00), 0.3.7-R3 0x8180 (1.00), 0.3.7-R3-1 0x8180 (1.00), 0.3.DL 0x81E0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R4 | `0x84E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8180 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8140 (1.00), 0.3.7-R2 0x8150 (1.00), 0.3.7-R3 0x8180 (1.00), 0.3.7-R3-1 0x8180 (1.00), 0.3.7-R5 0x84F0 (1.00), 0.3.DL 0x81E0 (1.00) |
+| 0.3.7-R5 | `0x84F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8140 (1.00), 0.3.7-R2 0x8150 (1.00), 0.3.7-R3 0x8180 (1.00), 0.3.7-R3-1 0x8180 (1.00), 0.3.7-R4 0x84E0 (1.00), 0.3.DL 0x81E0 (1.00) |
+| 0.3.DL | `0x81E0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8140 (1.00), 0.3.7-R2 0x8150 (1.00), 0.3.7-R3 0x8180 (1.00), 0.3.7-R3-1 0x8180 (1.00), 0.3.7-R4 0x84E0 (1.00), 0.3.7-R5 0x84F0 (1.00) |
 
 ### `CNetGame::SetState`
 
@@ -687,13 +687,13 @@ Signature: `void __thiscall(CNetGame* this, int nState)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8150` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8190 (1.00), 0.3.7-R3-1 0x8190 (1.00), 0.3.7-R5 0x8500 (1.00), 0.3.DL 0x81F0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8190` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8190 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8150 (1.00), 0.3.7-R3-1 0x8190 (1.00), 0.3.7-R5 0x8500 (1.00), 0.3.DL 0x81F0 (1.00) |
-| 0.3.7-R3-1 | `0x8190` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8150 (1.00), 0.3.7-R5 0x8500 (1.00), 0.3.DL 0x81F0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8500` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8150 (1.00), 0.3.7-R3 0x8190 (1.00), 0.3.7-R3-1 0x8190 (1.00), 0.3.DL 0x81F0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8150` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8190 (1.00), 0.3.7-R3-1 0x8190 (1.00), 0.3.7-R4 0x84F0 (1.00), 0.3.7-R5 0x8500 (1.00), 0.3.DL 0x81F0 (1.00) |
+| 0.3.7-R2 | `0x8160` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8150 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8150 (1.00), 0.3.7-R3 0x8190 (1.00), 0.3.7-R3-1 0x8190 (1.00), 0.3.7-R4 0x84F0 (1.00), 0.3.7-R5 0x8500 (1.00), 0.3.DL 0x81F0 (1.00) |
+| 0.3.7-R3 | `0x8190` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8190 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8150 (1.00), 0.3.7-R2 0x8160 (1.00), 0.3.7-R3-1 0x8190 (1.00), 0.3.7-R4 0x84F0 (1.00), 0.3.7-R5 0x8500 (1.00), 0.3.DL 0x81F0 (1.00) |
+| 0.3.7-R3-1 | `0x8190` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8150 (1.00), 0.3.7-R2 0x8160 (1.00), 0.3.7-R4 0x84F0 (1.00), 0.3.7-R5 0x8500 (1.00), 0.3.DL 0x81F0 (1.00) |
+| 0.3.7-R4 | `0x84F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8500 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8150 (1.00), 0.3.7-R2 0x8160 (1.00), 0.3.7-R3 0x8190 (1.00), 0.3.7-R3-1 0x8190 (1.00), 0.3.7-R5 0x8500 (1.00), 0.3.DL 0x81F0 (1.00) |
+| 0.3.7-R5 | `0x8500` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8150 (1.00), 0.3.7-R2 0x8160 (1.00), 0.3.7-R3 0x8190 (1.00), 0.3.7-R3-1 0x8190 (1.00), 0.3.DL 0x81F0 (1.00) |
+| 0.3.DL | `0x81F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8150 (1.00), 0.3.7-R2 0x8160 (1.00), 0.3.7-R3 0x8190 (1.00), 0.3.7-R3-1 0x8190 (1.00), 0.3.7-R4 0x84F0 (1.00), 0.3.7-R5 0x8500 (1.00) |
 
 ### `CNetGame::GetState`
 
@@ -703,13 +703,13 @@ Signature: `int __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2E10 (1.00), 0.3.7-R3-1 0x2E10 (1.00), 0.3.7-R5 0x2E30 (1.00), 0.3.DL 0x2E60 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x2E10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2E10 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E20 (1.00), 0.3.7-R3-1 0x2E10 (1.00), 0.3.7-R5 0x2E30 (1.00), 0.3.DL 0x2E60 (1.00) |
-| 0.3.7-R3-1 | `0x2E10` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E20 (1.00), 0.3.7-R5 0x2E30 (1.00), 0.3.DL 0x2E60 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x2E30` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E20 (1.00), 0.3.7-R3 0x2E10 (1.00), 0.3.7-R3-1 0x2E10 (1.00), 0.3.DL 0x2E60 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x2E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2E10 (1.00), 0.3.7-R3-1 0x2E10 (1.00), 0.3.7-R4 0x2E30 (1.00), 0.3.7-R5 0x2E30 (1.00), 0.3.DL 0x2E60 (1.00) |
+| 0.3.7-R2 | `0x2E20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x2E20 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E20 (1.00), 0.3.7-R3 0x2E10 (1.00), 0.3.7-R3-1 0x2E10 (1.00), 0.3.7-R4 0x2E30 (1.00), 0.3.7-R5 0x2E30 (1.00), 0.3.DL 0x2E60 (1.00) |
+| 0.3.7-R3 | `0x2E10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2E10 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E20 (1.00), 0.3.7-R2 0x2E20 (1.00), 0.3.7-R3-1 0x2E10 (1.00), 0.3.7-R4 0x2E30 (1.00), 0.3.7-R5 0x2E30 (1.00), 0.3.DL 0x2E60 (1.00) |
+| 0.3.7-R3-1 | `0x2E10` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E20 (1.00), 0.3.7-R2 0x2E20 (1.00), 0.3.7-R4 0x2E30 (1.00), 0.3.7-R5 0x2E30 (1.00), 0.3.DL 0x2E60 (1.00) |
+| 0.3.7-R4 | `0x2E30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x2E30 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E20 (1.00), 0.3.7-R2 0x2E20 (1.00), 0.3.7-R3 0x2E10 (1.00), 0.3.7-R3-1 0x2E10 (1.00), 0.3.7-R5 0x2E30 (1.00), 0.3.DL 0x2E60 (1.00) |
+| 0.3.7-R5 | `0x2E30` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E20 (1.00), 0.3.7-R2 0x2E20 (1.00), 0.3.7-R3 0x2E10 (1.00), 0.3.7-R3-1 0x2E10 (1.00), 0.3.DL 0x2E60 (1.00) |
+| 0.3.DL | `0x2E60` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E20 (1.00), 0.3.7-R2 0x2E20 (1.00), 0.3.7-R3 0x2E10 (1.00), 0.3.7-R3-1 0x2E10 (1.00), 0.3.7-R4 0x2E30 (1.00), 0.3.7-R5 0x2E30 (1.00) |
 
 ### `CNetGame::LanMode`
 
@@ -719,13 +719,13 @@ Signature: `BOOL __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2E30` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2E20 (1.00), 0.3.7-R3-1 0x2E20 (1.00), 0.3.7-R5 0x2E40 (1.00), 0.3.DL 0x2E70 (1.00) |
+| 0.3.7-R1 | `0x2E30` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2E20 (1.00), 0.3.7-R3-1 0x2E20 (1.00), 0.3.7-R4 0x2E40 (1.00), 0.3.7-R5 0x2E40 (1.00), 0.3.DL 0x2E70 (1.00) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x2E20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2E20 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E30 (1.00), 0.3.7-R3-1 0x2E20 (1.00), 0.3.7-R5 0x2E40 (1.00), 0.3.DL 0x2E70 (1.00) |
-| 0.3.7-R3-1 | `0x2E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E30 (1.00), 0.3.7-R5 0x2E40 (1.00), 0.3.DL 0x2E70 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R3 | `0x2E20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2E20 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E30 (1.00), 0.3.7-R3-1 0x2E20 (1.00), 0.3.7-R4 0x2E40 (1.00), 0.3.7-R5 0x2E40 (1.00), 0.3.DL 0x2E70 (1.00) |
+| 0.3.7-R3-1 | `0x2E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E30 (1.00), 0.3.7-R4 0x2E40 (1.00), 0.3.7-R5 0x2E40 (1.00), 0.3.DL 0x2E70 (1.00) |
+| 0.3.7-R4 | `0x2E40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x2E40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E30 (1.00), 0.3.7-R3 0x2E20 (1.00), 0.3.7-R3-1 0x2E20 (1.00), 0.3.7-R5 0x2E40 (1.00), 0.3.DL 0x2E70 (1.00) |
 | 0.3.7-R5 | `0x2E40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E30 (1.00), 0.3.7-R3 0x2E20 (1.00), 0.3.7-R3-1 0x2E20 (1.00), 0.3.DL 0x2E70 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x2E70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2E30 (1.00), 0.3.7-R3 0x2E20 (1.00), 0.3.7-R3-1 0x2E20 (1.00), 0.3.7-R4 0x2E40 (1.00), 0.3.7-R5 0x2E40 (1.00) |
 
 ### `CNetGame::ProcessGameStuff`
 
@@ -736,12 +736,12 @@ Signature: `void __thiscall(CNetGame* this)`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x8680` | unverified | reference | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); no independent corroboration |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x87B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x87B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0x87B0 (1.00), 0.3.7-R5 0x8B20 (1.00), 0.3.DL 0x8810 (1.00) |
-| 0.3.7-R3-1 | `0x87B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0x8B20 (1.00), 0.3.DL 0x8810 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R2 | `0x8690` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8680 (similarity 1.00); start (1 direct call(s)); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8680 (1.00) |
+| 0.3.7-R3 | `0x87B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x87B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0x87B0 (1.00), 0.3.7-R4 0x8B10 (1.00), 0.3.7-R5 0x8B20 (1.00), 0.3.DL 0x8810 (1.00) |
+| 0.3.7-R3-1 | `0x87B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0x8B10 (1.00), 0.3.7-R5 0x8B20 (1.00), 0.3.DL 0x8810 (1.00) |
+| 0.3.7-R4 | `0x8B10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8B20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x87B0 (1.00), 0.3.7-R3-1 0x87B0 (1.00), 0.3.7-R5 0x8B20 (1.00), 0.3.DL 0x8810 (1.00) |
 | 0.3.7-R5 | `0x8B20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x87B0 (1.00), 0.3.7-R3-1 0x87B0 (1.00), 0.3.DL 0x8810 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x8810` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x87B0 (1.00), 0.3.7-R3-1 0x87B0 (1.00), 0.3.7-R4 0x8B10 (1.00), 0.3.7-R5 0x8B20 (1.00) |
 
 ### `CNetGame::Packet_RSAPublicKeyMismatch`
 
@@ -751,13 +751,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8850` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x89E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x89E0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.7-R3-1 | `0x89E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8D50` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8850` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
+| 0.3.7-R2 | `0x8860` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8850 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
+| 0.3.7-R3 | `0x89E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x89E0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
+| 0.3.7-R3-1 | `0x89E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
+| 0.3.7-R4 | `0x8D40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8D50 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
+| 0.3.7-R5 | `0x8D50` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.DL 0x8A40 (1.00) |
+| 0.3.DL | `0x8A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00) |
 
 ### `CNetGame::Packet_ConnectionBanned`
 
@@ -767,13 +767,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8870` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8A00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A00 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.7-R3-1 | `0x8A00` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8D70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8870` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
+| 0.3.7-R2 | `0x8880` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8870 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
+| 0.3.7-R3 | `0x8A00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A00 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
+| 0.3.7-R3-1 | `0x8A00` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
+| 0.3.7-R4 | `0x8D60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8D70 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
+| 0.3.7-R5 | `0x8D70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.DL 0x8A60 (1.00) |
+| 0.3.DL | `0x8A60` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00) |
 
 ### `CNetGame::Packet_NoFreeIncomingConnections`
 
@@ -783,13 +783,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x88B0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8A40 (0.90), 0.3.7-R3-1 0x8A40 (0.90), 0.3.7-R5 0x8DB0 (0.90), 0.3.DL 0x8AA0 (0.90) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8A40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A40 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R3-1 0x8A40 (1.00), 0.3.7-R5 0x8DB0 (1.00), 0.3.DL 0x8AA0 (1.00) |
-| 0.3.7-R3-1 | `0x8A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R5 0x8DB0 (1.00), 0.3.DL 0x8AA0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8DB0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R3 0x8A40 (1.00), 0.3.7-R3-1 0x8A40 (1.00), 0.3.DL 0x8AA0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x88B0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8A40 (0.90), 0.3.7-R3-1 0x8A40 (0.90), 0.3.7-R4 0x8DA0 (0.90), 0.3.7-R5 0x8DB0 (0.90), 0.3.DL 0x8AA0 (0.90) |
+| 0.3.7-R2 | `0x88C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x88B0 (similarity 1.00; start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R1 0x88B0 (1.00), 0.3.7-R3 0x8A40 (0.90), 0.3.7-R3-1 0x8A40 (0.90), 0.3.7-R4 0x8DA0 (0.90), 0.3.7-R5 0x8DB0 (0.90), 0.3.DL 0x8AA0 (0.90) |
+| 0.3.7-R3 | `0x8A40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R3-1 0x8A40 (1.00), 0.3.7-R4 0x8DA0 (1.00), 0.3.7-R5 0x8DB0 (1.00), 0.3.DL 0x8AA0 (1.00) |
+| 0.3.7-R3-1 | `0x8A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R4 0x8DA0 (1.00), 0.3.7-R5 0x8DB0 (1.00), 0.3.DL 0x8AA0 (1.00) |
+| 0.3.7-R4 | `0x8DA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8DB0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R3 0x8A40 (1.00), 0.3.7-R3-1 0x8A40 (1.00), 0.3.7-R5 0x8DB0 (1.00), 0.3.DL 0x8AA0 (1.00) |
+| 0.3.7-R5 | `0x8DB0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R3 0x8A40 (1.00), 0.3.7-R3-1 0x8A40 (1.00), 0.3.DL 0x8AA0 (1.00) |
+| 0.3.DL | `0x8AA0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R3 0x8A40 (1.00), 0.3.7-R3-1 0x8A40 (1.00), 0.3.7-R4 0x8DA0 (1.00), 0.3.7-R5 0x8DB0 (1.00) |
 
 ### `CNetGame::Packet_InvalidPassword`
 
@@ -799,13 +799,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8920` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8AB0 (1.00), 0.3.7-R3-1 0x8AB0 (1.00), 0.3.7-R5 0x8E20 (1.00), 0.3.DL 0x8B10 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8AB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8AB0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8920 (1.00), 0.3.7-R3-1 0x8AB0 (1.00), 0.3.7-R5 0x8E20 (1.00), 0.3.DL 0x8B10 (1.00) |
-| 0.3.7-R3-1 | `0x8AB0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8920 (1.00), 0.3.7-R5 0x8E20 (1.00), 0.3.DL 0x8B10 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8920 (1.00), 0.3.7-R3 0x8AB0 (1.00), 0.3.7-R3-1 0x8AB0 (1.00), 0.3.DL 0x8B10 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8920` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8AB0 (1.00), 0.3.7-R3-1 0x8AB0 (1.00), 0.3.7-R4 0x8E10 (1.00), 0.3.7-R5 0x8E20 (1.00), 0.3.DL 0x8B10 (1.00) |
+| 0.3.7-R2 | `0x8930` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8920 (similarity 1.00); start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R1 0x8920 (1.00), 0.3.7-R3 0x8AB0 (1.00), 0.3.7-R3-1 0x8AB0 (1.00), 0.3.7-R4 0x8E10 (1.00), 0.3.7-R5 0x8E20 (1.00), 0.3.DL 0x8B10 (1.00) |
+| 0.3.7-R3 | `0x8AB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8AB0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8920 (1.00), 0.3.7-R2 0x8930 (1.00), 0.3.7-R3-1 0x8AB0 (1.00), 0.3.7-R4 0x8E10 (1.00), 0.3.7-R5 0x8E20 (1.00), 0.3.DL 0x8B10 (1.00) |
+| 0.3.7-R3-1 | `0x8AB0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8920 (1.00), 0.3.7-R2 0x8930 (1.00), 0.3.7-R4 0x8E10 (1.00), 0.3.7-R5 0x8E20 (1.00), 0.3.DL 0x8B10 (1.00) |
+| 0.3.7-R4 | `0x8E10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8E20 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8920 (1.00), 0.3.7-R2 0x8930 (1.00), 0.3.7-R3 0x8AB0 (1.00), 0.3.7-R3-1 0x8AB0 (1.00), 0.3.7-R5 0x8E20 (1.00), 0.3.DL 0x8B10 (1.00) |
+| 0.3.7-R5 | `0x8E20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8920 (1.00), 0.3.7-R2 0x8930 (1.00), 0.3.7-R3 0x8AB0 (1.00), 0.3.7-R3-1 0x8AB0 (1.00), 0.3.DL 0x8B10 (1.00) |
+| 0.3.DL | `0x8B10` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8920 (1.00), 0.3.7-R2 0x8930 (1.00), 0.3.7-R3 0x8AB0 (1.00), 0.3.7-R3-1 0x8AB0 (1.00), 0.3.7-R4 0x8E10 (1.00), 0.3.7-R5 0x8E20 (1.00) |
 
 ### `CNetGame::Packet_ConnectionAttemptFailed`
 
@@ -815,13 +815,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8960` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8AF0 (0.90), 0.3.7-R3-1 0x8AF0 (0.90), 0.3.7-R5 0x8E60 (0.90), 0.3.DL 0x8B50 (0.90) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8AF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8AF0 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.7-R5 0x8E60 (1.00), 0.3.DL 0x8B50 (1.00) |
-| 0.3.7-R3-1 | `0x8AF0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R5 0x8E60 (1.00), 0.3.DL 0x8B50 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8E60` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R3 0x8AF0 (1.00), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.DL 0x8B50 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8960` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8AF0 (0.90), 0.3.7-R3-1 0x8AF0 (0.90), 0.3.7-R4 0x8E50 (0.90), 0.3.7-R5 0x8E60 (0.90), 0.3.DL 0x8B50 (0.90) |
+| 0.3.7-R2 | `0x8970` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8960 (similarity 1.00; start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R1 0x8960 (1.00), 0.3.7-R3 0x8AF0 (0.90), 0.3.7-R3-1 0x8AF0 (0.90), 0.3.7-R4 0x8E50 (0.90), 0.3.7-R5 0x8E60 (0.90), 0.3.DL 0x8B50 (0.90) |
+| 0.3.7-R3 | `0x8AF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8AF0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.7-R4 0x8E50 (1.00), 0.3.7-R5 0x8E60 (1.00), 0.3.DL 0x8B50 (1.00) |
+| 0.3.7-R3-1 | `0x8AF0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R4 0x8E50 (1.00), 0.3.7-R5 0x8E60 (1.00), 0.3.DL 0x8B50 (1.00) |
+| 0.3.7-R4 | `0x8E50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8E60 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R3 0x8AF0 (1.00), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.7-R5 0x8E60 (1.00), 0.3.DL 0x8B50 (1.00) |
+| 0.3.7-R5 | `0x8E60` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R3 0x8AF0 (1.00), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.DL 0x8B50 (1.00) |
+| 0.3.DL | `0x8B50` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R3 0x8AF0 (1.00), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.7-R4 0x8E50 (1.00), 0.3.7-R5 0x8E60 (1.00) |
 
 ### `CNetGame::UpdatePlayers`
 
@@ -831,13 +831,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8A10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8BA0 (0.96), 0.3.7-R3-1 0x8BA0 (0.96), 0.3.7-R5 0x8F10 (0.88), 0.3.DL 0x8C00 (0.96) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8BA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8BA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8A10 (0.96), 0.3.7-R3-1 0x8BA0 (1.00), 0.3.7-R5 0x8F10 (0.91), 0.3.DL 0x8C00 (1.00) |
-| 0.3.7-R3-1 | `0x8BA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8A10 (0.96), 0.3.7-R5 0x8F10 (0.91), 0.3.DL 0x8C00 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8F10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8A10 (0.88), 0.3.7-R3 0x8BA0 (0.91), 0.3.7-R3-1 0x8BA0 (0.91), 0.3.DL 0x8C00 (0.91) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8A10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8BA0 (0.96), 0.3.7-R3-1 0x8BA0 (0.96), 0.3.7-R4 0x8F00 (0.96), 0.3.7-R5 0x8F10 (0.88), 0.3.DL 0x8C00 (0.96) |
+| 0.3.7-R2 | `0x8A20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8A10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8A10 (1.00), 0.3.7-R3 0x8BA0 (0.96), 0.3.7-R3-1 0x8BA0 (0.96), 0.3.7-R4 0x8F00 (0.96), 0.3.7-R5 0x8F10 (0.88), 0.3.DL 0x8C00 (0.96) |
+| 0.3.7-R3 | `0x8BA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8BA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8A10 (0.96), 0.3.7-R2 0x8A20 (0.96), 0.3.7-R3-1 0x8BA0 (1.00), 0.3.7-R4 0x8F00 (1.00), 0.3.7-R5 0x8F10 (0.91), 0.3.DL 0x8C00 (1.00) |
+| 0.3.7-R3-1 | `0x8BA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8A10 (0.96), 0.3.7-R2 0x8A20 (0.96), 0.3.7-R4 0x8F00 (1.00), 0.3.7-R5 0x8F10 (0.91), 0.3.DL 0x8C00 (1.00) |
+| 0.3.7-R4 | `0x8F00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8F10 (similarity 0.91); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8A10 (0.96), 0.3.7-R2 0x8A20 (0.96), 0.3.7-R3 0x8BA0 (1.00), 0.3.7-R3-1 0x8BA0 (1.00), 0.3.7-R5 0x8F10 (0.91), 0.3.DL 0x8C00 (1.00) |
+| 0.3.7-R5 | `0x8F10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8A10 (0.88), 0.3.7-R2 0x8A20 (0.88), 0.3.7-R3 0x8BA0 (0.91), 0.3.7-R3-1 0x8BA0 (0.91), 0.3.DL 0x8C00 (0.91) |
+| 0.3.DL | `0x8C00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8A10 (0.96), 0.3.7-R2 0x8A20 (0.96), 0.3.7-R3 0x8BA0 (1.00), 0.3.7-R3-1 0x8BA0 (1.00), 0.3.7-R4 0x8F00 (1.00), 0.3.7-R5 0x8F10 (0.91) |
 
 ### `CNetGame::InitializePools`
 
@@ -847,13 +847,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8160` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x81D0 (1.00), 0.3.7-R3-1 0x81D0 (1.00), 0.3.7-R5 0x8540 (1.00), 0.3.DL 0x8230 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x81D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x81D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8160 (1.00), 0.3.7-R3-1 0x81D0 (1.00), 0.3.7-R5 0x8540 (1.00), 0.3.DL 0x8230 (1.00) |
-| 0.3.7-R3-1 | `0x81D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8160 (1.00), 0.3.7-R5 0x8540 (1.00), 0.3.DL 0x8230 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8540` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8160 (1.00), 0.3.7-R3 0x81D0 (1.00), 0.3.7-R3-1 0x81D0 (1.00), 0.3.DL 0x8230 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8160` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x81D0 (1.00), 0.3.7-R3-1 0x81D0 (1.00), 0.3.7-R4 0x8530 (1.00), 0.3.7-R5 0x8540 (1.00), 0.3.DL 0x8230 (1.00) |
+| 0.3.7-R2 | `0x8170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8160 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8160 (1.00), 0.3.7-R3 0x81D0 (1.00), 0.3.7-R3-1 0x81D0 (1.00), 0.3.7-R4 0x8530 (1.00), 0.3.7-R5 0x8540 (1.00), 0.3.DL 0x8230 (1.00) |
+| 0.3.7-R3 | `0x81D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x81D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8160 (1.00), 0.3.7-R2 0x8170 (1.00), 0.3.7-R3-1 0x81D0 (1.00), 0.3.7-R4 0x8530 (1.00), 0.3.7-R5 0x8540 (1.00), 0.3.DL 0x8230 (1.00) |
+| 0.3.7-R3-1 | `0x81D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8160 (1.00), 0.3.7-R2 0x8170 (1.00), 0.3.7-R4 0x8530 (1.00), 0.3.7-R5 0x8540 (1.00), 0.3.DL 0x8230 (1.00) |
+| 0.3.7-R4 | `0x8530` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8540 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8160 (1.00), 0.3.7-R2 0x8170 (1.00), 0.3.7-R3 0x81D0 (1.00), 0.3.7-R3-1 0x81D0 (1.00), 0.3.7-R5 0x8540 (1.00), 0.3.DL 0x8230 (1.00) |
+| 0.3.7-R5 | `0x8540` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8160 (1.00), 0.3.7-R2 0x8170 (1.00), 0.3.7-R3 0x81D0 (1.00), 0.3.7-R3-1 0x81D0 (1.00), 0.3.DL 0x8230 (1.00) |
+| 0.3.DL | `0x8230` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8160 (1.00), 0.3.7-R2 0x8170 (1.00), 0.3.7-R3 0x81D0 (1.00), 0.3.7-R3-1 0x81D0 (1.00), 0.3.7-R4 0x8530 (1.00), 0.3.7-R5 0x8540 (1.00) |
 
 ### `CNetGame::InitialNotification`
 
@@ -863,13 +863,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8380` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x83F0 (1.00), 0.3.7-R3-1 0x83F0 (1.00), 0.3.7-R5 0x8760 (1.00), 0.3.DL 0x8450 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x83F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x83F0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8380 (1.00), 0.3.7-R3-1 0x83F0 (1.00), 0.3.7-R5 0x8760 (1.00), 0.3.DL 0x8450 (1.00) |
-| 0.3.7-R3-1 | `0x83F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8380 (1.00), 0.3.7-R5 0x8760 (1.00), 0.3.DL 0x8450 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8760` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8380 (1.00), 0.3.7-R3 0x83F0 (1.00), 0.3.7-R3-1 0x83F0 (1.00), 0.3.DL 0x8450 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8380` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x83F0 (1.00), 0.3.7-R3-1 0x83F0 (1.00), 0.3.7-R4 0x8750 (1.00), 0.3.7-R5 0x8760 (1.00), 0.3.DL 0x8450 (1.00) |
+| 0.3.7-R2 | `0x8390` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8380 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8380 (1.00), 0.3.7-R3 0x83F0 (1.00), 0.3.7-R3-1 0x83F0 (1.00), 0.3.7-R4 0x8750 (1.00), 0.3.7-R5 0x8760 (1.00), 0.3.DL 0x8450 (1.00) |
+| 0.3.7-R3 | `0x83F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x83F0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8380 (1.00), 0.3.7-R2 0x8390 (1.00), 0.3.7-R3-1 0x83F0 (1.00), 0.3.7-R4 0x8750 (1.00), 0.3.7-R5 0x8760 (1.00), 0.3.DL 0x8450 (1.00) |
+| 0.3.7-R3-1 | `0x83F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8380 (1.00), 0.3.7-R2 0x8390 (1.00), 0.3.7-R4 0x8750 (1.00), 0.3.7-R5 0x8760 (1.00), 0.3.DL 0x8450 (1.00) |
+| 0.3.7-R4 | `0x8750` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8760 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8380 (1.00), 0.3.7-R2 0x8390 (1.00), 0.3.7-R3 0x83F0 (1.00), 0.3.7-R3-1 0x83F0 (1.00), 0.3.7-R5 0x8760 (1.00), 0.3.DL 0x8450 (1.00) |
+| 0.3.7-R5 | `0x8760` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8380 (1.00), 0.3.7-R2 0x8390 (1.00), 0.3.7-R3 0x83F0 (1.00), 0.3.7-R3-1 0x83F0 (1.00), 0.3.DL 0x8450 (1.00) |
+| 0.3.DL | `0x8450` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8380 (1.00), 0.3.7-R2 0x8390 (1.00), 0.3.7-R3 0x83F0 (1.00), 0.3.7-R3-1 0x83F0 (1.00), 0.3.7-R4 0x8750 (1.00), 0.3.7-R5 0x8760 (1.00) |
 
 ### `CNetGame::GetRakClient`
 
@@ -879,13 +879,13 @@ Signature: `RakClientInterface* __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R5 0xBBC0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x1A40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1A40 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R5 0xBBC0 (1.00) |
-| 0.3.7-R3-1 | `0x1A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R5 0xBBC0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0xBBC0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x1A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00) |
+| 0.3.7-R2 | `0x1A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x1A40 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00) |
+| 0.3.7-R3 | `0x1A40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1A40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00) |
+| 0.3.7-R3-1 | `0x1A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00) |
+| 0.3.7-R4 | `0x1A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x1A50 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R5 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00) |
+| 0.3.7-R5 | `0x1A50` | verified | call-pattern | analysis | `mov eax, [ecx]; ret` reads m_pRakClient (offset 0 in R5) and directly follows CPlayerPool::GetLocalPlayer (0x1A40), as GetRakClient does in R1 and R3-1 (0x1A40 after 0x1A30); SAMP-API's 0xBBC0 is another getter, identical to the one at the same place in R3-1 (0xB880); SAMP-API has 0xBBC0 |
+| 0.3.DL | `0x1A90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1A40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00) |
 
 ### `CNetGame::GetCounter`
 
@@ -895,13 +895,13 @@ Signature: `__int64 __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8500` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8570` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8570 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.7-R3-1 | `0x8570` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x88E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8500` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
+| 0.3.7-R2 | `0x8510` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8500 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
+| 0.3.7-R3 | `0x8570` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8570 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
+| 0.3.7-R3-1 | `0x8570` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
+| 0.3.7-R4 | `0x88D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x88E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
+| 0.3.7-R5 | `0x88E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.DL 0x85D0 (1.00) |
+| 0.3.DL | `0x85D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00) |
 
 ### `CNetGame::ResetPlayerPool`
 
@@ -911,13 +911,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8AE0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8C70 (1.00), 0.3.7-R3-1 0x8C70 (1.00), 0.3.7-R5 0x8FE0 (1.00), 0.3.DL 0x8CD0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8C70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8C70 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8AE0 (1.00), 0.3.7-R3-1 0x8C70 (1.00), 0.3.7-R5 0x8FE0 (1.00), 0.3.DL 0x8CD0 (1.00) |
-| 0.3.7-R3-1 | `0x8C70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8AE0 (1.00), 0.3.7-R5 0x8FE0 (1.00), 0.3.DL 0x8CD0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8FE0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8AE0 (1.00), 0.3.7-R3 0x8C70 (1.00), 0.3.7-R3-1 0x8C70 (1.00), 0.3.DL 0x8CD0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8AE0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8C70 (1.00), 0.3.7-R3-1 0x8C70 (1.00), 0.3.7-R4 0x8FD0 (1.00), 0.3.7-R5 0x8FE0 (1.00), 0.3.DL 0x8CD0 (1.00) |
+| 0.3.7-R2 | `0x8AF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8AE0 (similarity 1.00; start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8AE0 (1.00), 0.3.7-R3 0x8C70 (1.00), 0.3.7-R3-1 0x8C70 (1.00), 0.3.7-R4 0x8FD0 (1.00), 0.3.7-R5 0x8FE0 (1.00), 0.3.DL 0x8CD0 (1.00) |
+| 0.3.7-R3 | `0x8C70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8C70 (similarity 1.00; start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8AE0 (1.00), 0.3.7-R2 0x8AF0 (1.00), 0.3.7-R3-1 0x8C70 (1.00), 0.3.7-R4 0x8FD0 (1.00), 0.3.7-R5 0x8FE0 (1.00), 0.3.DL 0x8CD0 (1.00) |
+| 0.3.7-R3-1 | `0x8C70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8AE0 (1.00), 0.3.7-R2 0x8AF0 (1.00), 0.3.7-R4 0x8FD0 (1.00), 0.3.7-R5 0x8FE0 (1.00), 0.3.DL 0x8CD0 (1.00) |
+| 0.3.7-R4 | `0x8FD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8FE0 (similarity 1.00; start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8AE0 (1.00), 0.3.7-R2 0x8AF0 (1.00), 0.3.7-R3 0x8C70 (1.00), 0.3.7-R3-1 0x8C70 (1.00), 0.3.7-R5 0x8FE0 (1.00), 0.3.DL 0x8CD0 (1.00) |
+| 0.3.7-R5 | `0x8FE0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8AE0 (1.00), 0.3.7-R2 0x8AF0 (1.00), 0.3.7-R3 0x8C70 (1.00), 0.3.7-R3-1 0x8C70 (1.00), 0.3.DL 0x8CD0 (1.00) |
+| 0.3.DL | `0x8CD0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x8AE0 (1.00), 0.3.7-R2 0x8AF0 (1.00), 0.3.7-R3 0x8C70 (1.00), 0.3.7-R3-1 0x8C70 (1.00), 0.3.7-R4 0x8FD0 (1.00), 0.3.7-R5 0x8FE0 (1.00) |
 
 ### `CNetGame::Packet_ConnectionRequestAcepted`
 
@@ -927,13 +927,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8890` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8A20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A20 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.7-R3-1 | `0x8A20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x8D90` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0x8890` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
+| 0.3.7-R2 | `0x88A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8890 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
+| 0.3.7-R3 | `0x8A20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A20 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
+| 0.3.7-R3-1 | `0x8A20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
+| 0.3.7-R4 | `0x8D80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8D90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
+| 0.3.7-R5 | `0x8D90` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.DL 0x8A80 (1.00) |
+| 0.3.DL | `0x8A80` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00) |
 
 ### `CNetGame::ResetPools`
 
@@ -943,13 +943,13 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xA010` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R3 0xA190 (1.00), 0.3.7-R3-1 0xA190 (1.00), 0.3.7-R5 0xA4F0 (1.00), 0.3.DL 0xA1E0 (1.00) |
-| 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xA190` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA190 (similarity 1.00); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0xA010 (1.00), 0.3.7-R3-1 0xA190 (1.00), 0.3.7-R5 0xA4F0 (1.00), 0.3.DL 0xA1E0 (1.00) |
-| 0.3.7-R3-1 | `0xA190` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0xA010 (1.00), 0.3.7-R5 0xA4F0 (1.00), 0.3.DL 0xA1E0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0xA4F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0xA010 (1.00), 0.3.7-R3 0xA190 (1.00), 0.3.7-R3-1 0xA190 (1.00), 0.3.DL 0xA1E0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R1 | `0xA010` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R3 0xA190 (1.00), 0.3.7-R3-1 0xA190 (1.00), 0.3.7-R4 0xA4E0 (1.00), 0.3.7-R5 0xA4F0 (1.00), 0.3.DL 0xA1E0 (1.00) |
+| 0.3.7-R2 | `0xA000` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA010 (similarity 1.00); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0xA010 (1.00), 0.3.7-R3 0xA190 (1.00), 0.3.7-R3-1 0xA190 (1.00), 0.3.7-R4 0xA4E0 (1.00), 0.3.7-R5 0xA4F0 (1.00), 0.3.DL 0xA1E0 (1.00) |
+| 0.3.7-R3 | `0xA190` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA190 (similarity 1.00); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0xA010 (1.00), 0.3.7-R2 0xA000 (1.00), 0.3.7-R3-1 0xA190 (1.00), 0.3.7-R4 0xA4E0 (1.00), 0.3.7-R5 0xA4F0 (1.00), 0.3.DL 0xA1E0 (1.00) |
+| 0.3.7-R3-1 | `0xA190` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0xA010 (1.00), 0.3.7-R2 0xA000 (1.00), 0.3.7-R4 0xA4E0 (1.00), 0.3.7-R5 0xA4F0 (1.00), 0.3.DL 0xA1E0 (1.00) |
+| 0.3.7-R4 | `0xA4E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xA4F0 (similarity 1.00); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0xA010 (1.00), 0.3.7-R2 0xA000 (1.00), 0.3.7-R3 0xA190 (1.00), 0.3.7-R3-1 0xA190 (1.00), 0.3.7-R5 0xA4F0 (1.00), 0.3.DL 0xA1E0 (1.00) |
+| 0.3.7-R5 | `0xA4F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0xA010 (1.00), 0.3.7-R2 0xA000 (1.00), 0.3.7-R3 0xA190 (1.00), 0.3.7-R3-1 0xA190 (1.00), 0.3.DL 0xA1E0 (1.00) |
+| 0.3.DL | `0xA1E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0xA010 (1.00), 0.3.7-R2 0xA000 (1.00), 0.3.7-R3 0xA190 (1.00), 0.3.7-R3-1 0xA190 (1.00), 0.3.7-R4 0xA4E0 (1.00), 0.3.7-R5 0xA4F0 (1.00) |
 
 ### `CNetGame::CNetGame`
 
@@ -961,11 +961,11 @@ Signature: `void __thiscall(CNetGame* this, const char* szHostAddress, int nPort
 |---|---|---|---|---|---|
 | 0.3.7-R1 | unknown | | | |  |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xB5F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB5F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3-1 0xB5F0 (1.00), 0.3.7-R5 0xB930 (0.98), 0.3.DL 0xB610 (0.99) |
-| 0.3.7-R3-1 | `0xB5F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R5 0xB930 (0.98), 0.3.DL 0xB610 (0.99) |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R3 | `0xB5F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB5F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3-1 0xB5F0 (1.00), 0.3.7-R4 0xB920 (0.99), 0.3.7-R5 0xB930 (0.98), 0.3.DL 0xB610 (0.99) |
+| 0.3.7-R3-1 | `0xB5F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R4 0xB920 (0.99), 0.3.7-R5 0xB930 (0.98), 0.3.DL 0xB610 (0.99) |
+| 0.3.7-R4 | `0xB920` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB930 (similarity 0.98); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3 0xB5F0 (0.99), 0.3.7-R3-1 0xB5F0 (0.99), 0.3.7-R5 0xB930 (0.98), 0.3.DL 0xB610 (0.99) |
 | 0.3.7-R5 | `0xB930` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3 0xB5F0 (0.98), 0.3.7-R3-1 0xB5F0 (0.98), 0.3.DL 0xB610 (0.98) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0xB610` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3 0xB5F0 (0.99), 0.3.7-R3-1 0xB5F0 (0.99), 0.3.7-R4 0xB920 (0.99), 0.3.7-R5 0xB930 (0.98) |
 
 ### `CNetGame::Connect`
 
@@ -977,11 +977,11 @@ Signature: `void __thiscall(CNetGame* this)`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | unknown | | | |  |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x85D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x85D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0x85D0 (1.00), 0.3.7-R5 0x8940 (1.00), 0.3.DL 0x8630 (1.00) |
-| 0.3.7-R3-1 | `0x85D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0x8940 (1.00), 0.3.DL 0x8630 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R3 | `0x85D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x85D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0x85D0 (1.00), 0.3.7-R4 0x8930 (1.00), 0.3.7-R5 0x8940 (1.00), 0.3.DL 0x8630 (1.00) |
+| 0.3.7-R3-1 | `0x85D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0x8930 (1.00), 0.3.7-R5 0x8940 (1.00), 0.3.DL 0x8630 (1.00) |
+| 0.3.7-R4 | `0x8930` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8940 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x85D0 (1.00), 0.3.7-R3-1 0x85D0 (1.00), 0.3.7-R5 0x8940 (1.00), 0.3.DL 0x8630 (1.00) |
 | 0.3.7-R5 | `0x8940` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x85D0 (1.00), 0.3.7-R3-1 0x85D0 (1.00), 0.3.DL 0x8630 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x8630` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x85D0 (1.00), 0.3.7-R3-1 0x85D0 (1.00), 0.3.7-R4 0x8930 (1.00), 0.3.7-R5 0x8940 (1.00) |
 
 ### `CNetGame::SpawnScreen`
 
@@ -993,11 +993,11 @@ Signature: `void __thiscall(CNetGame* this)`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | unknown | | | |  |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x8640` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8640 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0x8640 (1.00), 0.3.7-R5 0x89B0 (1.00), 0.3.DL 0x86A0 (1.00) |
-| 0.3.7-R3-1 | `0x8640` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0x89B0 (1.00), 0.3.DL 0x86A0 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R3 | `0x8640` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8640 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0x8640 (1.00), 0.3.7-R4 0x89A0 (1.00), 0.3.7-R5 0x89B0 (1.00), 0.3.DL 0x86A0 (1.00) |
+| 0.3.7-R3-1 | `0x8640` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0x89A0 (1.00), 0.3.7-R5 0x89B0 (1.00), 0.3.DL 0x86A0 (1.00) |
+| 0.3.7-R4 | `0x89A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x89B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8640 (1.00), 0.3.7-R3-1 0x8640 (1.00), 0.3.7-R5 0x89B0 (1.00), 0.3.DL 0x86A0 (1.00) |
 | 0.3.7-R5 | `0x89B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8640 (1.00), 0.3.7-R3-1 0x8640 (1.00), 0.3.DL 0x86A0 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x86A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x8640 (1.00), 0.3.7-R3-1 0x8640 (1.00), 0.3.7-R4 0x89A0 (1.00), 0.3.7-R5 0x89B0 (1.00) |
 
 ### `CNetGame::Process`
 
@@ -1009,11 +1009,11 @@ Signature: `void __thiscall(CNetGame* this)`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | unknown | | | |  |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xB270` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB270 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0xB270 (1.00), 0.3.7-R5 0xB5B0 (1.00), 0.3.DL 0xB290 (1.00) |
-| 0.3.7-R3-1 | `0xB270` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0xB5B0 (1.00), 0.3.DL 0xB290 (1.00) |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R3 | `0xB270` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB270 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0xB270 (1.00), 0.3.7-R4 0xB5A0 (1.00), 0.3.7-R5 0xB5B0 (1.00), 0.3.DL 0xB290 (1.00) |
+| 0.3.7-R3-1 | `0xB270` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0xB5A0 (1.00), 0.3.7-R5 0xB5B0 (1.00), 0.3.DL 0xB290 (1.00) |
+| 0.3.7-R4 | `0xB5A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB5B0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xB270 (1.00), 0.3.7-R3-1 0xB270 (1.00), 0.3.7-R5 0xB5B0 (1.00), 0.3.DL 0xB290 (1.00) |
 | 0.3.7-R5 | `0xB5B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xB270 (1.00), 0.3.7-R3-1 0xB270 (1.00), 0.3.DL 0xB290 (1.00) |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0xB290` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xB270 (1.00), 0.3.7-R3-1 0xB270 (1.00), 0.3.7-R4 0xB5A0 (1.00), 0.3.7-R5 0xB5B0 (1.00) |
 
 </details>
 
@@ -1021,21 +1021,21 @@ Signature: `void __thiscall(CNetGame* this)`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `pad_0` | `0x0` ?? | ? | `0x0` ?? | `0x0` ?? | ? | `0x4` ?? | ? |
-| `m_szHostAddress` | `0x20` ?? | ? | `0x30` ~ | `0x30` ~ | ? | `0x30` ~ | ? |
-| `m_szHostname` | `0x121` ?? | ? | `0x131` ~ | `0x131` ~ | ? | `0x131` ~ | ? |
-| `m_bDisableCollision` | `0x222` ?? | ? | `0x232` | `0x232` | ? | `0x232` | ? |
-| `m_bUpdateCameraTarget` | `0x223` ?? | ? | `0x233` | `0x233` | ? | `0x233` | ? |
-| `m_bNametagStatus` | `0x224` ?? | ? | `0x234` | `0x234` | ? | `0x234` | ? |
-| `m_nPort` | `0x225` ?? | ? | `0x235` | `0x235` | ? | `0x235` | ? |
-| `m_bLanMode` | `0x229` | ? | `0x239` | `0x239` | ? | `0x239` | ? |
-| `m_aMapIcons` | `0x22D` ~ | ? | `0x23D` ~ | `0x23D` ~ | ? | `0x23D` ~ | ? |
-| `m_nGameState` | `0x3BD` | ? | `0x3CD` | `0x3CD` | ? | `0x3CD` | ? |
-| `m_lastConnectAttempt` | `0x3C1` ?? | ? | `0x3D1` | `0x3D1` | ? | `0x3D1` | ? |
-| `m_pSettings` | `0x3C5` | ? | `0x3D5` | `0x3D5` | ? | `0x3D5` | ? |
-| `m_pRakClient` | `0x3C9` | ? | `0x2C` | `0x2C` | ? | `0x0` | ? |
-| `m_pPools` | `0x3CD` | ? | `0x3DE` | `0x3DE` | ? | `0x3DE` | ? |
-| `pad_2` | ? | ? | `0x3D9` | `0x3D9` | ? | `0x3D9` | ? |
+| `pad_0` | `0x0` ?? | ? | `0x0` ?? | `0x0` ?? | `0x0` ?? | `0x4` ?? | `0x0` ?? |
+| `m_szHostAddress` | `0x20` ?? | ? | `0x30` ~ | `0x30` ~ | `0x30` ~ | `0x30` ~ | `0x30` ~ |
+| `m_szHostname` | `0x121` ?? | ? | `0x131` ~ | `0x131` ~ | `0x131` ~ | `0x131` ~ | `0x131` ~ |
+| `m_bDisableCollision` | `0x222` ?? | ? | `0x232` | `0x232` | `0x232` | `0x232` | `0x232` |
+| `m_bUpdateCameraTarget` | `0x223` ?? | ? | `0x233` | `0x233` | `0x233` | `0x233` | `0x233` |
+| `m_bNametagStatus` | `0x224` ?? | ? | `0x234` | `0x234` | `0x234` | `0x234` | `0x234` |
+| `m_nPort` | `0x225` ?? | ? | `0x235` | `0x235` | `0x235` | `0x235` | `0x235` |
+| `m_bLanMode` | `0x229` | ? | `0x239` | `0x239` | `0x239` | `0x239` | `0x239` |
+| `m_aMapIcons` | `0x22D` ~ | `0x229` ~ | `0x23D` ~ | `0x23D` ~ | `0x23D` ~ | `0x23D` ~ | `0x23D` ~ |
+| `m_nGameState` | `0x3BD` | `0x3B9` | `0x3CD` | `0x3CD` | `0x3CD` | `0x3CD` | `0x3CD` |
+| `m_lastConnectAttempt` | `0x3C1` ?? | ? | `0x3D1` | `0x3D1` | `0x3D1` | `0x3D1` | `0x3D1` |
+| `m_pSettings` | `0x3C5` | `0x3C1` | `0x3D5` | `0x3D5` | `0x3D5` | `0x3D5` | `0x3D5` |
+| `m_pRakClient` | `0x3C9` | `0x18` | `0x2C` | `0x2C` | `0x2C` | `0x0` | `0x2C` |
+| `m_pPools` | `0x3CD` | `0x3C5` | `0x3DE` | `0x3DE` | `0x3DE` | `0x3DE` | `0x3DE` |
+| `pad_2` | ? | ? | `0x3D9` | `0x3D9` | `0x3D9` | `0x3D9` | `0x3D9` |
 
 <details><summary>Details</summary>
 
@@ -1051,9 +1051,9 @@ Type: `char[32]`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x0` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: no aligned access, but every aligned access in CNetGame kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x0` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x0` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: no aligned access, but every aligned access in CNetGame kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R5 | `0x4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x0` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 
 ### `CNetGame::m_szHostAddress`
 
@@ -1067,9 +1067,9 @@ Type: `char[257]`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x30` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30: 3/3 aligned access(es) use 0x30; 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9 |
 | 0.3.7-R3-1 | `0x30` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x30` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x30: 3/3 aligned access(es) use 0x30; 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8959 |
 | 0.3.7-R5 | `0x30` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8969 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x30` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8659 |
 
 ### `CNetGame::m_szHostname`
 
@@ -1083,9 +1083,9 @@ Type: `char[257]`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x131` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x131: 1/1 aligned access(es) use 0x131; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605 |
 | 0.3.7-R3-1 | `0x131` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x131` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x131: 1/1 aligned access(es) use 0x131; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB935 |
 | 0.3.7-R5 | `0x131` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB945 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x131` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB625 |
 
 ### `CNetGame::m_bDisableCollision`
 
@@ -1099,9 +1099,9 @@ Type: `bool`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x232` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x232: 1/1 aligned access(es) use 0x232; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xB78D |
 | 0.3.7-R3-1 | `0x232` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xB78D |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x232` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x232: 1/1 aligned access(es) use 0x232; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xBABA |
 | 0.3.7-R5 | `0x232` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xBAC7 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x232` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xB7AA |
 
 ### `CNetGame::m_bUpdateCameraTarget`
 
@@ -1115,9 +1115,9 @@ Type: `bool`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x233` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x233: 1/1 aligned access(es) use 0x233; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xB793 |
 | 0.3.7-R3-1 | `0x233` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xB793 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x233` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x233: 1/1 aligned access(es) use 0x233; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xBAC0 |
 | 0.3.7-R5 | `0x233` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xBACD |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x233` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xB7B0 |
 
 ### `CNetGame::m_bNametagStatus`
 
@@ -1131,9 +1131,9 @@ Type: `bool`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x234` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x234: 2/2 aligned access(es) use 0x234; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xB768 |
 | 0.3.7-R3-1 | `0x234` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xB768 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x234` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x234: 2/2 aligned access(es) use 0x234; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xBA95 |
 | 0.3.7-R5 | `0x234` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xBAA2 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x234` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xB785 |
 
 ### `CNetGame::m_nPort`
 
@@ -1147,9 +1147,9 @@ Type: `int`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x235` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x235: 3/3 aligned access(es) use 0x235; 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x85F2 |
 | 0.3.7-R3-1 | `0x235` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x85F2 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x235` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x235: 3/3 aligned access(es) use 0x235; 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x8952 |
 | 0.3.7-R5 | `0x235` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x8962 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x235` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x8652 |
 
 ### `CNetGame::m_bLanMode`
 
@@ -1163,9 +1163,9 @@ Type: `BOOL`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x239` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x239: 2/2 aligned access(es) use 0x239; 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E20 |
 | 0.3.7-R3-1 | `0x239` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E20 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x239` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x239: 2/2 aligned access(es) use 0x239; 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E40 |
 | 0.3.7-R5 | `0x239` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E40 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x239` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E70 |
 
 ### `CNetGame::m_aMapIcons`
 
@@ -1176,12 +1176,12 @@ Type: `GTAREF[100]`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x22D` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x22d]` in CNetGame::ResetMarkers at 0x9DE4 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x229` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x22D: 3/3 aligned access(es) use 0x229; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x229]` in CNetGame::ResetMarkers at 0x9DD4 |
 | 0.3.7-R3 | `0x23D` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x23D: 4/4 aligned access(es) use 0x23D; 2 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x23d]` in CNetGame::ResetMarkers at 0x9F54 |
 | 0.3.7-R3-1 | `0x23D` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x23d]` in CNetGame::ResetMarkers at 0x9F54 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x23D` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x23D: 4/4 aligned access(es) use 0x23D; 2 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x23d]` in CNetGame::ResetMarkers at 0xA2B4 |
 | 0.3.7-R5 | `0x23D` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x23d]` in CNetGame::ResetMarkers at 0xA2C4 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x23D` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x23d]` in CNetGame::ResetMarkers at 0x9FB4 |
 
 ### `CNetGame::m_nGameState`
 
@@ -1192,12 +1192,12 @@ Type: `int`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x3BD` | verified | struct-access | sampapi | auto: 14 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3bd]` in CNetGame::GetState at 0x2E20 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x3B9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3BD: 14/14 aligned access(es) use 0x3B9; 14 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3b9]` in CNetGame::GetState at 0x2E20 |
 | 0.3.7-R3 | `0x3CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3CD: 20/20 aligned access(es) use 0x3CD; 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E10 |
 | 0.3.7-R3-1 | `0x3CD` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E10 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x3CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3CD: 20/20 aligned access(es) use 0x3CD; 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E30 |
 | 0.3.7-R5 | `0x3CD` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E30 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x3CD` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E60 |
 
 ### `CNetGame::m_lastConnectAttempt`
 
@@ -1211,9 +1211,9 @@ Type: `TICK`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x3D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3D1: 3/3 aligned access(es) use 0x3D1; 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x85DC |
 | 0.3.7-R3-1 | `0x3D1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x85DC |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x3D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3D1: 3/3 aligned access(es) use 0x3D1; 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x893C |
 | 0.3.7-R5 | `0x3D1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x894C |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x3D1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x863C |
 
 ### `CNetGame::m_pSettings`
 
@@ -1224,12 +1224,12 @@ Type: `Settings*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x3C5` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3c5]` in CNetGame::InitializeGameLogic at 0x8513 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x3C1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3C5: 20/20 aligned access(es) use 0x3C1; 20 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3c1]` in CNetGame::InitializeGameLogic at 0x8523 |
 | 0.3.7-R3 | `0x3D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3D5: 36/36 aligned access(es) use 0x3D5; 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x8583 |
 | 0.3.7-R3-1 | `0x3D5` | verified | struct-access | sampapi | auto: 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x8583 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x3D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3D5: 36/36 aligned access(es) use 0x3D5; 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x88E3 |
 | 0.3.7-R5 | `0x3D5` | verified | struct-access | sampapi | auto: 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x88F3 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x3D5` | verified | struct-access | sampapi | auto: 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x85E3 |
 
 ### `CNetGame::m_pRakClient`
 
@@ -1240,12 +1240,12 @@ Type: `RakClientInterface*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x3C9` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3c9]` in CNetGame::GetRakClient at 0x1A40 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3C9: 11/11 aligned access(es) use 0x18; 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x18]` in CNetGame::GetRakClient at 0x1A50 |
 | 0.3.7-R3 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C: 19/19 aligned access(es) use 0x2C; 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A40 |
 | 0.3.7-R3-1 | `0x2C` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A40 |
-| 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov ecx, dword ptr [esi]` in CNetGame::Connect at 0x897B |
-| 0.3.DL | unknown | | | |  |
+| 0.3.7-R4 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 18/18 aligned access(es) use 0x2C; 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A50 |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CNetGame::GetRakClient at 0x1A50 |
+| 0.3.DL | `0x2C` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A90 |
 
 ### `CNetGame::m_pPools`
 
@@ -1256,12 +1256,12 @@ Type: `Pools*`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x3CD` | verified | struct-access | sampapi | auto: 72 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetPlayerPool at 0x1160 |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x3C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3CD: 72/72 aligned access(es) use 0x3C5; 72 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3c5]` in CNetGame::GetPlayerPool at 0x1170 |
 | 0.3.7-R3 | `0x3DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3DE: 76/76 aligned access(es) use 0x3DE; 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1160 |
 | 0.3.7-R3-1 | `0x3DE` | verified | struct-access | sampapi | auto: 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1160 |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x3DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3DE: 76/76 aligned access(es) use 0x3DE; 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1170 |
 | 0.3.7-R5 | `0x3DE` | verified | struct-access | sampapi | auto: 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1170 |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x3DE` | verified | struct-access | sampapi | auto: 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1170 |
 
 ### `CNetGame::pad_2`
 
@@ -1275,8 +1275,8 @@ Type: `char[5]`
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x3D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3D9: 3/3 aligned access(es) use 0x3D9; 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x87DD |
 | 0.3.7-R3-1 | `0x3D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x87DD |
-| 0.3.7-R4 | unknown | | | |  |
+| 0.3.7-R4 | `0x3D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3D9: 3/3 aligned access(es) use 0x3D9; 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x8B3D |
 | 0.3.7-R5 | `0x3D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x8B4D |
-| 0.3.DL | unknown | | | |  |
+| 0.3.DL | `0x3D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x883D |
 
 </details>
