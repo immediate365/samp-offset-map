@@ -28,14 +28,55 @@ The live cross-checks are pairs that must agree if the map is right:
   typed.
 
 `CPlayerPool::GetScore`, `GetPing` and `IsNPC` read player fields that move in every build, so
-no static check can tell them apart (they are *likely*). The report lists score, ping and NPC
-flag for each player: **compare them with the TAB scoreboard**.
+no static check can tell them apart (they are *likely*). The automated run checks them against
+an NPC with a known score; on any other server the report lists score, ping and NPC flag for
+each player to **compare with the TAB scoreboard**.
+
+**Known values (automated run).** On the test server the game is in a state the test knows:
+server name, port and settings (gravity, chat radius, name-tag distance, weather, time, a mix
+of on/off switches), the player's spawn (position, angle, skin, team, weapons), score, money
+and colour, the vehicle they sit in, a dialog with a known caption, and an NPC with a known
+name, score and colour. Each one is checked:
+
+- for a map item the default policy offers, a mismatch is a **FAIL**;
+- for an item the map has only as *unverified*, a match is an **INFO** "this confirms it" (the
+  evidence for promoting it, see [verification](verification.md#confirmed-in-game)) and a
+  mismatch a **WARN** "this contradicts it".
+
+Booleans are weak evidence on their own (a wrong offset often holds 0 or 1): the settings mix
+on and off so that a whole group has to line up.
 
 Nothing is written to game memory except through SA-MP's own `AddMessage` and `AddCommand`, and
 every check runs under structured exception handling: a wrong address shows up as a FAIL in the
 report, not as a crash.
 
-## Running it
+## Running it automatically (all builds, one command)
+
+You need, once:
+
+- GTA San Andreas 1.0 US with an **ASI loader** (many SA-MP installs already have one);
+- the seven `samp.dll` files, one per build in `<folder>/<build>/samp.dll`. The open.mp launcher
+  keeps them like that in `%LOCALAPPDATA%\mp.open.launcher\samp`, the default;
+- the [open.mp server](https://github.com/openmultiplayer/open.mp/releases) for Windows,
+  unpacked to its own folder (the test changes its `config.json`);
+- a Win32 MSVC build of this repository, which builds `sampcompat-test.asi` and
+  `sampcompat-launch.exe`.
+
+Close the game, then run:
+
+```
+python tests/ingame/run_ingame.py --game "C:/Games/GTA San Andreas" --server "C:/omp/Server"
+```
+
+It compiles and starts the test server, then for each build starts `gta_sa.exe` with that
+build's `samp.dll` (loaded from where it is: nothing in the game folder is replaced), connects,
+waits while the server spawns the player, seats them in a vehicle and shows a dialog, runs the
+checks, writes the report and closes the game. About a minute per build; at the end it prints
+one line per build. Name builds to run only some (`... 0.3.7-R1 0.3.DL`); `--out <folder>` also
+copies the reports. Your other ASI plugins stay loaded, so a crash may come from one of them:
+the report says how far the test got.
+
+## Running it by hand (any server)
 
 You need GTA San Andreas 1.0 US with SA-MP (the open.mp launcher), and an **ASI loader** (for
 example Ultimate ASI Loader; many SA-MP installs already have one).

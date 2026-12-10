@@ -59,6 +59,11 @@ if(SAMPCOMPAT_BUILD_INGAME_TEST AND MSVC AND CMAKE_SIZEOF_VOID_P EQUAL 4)
   set_target_properties(sampcompat_test PROPERTIES OUTPUT_NAME "sampcompat-test" PREFIX ""
                                                    SUFFIX ".asi" MSVC_RUNTIME_LIBRARY "MultiThreaded")
   sampcompat_strict(sampcompat_test)
+  # Starts gta_sa.exe with a given samp.dll, for the automated run (tests/ingame/run_ingame.py).
+  add_executable(sampcompat_launch tests/ingame/launch.cpp)
+  set_target_properties(sampcompat_launch PROPERTIES OUTPUT_NAME "sampcompat-launch"
+                                                     MSVC_RUNTIME_LIBRARY "MultiThreaded")
+  sampcompat_strict(sampcompat_launch)
 endif()
 
 include(GNUInstallDirs)
