@@ -15,6 +15,33 @@ offset is actually used by that class's code. It cannot prove that a *name* is t
 original developers used. Names come from the community (SAMP-API); the checks below make
 sure each name points at the same code in every build that names it.
 
+## Known limitation: look-alikes and neighbours
+
+The checks below show that a value *looks right*, not that it is *this* item rather than a
+similar one next to it. Mutation testing (planting a wrong value and re-running the checks) on
+0.3.7-R1 gave:
+
+| Wrong value planted | Tried | Still "verified" |
+|---|---|---|
+| function: a look-alike | 92 | 86 |
+| function: the next mapped function | 302 | 42 |
+| global: another global of the same type | 5 | 5 |
+| global: the dword before or after | 19 | 1 |
+| member: the nearest member of the same width | 171 | 143 |
+| member: the slot just past the member | 9 | 0 |
+| size: ±4 | 8 | 0 |
+
+Why: the function check accepts code that is similar enough to the same-named function in other
+builds, and small getters or paired functions (PageUp / PageDown) are similar to each other. The
+global check passes if any method of the class uses the address, so two globals of the same kind
+can be swapped. The member check passes if any access of the right width hits the offset, and a
+neighbouring field of the same width always has one.
+
+Milestone 6 replaces these with cross-build checks: a function match must be the best match in
+both directions, and a global or member is verified only if the same instruction, aligned with
+another build, uses that build's value for the item. Until it lands, treat "verified" functions,
+globals and members as "very likely", and test what you depend on.
+
 ## Functions (`method: call-pattern` or `xref`)
 
 | Check | Passes when |

@@ -21,6 +21,16 @@ These are the builds shipped by the open.mp launcher.
 > (see [coverage](#coverage)), resolvable by name from C++, with a
 > [porting guide](docs/porting-guide.md). See [Roadmap](#roadmap).
 
+> [!WARNING]
+> **"Verified" is weaker than it sounds for functions, globals and members.** The checks
+> confirm that a value *looks right* (a real function of the right shape, a global the class
+> uses, an offset the class accesses with the right width), not that it is *this* item rather
+> than a look-alike or a neighbour. Mutation testing on 0.3.7-R1 showed that most planted
+> look-alike functions and neighbouring members still came out "verified". Sizes and the
+> "slot past the member" case were caught. Stricter cross-build checks are being added in
+> milestone 6 (see [Roadmap](#roadmap) and [docs/verification.md](docs/verification.md#known-limitation-look-alikes-and-neighbours)).
+> Until then, test any address you depend on in-game, and please report anything wrong.
+
 ## What's in the repo
 
 | Path | What |
@@ -149,7 +159,8 @@ SAMP-API errors that per-build checks had passed: swapped functions, look-alikes
 classes, and wrong DL layouts. All of them are corrected and listed in
 [docs/verification.md](docs/verification.md).
 
-"Unverified" means not proven yet, not wrong.
+"Unverified" means not proven yet, not wrong. "Verified" does not yet rule out look-alikes;
+see the warning at the top.
 
 ## Roadmap
 
@@ -159,6 +170,8 @@ classes, and wrong DL layouts. All of them are corrected and listed in
 3. ✅ Match R1 against R3 and R5 (plus R3-1; R3 derived by code matching)
 4. ✅ Remaining versions: R2, R4, DL (plus cross-build review of SAMP-API data)
 5. ✅ Address resolution in the C++ library + porting guide with a worked example
+6. 🚧 Verification hardening: mutation testing of the checks, cross-build agreement so that
+   look-alikes and neighbouring fields are rejected, a matcher regression test, `sampmap selftest`
 
 ## Contributing
 
