@@ -27,7 +27,7 @@ These are the builds shipped by the open.mp launcher.
 > [!NOTE]
 > Verification is static analysis of the binaries. It proves that a value is the item the
 > community name points to in every build, not that the program behaves as the name suggests.
-> Nothing has been tested in-game yet (planned). Please report anything wrong.
+> An [in-game test](docs/ingame-test.md) is being run on each build. Please report anything wrong.
 
 ## What's in the repo
 
@@ -47,6 +47,7 @@ These are the builds shipped by the open.mp launcher.
 | [`docs/map-format.md`](docs/map-format.md) | The map format in detail. |
 | [`docs/verification.md`](docs/verification.md) | What "verified" means and how each check works. |
 | [`docs/porting-guide.md`](docs/porting-guide.md) | Porting a single-build mod to every build, step by step. |
+| [`docs/ingame-test.md`](docs/ingame-test.md) | The in-game test plugin: checking the map against a running client. |
 
 ## Using the C++ library
 
@@ -170,7 +171,8 @@ another function's (getters, packet handlers), which no static check can tell ap
 5. ✅ Address resolution in the C++ library + porting guide with a worked example
 6. ✅ Verification hardening: cross-build checks that reject look-alikes and neighbouring
    fields, `sampmap selftest` (mutation testing + matcher regression), known answers in CI
-7. In-game test plugin that checks the map against a running client
+7. 🚧 [In-game test](docs/ingame-test.md): `sampcompat-test.asi` checks the map against a running
+   client (built; results from each build pending)
 
 ## Contributing
 
