@@ -36,7 +36,7 @@ using sampcompat::Confidence;
 using sampcompat::Item;
 using sampcompat::Kind;
 
-static const char* const kTestVersion = "1.0";
+static const char* const kTestVersion = "1.1";
 
 // ------------------------------------------------------------------------------ results
 
@@ -145,6 +145,9 @@ static void guarded(const char* group, F&& f) {
 // -------------------------------------------------------------------------- the map
 
 static sampcompat::Samp g_samp;
+// The same build with every mapped value, unverified ones included: used only for INFO lines
+// that show unverified values for review, never for PASS or FAIL.
+static sampcompat::Samp g_loose;
 
 static const char* confName(Confidence c) {
     switch (c) {
@@ -292,6 +295,7 @@ constexpr std::uintptr_t ClockMinutes = 0xB70152;
 constexpr std::uintptr_t Gravity = 0x863984;     // float
 constexpr std::uintptr_t CurrArea = 0xB72914;    // CGame::currArea (interior)
 constexpr std::uintptr_t MenuActive = 0xBA67A4;  // FrontEndMenuManager.m_bMenuActive
+constexpr std::uintptr_t D3DDevice = 0xC97C28;   // RwD3D9GetCurrentD3DDevice() result
 }  // namespace gta
 
 template <typename T>
@@ -377,18 +381,21 @@ static void checkNetGame(const Live& l) {
             getterVsMember(l.netGame, "LanMode", f(l.netGame), off::CNetGame::LanMode,
                            off::CNetGame::m_bLanMode);
 
+        // m_szHostAddress, m_nPort and m_szHostname are unverified in some builds: shown for
+        // review (they should be the server you joined), not counted.
         std::string host, name;
         int port = 0;
-        const bool hostOk =
-            cstring(fieldOf<const char>(l.netGame, off::CNetGame::m_szHostAddress), 257, &host);
-        const bool portOk =
-            readField(l.netGame, off::CNetGame::m_nPort, &port) && port > 0 && port < 65536;
-        expect(hostOk && portOk && !host.empty(), "server address",
-               fmt("%s:%d (m_szHostAddress, m_nPort): compare with the server you joined",
-                   host.c_str(), port));
-        expect(cstring(fieldOf<const char>(l.netGame, off::CNetGame::m_szHostname), 257, &name),
-               "server name",
-               fmt("\"%s\" (m_szHostname): compare with the server's name", name.c_str()));
+        const auto ho = g_loose.offset(off::CNetGame::m_szHostAddress);
+        const auto po = g_loose.offset(off::CNetGame::m_nPort);
+        const auto no = g_loose.offset(off::CNetGame::m_szHostname);
+        const char* base = static_cast<const char*>(l.netGame);
+        if (ho) cstring(base + *ho, 257, &host);
+        if (po && readable(base + *po, 4)) port = *reinterpret_cast<const int*>(base + *po);
+        if (no) cstring(base + *no, 257, &name);
+        add(St::Info, "COMPARE: server address and name",
+            fmt("%s:%d \"%s\" (%s, %s, %s): should be the server you joined", host.c_str(), port,
+                name.c_str(), about(off::CNetGame::m_szHostAddress).c_str(),
+                about(off::CNetGame::m_nPort).c_str(), about(off::CNetGame::m_szHostname).c_str()));
     });
 }
 
@@ -636,28 +643,43 @@ static void checkGame(const Live& l) {
                    fmt("0 -> \"%s\", 24 -> \"%s\" (should be fist and Desert Eagle)", fist.c_str(),
                        deagle.c_str()));
         }
-        // One Direct3D device, seen by four classes.
+        // GetDevice asks RenderWare for GTA's current device (RwD3D9GetCurrentD3DDevice);
+        // the SA-MP classes keep the device they were created with. Those differ when a mod
+        // wraps the device after SA-MP starts, so each is compared with its own source.
         if (auto f = fn<void*>(off::CGame::GetDevice)) {
             void* dev = f(g);
-            expect(readable(dev, 4) && readable(*static_cast<void**>(dev), 4),
-                   "GetDevice is a D3D device", fmt("%p", dev));
-            const struct {
-                const char* name;
-                void* obj;
-                const Item* m;
-            } users[] = {
-                {"CChat::m_pDevice", l.chat, &off::CChat::m_pDevice},
-                {"CInput::m_pDevice", l.input, &off::CInput::m_pDevice},
-                {"CDialog::m_pDevice", l.dialog, &off::CDialog::m_pDevice},
-            };
-            for (const auto& u : users) {
-                void* d = nullptr;
-                if (!u.obj || !readField(u.obj, *u.m, &d)) {
-                    add(St::Skip, u.name, "not available");
-                    continue;
-                }
-                expect(d == dev, fmt("%s = CGame::GetDevice()", u.name), fmt("%p vs %p", d, dev));
-            }
+            void* rw = gtaRead<void*>(gta::D3DDevice);
+            expect(dev == rw, "GetDevice = GTA's current D3D device",
+                   fmt("%p vs %p at 0x%X", dev, rw, static_cast<unsigned>(gta::D3DDevice)));
+        }
+        const struct {
+            const char* name;
+            void* obj;
+            const Item* m;
+        } users[] = {
+            {"CChat::m_pDevice", l.chat, &off::CChat::m_pDevice},
+            {"CInput::m_pDevice", l.input, &off::CInput::m_pDevice},
+            {"CDialog::m_pDevice", l.dialog, &off::CDialog::m_pDevice},
+        };
+        void* first = nullptr;
+        std::string seen;
+        bool same = true;
+        int n = 0;
+        for (const auto& u : users) {
+            void* d = nullptr;
+            if (!u.obj || !readField(u.obj, *u.m, &d)) continue;
+            same &= n == 0 || d == first;
+            if (n++ == 0) first = d;
+            seen += fmt(" %s=%p", u.name, d);
+        }
+        if (n >= 2) {
+            const bool isDevice = readable(first, 4) && readable(*static_cast<void**>(first), 4);
+            expect(same && isDevice, "chat, input and dialog share one D3D device", seen);
+            void* rw = gtaRead<void*>(gta::D3DDevice);
+            if (first != rw)
+                add(St::Info, "a mod wraps the D3D device",
+                    fmt("SA-MP's classes hold %p, GTA now uses %p (an overlay or graphics mod)",
+                        first, rw));
         }
     });
 }
@@ -741,6 +763,72 @@ struct Owner {
     const Item* size;
 };
 
+/// Reads one member at `p` and judges whether its value is plausible for its type.
+static St judge(const Item& it, const unsigned char* p, std::string* what) {
+    const std::string t = it.decl;
+    if (!readable(p, 1)) {
+        *what = "unreadable";
+        return St::Fail;
+    }
+    // Narrow types are read at their own width.
+    if (t == "char" || t == "unsigned char" || t == "NUMBER" || t == "bool") {
+        *what = fmt("%s = %u", t.c_str(), p[0]);
+        return t == "bool" ? (p[0] <= 1 ? St::Pass : St::Warn) : St::Info;
+    }
+    if (t == "short" || t == "unsigned short" || t == "ID") {
+        const unsigned v = *reinterpret_cast<const unsigned short*>(p);
+        *what = fmt("%s = %u%s", t.c_str(), v, v == 0xFFFF ? " (none)" : "");
+        return St::Info;
+    }
+    if (!readable(p, 4)) {
+        *what = "unreadable";
+        return St::Fail;
+    }
+    const unsigned v = *reinterpret_cast<const unsigned*>(p);
+    if (t.find('[') != std::string::npos) {
+        if (t.rfind("char[", 0) == 0) {
+            std::string s;
+            const bool ok = cstring(reinterpret_cast<const char*>(p),
+                                    static_cast<std::size_t>(std::atoi(t.c_str() + 5)), &s);
+            *what = ok ? fmt("\"%s\"", s.substr(0, 60).c_str()) : "not a terminated string";
+            return ok ? St::Pass : St::Warn;
+        }
+        *what = fmt("array, first dword 0x%08X", v);
+        return St::Info;
+    }
+    if (!t.empty() && t.back() == '*') {
+        const void* q = *reinterpret_cast<void* const*>(p);
+        const bool ok = q == nullptr || readable(q, 4);
+        *what = fmt("%p%s", q, ok ? "" : " points to unreadable memory");
+        return ok ? St::Pass : St::Fail;
+    }
+    if (t == "BOOL") {
+        *what = fmt("%u", v);
+        return v <= 1 ? St::Pass : St::Warn;
+    }
+    if (t == "float") {
+        const float f = *reinterpret_cast<const float*>(p);
+        *what = fmt("%g", f);
+        return std::isfinite(f) && std::fabs(f) < 1e7f ? St::Pass : St::Warn;
+    }
+    if (t == "CVector") {
+        const float* f = reinterpret_cast<const float*>(p);
+        const bool ok = readable(p, 12) && std::isfinite(f[0]) && std::isfinite(f[1]) &&
+                        std::isfinite(f[2]) && std::fabs(f[0]) < 1e6f && std::fabs(f[1]) < 1e6f &&
+                        std::fabs(f[2]) < 1e6f;
+        *what = fmt("(%.2f, %.2f, %.2f)", f[0], f[1], f[2]);
+        return ok ? St::Pass : St::Warn;
+    }
+    if (t == "TICK") {
+        // A GetTickCount() timestamp: zero or within the last week.
+        const DWORD now = ::GetTickCount();
+        *what = fmt("%u (now %lu)", v, now);
+        return v == 0 || (v <= now + 1000 && now - v < 7u * 86400u * 1000u) ? St::Pass : St::Warn;
+    }
+    *what = fmt("%s = %d (0x%X)", t.c_str(), static_cast<int>(v), v);
+    return St::Info;
+}
+
 static void sanityPass(const Live& l) {
     std::vector<Owner> owners = {
         {"CChat::", l.chat, &off::CChat::Size},
@@ -763,75 +851,52 @@ static void sanityPass(const Live& l) {
     if (auto* s = fieldOf<const char>(l.localPlayer, off::CLocalPlayer::m_spawnInfo))
         owners.push_back({"CLocalPlayer.SpawnInfo::", s, &off::CLocalPlayer_SpawnInfo::Size});
 
+    // The owner of a member id, e.g. "CGame::m_checkpoint.m_size" -> CGame.
+    auto ownerOf = [&](const Item& it) -> const Owner* {
+        const Owner* o = nullptr;
+        for (const auto& ow : owners)
+            if (std::strncmp(it.id, ow.prefix, std::strlen(ow.prefix)) == 0 &&
+                !std::strchr(it.id + std::strlen(ow.prefix), ':'))
+                o = &ow;
+        return o;
+    };
+    // "CGame::m_checkpoint.m_size" is unused while "CGame::m_checkpoint.m_bEnabled" is 0.
+    auto groupDisabled = [&](const Item& it, const Owner& o) {
+        const char* dot = std::strrchr(it.id, '.');
+        if (!dot || dot < std::strstr(it.id, "::")) return false;
+        const std::string group(it.id, dot - it.id);
+        for (const Item* f : sampcompat::kItems) {
+            const std::string id = f->id;
+            if (id != group + ".m_bEnabled" && id != group + ".m_bIsActive") continue;
+            int on = 1;
+            if (const auto off_ = g_samp.offset(*f))
+                on = *(static_cast<const unsigned char*>(o.obj) + *off_);
+            return on == 0;
+        }
+        return false;
+    };
+
     guarded("members (sanity)", [&] {
-        const DWORD now = ::GetTickCount();
         int pass = 0, warn = 0, fail = 0, skip = 0;
         for (const Item* it : sampcompat::kItems) {
             if (it->kind != Kind::Member) continue;
-            const Owner* o = nullptr;
-            for (const auto& ow : owners)
-                if (std::strncmp(it->id, ow.prefix, std::strlen(ow.prefix)) == 0 &&
-                    !std::strchr(it->id + std::strlen(ow.prefix), ':'))
-                    o = &ow;
+            const Owner* o = ownerOf(*it);
             const auto offs = g_samp.offset(*it);
             if (!o || !o->obj || !offs) {
                 ++skip;
                 continue;
             }
-            const auto* p = static_cast<const unsigned char*>(o->obj) + *offs;
-            const std::string t = it->decl;
             const auto size = g_samp.size(*o->size);
             if (size && *offs >= *size) {
                 add(St::Fail, it->id, fmt("offset 0x%X is past sizeof 0x%X", *offs, *size));
                 ++fail;
                 continue;
             }
-            if (!readable(p, 4)) {
-                add(St::Fail, it->id, "unreadable");
-                ++fail;
-                continue;
-            }
-            const unsigned v = *reinterpret_cast<const unsigned*>(p);
-            St st = St::Pass;
             std::string what;
-            if (t.find('[') != std::string::npos) {
-                if (t.rfind("char[", 0) == 0) {
-                    std::string s;
-                    const bool ok = cstring(reinterpret_cast<const char*>(p),
-                                            static_cast<std::size_t>(std::atoi(t.c_str() + 5)), &s);
-                    st = ok ? St::Pass : St::Warn;
-                    what = ok ? fmt("\"%s\"", s.substr(0, 60).c_str()) : "not a terminated string";
-                } else {
-                    st = St::Info;
-                    what = fmt("array, first dword 0x%08X", v);
-                }
-            } else if (!t.empty() && t.back() == '*') {
-                const void* q = *reinterpret_cast<void* const*>(p);
-                st = (q == nullptr || readable(q, 4)) ? St::Pass : St::Fail;
-                what = fmt("%p%s", q, st == St::Fail ? " points to unreadable memory" : "");
-            } else if (t == "BOOL" || t == "bool") {
-                const unsigned b = t == "bool" ? p[0] : v;
-                st = b <= 1 ? St::Pass : St::Warn;
-                what = fmt("%u", b);
-            } else if (t == "float") {
-                const float f = *reinterpret_cast<const float*>(p);
-                st = std::isfinite(f) && std::fabs(f) < 1e7f ? St::Pass : St::Warn;
-                what = fmt("%g", f);
-            } else if (t == "CVector") {
-                const float* f = reinterpret_cast<const float*>(p);
-                const bool ok = readable(p, 12) && std::isfinite(f[0]) && std::isfinite(f[1]) &&
-                                std::isfinite(f[2]) && std::fabs(f[0]) < 1e6f &&
-                                std::fabs(f[1]) < 1e6f && std::fabs(f[2]) < 1e6f;
-                st = ok ? St::Pass : St::Warn;
-                what = fmt("(%.2f, %.2f, %.2f)", f[0], f[1], f[2]);
-            } else if (t == "TICK") {
-                // A GetTickCount() timestamp: zero or within the last week.
-                const bool ok = v == 0 || (v <= now + 1000 && now - v < 7u * 86400u * 1000u);
-                st = ok ? St::Pass : St::Warn;
-                what = fmt("%u (now %lu)", v, now);
-            } else {
+            St st = judge(*it, static_cast<const unsigned char*>(o->obj) + *offs, &what);
+            if (st == St::Warn && groupDisabled(*it, *o)) {
                 st = St::Info;
-                what = fmt("%s = %d (0x%X)", t.c_str(), static_cast<int>(v), v);
+                what += " (its group is disabled: the contents are unused)";
             }
             if (st == St::Pass)
                 ++pass;
@@ -844,8 +909,24 @@ static void sanityPass(const Live& l) {
         g_group = "members (summary)";
         add(fail ? St::Fail : (warn ? St::Warn : St::Pass), "sanity of every member",
             fmt("%d plausible, %d implausible (WARN), %d bad (FAIL), %d not checked (object "
-                "not live or member not mapped)",
+                "not live or member not usable)",
                 pass, warn, fail, skip));
+    });
+
+    // Members the map has only as unverified: their live values, for review. A name, a
+    // timestamp or a pointer that looks right here is evidence for promoting them.
+    guarded("unverified members (review)", [&] {
+        for (const Item* it : sampcompat::kItems) {
+            if (it->kind != Kind::Member || have(*it)) continue;
+            const Owner* o = ownerOf(*it);
+            const auto offs = g_loose.offset(*it);
+            if (!o || !o->obj || !offs) continue;
+            std::string what;
+            const St st = judge(*it, static_cast<const unsigned char*>(o->obj) + *offs, &what);
+            add(St::Info, it->id,
+                fmt("%s%s [%s]", st == St::Pass ? "plausible: " : "", what.c_str(),
+                    about(*it).c_str()));
+        }
     });
 }
 
@@ -1006,6 +1087,7 @@ static DWORD WINAPI worker(LPVOID) {
         }
         return 0;
     }
+    g_loose = sampcompat::Samp(g_samp.detected(), sampcompat::Policy{Confidence::Unverified});
     staticChecks();
     write("static checks only: waiting for the game to connect");
 
