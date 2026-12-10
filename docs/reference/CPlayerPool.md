@@ -25,8 +25,8 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `Deactivate` | `0x10650` | `0x106F0` | `0x13790` | `0x13790` | `0x13AD0` | `0x13B10` | `0x139F0` |
 | `Create` | `0x10D50` | `0x10E00` | `0x13E80` | `0x13E80` | `0x14200` | `0x14250` | `0x14100` |
 | `GetName` | `0x13CE0` | `0x13DA0` | `0x16F00` | `0x16F00` | `0x17570` | `0x175C0` | `0x170D0` |
-| `GetLocalPlayerPing` | `0x6A200` | `0x6A2C0` | `0x6E150` | `0x6E150` | `0x6E880` | `0x6E8C0` | `0x6E2F0` |
-| `GetLocalPlayerScore` | `0x6A1F0` | `0x6A2B0` | `0x6E140` | `0x6E140` | `0x6E870` | `0x6E8B0` | `0x6E2E0` |
+| `GetLocalPlayerPing` | `0x6A200` | `0x6A2C0` | `0x6E150` | `0x6E150` | `0x6E880` ~ | `0x6E8C0` | `0x6E2F0` |
+| `GetLocalPlayerScore` | `0x6A1F0` | `0x6A2B0` | `0x6E140` | `0x6E140` | `0x6E870` | `0x6E8B0` ~ | `0x6E2E0` |
 | `Find` | `0x10420` | `0x104C0` | `0x13570` | `0x13570` | `0x13890` | `0x138C0` | `0x137C0` |
 | `GetCount` | `0x10520` | `0x105C0` | `0x13670` | `0x13670` | `0x139A0` | `0x139F0` | `0x138C0` |
 | `ForceCollision` | `0x107B0` | `0x10850` | `0x138C0` | `0x138C0` | `0x13C50` | `0x13C90` | `0x13B50` |
@@ -35,15 +35,15 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `GetPlayer` | `0x10F0` | `0x10F0` | `0x10F0` | `0x10F0` | `0x10F0` | `0x10F0` | `0x10F0` |
 | `GetAt` | `0x10D0` | `0x10D0` | `0x10D0` | `0x10D0` | `0x10D0` | `0x10D0` | `0x10D0` |
 | `IsConnected` | `0x10B0` | `0x10B0` | `0x10B0` | `0x10B0` | `0x10B0` | `0x10B0` | `0x10B0` |
-| `IsNPC` | `0xB680` | `0xB660` | `0xE130` | `0xE130` | `0xE460` | `0xE470` | `0xE300` |
+| `IsNPC` | `0xB680` ~ | `0xB660` ~ | `0xE130` ~ | `0xE130` ~ | `0xE460` ~ | `0xE470` ~ | `0xE300` ~ |
 | `SetPing` | `0xB6F0` | `0xB6E0` | `0xE1B0` | `0xE1B0` | `0xE4D0` | `0xE4F0` | `0xE380` |
 | `SetScore` | `0xB6C0` | `0xB6A0` | `0xE170` | `0xE170` | `0xE4A0` | `0xE4B0` | `0xE340` |
 | `GetLocalPlayer` | `0x1A30` | `0x1A40` | `0x1A30` | `0x1A30` | `0x1A40` | `0x1A40` | `0x1A80` |
-| `GetScore` | `0x6A190` | `0x6A260` | `0x6E0E0` | `0x6E0E0` | `0x6E810` | `0x6E850` | `0x6E290` |
-| `GetPing` | `0x6A1C0` | `0x6A280` | `0x6E110` | `0x6E110` | `0x6E840` | `0x6E880` | `0x6E2B0` |
+| `GetScore` | `0x6A190` ~ | `0x6A260` ~ | `0x6E0E0` ~ | `0x6E0E0` ~ | `0x6E810` ~ | `0x6E850` ~ | `0x6E290` ~ |
+| `GetPing` | `0x6A1C0` ~ | `0x6A280` ~ | `0x6E110` ~ | `0x6E110` ~ | `0x6E840` ~ | `0x6E880` ~ | `0x6E2B0` ~ |
 | `UpdateLargestId` | `0x102B0` | `0x10350` | `0x13400` | `0x13400` | `0x13720` | `0x13750` | `0x13650` |
 | `FindAccessory` | `0x106A0` | `0x10740` | `0x137F0` ~ | `0x137F0` ~ | `0x13B30` | `0x13B70` | `0x13A40` |
-| `SetLocalPlayerName` | `0xB3E0` | `0xB3C0` | `0xB5C0` | `0xB5C0` | `0xB8F0` | `0xB900` | `0xB5E0` |
+| `SetLocalPlayerName` | `0xB3E0` ~ | `0xB3C0` ~ | `0xB5C0` ~ | `0xB5C0` ~ | `0xB8F0` ~ | `0xB900` | `0xB5E0` |
 
 <details><summary>Details</summary>
 
@@ -183,13 +183,13 @@ Signature: `int __thiscall(CPlayerPool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6A200` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6E150 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.7-R4 0x6E880 (1.00), 0.3.7-R5 0x6E8C0 (1.00), 0.3.DL 0x6E2F0 (1.00) |
-| 0.3.7-R2 | `0x6A2C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6A200 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R3 0x6E150 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.7-R4 0x6E880 (1.00), 0.3.7-R5 0x6E8C0 (1.00), 0.3.DL 0x6E2F0 (1.00) |
-| 0.3.7-R3 | `0x6E150` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E150 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R2 0x6A2C0 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.7-R4 0x6E880 (1.00), 0.3.7-R5 0x6E8C0 (1.00), 0.3.DL 0x6E2F0 (1.00) |
-| 0.3.7-R3-1 | `0x6E150` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R2 0x6A2C0 (1.00), 0.3.7-R4 0x6E880 (1.00), 0.3.7-R5 0x6E8C0 (1.00), 0.3.DL 0x6E2F0 (1.00) |
-| 0.3.7-R4 | `0x6E880` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x6E8C0 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R2 0x6A2C0 (1.00), 0.3.7-R3 0x6E150 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.7-R5 0x6E8C0 (1.00), 0.3.DL 0x6E2F0 (1.00) |
+| 0.3.7-R1 | `0x6A200` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6E150 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.7-R5 0x6E8C0 (1.00), 0.3.DL 0x6E2F0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R4 0x6E880 (1.00): as close to 0.3.7-R4 CGame::GetCamera (0x2D30) |
+| 0.3.7-R2 | `0x6A2C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6A200 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R3 0x6E150 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.7-R5 0x6E8C0 (1.00), 0.3.DL 0x6E2F0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R4 0x6E880 (1.00): as close to 0.3.7-R4 CGame::GetCamera (0x2D30) |
+| 0.3.7-R3 | `0x6E150` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E150 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R2 0x6A2C0 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.7-R5 0x6E8C0 (1.00), 0.3.DL 0x6E2F0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R4 0x6E880 (1.00): as close to 0.3.7-R4 CGame::GetCamera (0x2D30) |
+| 0.3.7-R3-1 | `0x6E150` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R2 0x6A2C0 (1.00), 0.3.7-R5 0x6E8C0 (1.00), 0.3.DL 0x6E2F0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R4 0x6E880 (1.00): as close to 0.3.7-R4 CGame::GetCamera (0x2D30) |
+| 0.3.7-R4 | `0x6E880` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x6E8C0 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A200 (1.00): 0.3.7-R1 code is as close to CGame::GetCamera at 0x2D30; look-alike code; identity not settled |
 | 0.3.7-R5 | `0x6E8C0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R2 0x6A2C0 (1.00), 0.3.7-R3 0x6E150 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.DL 0x6E2F0 (1.00) |
-| 0.3.DL | `0x6E2F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R2 0x6A2C0 (1.00), 0.3.7-R3 0x6E150 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.7-R4 0x6E880 (1.00), 0.3.7-R5 0x6E8C0 (1.00) |
+| 0.3.DL | `0x6E2F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A200 (1.00), 0.3.7-R2 0x6A2C0 (1.00), 0.3.7-R3 0x6E150 (1.00), 0.3.7-R3-1 0x6E150 (1.00), 0.3.7-R5 0x6E8C0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R4 0x6E880 (1.00): as close to 0.3.7-R4 CGame::GetCamera (0x2D30) |
 
 ### `CPlayerPool::GetLocalPlayerScore`
 
@@ -199,13 +199,13 @@ Signature: `int __thiscall(CPlayerPool* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6A1F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00), 0.3.7-R5 0x6E8B0 (1.00), 0.3.DL 0x6E2E0 (1.00) |
-| 0.3.7-R2 | `0x6A2B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6A1F0 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00), 0.3.7-R5 0x6E8B0 (1.00), 0.3.DL 0x6E2E0 (1.00) |
-| 0.3.7-R3 | `0x6E140` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E140 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00), 0.3.7-R5 0x6E8B0 (1.00), 0.3.DL 0x6E2E0 (1.00) |
-| 0.3.7-R3-1 | `0x6E140` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R5 0x6E8B0 (1.00), 0.3.DL 0x6E2E0 (1.00) |
-| 0.3.7-R4 | `0x6E870` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E140 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R5 0x6E8B0 (1.00), 0.3.DL 0x6E2E0 (1.00) |
-| 0.3.7-R5 | `0x6E8B0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00), 0.3.DL 0x6E2E0 (1.00) |
-| 0.3.DL | `0x6E2E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00), 0.3.7-R5 0x6E8B0 (1.00) |
+| 0.3.7-R1 | `0x6A1F0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
+| 0.3.7-R2 | `0x6A2B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6A1F0 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
+| 0.3.7-R3 | `0x6E140` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E140 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
+| 0.3.7-R3-1 | `0x6E140` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
+| 0.3.7-R4 | `0x6E870` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E140 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
+| 0.3.7-R5 | `0x6E8B0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1F0 (1.00): 0.3.7-R1 code is as close to CNetGame::GetRakClient at 0x1A50; look-alike code; identity not settled |
+| 0.3.DL | `0x6E2E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
 
 ### `CPlayerPool::Find`
 
@@ -343,13 +343,13 @@ Signature: `BOOL __thiscall(CPlayerPool* this, ID nId)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xB680` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xE130 (1.00), 0.3.7-R4 0xE460 (1.00), 0.3.DL 0xE300 (1.00) |
-| 0.3.7-R2 | `0xB660` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB680 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB680 (1.00), 0.3.7-R3 0xE130 (1.00), 0.3.7-R3-1 0xE130 (1.00), 0.3.7-R4 0xE460 (1.00), 0.3.7-R5 0xE470 (1.00), 0.3.DL 0xE300 (1.00) |
-| 0.3.7-R3 | `0xE130` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xE130 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB680 (1.00), 0.3.7-R2 0xB660 (1.00), 0.3.7-R3-1 0xE130 (1.00), 0.3.7-R4 0xE460 (1.00), 0.3.7-R5 0xE470 (1.00), 0.3.DL 0xE300 (1.00) |
-| 0.3.7-R3-1 | `0xE130` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB680 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB680 (1.00), 0.3.7-R2 0xB660 (1.00), 0.3.7-R4 0xE460 (1.00), 0.3.7-R5 0xE470 (1.00) |
-| 0.3.7-R4 | `0xE460` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xE470 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB680 (1.00), 0.3.7-R2 0xB660 (1.00), 0.3.7-R3 0xE130 (1.00), 0.3.7-R3-1 0xE130 (1.00), 0.3.7-R5 0xE470 (1.00), 0.3.DL 0xE300 (1.00) |
-| 0.3.7-R5 | `0xE470` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB680 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB680 (1.00), 0.3.7-R2 0xB660 (1.00), 0.3.7-R3 0xE130 (1.00), 0.3.7-R3-1 0xE130 (1.00), 0.3.DL 0xE300 (1.00) |
-| 0.3.DL | `0xE300` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xE130 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB680 (1.00), 0.3.7-R2 0xB660 (1.00), 0.3.7-R3 0xE130 (1.00), 0.3.7-R3-1 0xE130 (1.00), 0.3.7-R4 0xE460 (1.00), 0.3.7-R5 0xE470 (1.00) |
+| 0.3.7-R1 | `0xB680` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 3 more build(s) but not distinctly, e.g. 0.3.7-R3 0xE130 (1.00): as close to 0.3.7-R3 CPlayerPool::GetScore (0x6E0E0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xB660` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB680 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB680 (1.00): as close to 0.3.7-R1 CPlayerPool::GetScore (0x6A190); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xE130` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xE130 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB680 (1.00): as close to 0.3.7-R1 CPlayerPool::GetScore (0x6A190); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xE130` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB680 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 4 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB680 (1.00): as close to 0.3.7-R1 CPlayerPool::GetScore (0x6A190); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xE460` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xE470 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB680 (1.00): as close to 0.3.7-R1 CPlayerPool::GetScore (0x6A190); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xE470` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB680 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB680 (1.00): as close to 0.3.7-R1 CPlayerPool::GetScore (0x6A190); look-alike code; identity not settled |
+| 0.3.DL | `0xE300` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xE130 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB680 (1.00): as close to 0.3.7-R1 CPlayerPool::GetScore (0x6A190); look-alike code; identity not settled |
 
 ### `CPlayerPool::SetPing`
 
@@ -407,13 +407,13 @@ Signature: `int __thiscall(CPlayerPool* this, ID nPlayer)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6A190` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x6E0E0 (1.00), 0.3.7-R3-1 0x6E0E0 (1.00), 0.3.7-R4 0x6E810 (1.00), 0.3.7-R5 0x6E850 (1.00), 0.3.DL 0x6E290 (1.00) |
-| 0.3.7-R2 | `0x6A260` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6A190 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A190 (1.00), 0.3.7-R3 0x6E0E0 (1.00), 0.3.7-R3-1 0x6E0E0 (1.00), 0.3.7-R4 0x6E810 (1.00), 0.3.7-R5 0x6E850 (1.00), 0.3.DL 0x6E290 (1.00) |
-| 0.3.7-R3 | `0x6E0E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E0E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A190 (1.00), 0.3.7-R2 0x6A260 (1.00), 0.3.7-R3-1 0x6E0E0 (1.00), 0.3.7-R4 0x6E810 (1.00), 0.3.7-R5 0x6E850 (1.00), 0.3.DL 0x6E290 (1.00) |
-| 0.3.7-R3-1 | `0x6E0E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A190 (1.00), 0.3.7-R2 0x6A260 (1.00), 0.3.7-R4 0x6E810 (1.00), 0.3.7-R5 0x6E850 (1.00), 0.3.DL 0x6E290 (1.00) |
-| 0.3.7-R4 | `0x6E810` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x6E850 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A190 (1.00), 0.3.7-R2 0x6A260 (1.00), 0.3.7-R3 0x6E0E0 (1.00), 0.3.7-R3-1 0x6E0E0 (1.00), 0.3.7-R5 0x6E850 (1.00), 0.3.DL 0x6E290 (1.00) |
-| 0.3.7-R5 | `0x6E850` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A190 (1.00), 0.3.7-R2 0x6A260 (1.00), 0.3.7-R3 0x6E0E0 (1.00), 0.3.7-R3-1 0x6E0E0 (1.00), 0.3.DL 0x6E290 (1.00) |
-| 0.3.DL | `0x6E290` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A190 (1.00), 0.3.7-R2 0x6A260 (1.00), 0.3.7-R3 0x6E0E0 (1.00), 0.3.7-R3-1 0x6E0E0 (1.00), 0.3.7-R4 0x6E810 (1.00), 0.3.7-R5 0x6E850 (1.00) |
+| 0.3.7-R1 | `0x6A190` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x6E0E0 (1.00): as close to 0.3.7-R3 CPlayerPool::IsNPC (0xE130); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x6A260` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6A190 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x6E0E0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E0E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x6E0E0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x6E810` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x6E850 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x6E850` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.DL | `0x6E290` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
 
 ### `CPlayerPool::GetPing`
 
@@ -423,13 +423,13 @@ Signature: `int __thiscall(CPlayerPool* this, ID nPlayer)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6A1C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x6E110 (1.00), 0.3.7-R3-1 0x6E110 (1.00), 0.3.7-R4 0x6E840 (1.00), 0.3.7-R5 0x6E880 (1.00), 0.3.DL 0x6E2B0 (1.00) |
-| 0.3.7-R2 | `0x6A280` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6A1C0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A1C0 (1.00), 0.3.7-R3 0x6E110 (1.00), 0.3.7-R3-1 0x6E110 (1.00), 0.3.7-R4 0x6E840 (1.00), 0.3.7-R5 0x6E880 (1.00), 0.3.DL 0x6E2B0 (1.00) |
-| 0.3.7-R3 | `0x6E110` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E110 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A1C0 (1.00), 0.3.7-R2 0x6A280 (1.00), 0.3.7-R3-1 0x6E110 (1.00), 0.3.7-R4 0x6E840 (1.00), 0.3.7-R5 0x6E880 (1.00), 0.3.DL 0x6E2B0 (1.00) |
-| 0.3.7-R3-1 | `0x6E110` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A1C0 (1.00), 0.3.7-R2 0x6A280 (1.00), 0.3.7-R4 0x6E840 (1.00), 0.3.7-R5 0x6E880 (1.00), 0.3.DL 0x6E2B0 (1.00) |
-| 0.3.7-R4 | `0x6E840` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x6E880 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A1C0 (1.00), 0.3.7-R2 0x6A280 (1.00), 0.3.7-R3 0x6E110 (1.00), 0.3.7-R3-1 0x6E110 (1.00), 0.3.7-R5 0x6E880 (1.00), 0.3.DL 0x6E2B0 (1.00) |
-| 0.3.7-R5 | `0x6E880` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A1C0 (1.00), 0.3.7-R2 0x6A280 (1.00), 0.3.7-R3 0x6E110 (1.00), 0.3.7-R3-1 0x6E110 (1.00), 0.3.DL 0x6E2B0 (1.00) |
-| 0.3.DL | `0x6E2B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6A1C0 (1.00), 0.3.7-R2 0x6A280 (1.00), 0.3.7-R3 0x6E110 (1.00), 0.3.7-R3-1 0x6E110 (1.00), 0.3.7-R4 0x6E840 (1.00), 0.3.7-R5 0x6E880 (1.00) |
+| 0.3.7-R1 | `0x6A1C0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x6E110 (1.00): as close to 0.3.7-R3 CPlayerPool::IsNPC (0xE130); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x6A280` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6A1C0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1C0 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x6E110` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E110 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1C0 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x6E110` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1C0 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x6E840` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x6E880 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1C0 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x6E880` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1C0 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.DL | `0x6E2B0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1C0 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
 
 ### `CPlayerPool::UpdateLargestId`
 
@@ -471,11 +471,11 @@ Signature: `void __thiscall(CPlayerPool* this, const char* szName)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xB3E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xB5C0 (0.94), 0.3.7-R3-1 0xB5C0 (0.94), 0.3.7-R4 0xB8F0 (0.94), 0.3.7-R5 0xB900 (1.00), 0.3.DL 0xB5E0 (0.94) |
-| 0.3.7-R2 | `0xB3C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB3E0 (similarity 0.94; start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB3E0 (0.94), 0.3.7-R3 0xB5C0 (0.94), 0.3.7-R3-1 0xB5C0 (0.94), 0.3.7-R4 0xB8F0 (0.94), 0.3.7-R5 0xB900 (0.94), 0.3.DL 0xB5E0 (1.00) |
-| 0.3.7-R3 | `0xB5C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB5C0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB3E0 (0.94), 0.3.7-R2 0xB3C0 (0.94), 0.3.7-R3-1 0xB5C0 (1.00), 0.3.7-R4 0xB8F0 (0.94), 0.3.7-R5 0xB900 (0.94), 0.3.DL 0xB5E0 (0.94) |
-| 0.3.7-R3-1 | `0xB5C0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB3E0 (0.94), 0.3.7-R2 0xB3C0 (0.94), 0.3.7-R4 0xB8F0 (0.94), 0.3.7-R5 0xB900 (0.94), 0.3.DL 0xB5E0 (0.94) |
-| 0.3.7-R4 | `0xB8F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB900 (similarity 0.94; start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xB3E0 (0.94), 0.3.7-R2 0xB3C0 (0.94), 0.3.7-R3 0xB5C0 (0.94), 0.3.7-R3-1 0xB5C0 (0.94), 0.3.7-R5 0xB900 (0.94), 0.3.DL 0xB5E0 (0.94) |
+| 0.3.7-R1 | `0xB3E0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R5 0xB900 (1.00); similar to 4 more build(s) but not distinctly, e.g. 0.3.7-R3 0xB5C0 (0.94): 0.3.7-R3 code is as close to an unmapped function at 0xB380 |
+| 0.3.7-R2 | `0xB3C0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB3E0 (similarity 0.94; start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.DL 0xB5E0 (1.00); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB3E0 (0.94): 0.3.7-R1 code is as close to an unmapped function at 0xB360 |
+| 0.3.7-R3 | `0xB5C0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB5C0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3-1 0xB5C0 (1.00); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB3E0 (0.94): 0.3.7-R1 code is as close to an unmapped function at 0xB560 |
+| 0.3.7-R3-1 | `0xB5C0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB3E0 (0.94): 0.3.7-R1 code is as close to an unmapped function at 0xB560; look-alike code; identity not settled |
+| 0.3.7-R4 | `0xB8F0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB900 (similarity 0.94; start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xB3E0 (0.94): 0.3.7-R1 code is as close to an unmapped function at 0xB890; look-alike code; identity not settled |
 | 0.3.7-R5 | `0xB900` | verified | call-pattern | analysis | strlen, then `add ecx, 6` (m_localInfo.m_szName) and std::string::assign; same code as R1 0xB3E0 and R3-1 0xB5C0. SAMP-API's 0xB8A0 is the assign helper itself (no `add ecx`); SAMP-API has 0xB8A0 |
 | 0.3.DL | `0xB5E0` | verified | call-pattern | analysis | strlen, then `add ecx, <m_localInfo.m_szName>` and std::string::assign; same code as R1 0xB3E0 and R3-1 0xB5C0. SAMP-API's 0xB580 is the assign helper itself (no `add ecx`); SAMP-API has 0xB580 |
 
@@ -507,13 +507,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CPlayerPool::UpdateLargestId at 0x102F7 |
-| 0.3.7-R2 | `0x22` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 5/5 aligned access(es) use 0x22; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x22], esi` in CPlayerPool::UpdateLargestId at 0x10397 |
-| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 7/7 aligned access(es) use 0x0; 7 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CPlayerPool::UpdateLargestId at 0x13447 |
-| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CPlayerPool::UpdateLargestId at 0x13447 |
-| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2F3A: 5/5 aligned access(es) use 0x0; 5 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CPlayerPool::UpdateLargestId at 0x13767 |
-| 0.3.7-R5 | `0x2F3A` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f3a], esi` in CPlayerPool::UpdateLargestId at 0x13797 |
-| 0.3.DL | `0x22` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x22], esi` in CPlayerPool::UpdateLargestId at 0x13697 |
+| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CPlayerPool::UpdateLargestId at 0x102F7; same instruction uses it in 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R2 | `0x22` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 5/5 aligned access(es) use 0x22; 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x22], esi` in CPlayerPool::UpdateLargestId at 0x10397; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 7/7 aligned access(es) use 0x0; 7 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CPlayerPool::UpdateLargestId at 0x13447; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3-1 (7), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CPlayerPool::UpdateLargestId at 0x13447; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2F3A: 5/5 aligned access(es) use 0x0; 5 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CPlayerPool::UpdateLargestId at 0x13767; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R5 | `0x2F3A` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f3a], esi` in CPlayerPool::UpdateLargestId at 0x13797; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.DL (5) |
+| 0.3.DL | `0x22` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x22], esi` in CPlayerPool::UpdateLargestId at 0x13697; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5) |
 
 ### `CPlayerPool::m_localInfo.m_nId`
 
@@ -523,13 +523,13 @@ Type: `ID`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 4]` in CPlayerPool::SetScore at 0xB6C5 |
-| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x4: 4/4 aligned access(es) use 0x0; 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx]` in CPlayerPool::SetScore at 0xB6A5 |
-| 0.3.7-R3 | `0x2F1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F1C: 4/4 aligned access(es) use 0x2F1C; 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 0x2f1c]` in CPlayerPool::SetScore at 0xE175 |
-| 0.3.7-R3-1 | `0x2F1C` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 0x2f1c]` in CPlayerPool::SetScore at 0xE175 |
-| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x4: 4/4 aligned access(es) use 0xC; 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 0xc]` in CPlayerPool::SetScore at 0xE4A5 |
-| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 4]` in CPlayerPool::SetScore at 0xE4B5 |
-| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx]` in CPlayerPool::SetScore at 0xE345 |
+| 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 4]` in CPlayerPool::SetScore at 0xB6C5; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x4: 4/4 aligned access(es) use 0x0; 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx]` in CPlayerPool::SetScore at 0xB6A5; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x2F1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F1C: 4/4 aligned access(es) use 0x2F1C; 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 0x2f1c]` in CPlayerPool::SetScore at 0xE175; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x2F1C` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 0x2f1c]` in CPlayerPool::SetScore at 0xE175; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x4: 4/4 aligned access(es) use 0xC; 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 0xc]` in CPlayerPool::SetScore at 0xE4A5; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx + 4]` in CPlayerPool::SetScore at 0xE4B5; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `cmp ax, word ptr [ecx]` in CPlayerPool::SetScore at 0xE345; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CPlayerPool::m_localInfo.__align`
 
@@ -571,13 +571,13 @@ Type: `CLocalPlayer*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x22` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x22]` in CPlayerPool::GetLocalPlayer at 0x1A30 |
-| 0.3.7-R2 | `0x1E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x22: 9/9 aligned access(es) use 0x1E; 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1e]` in CPlayerPool::GetLocalPlayer at 0x1A40 |
-| 0.3.7-R3 | `0x2F3A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F3A: 9/9 aligned access(es) use 0x2F3A; 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2f3a]` in CPlayerPool::GetLocalPlayer at 0x1A30 |
-| 0.3.7-R3-1 | `0x2F3A` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2f3a]` in CPlayerPool::GetLocalPlayer at 0x1A30 |
-| 0.3.7-R4 | `0x2A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x26: 9/9 aligned access(es) use 0x2A; 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2a]` in CPlayerPool::GetLocalPlayer at 0x1A40 |
-| 0.3.7-R5 | `0x26` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x26]` in CPlayerPool::GetLocalPlayer at 0x1A40 |
-| 0.3.DL | `0x1E` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1e]` in CPlayerPool::GetLocalPlayer at 0x1A80 |
+| 0.3.7-R1 | `0x22` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x22]` in CPlayerPool::GetLocalPlayer at 0x1A30; same instruction uses it in 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R2 | `0x1E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x22: 9/9 aligned access(es) use 0x1E; 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1e]` in CPlayerPool::GetLocalPlayer at 0x1A40; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R3 | `0x2F3A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F3A: 9/9 aligned access(es) use 0x2F3A; 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2f3a]` in CPlayerPool::GetLocalPlayer at 0x1A30; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3-1 (9), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3-1 | `0x2F3A` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2f3a]` in CPlayerPool::GetLocalPlayer at 0x1A30; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R4 | `0x2A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x26: 9/9 aligned access(es) use 0x2A; 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2a]` in CPlayerPool::GetLocalPlayer at 0x1A40; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R5 | `0x26` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x26]` in CPlayerPool::GetLocalPlayer at 0x1A40; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.DL (9) |
+| 0.3.DL | `0x1E` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1e]` in CPlayerPool::GetLocalPlayer at 0x1A80; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (9), 0.3.7-R5 (9) |
 
 ### `CPlayerPool::m_localInfo.m_nPing`
 
@@ -587,13 +587,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x26` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x26], eax` in CPlayerPool::SetPing at 0xB6FF |
-| 0.3.7-R2 | `0x2F36` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x26: 3/3 aligned access(es) use 0x2F36; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f36], eax` in CPlayerPool::SetPing at 0xB6EE |
-| 0.3.7-R3 | `0x2F14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F14: 3/3 aligned access(es) use 0x2F14; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f14], eax` in CPlayerPool::SetPing at 0xE1C2 |
-| 0.3.7-R3-1 | `0x2F14` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f14], eax` in CPlayerPool::SetPing at 0xE1C2 |
-| 0.3.7-R4 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x22: 3/3 aligned access(es) use 0x4; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 4], eax` in CPlayerPool::SetPing at 0xE4DF |
-| 0.3.7-R5 | `0x22` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x22], eax` in CPlayerPool::SetPing at 0xE4FF |
-| 0.3.DL | `0x2F36` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f36], eax` in CPlayerPool::SetPing at 0xE38E |
+| 0.3.7-R1 | `0x26` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x26], eax` in CPlayerPool::SetPing at 0xB6FF; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x2F36` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x26: 3/3 aligned access(es) use 0x2F36; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f36], eax` in CPlayerPool::SetPing at 0xB6EE; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0x2F14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F14: 3/3 aligned access(es) use 0x2F14; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f14], eax` in CPlayerPool::SetPing at 0xE1C2; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x2F14` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f14], eax` in CPlayerPool::SetPing at 0xE1C2; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x22: 3/3 aligned access(es) use 0x4; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 4], eax` in CPlayerPool::SetPing at 0xE4DF; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x22` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x22], eax` in CPlayerPool::SetPing at 0xE4FF; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x2F36` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f36], eax` in CPlayerPool::SetPing at 0xE38E; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CPlayerPool::m_localInfo.m_nScore`
 
@@ -603,13 +603,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2A` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2a], eax` in CPlayerPool::SetScore at 0xB6CF |
-| 0.3.7-R2 | `0x2F3A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2A: 3/3 aligned access(es) use 0x2F3A; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f3a], eax` in CPlayerPool::SetScore at 0xB6AE |
-| 0.3.7-R3 | `0x2F18` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F18: 3/3 aligned access(es) use 0x2F18; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f18], eax` in CPlayerPool::SetScore at 0xE182 |
-| 0.3.7-R3-1 | `0x2F18` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f18], eax` in CPlayerPool::SetScore at 0xE182 |
-| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F18: 3/3 aligned access(es) use 0x8; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 8], eax` in CPlayerPool::SetScore at 0xE4AF |
-| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx], eax` in CPlayerPool::SetScore at 0xE4BF |
-| 0.3.DL | `0x2F3A` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f3a], eax` in CPlayerPool::SetScore at 0xE34E |
+| 0.3.7-R1 | `0x2A` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2a], eax` in CPlayerPool::SetScore at 0xB6CF; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x2F3A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2A: 3/3 aligned access(es) use 0x2F3A; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f3a], eax` in CPlayerPool::SetScore at 0xB6AE; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0x2F18` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F18: 3/3 aligned access(es) use 0x2F18; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f18], eax` in CPlayerPool::SetScore at 0xE182; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x2F18` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f18], eax` in CPlayerPool::SetScore at 0xE182; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F18: 3/3 aligned access(es) use 0x8; 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 8], eax` in CPlayerPool::SetScore at 0xE4AF; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx], eax` in CPlayerPool::SetScore at 0xE4BF; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.DL (3) |
+| 0.3.DL | `0x2F3A` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2f3a], eax` in CPlayerPool::SetScore at 0xE34E; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CPlayerPool::m_pObject`
 

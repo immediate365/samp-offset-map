@@ -15,32 +15,63 @@ offset is actually used by that class's code. It cannot prove that a *name* is t
 original developers used. Names come from the community (SAMP-API); the checks below make
 sure each name points at the same code in every build that names it.
 
-## Known limitation: look-alikes and neighbours
+## Telling look-alikes apart
 
-The checks below show that a value *looks right*, not that it is *this* item rather than a
-similar one next to it. Mutation testing (planting a wrong value and re-running the checks) on
-0.3.7-R1 gave:
+A value can look right and still be the wrong item: a sibling function with near-identical
+code (PageUp / PageDown, small getters), the next global, the neighbouring field. Per-build
+checks cannot see the difference, so "verified" also needs **cross-build** evidence that picks
+out this item and not its neighbours:
 
-| Wrong value planted | Tried | Still "verified" |
+- **Functions**: a match with another build counts only if it is **distinct**: the two
+  functions are each other's best match, in both directions, by at least 0.02 (shape + detail
+  similarity, 0..2). Competitors are every function mapped in the other build, and in reverse,
+  every function mapped in this build plus every function start within `0x400` of the candidate
+  and of where the nearest shared anchor predicts it.
+- **Globals and members**: each instruction that uses the value is aligned with the same
+  function in another build. At least 85% of the aligned instructions must use **that build's
+  value for the same item**. If most use something else, the entry is unverified.
+
+Struct offsets move between builds (R1 reorders `CNetGame.Pools`; the player fields that
+`CPlayerPool::GetScore`, `GetPing` and `IsNPC` read are shuffled in nearly every build), so equal
+numbers there are no evidence. When comparing code across builds, a displacement off a register
+is replaced by the member's name in that build's layout, or by `?` when the map does not name it.
+Stack offsets and constants (allocation sizes, flags) are compared as they are.
+
+Values in another build that were derived from this build by matching are not used: they would
+only echo this build back.
+
+Functions whose code is identical to another function's even after this (pure getters, the
+`Packet_*` handlers that differ only in a message) cannot be told apart statically. They are
+**likely**, with the note "look-alike code; identity not settled": about 25 per build.
+
+### Checking the checks (`sampmap selftest`)
+
+`sampmap selftest` (needs `./binaries`) plants wrong values in every build, one at a time, and
+runs the same checks as `sampmap verify`. The wrong values are the mistakes actually found in
+imported data: a look-alike, the next mapped or unmapped function, the dword before or after a
+global, another global of the same type, the nearest member of the same width, the slot past a
+member, a size ±4. None may come out verified:
+
+| Wrong value planted (all 7 builds) | Tried | Verified |
 |---|---|---|
-| function: a look-alike | 92 | 86 |
-| function: the next mapped function | 302 | 42 |
-| global: another global of the same type | 5 | 5 |
-| global: the dword before or after | 19 | 1 |
-| member: the nearest member of the same width | 171 | 143 |
-| member: the slot just past the member | 9 | 0 |
-| size: ±4 | 8 | 0 |
+| function: a look-alike | 639 | 0 |
+| function: the next mapped function | 2181 | 0 |
+| function: the next unmapped function | 2188 | 0 |
+| global: the dword before or after | 130 | 0 |
+| global: another global of the same type | 35 | 0 |
+| member: the nearest member of the same width | 1280 | 0 |
+| member: the slot just past the member | 86 | 0 |
+| size: ±4 | 124 | 0 |
 
-Why: the function check accepts code that is similar enough to the same-named function in other
-builds, and small getters or paired functions (PageUp / PageDown) are similar to each other. The
-global check passes if any method of the class uses the address, so two globals of the same kind
-can be swapped. The member check passes if any access of the right width hits the offset, and a
-neighbouring field of the same width always has one.
+On 0.3.7-R1 alone, before these checks, 86 of 92 look-alikes, 42 of 302 next functions, 5 of
+5 swapped globals and 143 of 171 neighbouring members came out verified.
 
-Milestone 6 replaces these with cross-build checks: a function match must be the best match in
-both directions, and a global or member is verified only if the same instruction, aligned with
-another build, uses that build's value for the item. Until it lands, treat "verified" functions,
-globals and members as "very likely", and test what you depend on.
+It then re-derives each SAMP-API build from each other one with the matcher (`match
+--evaluate`, below), and none of the re-derived values may be wrong. Both checks also run as
+tests (`tests/python/test_crossbuild.py`), skipped where `./binaries` is missing.
+[`data/known-answers.yaml`](../data/known-answers.yaml) lists the values SAMP-API gets wrong
+(the corrections table below); a test that needs no binaries, so also runs in CI, checks that
+the map still holds the right ones.
 
 ## Functions (`method: call-pattern` or `xref`)
 
@@ -50,16 +81,16 @@ globals and members as "very likely", and test what you depend on.
 | extent | Recursive-descent disassembly reaches a `ret` without running off into data. |
 | stack | Every `ret N` pops exactly the bytes the signature's stack arguments need (`__thiscall`/`__stdcall`), or `0` for `__cdecl`. |
 | this | `__thiscall`: `ecx` is read before it is written (or not used at all), and every `this`-relative access is inside `sizeof(class)`. |
+| cross-build | The function's address-independent instruction shape matches the function given **the same name** in other builds (similarity ≥ 0.75), and the match is **distinct** (see above). |
 
 The signature checked is the version's own (`versions.<id>.signature`) when one is recorded.
-| cross-build | The function's address-independent instruction shape matches the function given **the same name** in other SAMP-API builds (similarity ≥ 0.75). |
 
 - **verified**: start, extent, stack (or no `ret`: a noreturn/tail-calling function) and this
-  pass, and the shape matches in at least **two** other builds. An entry **matched** from another
-  build (see below) is also verified when its origin entry is verified and the code is at least
-  90% identical to it.
-- **likely**: start, extent, stack and this pass, and either one build matches or the stack check
-  passed with a non-zero argument count.
+  pass, and the code distinctly matches in at least **two** other builds. An entry **matched**
+  from another build (see below) is also verified when its origin entry is verified and the code
+  is at least 90% identical to it and distinct.
+- **likely**: start, extent, stack and this pass, and either some build matches (distinctly or
+  not) or the stack check passed with a non-zero argument count.
 - **unverified**: anything else. A `note` says which check failed.
 
 ## Globals (`method: xref`)
@@ -70,9 +101,12 @@ The signature checked is the version's own (`versions.<id>.signature`) when one 
 | code refs | Instructions use it as a memory operand (decoded, not just matching bytes). |
 | linkage | Pointer-to-class globals: `mov ecx, [global]` (directly or via another register) is followed by a call to a known method of that class, or the result of the class's constructor is stored into it. Other globals: read or written by a known function of the owning class. |
 
-- **verified**: section, code refs and linkage all pass.
-- **likely**: section and code refs pass.
-- **unverified**: anything else.
+- **verified**: section, code refs and linkage all pass, and the aligned instructions in other
+  builds use those builds' values for the same global (see above).
+- **likely**: section and code refs pass, and other builds do not contradict it (no aligned use,
+  or only partly agreeing).
+- **unverified**: anything else, including aligned code in other builds that mostly uses
+  another address.
 
 ## Members (`method: struct-access`)
 
@@ -83,7 +117,10 @@ following `this` through register copies. Members of **nested structs** (e.g.
 as `CChat::m_entry`), by rebasing the access onto the element.
 
 - **verified**: an instruction accesses exactly the member's offset with the member's width
-  (element width for arrays), e.g. `mov eax, dword ptr [esi + 0x10e]` for an `int`.
+  (element width for arrays), e.g. `mov eax, dword ptr [esi + 0x10e]` for an `int`, and the
+  aligned instructions in other builds access that build's offset for the member (see above).
+  If they mostly access another offset, the member is unverified; with no aligned evidence, or
+  only partial agreement, it is likely.
 - **likely**: an access lands at the offset with another width, takes its address (`lea`), or
   lands inside the member (array elements / sub-fields).
 - **unverified**: no access found in the mapped methods. This does not mean the offset is wrong,
@@ -231,6 +268,7 @@ sampmap verify 0.3.7-R1 --sampapi path/to/SAMP-API   # one build: rewrites tool-
 sampmap match 0.3.7-R3-1 0.3.7-R3                    # one matching step
 sampmap pipeline --sampapi path/to/SAMP-API          # everything in data/pipeline.yaml
 SAMPAPI_DIR=path/to/SAMP-API pytest -q               # includes a determinism check
+sampmap selftest                                     # check the checks (see above)
 ```
 
 The SAMP-API checkout should be at the revision pinned in `data/sources.yaml`.

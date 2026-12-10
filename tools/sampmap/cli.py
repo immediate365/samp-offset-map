@@ -45,6 +45,11 @@ def main(argv: list[str] | None = None) -> int:
     lk.add_argument("version", help="the build the number is for, e.g. 0.3.7-R1")
     lk.add_argument("value", help="address (RVA or absolute, e.g. 0x10064010) or offset")
     lk.add_argument("--type", help="look up a member offset in this type, e.g. CChat")
+    st = sub.add_parser(
+        "selftest", help="check the checks: plant wrong values, re-derive known builds (local)"
+    )
+    st.add_argument("versions", nargs="*", help="builds to plant wrong values in (default: all)")
+    st.add_argument("--no-evaluate", action="store_true", help="skip the matcher evaluation")
     b = sub.add_parser("build", help="generate offsets.json, docs/reference and C++ tables")
     b.add_argument("--check", action="store_true", help="fail if generated files are stale")
 
@@ -129,6 +134,15 @@ def main(argv: list[str] | None = None) -> int:
         for path in changed:
             print(("needs formatting: " if args.check else "formatted: ") + str(path))
         return 1 if (args.check and changed) else 0
+    elif args.cmd == "selftest":
+        from .binaries import verify_binaries
+        from .selftest import run
+
+        missing = [vid for vid, good, _ in verify_binaries() if not good]
+        if missing:
+            print("selftest needs every build in ./binaries (sampmap copy); bad:", *missing)
+            return 2
+        return 1 if run(args.versions or None, not args.no_evaluate) else 0
     elif args.cmd == "build":
         from .build import run
 

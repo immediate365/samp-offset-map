@@ -52,13 +52,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x109]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F46 |
-| 0.3.7-R2 | `0x1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1: 1/1 aligned access(es) use 0x1; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x144]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F46 |
-| 0.3.7-R3 | `0x1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1: 1/1 aligned access(es) use 0x1; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F56 |
-| 0.3.7-R3-1 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F56 |
-| 0.3.7-R4 | `0x1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1: 1/1 aligned access(es) use 0x1; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x40EA |
-| 0.3.7-R5 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x40FA |
-| 0.3.DL | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3FC6 |
+| 0.3.7-R1 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x109]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F46; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1: 1/1 aligned access(es) use 0x1; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x144]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F46; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1: 1/1 aligned access(es) use 0x1; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F56; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3F56; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1: 1/1 aligned access(es) use 0x1; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x40EA; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x40FA; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.DL (1) |
+| 0.3.DL | `0x1` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x150]` in CLocalPlayer::PrepareForClassSelection_Outcome via m_spawnInfo at 0x3FC6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer.SpawnInfo::field_c`
 

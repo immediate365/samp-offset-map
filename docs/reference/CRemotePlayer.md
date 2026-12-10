@@ -53,7 +53,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `Update_BulletData` | `0x12BE0` | `0x12D10` | `0x15DF0` | `0x15DF0` | `0x16320` | `0x16370` | `0x16010` |
 | `DoesExist` | `0x1080` | `0x1080` | `0x1080` | `0x1080` | `0x1080` | `0x1080` | `0x1080` |
 | `UpdateOnfootRotation` | `0x11990` | `0x11A80` | `0x14B10` | `0x14B10` | `0x14FA0` | `0x14FF0` | `0x14D80` |
-| `UpdateOnfootSpeedAndPosition` | `0x11670` | `0x116F0` | `0x14780` | `0x14780` | `0x14BF0` | `0x14C40` | `0x149F0` |
+| `UpdateOnfootSpeedAndPosition` | `0x11670` | `0x116F0` ~ | `0x14780` | `0x14780` | `0x14BF0` | `0x14C40` | `0x149F0` |
 | `UpdateIncarSpeedAndPosition` | `0x11AC0` | `0x11BC0` | `0x14C50` | `0x14C50` | `0x150F0` | `0x15140` | `0x14EC0` |
 | `UpdateIncarRotation` | `0x11DA0` | `0x11EC0` | `0x14F50` | `0x14F50` | `0x15410` | `0x15460` | `0x151C0` |
 | `SetIncarTargetSpeedAndPosition` | `0x11F10` | `0x12030` | `0x150C0` | `0x150C0` | `0x15590` | `0x155E0` | `0x15330` |
@@ -646,7 +646,7 @@ Signature: `void __thiscall(CRemotePlayer* this)`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x11670` | verified | call-pattern | analysis | identical code (similarity 1.00, 142 instructions, 1 caller) to R3-1 0x14780 and R5 0x14C40; SAMP-API's 0x11840 is the next function (identical to the unnamed R3-1 0x14990); SAMP-API has 0x11840 |
-| 0.3.7-R2 | `0x116F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x11670 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11670 (1.00), 0.3.7-R3 0x14780 (1.00), 0.3.7-R3-1 0x14780 (1.00), 0.3.7-R4 0x14BF0 (1.00), 0.3.7-R5 0x14C40 (1.00), 0.3.DL 0x149F0 (1.00) |
+| 0.3.7-R2 | `0x116F0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x11670 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x11670 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0x116F4; look-alike code; identity not settled |
 | 0.3.7-R3 | `0x14780` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x14780 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11670 (1.00), 0.3.7-R2 0x116F0 (1.00), 0.3.7-R3-1 0x14780 (1.00), 0.3.7-R4 0x14BF0 (1.00), 0.3.7-R5 0x14C40 (1.00), 0.3.DL 0x149F0 (1.00) |
 | 0.3.7-R3-1 | `0x14780` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11670 (1.00), 0.3.7-R2 0x116F0 (1.00), 0.3.7-R4 0x14BF0 (1.00), 0.3.7-R5 0x14C40 (1.00), 0.3.DL 0x149F0 (1.00) |
 | 0.3.7-R4 | `0x14BF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x14C40 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x11670 (1.00), 0.3.7-R2 0x116F0 (1.00), 0.3.7-R3 0x14780 (1.00), 0.3.7-R3-1 0x14780 (1.00), 0.3.7-R5 0x14C40 (1.00), 0.3.DL 0x149F0 (1.00) |
@@ -783,13 +783,13 @@ Type: `CPed*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080 |
-| 0.3.7-R2 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 122/122 aligned access(es) use 0x1C; 125 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1c]` in CRemotePlayer::DoesExist at 0x1080 |
-| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 127/127 aligned access(es) use 0x0; 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080 |
-| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080 |
-| 0.3.7-R4 | `0x1DD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1DD: 127/127 aligned access(es) use 0x1DD; 127 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1dd]` in CRemotePlayer::DoesExist at 0x1080 |
-| 0.3.7-R5 | `0x1DD` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1dd]` in CRemotePlayer::DoesExist at 0x1080 |
-| 0.3.DL | `0x4` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 4]` in CRemotePlayer::DoesExist at 0x1080 |
+| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080; same instruction uses it in 0.3.7-R3 (127), 0.3.7-R3-1 (127), 0.3.7-R4 (124), 0.3.7-R5 (124), 0.3.DL (124) |
+| 0.3.7-R2 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 122/122 aligned access(es) use 0x1C; 125 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1c]` in CRemotePlayer::DoesExist at 0x1080; same instruction uses it in 0.3.7-R1 (122), 0.3.7-R3 (122), 0.3.7-R3-1 (122), 0.3.7-R4 (125), 0.3.7-R5 (125), 0.3.DL (125) |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 127/127 aligned access(es) use 0x0; 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080; same instruction uses it in 0.3.7-R1 (127), 0.3.7-R2 (122), 0.3.7-R3-1 (127), 0.3.7-R4 (124), 0.3.7-R5 (124), 0.3.DL (124) |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `cmp dword ptr [ecx], 0` in CRemotePlayer::DoesExist at 0x1080; same instruction uses it in 0.3.7-R1 (127), 0.3.7-R2 (122), 0.3.7-R4 (124), 0.3.7-R5 (124), 0.3.DL (124) |
+| 0.3.7-R4 | `0x1DD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1DD: 127/127 aligned access(es) use 0x1DD; 127 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1dd]` in CRemotePlayer::DoesExist at 0x1080; same instruction uses it in 0.3.7-R1 (124), 0.3.7-R2 (125), 0.3.7-R3 (124), 0.3.7-R3-1 (124), 0.3.7-R5 (127), 0.3.DL (127) |
+| 0.3.7-R5 | `0x1DD` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x1dd]` in CRemotePlayer::DoesExist at 0x1080; same instruction uses it in 0.3.7-R1 (124), 0.3.7-R2 (125), 0.3.7-R3 (124), 0.3.7-R3-1 (124), 0.3.DL (127) |
+| 0.3.DL | `0x4` | verified | struct-access | sampapi | auto: 127 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 4]` in CRemotePlayer::DoesExist at 0x1080; same instruction uses it in 0.3.7-R1 (124), 0.3.7-R2 (125), 0.3.7-R3 (124), 0.3.7-R3-1 (124), 0.3.7-R4 (127), 0.3.7-R5 (127) |
 
 ### `CRemotePlayer::m_pVehicle`
 
@@ -799,13 +799,13 @@ Type: `CVehicle*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x113D7 |
-| 0.3.7-R2 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x4: 42/42 aligned access(es) use 0x20; 42 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], 0` in CRemotePlayer::OnExitVehicle at 0x1146A |
-| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 42/42 aligned access(es) use 0x4; 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x14517 |
-| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x14517 |
-| 0.3.7-R4 | `0x1E1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1E1: 42/42 aligned access(es) use 0x1E1; 42 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e1], 0` in CRemotePlayer::OnExitVehicle at 0x148E3 |
-| 0.3.7-R5 | `0x1E1` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e1], 0` in CRemotePlayer::OnExitVehicle at 0x14933 |
-| 0.3.DL | `0x8` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 8], 0` in CRemotePlayer::OnExitVehicle at 0x1476A |
+| 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x113D7; same instruction uses it in 0.3.7-R3 (42), 0.3.7-R3-1 (42), 0.3.7-R4 (42), 0.3.7-R5 (42), 0.3.DL (42) |
+| 0.3.7-R2 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x4: 42/42 aligned access(es) use 0x20; 42 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], 0` in CRemotePlayer::OnExitVehicle at 0x1146A; same instruction uses it in 0.3.7-R1 (42), 0.3.7-R3 (42), 0.3.7-R3-1 (42), 0.3.7-R4 (42), 0.3.7-R5 (42), 0.3.DL (42) |
+| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 42/42 aligned access(es) use 0x4; 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x14517; same instruction uses it in 0.3.7-R1 (42), 0.3.7-R2 (42), 0.3.7-R3-1 (42), 0.3.7-R4 (42), 0.3.7-R5 (42), 0.3.DL (42) |
+| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 0` in CRemotePlayer::OnExitVehicle at 0x14517; same instruction uses it in 0.3.7-R1 (42), 0.3.7-R2 (42), 0.3.7-R4 (42), 0.3.7-R5 (42), 0.3.DL (42) |
+| 0.3.7-R4 | `0x1E1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1E1: 42/42 aligned access(es) use 0x1E1; 42 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e1], 0` in CRemotePlayer::OnExitVehicle at 0x148E3; same instruction uses it in 0.3.7-R1 (42), 0.3.7-R2 (42), 0.3.7-R3 (42), 0.3.7-R3-1 (42), 0.3.7-R5 (42), 0.3.DL (42) |
+| 0.3.7-R5 | `0x1E1` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e1], 0` in CRemotePlayer::OnExitVehicle at 0x14933; same instruction uses it in 0.3.7-R1 (42), 0.3.7-R2 (42), 0.3.7-R3 (42), 0.3.7-R3-1 (42), 0.3.DL (42) |
+| 0.3.DL | `0x8` | verified | struct-access | sampapi | auto: 42 access(es) of width 4, e.g. `mov dword ptr [esi + 8], 0` in CRemotePlayer::OnExitVehicle at 0x1476A; same instruction uses it in 0.3.7-R1 (42), 0.3.7-R2 (42), 0.3.7-R3 (42), 0.3.7-R3-1 (42), 0.3.7-R4 (42), 0.3.7-R5 (42) |
 
 ### `CRemotePlayer::m_nTeam`
 
@@ -815,13 +815,13 @@ Type: `NUMBER`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 8], 0xff` in CRemotePlayer::CRemotePlayer at 0x12E47 |
+| 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 8], 0xff` in CRemotePlayer::CRemotePlayer at 0x12E47; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x109` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x109: 1/1 aligned access(es) use 0x109; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x16064 |
-| 0.3.7-R3-1 | `0x109` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x16064 |
-| 0.3.7-R4 | `0x109` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x109: 1/1 aligned access(es) use 0x109; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x165BE |
-| 0.3.7-R5 | `0x109` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x1660E |
-| 0.3.DL | `0x19` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x19], 0xff` in CRemotePlayer::CRemotePlayer at 0x16271 |
+| 0.3.7-R3 | `0x109` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x109: 1/1 aligned access(es) use 0x109; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x16064; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x109` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x16064; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x109` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x109: 1/1 aligned access(es) use 0x109; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x165BE; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x109` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x109], 0xff` in CRemotePlayer::CRemotePlayer at 0x1660E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x19` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x19], 0xff` in CRemotePlayer::CRemotePlayer at 0x16271; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CRemotePlayer::m_nState`
 
@@ -831,13 +831,13 @@ Type: `NUMBER`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 9]` in CRemotePlayer::DoesExist at 0x1085 |
-| 0.3.7-R2 | `0x12` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x9: 21/21 aligned access(es) use 0x12; 22 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x12]` in CRemotePlayer::DoesExist at 0x1087 |
-| 0.3.7-R3 | `0x10A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10A: 23/23 aligned access(es) use 0x10A; 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x1085 |
-| 0.3.7-R3-1 | `0x10A` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x1085 |
-| 0.3.7-R4 | `0x10A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10A: 23/23 aligned access(es) use 0x10A; 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x108A |
-| 0.3.7-R5 | `0x10A` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x108A |
-| 0.3.DL | `0x1A` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x1a]` in CRemotePlayer::DoesExist at 0x1087 |
+| 0.3.7-R1 | `0x9` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 9]` in CRemotePlayer::DoesExist at 0x1085; same instruction uses it in 0.3.7-R3 (23), 0.3.7-R3-1 (23), 0.3.7-R4 (22), 0.3.7-R5 (22), 0.3.DL (22) |
+| 0.3.7-R2 | `0x12` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x9: 21/21 aligned access(es) use 0x12; 22 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x12]` in CRemotePlayer::DoesExist at 0x1087; same instruction uses it in 0.3.7-R1 (21), 0.3.7-R3 (21), 0.3.7-R3-1 (21), 0.3.7-R4 (22), 0.3.7-R5 (22), 0.3.DL (22) |
+| 0.3.7-R3 | `0x10A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10A: 23/23 aligned access(es) use 0x10A; 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x1085; same instruction uses it in 0.3.7-R1 (23), 0.3.7-R2 (21), 0.3.7-R3-1 (23), 0.3.7-R4 (22), 0.3.7-R5 (22), 0.3.DL (22) |
+| 0.3.7-R3-1 | `0x10A` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x1085; same instruction uses it in 0.3.7-R1 (23), 0.3.7-R2 (21), 0.3.7-R4 (22), 0.3.7-R5 (22), 0.3.DL (22) |
+| 0.3.7-R4 | `0x10A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10A: 23/23 aligned access(es) use 0x10A; 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x108A; same instruction uses it in 0.3.7-R1 (22), 0.3.7-R2 (22), 0.3.7-R3 (22), 0.3.7-R3-1 (22), 0.3.7-R5 (23), 0.3.DL (23) |
+| 0.3.7-R5 | `0x10A` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x10a]` in CRemotePlayer::DoesExist at 0x108A; same instruction uses it in 0.3.7-R1 (22), 0.3.7-R2 (22), 0.3.7-R3 (22), 0.3.7-R3-1 (22), 0.3.DL (23) |
+| 0.3.DL | `0x1A` | verified | struct-access | sampapi | auto: 23 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x1a]` in CRemotePlayer::DoesExist at 0x1087; same instruction uses it in 0.3.7-R1 (22), 0.3.7-R2 (22), 0.3.7-R3 (22), 0.3.7-R3-1 (22), 0.3.7-R4 (23), 0.3.7-R5 (23) |
 
 ### `CRemotePlayer::m_nSeatId`
 
@@ -847,13 +847,13 @@ Type: `NUMBER`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xA` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x11323 |
-| 0.3.7-R2 | `0x13` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xA: 5/5 aligned access(es) use 0x13; 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x13]` in CRemotePlayer::OnEnterVehicle at 0x113B5 |
-| 0.3.7-R3 | `0x10B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10B: 5/5 aligned access(es) use 0x10B; 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x14460 |
-| 0.3.7-R3-1 | `0x10B` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x14460 |
-| 0.3.7-R4 | `0x10B` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10B: 5/5 aligned access(es) use 0x10B; 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x1480F |
-| 0.3.7-R5 | `0x10B` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x1485E |
-| 0.3.DL | `0x1B` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x1b]` in CRemotePlayer::OnEnterVehicle at 0x146B1 |
+| 0.3.7-R1 | `0xA` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x11323; same instruction uses it in 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R2 | `0x13` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xA: 5/5 aligned access(es) use 0x13; 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x13]` in CRemotePlayer::OnEnterVehicle at 0x113B5; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3 | `0x10B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10B: 5/5 aligned access(es) use 0x10B; 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x14460; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3-1 | `0x10B` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x14460; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R4 | `0x10B` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10B: 5/5 aligned access(es) use 0x10B; 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x1480F; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R5 | `0x10B` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x10b]` in CRemotePlayer::OnEnterVehicle at 0x1485E; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.DL (5) |
+| 0.3.DL | `0x1B` | verified | struct-access | sampapi | auto: 5 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0x1b]` in CRemotePlayer::OnEnterVehicle at 0x146B1; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5) |
 
 ### `CRemotePlayer::field_b`
 
@@ -863,13 +863,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xB` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xb]` in CRemotePlayer::ProcessHead at 0x10EBD |
-| 0.3.7-R2 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xB: 2/2 aligned access(es) use 0x14; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x14]` in CRemotePlayer::ProcessHead at 0x10F5E |
-| 0.3.7-R3 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10C: 3/3 aligned access(es) use 0x10C; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x13FED |
-| 0.3.7-R3-1 | `0x10C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x13FED |
-| 0.3.7-R4 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10C: 3/3 aligned access(es) use 0x10C; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x14371 |
-| 0.3.7-R5 | `0x10C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x143C1 |
-| 0.3.DL | `0x1C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1c]` in CRemotePlayer::ProcessHead at 0x1425E |
+| 0.3.7-R1 | `0xB` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xb]` in CRemotePlayer::ProcessHead at 0x10EBD; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xB: 2/2 aligned access(es) use 0x14; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x14]` in CRemotePlayer::ProcessHead at 0x10F5E; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10C: 3/3 aligned access(es) use 0x10C; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x13FED; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x10C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x13FED; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10C: 3/3 aligned access(es) use 0x10C; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x14371; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x10C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x10c]` in CRemotePlayer::ProcessHead at 0x143C1; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x1C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1c]` in CRemotePlayer::ProcessHead at 0x1425E; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CRemotePlayer::m_bPassengerDriveBy`
 
@@ -879,13 +879,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xF` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf], ebx` in CRemotePlayer::ResetData at 0x12851 |
-| 0.3.7-R2 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xF: 6/6 aligned access(es) use 0x18; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x18], ebx` in CRemotePlayer::ResetData at 0x1297E |
-| 0.3.7-R3 | `0x110` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x110: 6/6 aligned access(es) use 0x110; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15A71 |
-| 0.3.7-R3-1 | `0x110` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15A71 |
-| 0.3.7-R4 | `0x110` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x110: 6/6 aligned access(es) use 0x110; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15F77 |
-| 0.3.7-R5 | `0x110` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15FC7 |
-| 0.3.DL | `0x20` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], ebx` in CRemotePlayer::ResetData at 0x15C7E |
+| 0.3.7-R1 | `0xF` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf], ebx` in CRemotePlayer::ResetData at 0x12851; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xF: 6/6 aligned access(es) use 0x18; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x18], ebx` in CRemotePlayer::ResetData at 0x1297E; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x110` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x110: 6/6 aligned access(es) use 0x110; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15A71; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x110` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15A71; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x110` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x110: 6/6 aligned access(es) use 0x110; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15F77; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x110` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], ebx` in CRemotePlayer::ResetData at 0x15FC7; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x20` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], ebx` in CRemotePlayer::ResetData at 0x15C7E; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CRemotePlayer::pad_13`
 
@@ -1039,13 +1039,13 @@ Type: `ID`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xAB` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 0xab]` in CRemotePlayer::SetMarkerPosition at 0x11062 |
-| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xAB: 7/7 aligned access(es) use 0x0; 7 access(es) of width 2, e.g. `movzx eax, word ptr [esi]` in CRemotePlayer::SetMarkerPosition at 0x11104 |
-| 0.3.7-R3 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8: 8/8 aligned access(es) use 0x8; 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 8]` in CRemotePlayer::SetMarkerPosition at 0x14192 |
-| 0.3.7-R3-1 | `0x8` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 8]` in CRemotePlayer::SetMarkerPosition at 0x14192 |
-| 0.3.7-R4 | `0x1E5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1E5: 8/8 aligned access(es) use 0x1E5; 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 0x1e5]` in CRemotePlayer::SetMarkerPosition at 0x14527 |
-| 0.3.7-R5 | `0x1E5` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 0x1e5]` in CRemotePlayer::SetMarkerPosition at 0x14577 |
-| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi]` in CRemotePlayer::SetMarkerPosition at 0x14404 |
+| 0.3.7-R1 | `0xAB` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 0xab]` in CRemotePlayer::SetMarkerPosition at 0x11062; same instruction uses it in 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xAB: 7/7 aligned access(es) use 0x0; 7 access(es) of width 2, e.g. `movzx eax, word ptr [esi]` in CRemotePlayer::SetMarkerPosition at 0x11104; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8: 8/8 aligned access(es) use 0x8; 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 8]` in CRemotePlayer::SetMarkerPosition at 0x14192; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (6), 0.3.7-R3-1 (8), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3-1 | `0x8` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 8]` in CRemotePlayer::SetMarkerPosition at 0x14192; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (6), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R4 | `0x1E5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1E5: 8/8 aligned access(es) use 0x1E5; 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 0x1e5]` in CRemotePlayer::SetMarkerPosition at 0x14527; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R5 | `0x1E5` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi + 0x1e5]` in CRemotePlayer::SetMarkerPosition at 0x14577; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.DL (8) |
+| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `movzx eax, word ptr [esi]` in CRemotePlayer::SetMarkerPosition at 0x14404; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (8), 0.3.7-R5 (8) |
 
 ### `CRemotePlayer::m_nVehicleId`
 
@@ -1055,13 +1055,13 @@ Type: `ID`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xAD` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xad]` in CRemotePlayer::OnEnterVehicle at 0x112F9 |
-| 0.3.7-R2 | `0x2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xAD: 7/7 aligned access(es) use 0x2; 7 access(es) of width 2, e.g. `mov ax, word ptr [esi + 2]` in CRemotePlayer::OnEnterVehicle at 0x1138A |
-| 0.3.7-R3 | `0xA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xA: 8/8 aligned access(es) use 0xA; 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x14439 |
-| 0.3.7-R3-1 | `0xA` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x14439 |
-| 0.3.7-R4 | `0x1E7` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1E7: 8/8 aligned access(es) use 0x1E7; 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0x1e7]` in CRemotePlayer::OnEnterVehicle at 0x147DD |
-| 0.3.7-R5 | `0x1E7` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0x1e7]` in CRemotePlayer::OnEnterVehicle at 0x1482C |
-| 0.3.DL | `0x2` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 2]` in CRemotePlayer::OnEnterVehicle at 0x1468A |
+| 0.3.7-R1 | `0xAD` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xad]` in CRemotePlayer::OnEnterVehicle at 0x112F9; same instruction uses it in 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R2 | `0x2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xAD: 7/7 aligned access(es) use 0x2; 7 access(es) of width 2, e.g. `mov ax, word ptr [esi + 2]` in CRemotePlayer::OnEnterVehicle at 0x1138A; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3 | `0xA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xA: 8/8 aligned access(es) use 0xA; 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x14439; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3-1 | `0xA` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0xa]` in CRemotePlayer::OnEnterVehicle at 0x14439; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R4 | `0x1E7` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1E7: 8/8 aligned access(es) use 0x1E7; 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0x1e7]` in CRemotePlayer::OnEnterVehicle at 0x147DD; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R5 | `0x1E7` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 0x1e7]` in CRemotePlayer::OnEnterVehicle at 0x1482C; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.DL (8) |
+| 0.3.DL | `0x2` | verified | struct-access | sampapi | auto: 8 access(es) of width 2, e.g. `mov ax, word ptr [esi + 2]` in CRemotePlayer::OnEnterVehicle at 0x1468A; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8) |
 
 ### `CRemotePlayer::field_af`
 
@@ -1071,13 +1071,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xAF` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xaf], eax` in CRemotePlayer::CRemotePlayer at 0x12E55 |
+| 0.3.7-R1 | `0xAF` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xaf], eax` in CRemotePlayer::CRemotePlayer at 0x12E55; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 1/1 aligned access(es) use 0xC; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CRemotePlayer::CRemotePlayer at 0x16072 |
-| 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CRemotePlayer::CRemotePlayer at 0x16072 |
-| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CRemotePlayer::CRemotePlayer at 0x165CC |
-| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CRemotePlayer::CRemotePlayer at 0x1661C |
-| 0.3.DL | `0xC` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CRemotePlayer::CRemotePlayer at 0x1627C |
+| 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 1/1 aligned access(es) use 0xC; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CRemotePlayer::CRemotePlayer at 0x16072; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CRemotePlayer::CRemotePlayer at 0x16072; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CRemotePlayer::CRemotePlayer at 0x165CC; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CRemotePlayer::CRemotePlayer at 0x1661C; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0xC` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CRemotePlayer::CRemotePlayer at 0x1627C; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CRemotePlayer::m_bDrawLabels`
 
@@ -1087,13 +1087,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xB3` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0xb3], 1` in CRemotePlayer::CRemotePlayer at 0x12E4B |
-| 0.3.7-R2 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xB3: 1/1 aligned access(es) use 0x8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], 1` in CRemotePlayer::Remove at 0x13D39 |
-| 0.3.7-R3 | `0x10` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10: 2/2 aligned access(es) use 0x10; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], 1` in CRemotePlayer::CRemotePlayer at 0x1606B |
-| 0.3.7-R3-1 | `0x10` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], 1` in CRemotePlayer::CRemotePlayer at 0x1606B |
-| 0.3.7-R4 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 1` in CRemotePlayer::CRemotePlayer at 0x165C5 |
-| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 1` in CRemotePlayer::CRemotePlayer at 0x16615 |
-| 0.3.DL | `0x10` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], 1` in CRemotePlayer::CRemotePlayer at 0x16275 |
+| 0.3.7-R1 | `0xB3` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0xb3], 1` in CRemotePlayer::CRemotePlayer at 0x12E4B; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xB3: 1/1 aligned access(es) use 0x8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], 1` in CRemotePlayer::Remove at 0x13D39; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x10` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10: 2/2 aligned access(es) use 0x10; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], 1` in CRemotePlayer::CRemotePlayer at 0x1606B; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x10` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], 1` in CRemotePlayer::CRemotePlayer at 0x1606B; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 1` in CRemotePlayer::CRemotePlayer at 0x165C5; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], 1` in CRemotePlayer::CRemotePlayer at 0x16615; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x10` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], 1` in CRemotePlayer::CRemotePlayer at 0x16275; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CRemotePlayer::m_bHasJetPack`
 
@@ -1103,13 +1103,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xB7` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xb7], eax` in CRemotePlayer::CRemotePlayer at 0x12E5B |
+| 0.3.7-R1 | `0xB7` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xb7], eax` in CRemotePlayer::CRemotePlayer at 0x12E5B; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14: 1/1 aligned access(es) use 0x14; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CRemotePlayer::CRemotePlayer at 0x16075 |
-| 0.3.7-R3-1 | `0x14` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CRemotePlayer::CRemotePlayer at 0x16075 |
-| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x8: 1/1 aligned access(es) use 0x8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CRemotePlayer::CRemotePlayer at 0x165CE |
-| 0.3.7-R5 | `0x8` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CRemotePlayer::CRemotePlayer at 0x1661E |
-| 0.3.DL | `0x14` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CRemotePlayer::CRemotePlayer at 0x1627F |
+| 0.3.7-R3 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14: 1/1 aligned access(es) use 0x14; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CRemotePlayer::CRemotePlayer at 0x16075; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x14` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CRemotePlayer::CRemotePlayer at 0x16075; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x8: 1/1 aligned access(es) use 0x8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CRemotePlayer::CRemotePlayer at 0x165CE; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x8` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CRemotePlayer::CRemotePlayer at 0x1661E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x14` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CRemotePlayer::CRemotePlayer at 0x1627F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CRemotePlayer::m_nSpecialAction`
 
@@ -1119,13 +1119,13 @@ Type: `NUMBER`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xBB` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0xbb], 1` in CRemotePlayer::ProcessSpecialAction at 0x11402 |
-| 0.3.7-R2 | `0x10` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xBB: 7/7 aligned access(es) use 0x10; 7 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x10], 1` in CRemotePlayer::ProcessSpecialAction at 0x11493 |
-| 0.3.7-R3 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x18: 8/8 aligned access(es) use 0x18; 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x18], 1` in CRemotePlayer::ProcessSpecialAction at 0x14542 |
-| 0.3.7-R3-1 | `0x18` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x18], 1` in CRemotePlayer::ProcessSpecialAction at 0x14542 |
-| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xC: 8/8 aligned access(es) use 0xC; 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0xc], 1` in CRemotePlayer::ProcessSpecialAction at 0x14916 |
-| 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0xc], 1` in CRemotePlayer::ProcessSpecialAction at 0x14966 |
-| 0.3.DL | `0x18` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x18], 1` in CRemotePlayer::ProcessSpecialAction at 0x14793 |
+| 0.3.7-R1 | `0xBB` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0xbb], 1` in CRemotePlayer::ProcessSpecialAction at 0x11402; same instruction uses it in 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R2 | `0x10` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xBB: 7/7 aligned access(es) use 0x10; 7 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x10], 1` in CRemotePlayer::ProcessSpecialAction at 0x11493; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x18: 8/8 aligned access(es) use 0x18; 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x18], 1` in CRemotePlayer::ProcessSpecialAction at 0x14542; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3-1 | `0x18` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x18], 1` in CRemotePlayer::ProcessSpecialAction at 0x14542; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xC: 8/8 aligned access(es) use 0xC; 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0xc], 1` in CRemotePlayer::ProcessSpecialAction at 0x14916; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0xc], 1` in CRemotePlayer::ProcessSpecialAction at 0x14966; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.DL (8) |
+| 0.3.DL | `0x18` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x18], 1` in CRemotePlayer::ProcessSpecialAction at 0x14793; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8) |
 
 ### `CRemotePlayer::pad_bc`
 
@@ -1231,13 +1231,13 @@ Type: `float`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B8` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b8], ebx` in CRemotePlayer::ResetData at 0x12845 |
-| 0.3.7-R2 | `0x1B8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1B8: 4/4 aligned access(es) use 0x1B8; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b8], ebx` in CRemotePlayer::ResetData at 0x12972 |
-| 0.3.7-R3 | `0x1AC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AC: 4/4 aligned access(es) use 0x1AC; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15A62 |
-| 0.3.7-R3-1 | `0x1AC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15A62 |
-| 0.3.7-R4 | `0x1AC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1AC: 4/4 aligned access(es) use 0x1AC; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15F65 |
-| 0.3.7-R5 | `0x1AC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15FB5 |
-| 0.3.DL | `0x1AC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AC: 4/4 aligned access(es) use 0x1AC; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15C72 |
+| 0.3.7-R1 | `0x1B8` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b8], ebx` in CRemotePlayer::ResetData at 0x12845; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x1B8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1B8: 4/4 aligned access(es) use 0x1B8; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b8], ebx` in CRemotePlayer::ResetData at 0x12972; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x1AC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AC: 4/4 aligned access(es) use 0x1AC; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15A62; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x1AC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15A62; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
+| 0.3.7-R4 | `0x1AC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1AC: 4/4 aligned access(es) use 0x1AC; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15F65; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x1AC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15FB5; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x1AC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AC: 4/4 aligned access(es) use 0x1AC; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CRemotePlayer::ResetData at 0x15C72; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CRemotePlayer::m_fReportedHealth`
 
@@ -1247,13 +1247,13 @@ Type: `float`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1BC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bc], ebx` in CRemotePlayer::ResetData at 0x1283F |
-| 0.3.7-R2 | `0x1BC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1BC: 4/4 aligned access(es) use 0x1BC; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bc], ebx` in CRemotePlayer::ResetData at 0x1296C |
-| 0.3.7-R3 | `0x1B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1B0: 4/4 aligned access(es) use 0x1B0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15A5C |
-| 0.3.7-R3-1 | `0x1B0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15A5C |
-| 0.3.7-R4 | `0x1B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1B0: 4/4 aligned access(es) use 0x1B0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15F5F |
-| 0.3.7-R5 | `0x1B0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15FAF |
-| 0.3.DL | `0x1B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1B0: 4/4 aligned access(es) use 0x1B0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15C6C |
+| 0.3.7-R1 | `0x1BC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bc], ebx` in CRemotePlayer::ResetData at 0x1283F; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x1BC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1BC: 4/4 aligned access(es) use 0x1BC; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bc], ebx` in CRemotePlayer::ResetData at 0x1296C; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x1B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1B0: 4/4 aligned access(es) use 0x1B0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15A5C; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x1B0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15A5C; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
+| 0.3.7-R4 | `0x1B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1B0: 4/4 aligned access(es) use 0x1B0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15F5F; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x1B0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15FAF; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x1B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1B0: 4/4 aligned access(es) use 0x1B0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b0], ebx` in CRemotePlayer::ResetData at 0x15C6C; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CRemotePlayer::m_animation`
 
@@ -1279,13 +1279,13 @@ Type: `NUMBER`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1C4` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x12E41 |
-| 0.3.7-R2 | `0x1C4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C4: 7/7 aligned access(es) use 0x1C4; 7 access(es) of width 1, e.g. `cmp byte ptr [ebp + 0x1c4], 0x10` in CRemotePlayer::Process at 0x13058 |
-| 0.3.7-R3 | `0x1C4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C4: 8/8 aligned access(es) use 0x1C4; 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x1605E |
-| 0.3.7-R3-1 | `0x1C4` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x1605E |
-| 0.3.7-R4 | `0x1B8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1B8: 8/8 aligned access(es) use 0x1B8; 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1b8], al` in CRemotePlayer::CRemotePlayer at 0x165B8 |
-| 0.3.7-R5 | `0x1B8` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1b8], al` in CRemotePlayer::CRemotePlayer at 0x16608 |
-| 0.3.DL | `0x1C4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C4: 8/8 aligned access(es) use 0x1C4; 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x1626B |
+| 0.3.7-R1 | `0x1C4` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x12E41; same instruction uses it in 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R2 | `0x1C4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C4: 7/7 aligned access(es) use 0x1C4; 7 access(es) of width 1, e.g. `cmp byte ptr [ebp + 0x1c4], 0x10` in CRemotePlayer::Process at 0x13058; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3 | `0x1C4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C4: 8/8 aligned access(es) use 0x1C4; 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x1605E; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3-1 | `0x1C4` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x1605E; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R4 (8), 0.3.7-R5 (8) |
+| 0.3.7-R4 | `0x1B8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1B8: 8/8 aligned access(es) use 0x1B8; 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1b8], al` in CRemotePlayer::CRemotePlayer at 0x165B8; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R5 | `0x1B8` | verified | struct-access | sampapi | auto: 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1b8], al` in CRemotePlayer::CRemotePlayer at 0x16608; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.DL (8) |
+| 0.3.DL | `0x1C4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C4: 8/8 aligned access(es) use 0x1C4; 8 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1c4], al` in CRemotePlayer::CRemotePlayer at 0x1626B; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (7), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8) |
 
 ### `CRemotePlayer::m_lastUpdate`
 
@@ -1295,13 +1295,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1C5` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x12E8A |
-| 0.3.7-R2 | `0x1C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C5: 5/5 aligned access(es) use 0x1C5; 5 access(es) of width 4, e.g. `mov ecx, dword ptr [ebp + 0x1c5]` in CRemotePlayer::Process at 0x1303A |
-| 0.3.7-R3 | `0x1C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C5: 6/6 aligned access(es) use 0x1C5; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x160A1 |
-| 0.3.7-R3-1 | `0x1C5` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x160A1 |
-| 0.3.7-R4 | `0x1B9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1B9: 6/6 aligned access(es) use 0x1B9; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b9], eax` in CRemotePlayer::CRemotePlayer at 0x165FA |
-| 0.3.7-R5 | `0x1B9` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b9], eax` in CRemotePlayer::CRemotePlayer at 0x1664A |
-| 0.3.DL | `0x1C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C5: 6/6 aligned access(es) use 0x1C5; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x162A8 |
+| 0.3.7-R1 | `0x1C5` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x12E8A; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x1C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C5: 5/5 aligned access(es) use 0x1C5; 5 access(es) of width 4, e.g. `mov ecx, dword ptr [ebp + 0x1c5]` in CRemotePlayer::Process at 0x1303A; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3 | `0x1C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C5: 6/6 aligned access(es) use 0x1C5; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x160A1; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (5), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x1C5` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x160A1; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (5), 0.3.7-R4 (6), 0.3.7-R5 (6) |
+| 0.3.7-R4 | `0x1B9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1B9: 6/6 aligned access(es) use 0x1B9; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b9], eax` in CRemotePlayer::CRemotePlayer at 0x165FA; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (5), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x1B9` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b9], eax` in CRemotePlayer::CRemotePlayer at 0x1664A; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (5), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x1C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C5: 6/6 aligned access(es) use 0x1C5; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], eax` in CRemotePlayer::CRemotePlayer at 0x162A8; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (5), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CRemotePlayer::m_lastTimestamp`
 
@@ -1311,13 +1311,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1C9` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x12917 |
-| 0.3.7-R2 | `0x1C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C9: 5/5 aligned access(es) use 0x1C9; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x12A3B |
-| 0.3.7-R3 | `0x1C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C9: 5/5 aligned access(es) use 0x1C9; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x15B34 |
-| 0.3.7-R3-1 | `0x1C9` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x15B34 |
-| 0.3.7-R4 | `0x1BD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1BD: 5/5 aligned access(es) use 0x1BD; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bd], eax` in CRemotePlayer::ResetData at 0x1603A |
-| 0.3.7-R5 | `0x1BD` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bd], eax` in CRemotePlayer::ResetData at 0x1608A |
-| 0.3.DL | `0x1C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C9: 5/5 aligned access(es) use 0x1C9; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x15D3B |
+| 0.3.7-R1 | `0x1C9` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x12917; same instruction uses it in 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R2 | `0x1C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C9: 5/5 aligned access(es) use 0x1C9; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x12A3B; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3 | `0x1C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C9: 5/5 aligned access(es) use 0x1C9; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x15B34; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3-1 | `0x1C9` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x15B34; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R4 (5), 0.3.7-R5 (5) |
+| 0.3.7-R4 | `0x1BD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1BD: 5/5 aligned access(es) use 0x1BD; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bd], eax` in CRemotePlayer::ResetData at 0x1603A; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R5 | `0x1BD` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1bd], eax` in CRemotePlayer::ResetData at 0x1608A; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.DL (5) |
+| 0.3.DL | `0x1C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C9: 5/5 aligned access(es) use 0x1C9; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c9], eax` in CRemotePlayer::ResetData at 0x15D3B; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5) |
 
 ### `CRemotePlayer::m_bPerformingCustomAnimation`
 
@@ -1327,13 +1327,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1CD` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x12E70 |
-| 0.3.7-R2 | `0x1CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1CD: 2/2 aligned access(es) use 0x1CD; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x1cd], edi` in CRemotePlayer::Process at 0x131A8 |
-| 0.3.7-R3 | `0x1CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1CD: 3/3 aligned access(es) use 0x1CD; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x16087 |
-| 0.3.7-R3-1 | `0x1CD` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x16087 |
-| 0.3.7-R4 | `0x1C1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1C1: 3/3 aligned access(es) use 0x1C1; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c1], eax` in CRemotePlayer::CRemotePlayer at 0x165E0 |
-| 0.3.7-R5 | `0x1C1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c1], eax` in CRemotePlayer::CRemotePlayer at 0x16630 |
-| 0.3.DL | `0x1CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1CD: 3/3 aligned access(es) use 0x1CD; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x1628E |
+| 0.3.7-R1 | `0x1CD` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x12E70; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x1CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1CD: 2/2 aligned access(es) use 0x1CD; 2 access(es) of width 4, e.g. `mov dword ptr [ebp + 0x1cd], edi` in CRemotePlayer::Process at 0x131A8; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1CD: 3/3 aligned access(es) use 0x1CD; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x16087; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x1CD` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x16087; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3) |
+| 0.3.7-R4 | `0x1C1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1C1: 3/3 aligned access(es) use 0x1C1; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c1], eax` in CRemotePlayer::CRemotePlayer at 0x165E0; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x1C1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c1], eax` in CRemotePlayer::CRemotePlayer at 0x16630; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x1CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1CD: 3/3 aligned access(es) use 0x1CD; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1cd], eax` in CRemotePlayer::CRemotePlayer at 0x1628E; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CRemotePlayer::m_nStatus`
 
@@ -1343,13 +1343,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1D1` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x12872 |
-| 0.3.7-R2 | `0x1D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1D1: 12/12 aligned access(es) use 0x1D1; 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x1299C |
-| 0.3.7-R3 | `0x1D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1D1: 12/12 aligned access(es) use 0x1D1; 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x15A92 |
-| 0.3.7-R3-1 | `0x1D1` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x15A92 |
-| 0.3.7-R4 | `0x1C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1C5: 12/12 aligned access(es) use 0x1C5; 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], 2` in CRemotePlayer::ResetData at 0x15F98 |
-| 0.3.7-R5 | `0x1C5` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], 2` in CRemotePlayer::ResetData at 0x15FE8 |
-| 0.3.DL | `0x1D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1D1: 12/12 aligned access(es) use 0x1D1; 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x15C9C |
+| 0.3.7-R1 | `0x1D1` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x12872; same instruction uses it in 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (12), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R2 | `0x1D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1D1: 12/12 aligned access(es) use 0x1D1; 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x1299C; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (12), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R3 | `0x1D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1D1: 12/12 aligned access(es) use 0x1D1; 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x15A92; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (12), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R3-1 | `0x1D1` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x15A92; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R4 (12), 0.3.7-R5 (12) |
+| 0.3.7-R4 | `0x1C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1C5: 12/12 aligned access(es) use 0x1C5; 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], 2` in CRemotePlayer::ResetData at 0x15F98; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R5 | `0x1C5` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c5], 2` in CRemotePlayer::ResetData at 0x15FE8; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.DL (12) |
+| 0.3.DL | `0x1D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1D1: 12/12 aligned access(es) use 0x1D1; 12 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d1], 2` in CRemotePlayer::ResetData at 0x15C9C; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (12), 0.3.7-R5 (12) |
 
 ### `CRemotePlayer::m_head.m_direction`
 
@@ -1375,13 +1375,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1E1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x10EFE |
-| 0.3.7-R2 | `0x1F5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1E1: 2/2 aligned access(es) use 0x1F5; 2 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1f5]` in CRemotePlayer::ProcessHead at 0x10FA1 |
-| 0.3.7-R3 | `0x1E1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E1: 3/3 aligned access(es) use 0x1E1; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x14031 |
-| 0.3.7-R3-1 | `0x1E1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x14031 |
-| 0.3.7-R4 | `0x1D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1D5: 3/3 aligned access(es) use 0x1D5; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d5]` in CRemotePlayer::ProcessHead at 0x143BD |
-| 0.3.7-R5 | `0x1D5` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d5]` in CRemotePlayer::ProcessHead at 0x1440D |
-| 0.3.DL | `0x1E1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E1: 3/3 aligned access(es) use 0x1E1; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x142A1 |
+| 0.3.7-R1 | `0x1E1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x10EFE; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x1F5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1E1: 2/2 aligned access(es) use 0x1F5; 2 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1f5]` in CRemotePlayer::ProcessHead at 0x10FA1; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1E1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E1: 3/3 aligned access(es) use 0x1E1; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x14031; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x1E1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x14031; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3) |
+| 0.3.7-R4 | `0x1D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1D5: 3/3 aligned access(es) use 0x1D5; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d5]` in CRemotePlayer::ProcessHead at 0x143BD; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x1D5` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d5]` in CRemotePlayer::ProcessHead at 0x1440D; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x1E1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E1: 3/3 aligned access(es) use 0x1E1; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e1]` in CRemotePlayer::ProcessHead at 0x142A1; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CRemotePlayer::m_head.m_lastLook`
 
@@ -1391,13 +1391,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1E5` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x10F75 |
-| 0.3.7-R2 | `0x1F9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1E5: 2/2 aligned access(es) use 0x1F9; 2 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1f9]` in CRemotePlayer::ProcessHead at 0x11019 |
-| 0.3.7-R3 | `0x1E5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E5: 3/3 aligned access(es) use 0x1E5; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x140A8 |
-| 0.3.7-R3-1 | `0x1E5` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x140A8 |
-| 0.3.7-R4 | `0x1D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1D9: 3/3 aligned access(es) use 0x1D9; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d9]` in CRemotePlayer::ProcessHead at 0x14438 |
-| 0.3.7-R5 | `0x1D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d9]` in CRemotePlayer::ProcessHead at 0x14488 |
-| 0.3.DL | `0x1E5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E5: 3/3 aligned access(es) use 0x1E5; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x14319 |
+| 0.3.7-R1 | `0x1E5` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x10F75; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x1F9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1E5: 2/2 aligned access(es) use 0x1F9; 2 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1f9]` in CRemotePlayer::ProcessHead at 0x11019; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1E5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E5: 3/3 aligned access(es) use 0x1E5; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x140A8; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x1E5` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x140A8; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3) |
+| 0.3.7-R4 | `0x1D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1D9: 3/3 aligned access(es) use 0x1D9; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d9]` in CRemotePlayer::ProcessHead at 0x14438; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x1D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1d9]` in CRemotePlayer::ProcessHead at 0x14488; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x1E5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E5: 3/3 aligned access(es) use 0x1E5; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x1e5]` in CRemotePlayer::ProcessHead at 0x14319; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CRemotePlayer::m_bMarkerState`
 
@@ -1407,13 +1407,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1E9` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x11018 |
-| 0.3.7-R2 | `0x1D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1E9: 4/4 aligned access(es) use 0x1D5; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d5], edi` in CRemotePlayer::SetMarkerState at 0x110B8 |
-| 0.3.7-R3 | `0x1E9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E9: 4/4 aligned access(es) use 0x1E9; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x14148 |
-| 0.3.7-R3-1 | `0x1E9` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x14148 |
-| 0.3.7-R4 | `0x1E9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1E9: 4/4 aligned access(es) use 0x1E9; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x144D8 |
-| 0.3.7-R5 | `0x1E9` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x14528 |
-| 0.3.DL | `0x1E9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E9: 4/4 aligned access(es) use 0x1E9; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x143B8 |
+| 0.3.7-R1 | `0x1E9` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x11018; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x1D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1E9: 4/4 aligned access(es) use 0x1D5; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d5], edi` in CRemotePlayer::SetMarkerState at 0x110B8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x1E9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E9: 4/4 aligned access(es) use 0x1E9; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x14148; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x1E9` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x14148; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
+| 0.3.7-R4 | `0x1E9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1E9: 4/4 aligned access(es) use 0x1E9; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x144D8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x1E9` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x14528; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x1E9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1E9: 4/4 aligned access(es) use 0x1E9; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e9], edi` in CRemotePlayer::SetMarkerState at 0x143B8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CRemotePlayer::m_markerPosition.x`
 
@@ -1423,13 +1423,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1ED` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x110B8 |
-| 0.3.7-R2 | `0x1D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1ED: 2/2 aligned access(es) use 0x1D9; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d9], ebp` in CRemotePlayer::SetMarkerPosition at 0x11156 |
-| 0.3.7-R3 | `0x1ED` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1ED: 2/2 aligned access(es) use 0x1ED; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x141E5 |
-| 0.3.7-R3-1 | `0x1ED` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x141E5 |
-| 0.3.7-R4 | `0x1ED` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1ED: 2/2 aligned access(es) use 0x1ED; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x1457D |
-| 0.3.7-R5 | `0x1ED` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x145CD |
-| 0.3.DL | `0x1ED` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1ED: 2/2 aligned access(es) use 0x1ED; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x14456 |
+| 0.3.7-R1 | `0x1ED` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x110B8; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x1D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1ED: 2/2 aligned access(es) use 0x1D9; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d9], ebp` in CRemotePlayer::SetMarkerPosition at 0x11156; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1ED` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1ED: 2/2 aligned access(es) use 0x1ED; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x141E5; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x1ED` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x141E5; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
+| 0.3.7-R4 | `0x1ED` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1ED: 2/2 aligned access(es) use 0x1ED; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x1457D; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x1ED` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x145CD; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x1ED` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1ED: 2/2 aligned access(es) use 0x1ED; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ed], ebp` in CRemotePlayer::SetMarkerPosition at 0x14456; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CRemotePlayer::m_markerPosition.y`
 
@@ -1439,13 +1439,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1F1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x110BF |
-| 0.3.7-R2 | `0x1DD` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1F1: 2/2 aligned access(es) use 0x1DD; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1dd], ebx` in CRemotePlayer::SetMarkerPosition at 0x1115D |
-| 0.3.7-R3 | `0x1F1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F1: 2/2 aligned access(es) use 0x1F1; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x141EC |
-| 0.3.7-R3-1 | `0x1F1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x141EC |
-| 0.3.7-R4 | `0x1F1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1F1: 2/2 aligned access(es) use 0x1F1; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x14584 |
-| 0.3.7-R5 | `0x1F1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x145D4 |
-| 0.3.DL | `0x1F1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F1: 2/2 aligned access(es) use 0x1F1; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x1445D |
+| 0.3.7-R1 | `0x1F1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x110BF; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x1DD` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1F1: 2/2 aligned access(es) use 0x1DD; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1dd], ebx` in CRemotePlayer::SetMarkerPosition at 0x1115D; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1F1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F1: 2/2 aligned access(es) use 0x1F1; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x141EC; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x1F1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x141EC; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
+| 0.3.7-R4 | `0x1F1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1F1: 2/2 aligned access(es) use 0x1F1; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x14584; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x1F1` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x145D4; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x1F1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F1: 2/2 aligned access(es) use 0x1F1; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f1], ebx` in CRemotePlayer::SetMarkerPosition at 0x1445D; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CRemotePlayer::m_markerPosition.z`
 
@@ -1455,13 +1455,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1F5` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x110B1 |
-| 0.3.7-R2 | `0x1E1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1F5: 2/2 aligned access(es) use 0x1E1; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e1], edi` in CRemotePlayer::SetMarkerPosition at 0x1114F |
-| 0.3.7-R3 | `0x1F5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F5: 2/2 aligned access(es) use 0x1F5; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x141DE |
-| 0.3.7-R3-1 | `0x1F5` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x141DE |
-| 0.3.7-R4 | `0x1F5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1F5: 2/2 aligned access(es) use 0x1F5; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x14576 |
-| 0.3.7-R5 | `0x1F5` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x145C6 |
-| 0.3.DL | `0x1F5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F5: 2/2 aligned access(es) use 0x1F5; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x1444F |
+| 0.3.7-R1 | `0x1F5` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x110B1; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x1E1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1F5: 2/2 aligned access(es) use 0x1E1; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1e1], edi` in CRemotePlayer::SetMarkerPosition at 0x1114F; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1F5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F5: 2/2 aligned access(es) use 0x1F5; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x141DE; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x1F5` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x141DE; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
+| 0.3.7-R4 | `0x1F5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1F5: 2/2 aligned access(es) use 0x1F5; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x14576; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x1F5` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x145C6; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x1F5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F5: 2/2 aligned access(es) use 0x1F5; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1f5], edi` in CRemotePlayer::SetMarkerPosition at 0x1444F; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CRemotePlayer::m_marker`
 
@@ -1471,13 +1471,13 @@ Type: `GTAREF`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1F9` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x10FFC |
-| 0.3.7-R2 | `0x1E5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1F9: 9/9 aligned access(es) use 0x1E5; 9 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1e5]` in CRemotePlayer::SetMarkerState at 0x1109C |
-| 0.3.7-R3 | `0x1F9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F9: 10/10 aligned access(es) use 0x1F9; 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1412C |
-| 0.3.7-R3-1 | `0x1F9` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1412C |
-| 0.3.7-R4 | `0x1F9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1F9: 10/10 aligned access(es) use 0x1F9; 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x144BC |
-| 0.3.7-R5 | `0x1F9` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1450C |
-| 0.3.DL | `0x1F9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F9: 10/10 aligned access(es) use 0x1F9; 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1439C |
+| 0.3.7-R1 | `0x1F9` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x10FFC; same instruction uses it in 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R2 | `0x1E5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1F9: 9/9 aligned access(es) use 0x1E5; 9 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1e5]` in CRemotePlayer::SetMarkerState at 0x1109C; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R3 | `0x1F9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F9: 10/10 aligned access(es) use 0x1F9; 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1412C; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (9), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R3-1 | `0x1F9` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1412C; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (9), 0.3.7-R4 (10), 0.3.7-R5 (10) |
+| 0.3.7-R4 | `0x1F9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1F9: 10/10 aligned access(es) use 0x1F9; 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x144BC; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (9), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R5 | `0x1F9` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1450C; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (9), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.DL (10) |
+| 0.3.DL | `0x1F9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F9: 10/10 aligned access(es) use 0x1F9; 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1f9]` in CRemotePlayer::SetMarkerState at 0x1439C; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (9), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10) |
 
 ### `CRemotePlayer::pad_1`
 

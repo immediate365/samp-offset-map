@@ -34,13 +34,13 @@ Type: `unsigned long`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xEC0A4` | verified | xref | sampapi | auto: in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process |
-| 0.3.7-R2 | `0xEC0A4` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0A4: 2/2 aligned instruction(s) use 0xEC0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::Process |
-| 0.3.7-R3 | `0xFE0A4` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0A4: 3/3 aligned instruction(s) use 0xFE0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process |
-| 0.3.7-R3-1 | `0xFE0A4` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0A4: 3/3 aligned instruction(s) use 0xFE0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process |
-| 0.3.7-R4 | `0xFE0A4` | verified | xref | analysis | auto: matched from 0.3.7-R5 0xFE0A4: 3/3 aligned instruction(s) use 0xFE0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process |
-| 0.3.7-R5 | `0xFE0A4` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0A4: 3/3 aligned instruction(s) use 0xFE0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process |
-| 0.3.DL | `0x13C0A4` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0A4: 3/3 aligned instruction(s) use 0x13C0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process |
+| 0.3.7-R1 | `0xEC0A4` | verified | xref | sampapi | auto: in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R4 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0xEC0A4` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0A4: 2/2 aligned instruction(s) use 0xEC0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0xFE0A4` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0A4: 3/3 aligned instruction(s) use 0xFE0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0xFE0A4` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0A4: 3/3 aligned instruction(s) use 0xFE0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3) |
+| 0.3.7-R4 | `0xFE0A4` | verified | xref | analysis | auto: matched from 0.3.7-R5 0xFE0A4: 3/3 aligned instruction(s) use 0xFE0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0xFE0A4` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0A4: 3/3 aligned instruction(s) use 0xFE0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x13C0A4` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0A4: 3/3 aligned instruction(s) use 0x13C0A4; in .data; 3 instruction(s) use it; used by CLocalPlayer::EnterVehicle, CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CLocalPlayer::IncarSendrate`
 
@@ -50,13 +50,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xEC0AC` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate |
-| 0.3.7-R2 | `0xEC0AC` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0AC: 1/1 aligned instruction(s) use 0xEC0AC; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate |
-| 0.3.7-R3 | `0xFE0AC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0AC: 1/1 aligned instruction(s) use 0xFE0AC; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate |
-| 0.3.7-R3-1 | `0xFE0AC` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate |
-| 0.3.7-R4 | `0xFE0AC` | verified | xref | analysis | auto: matched from 0.3.7-R5 0xFE0AC: 1/1 aligned instruction(s) use 0xFE0AC; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate |
-| 0.3.7-R5 | `0xFE0AC` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate |
-| 0.3.DL | `0x13C0AC` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate |
+| 0.3.7-R1 | `0xEC0AC` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0xEC0AC` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0AC: 1/1 aligned instruction(s) use 0xEC0AC; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0xFE0AC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0AC: 1/1 aligned instruction(s) use 0xFE0AC; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0xFE0AC` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0xFE0AC` | verified | xref | analysis | auto: matched from 0.3.7-R5 0xFE0AC: 1/1 aligned instruction(s) use 0xFE0AC; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0xFE0AC` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x13C0AC` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetIncarSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::OnfootSendrate`
 
@@ -66,13 +66,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xEC0A8` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate |
-| 0.3.7-R2 | `0xEC0A8` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0A8: 1/1 aligned instruction(s) use 0xEC0A8; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate |
-| 0.3.7-R3 | `0xFE0A8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0A8: 1/1 aligned instruction(s) use 0xFE0A8; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate |
-| 0.3.7-R3-1 | `0xFE0A8` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate |
-| 0.3.7-R4 | `0xFE0A8` | verified | xref | analysis | auto: matched from 0.3.7-R5 0xFE0A8: 1/1 aligned instruction(s) use 0xFE0A8; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate |
-| 0.3.7-R5 | `0xFE0A8` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate |
-| 0.3.DL | `0x13C0A8` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate |
+| 0.3.7-R1 | `0xEC0A8` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0xEC0A8` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0A8: 1/1 aligned instruction(s) use 0xEC0A8; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0xFE0A8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0A8: 1/1 aligned instruction(s) use 0xFE0A8; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0xFE0A8` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0xFE0A8` | verified | xref | analysis | auto: matched from 0.3.7-R5 0xFE0A8: 1/1 aligned instruction(s) use 0xFE0A8; in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0xFE0A8` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x13C0A8` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::GetOnfootSendRate; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::FiringSendrate`
 
@@ -82,13 +82,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xEC0B0` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::Process |
-| 0.3.7-R2 | `0xEC0B0` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0B0: 1/1 aligned instruction(s) use 0xEC0B0; in .data; 1 instruction(s) use it; used by CLocalPlayer::Process |
-| 0.3.7-R3 | `0xFE0B0` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0B0: 1/1 aligned instruction(s) use 0xFE0B0; in .data; 1 instruction(s) use it; used by CLocalPlayer::Process |
-| 0.3.7-R3-1 | `0xFE0B0` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::Process |
-| 0.3.7-R4 | `0xFE0B0` | verified | xref | analysis | auto: matched from 0.3.7-R5 0xFE0B0: 1/1 aligned instruction(s) use 0xFE0B0; in .data; 1 instruction(s) use it; used by CLocalPlayer::Process |
-| 0.3.7-R5 | `0xFE0B0` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::Process |
-| 0.3.DL | `0x13C0B0` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::Process |
+| 0.3.7-R1 | `0xEC0B0` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::Process; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0xEC0B0` | verified | xref | analysis | auto: matched from 0.3.7-R1 0xEC0B0: 1/1 aligned instruction(s) use 0xEC0B0; in .data; 1 instruction(s) use it; used by CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0xFE0B0` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0xFE0B0: 1/1 aligned instruction(s) use 0xFE0B0; in .data; 1 instruction(s) use it; used by CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0xFE0B0` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0xFE0B0` | verified | xref | analysis | auto: matched from 0.3.7-R5 0xFE0B0: 1/1 aligned instruction(s) use 0xFE0B0; in .data; 1 instruction(s) use it; used by CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0xFE0B0` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x13C0B0` | verified | xref | sampapi | auto: in .data; 1 instruction(s) use it; used by CLocalPlayer::Process; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::SendMultiplier`
 
@@ -114,13 +114,13 @@ Type: `bool`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x104908` | verified | xref | sampapi | auto: in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel |
-| 0.3.7-R2 | `0x104908` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104908: 1/1 aligned instruction(s) use 0x104908; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel |
-| 0.3.7-R3 | `0x118988` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x118988: 1/1 aligned instruction(s) use 0x118988; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel |
-| 0.3.7-R3-1 | `0x118988` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104908: 1/1 aligned instruction(s) use 0x118988; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel |
-| 0.3.7-R4 | `0x1189A8` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x1189A8: 1/1 aligned instruction(s) use 0x1189A8; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel |
-| 0.3.7-R5 | `0x1189A8` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104908: 1/1 aligned instruction(s) use 0x1189A8; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel |
-| 0.3.DL | `0x156AC8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x118988: 1/1 aligned instruction(s) use 0x156AC8; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel |
+| 0.3.7-R1 | `0x104908` | verified | xref | sampapi | auto: in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R4 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x104908` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104908: 1/1 aligned instruction(s) use 0x104908; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x118988` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x118988: 1/1 aligned instruction(s) use 0x118988; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x118988` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104908: 1/1 aligned instruction(s) use 0x118988; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
+| 0.3.7-R4 | `0x1189A8` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x1189A8: 1/1 aligned instruction(s) use 0x1189A8; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x1189A8` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104908: 1/1 aligned instruction(s) use 0x1189A8; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x156AC8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x118988: 1/1 aligned instruction(s) use 0x156AC8; in .data; 3 instruction(s) use it; used by CLocalPlayer::DrawCameraTargetLabel; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 </details>
 
@@ -166,15 +166,15 @@ Type: `bool`
 | `SendTrailerData` | `0x51B0` | `0x51C0` | `0x51F0` | `0x51F0` | `0x53C0` | `0x53D0` | `0x5240` |
 | `SendPassengerData` | `0x5380` | `0x5380` | `0x53B0` | `0x53B0` | `0x5580` | `0x5590` | `0x5400` |
 | `SendSpawnRequest` | `0x3A20` | `0x3A30` | `0x3A20` | `0x3A20` | `0x3B60` | `0x3B60` | `0x3A70` |
-| `GetIncarSendRate` | `0x3970` | `0x3980` | `0x3970` | `0x3970` | `0x3AB0` | `0x3AB0` | `0x39C0` |
-| `GetOnfootSendRate` | `0x39B0` | `0x39C0` | `0x39B0` | `0x39B0` | `0x3AF0` | `0x3AF0` | `0x3A00` |
+| `GetIncarSendRate` | `0x3970` ~ | `0x3980` ~ | `0x3970` ~ | `0x3970` ~ | `0x3AB0` ~ | `0x3AB0` ~ | `0x39C0` ~ |
+| `GetOnfootSendRate` | `0x39B0` ~ | `0x39C0` ~ | `0x39B0` ~ | `0x39B0` ~ | `0x3AF0` ~ | `0x3AF0` ~ | `0x3A00` ~ |
 | `GetUnoccupiedSendRate` | `0x39F0` | `0x3A00` | `0x39F0` | `0x39F0` | `0x3B30` | `0x3B30` | `0x3A40` |
-| `GetPed` | `0x2D60` | `0x2D60` | `0x2D50` | `0x2D50` | `0x2D70` | `0x2D70` | `0x2DA0` |
+| `GetPed` | `0x2D60` ~ | `0x2D60` ~ | `0x2D50` ~ | `0x2D50` ~ | `0x2D70` ~ | `0x2D70` ~ | `0x2DA0` ~ |
 | `GetColorAsRGBA` | `0x3D70` | `0x3D80` | `0x3D80` | `0x3D80` | `0x3EF0` | `0x3F00` | `0x3E00` |
 | `DrawCameraTargetLabel` | `0x4670` | `0x4690` | `0x46A0` | `0x46A0` | `0x4830` | `0x4850` | `0x4710` |
 | `ProcessSpectating` | `0x6310` | `0x62E0` | `0x6320` | `0x6320` | `0x6530` | `0x6540` | `0x6360` |
-| `SendGiveDamage` | `0x6770` | `0x6740` | `0x6780` | `0x6780` | `0x69A0` | `0x69B0` | `0x67C0` |
-| `SendTakeDamage` | `0x6660` | `0x6630` | `0x6670` | `0x6670` | `0x6890` | `0x68A0` | `0x66B0` |
+| `SendGiveDamage` | `0x6770` ~ | `0x6740` ~ | `0x6780` ~ | `0x6780` ~ | `0x69A0` ~ | `0x69B0` ~ | `0x67C0` ~ |
+| `SendTakeDamage` | `0x6660` ~ | `0x6630` ~ | `0x6670` ~ | `0x6670` ~ | `0x6890` ~ | `0x68A0` ~ | `0x66B0` ~ |
 | `UpdateSurfing` | `0x3460` | `0x3470` | `0x3460` | `0x3460` | `0x3570` | `0x3570` | `0x34B0` |
 | `NeedsToUpdate` | `0x3920` | `0x3930` | `0x3920` | `0x3920` | `0x3A60` | `0x3A60` | `0x3970` |
 | `SetSurfing` | `0x35E0` | `0x35F0` | `0x35E0` | `0x35E0` | `0x3710` | `0x3710` | `0x3630` |
@@ -182,7 +182,7 @@ Type: `bool`
 | `ProcessClassSelection` | `0x5EF0` | `0x5EC0` | `0x5F00` | `0x5F00` | `0x60F0` | `0x6100` | `0x5F40` |
 | `NeedsToSendOnfootData` | `0x4120` | `0x4140` | `0x4150` | `0x4150` | `0x42E0` | `0x4300` | `0x41C0` |
 | `NeedsToSendIncarData` | `0x4150` | `0x4170` | `0x4190` | `0x4190` | `0x4320` | `0x4340` | `0x41F0` |
-| `DefineCameraTarget` | `0x4260` | `0x4280` | `0x4290` | `0x4290` | `0x4420` | `0x4440` | `0x4300` |
+| `DefineCameraTarget` | `0x4260` ~ | `0x4280` | `0x4290` | `0x4290` | `0x4420` | `0x4440` | `0x4300` |
 | `ProcessUnoccupiedSync` | `0x6BC0` | `0x6B90` | `0x6BD0` | `0x6BD0` | `0x6DF0` | `0x6E00` | `0x6C10` |
 | `UpdateCameraTarget` | ? | ? | `0x4550` | `0x4550` | `0x46E0` | `0x4700` | `0x45C0` |
 
@@ -200,7 +200,7 @@ Signature: `void __thiscall(CLocalPlayer* this)`
 | 0.3.7-R2 | `0x4A70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x4A50 (similarity 0.97); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x4A50 (0.97), 0.3.7-R3 0x4A80 (0.97), 0.3.7-R3-1 0x4A80 (0.97), 0.3.7-R4 0x4C30 (0.97), 0.3.7-R5 0x4C50 (0.97), 0.3.DL 0x4AF0 (0.97) |
 | 0.3.7-R3 | `0x4A80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x4A80 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x4A50 (0.96), 0.3.7-R2 0x4A70 (0.97), 0.3.7-R3-1 0x4A80 (1.00), 0.3.7-R4 0x4C30 (1.00), 0.3.7-R5 0x4C50 (1.00), 0.3.DL 0x4AF0 (1.00) |
 | 0.3.7-R3-1 | `0x4A80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x4A50 (0.96), 0.3.7-R2 0x4A70 (0.97), 0.3.7-R4 0x4C30 (1.00), 0.3.7-R5 0x4C50 (1.00), 0.3.DL 0x4AF0 (1.00) |
-| 0.3.7-R4 | `0x4C30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x4C50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x4A50 (0.96), 0.3.7-R2 0x4A70 (0.97), 0.3.7-R3 0x4A80 (1.00), 0.3.7-R3-1 0x4A80 (1.00), 0.3.7-R5 0x4C50 (1.00), 0.3.DL 0x4AF0 (1.00) |
+| 0.3.7-R4 | `0x4C30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x4C50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x4A80 (1.00), 0.3.7-R3-1 0x4A80 (1.00), 0.3.7-R5 0x4C50 (1.00), 0.3.DL 0x4AF0 (1.00); similar to 2 more build(s) but not distinctly, e.g. 0.3.7-R1 0x4A50 (0.96): 0.3.7-R1 code is as close to an unmapped function at 0x4C36 |
 | 0.3.7-R5 | `0x4C50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x4A50 (0.96), 0.3.7-R2 0x4A70 (0.97), 0.3.7-R3 0x4A80 (1.00), 0.3.7-R3-1 0x4A80 (1.00), 0.3.DL 0x4AF0 (1.00) |
 | 0.3.DL | `0x4AF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x4A50 (0.96), 0.3.7-R2 0x4A70 (0.97), 0.3.7-R3 0x4A80 (1.00), 0.3.7-R3-1 0x4A80 (1.00), 0.3.7-R4 0x4C30 (1.00), 0.3.7-R5 0x4C50 (1.00) |
 
@@ -804,13 +804,13 @@ Signature: `int __thiscall(CLocalPlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x3970` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x3970 (1.00), 0.3.7-R3-1 0x3970 (1.00), 0.3.7-R4 0x3AB0 (0.91), 0.3.7-R5 0x3AB0 (0.91), 0.3.DL 0x39C0 (1.00) |
-| 0.3.7-R2 | `0x3980` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x3970 (similarity 1.00; start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3970 (1.00), 0.3.7-R3 0x3970 (1.00), 0.3.7-R3-1 0x3970 (1.00), 0.3.7-R4 0x3AB0 (0.91), 0.3.7-R5 0x3AB0 (0.91), 0.3.DL 0x39C0 (1.00) |
-| 0.3.7-R3 | `0x3970` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x3970 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3970 (1.00), 0.3.7-R2 0x3980 (1.00), 0.3.7-R3-1 0x3970 (1.00), 0.3.7-R4 0x3AB0 (0.91), 0.3.7-R5 0x3AB0 (0.91), 0.3.DL 0x39C0 (1.00) |
-| 0.3.7-R3-1 | `0x3970` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3970 (1.00), 0.3.7-R2 0x3980 (1.00), 0.3.7-R4 0x3AB0 (0.91), 0.3.7-R5 0x3AB0 (0.91), 0.3.DL 0x39C0 (1.00) |
-| 0.3.7-R4 | `0x3AB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x3AB0 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3970 (0.91), 0.3.7-R2 0x3980 (0.91), 0.3.7-R3 0x3970 (0.91), 0.3.7-R3-1 0x3970 (0.91), 0.3.7-R5 0x3AB0 (1.00), 0.3.DL 0x39C0 (0.91) |
-| 0.3.7-R5 | `0x3AB0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3970 (0.91), 0.3.7-R2 0x3980 (0.91), 0.3.7-R3 0x3970 (0.91), 0.3.7-R3-1 0x3970 (0.91), 0.3.DL 0x39C0 (0.91) |
-| 0.3.DL | `0x39C0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3970 (1.00), 0.3.7-R2 0x3980 (1.00), 0.3.7-R3 0x3970 (1.00), 0.3.7-R3-1 0x3970 (1.00), 0.3.7-R4 0x3AB0 (0.91), 0.3.7-R5 0x3AB0 (0.91) |
+| 0.3.7-R1 | `0x3970` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x3970 (1.00): as close to 0.3.7-R3 CLocalPlayer::GetOnfootSendRate (0x39B0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x3980` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x3970 (similarity 1.00; start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x3970 (1.00): as close to 0.3.7-R1 CLocalPlayer::GetOnfootSendRate (0x39B0); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x3970` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x3970 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x3970 (1.00): as close to 0.3.7-R1 CLocalPlayer::GetOnfootSendRate (0x39B0); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x3970` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x3970 (1.00): as close to 0.3.7-R1 CLocalPlayer::GetOnfootSendRate (0x39B0); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x3AB0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x3AB0 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x3970 (0.91): as close to 0.3.7-R1 CLocalPlayer::GetOnfootSendRate (0x39B0); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x3AB0` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x3970 (0.91): as close to 0.3.7-R1 CLocalPlayer::GetOnfootSendRate (0x39B0); look-alike code; identity not settled |
+| 0.3.DL | `0x39C0` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x3970 (1.00): as close to 0.3.7-R1 CLocalPlayer::GetOnfootSendRate (0x39B0); look-alike code; identity not settled |
 
 ### `CLocalPlayer::GetOnfootSendRate`
 
@@ -820,13 +820,13 @@ Signature: `int __thiscall(CLocalPlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x39B0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x39B0 (1.00), 0.3.7-R3-1 0x39B0 (1.00), 0.3.7-R4 0x3AF0 (0.91), 0.3.7-R5 0x3AF0 (0.91), 0.3.DL 0x3A00 (1.00) |
-| 0.3.7-R2 | `0x39C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x39B0 (similarity 1.00; start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x39B0 (1.00), 0.3.7-R3 0x39B0 (1.00), 0.3.7-R3-1 0x39B0 (1.00), 0.3.7-R4 0x3AF0 (0.91), 0.3.7-R5 0x3AF0 (0.91), 0.3.DL 0x3A00 (1.00) |
-| 0.3.7-R3 | `0x39B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x39B0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x39B0 (1.00), 0.3.7-R2 0x39C0 (1.00), 0.3.7-R3-1 0x39B0 (1.00), 0.3.7-R4 0x3AF0 (0.91), 0.3.7-R5 0x3AF0 (0.91), 0.3.DL 0x3A00 (1.00) |
-| 0.3.7-R3-1 | `0x39B0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x39B0 (1.00), 0.3.7-R2 0x39C0 (1.00), 0.3.7-R4 0x3AF0 (0.91), 0.3.7-R5 0x3AF0 (0.91), 0.3.DL 0x3A00 (1.00) |
-| 0.3.7-R4 | `0x3AF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x3AF0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x39B0 (0.91), 0.3.7-R2 0x39C0 (0.91), 0.3.7-R3 0x39B0 (0.91), 0.3.7-R3-1 0x39B0 (0.91), 0.3.7-R5 0x3AF0 (1.00), 0.3.DL 0x3A00 (0.91) |
-| 0.3.7-R5 | `0x3AF0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x39B0 (0.91), 0.3.7-R2 0x39C0 (0.91), 0.3.7-R3 0x39B0 (0.91), 0.3.7-R3-1 0x39B0 (0.91), 0.3.DL 0x3A00 (0.91) |
-| 0.3.DL | `0x3A00` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x39B0 (1.00), 0.3.7-R2 0x39C0 (1.00), 0.3.7-R3 0x39B0 (1.00), 0.3.7-R3-1 0x39B0 (1.00), 0.3.7-R4 0x3AF0 (0.91), 0.3.7-R5 0x3AF0 (0.91) |
+| 0.3.7-R1 | `0x39B0` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x39B0 (1.00): as close to 0.3.7-R3 CLocalPlayer::GetIncarSendRate (0x3970); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x39C0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x39B0 (similarity 1.00; start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x39B0 (1.00): as close to 0.3.7-R1 CLocalPlayer::GetIncarSendRate (0x3970); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x39B0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x39B0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x39B0 (1.00): as close to 0.3.7-R1 CLocalPlayer::GetIncarSendRate (0x3970); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x39B0` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x39B0 (1.00): as close to 0.3.7-R1 CLocalPlayer::GetIncarSendRate (0x3970); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x3AF0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x3AF0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x39B0 (0.91): as close to 0.3.7-R1 CLocalPlayer::GetIncarSendRate (0x3970); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x3AF0` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x39B0 (0.91): as close to 0.3.7-R1 CLocalPlayer::GetIncarSendRate (0x3970); look-alike code; identity not settled |
+| 0.3.DL | `0x3A00` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x39B0 (1.00): as close to 0.3.7-R1 CLocalPlayer::GetIncarSendRate (0x3970); look-alike code; identity not settled |
 
 ### `CLocalPlayer::GetUnoccupiedSendRate`
 
@@ -852,13 +852,13 @@ Signature: `CPed* __thiscall(CLocalPlayer* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2D60` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2D50 (1.00), 0.3.7-R3-1 0x2D50 (1.00), 0.3.7-R4 0x2D70 (1.00), 0.3.7-R5 0x2D70 (1.00), 0.3.DL 0x2DA0 (1.00) |
-| 0.3.7-R2 | `0x2D60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x2D60 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D60 (1.00), 0.3.7-R3 0x2D50 (1.00), 0.3.7-R3-1 0x2D50 (1.00), 0.3.7-R4 0x2D70 (1.00), 0.3.7-R5 0x2D70 (1.00), 0.3.DL 0x2DA0 (1.00) |
-| 0.3.7-R3 | `0x2D50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2D50 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D60 (1.00), 0.3.7-R2 0x2D60 (1.00), 0.3.7-R3-1 0x2D50 (1.00), 0.3.7-R4 0x2D70 (1.00), 0.3.7-R5 0x2D70 (1.00), 0.3.DL 0x2DA0 (1.00) |
-| 0.3.7-R3-1 | `0x2D50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D60 (1.00), 0.3.7-R2 0x2D60 (1.00), 0.3.7-R4 0x2D70 (1.00), 0.3.7-R5 0x2D70 (1.00), 0.3.DL 0x2DA0 (1.00) |
-| 0.3.7-R4 | `0x2D70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x2D70 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D60 (1.00), 0.3.7-R2 0x2D60 (1.00), 0.3.7-R3 0x2D50 (1.00), 0.3.7-R3-1 0x2D50 (1.00), 0.3.7-R5 0x2D70 (1.00), 0.3.DL 0x2DA0 (1.00) |
-| 0.3.7-R5 | `0x2D70` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D60 (1.00), 0.3.7-R2 0x2D60 (1.00), 0.3.7-R3 0x2D50 (1.00), 0.3.7-R3-1 0x2D50 (1.00), 0.3.DL 0x2DA0 (1.00) |
-| 0.3.DL | `0x2DA0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2D60 (1.00), 0.3.7-R2 0x2D60 (1.00), 0.3.7-R3 0x2D50 (1.00), 0.3.7-R3-1 0x2D50 (1.00), 0.3.7-R4 0x2D70 (1.00), 0.3.7-R5 0x2D70 (1.00) |
+| 0.3.7-R1 | `0x2D60` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x2D50 (1.00): as close to 0.3.7-R3 CGame::GetAudio (0x2D00); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x2D60` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x2D60 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x2D60 (1.00): as close to 0.3.7-R1 CGame::GetAudio (0x2D10); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x2D50` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2D50 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x2D60 (1.00): as close to 0.3.7-R1 CGame::GetAudio (0x2D10); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x2D50` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x2D60 (1.00): as close to 0.3.7-R1 CGame::GetAudio (0x2D10); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x2D70` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x2D70 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0x2D70 (1.00); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x2D60 (1.00): as close to 0.3.7-R1 CGame::GetAudio (0x2D10) |
+| 0.3.7-R5 | `0x2D70` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x2D60 (1.00): as close to 0.3.7-R1 CGame::GetAudio (0x2D10); look-alike code; identity not settled |
+| 0.3.DL | `0x2DA0` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x2D60 (1.00): as close to 0.3.7-R1 CGame::GetAudio (0x2D10); look-alike code; identity not settled |
 
 ### `CLocalPlayer::GetColorAsRGBA`
 
@@ -916,13 +916,13 @@ Signature: `void __thiscall(CLocalPlayer* this, int nId, float fDamage, int nWea
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6770` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3 0x6780 (1.00), 0.3.7-R3-1 0x6780 (1.00), 0.3.7-R4 0x69A0 (1.00), 0.3.7-R5 0x69B0 (1.00), 0.3.DL 0x67C0 (1.00) |
-| 0.3.7-R2 | `0x6740` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6770 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6770 (1.00), 0.3.7-R3 0x6780 (1.00), 0.3.7-R3-1 0x6780 (1.00), 0.3.7-R4 0x69A0 (1.00), 0.3.7-R5 0x69B0 (1.00), 0.3.DL 0x67C0 (1.00) |
-| 0.3.7-R3 | `0x6780` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6780 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6770 (1.00), 0.3.7-R2 0x6740 (1.00), 0.3.7-R3-1 0x6780 (1.00), 0.3.7-R4 0x69A0 (1.00), 0.3.7-R5 0x69B0 (1.00), 0.3.DL 0x67C0 (1.00) |
-| 0.3.7-R3-1 | `0x6780` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6770 (1.00), 0.3.7-R2 0x6740 (1.00), 0.3.7-R4 0x69A0 (1.00), 0.3.7-R5 0x69B0 (1.00), 0.3.DL 0x67C0 (1.00) |
-| 0.3.7-R4 | `0x69A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x69B0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6770 (1.00), 0.3.7-R2 0x6740 (1.00), 0.3.7-R3 0x6780 (1.00), 0.3.7-R3-1 0x6780 (1.00), 0.3.7-R5 0x69B0 (1.00), 0.3.DL 0x67C0 (1.00) |
-| 0.3.7-R5 | `0x69B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6770 (1.00), 0.3.7-R2 0x6740 (1.00), 0.3.7-R3 0x6780 (1.00), 0.3.7-R3-1 0x6780 (1.00), 0.3.DL 0x67C0 (1.00) |
-| 0.3.DL | `0x67C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6770 (1.00), 0.3.7-R2 0x6740 (1.00), 0.3.7-R3 0x6780 (1.00), 0.3.7-R3-1 0x6780 (1.00), 0.3.7-R4 0x69A0 (1.00), 0.3.7-R5 0x69B0 (1.00) |
+| 0.3.7-R1 | `0x6770` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x6780 (1.00): as close to 0.3.7-R3 CLocalPlayer::SendTakeDamage (0x6670); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x6740` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6770 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6770 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendTakeDamage (0x6660); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x6780` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6780 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6770 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendTakeDamage (0x6660); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x6780` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6770 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendTakeDamage (0x6660); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x69A0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x69B0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6770 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendTakeDamage (0x6660); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x69B0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6770 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendTakeDamage (0x6660); look-alike code; identity not settled |
+| 0.3.DL | `0x67C0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6770 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendTakeDamage (0x6660); look-alike code; identity not settled |
 
 ### `CLocalPlayer::SendTakeDamage`
 
@@ -932,13 +932,13 @@ Signature: `void __thiscall(CLocalPlayer* this, int nId, float fDamage, int nWea
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6660` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3 0x6670 (1.00), 0.3.7-R3-1 0x6670 (1.00), 0.3.7-R4 0x6890 (1.00), 0.3.7-R5 0x68A0 (1.00), 0.3.DL 0x66B0 (1.00) |
-| 0.3.7-R2 | `0x6630` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6660 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6660 (1.00), 0.3.7-R3 0x6670 (1.00), 0.3.7-R3-1 0x6670 (1.00), 0.3.7-R4 0x6890 (1.00), 0.3.7-R5 0x68A0 (1.00), 0.3.DL 0x66B0 (1.00) |
-| 0.3.7-R3 | `0x6670` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6670 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6660 (1.00), 0.3.7-R2 0x6630 (1.00), 0.3.7-R3-1 0x6670 (1.00), 0.3.7-R4 0x6890 (1.00), 0.3.7-R5 0x68A0 (1.00), 0.3.DL 0x66B0 (1.00) |
-| 0.3.7-R3-1 | `0x6670` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6660 (1.00), 0.3.7-R2 0x6630 (1.00), 0.3.7-R4 0x6890 (1.00), 0.3.7-R5 0x68A0 (1.00), 0.3.DL 0x66B0 (1.00) |
-| 0.3.7-R4 | `0x6890` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x68A0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6660 (1.00), 0.3.7-R2 0x6630 (1.00), 0.3.7-R3 0x6670 (1.00), 0.3.7-R3-1 0x6670 (1.00), 0.3.7-R5 0x68A0 (1.00), 0.3.DL 0x66B0 (1.00) |
-| 0.3.7-R5 | `0x68A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6660 (1.00), 0.3.7-R2 0x6630 (1.00), 0.3.7-R3 0x6670 (1.00), 0.3.7-R3-1 0x6670 (1.00), 0.3.DL 0x66B0 (1.00) |
-| 0.3.DL | `0x66B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x6660 (1.00), 0.3.7-R2 0x6630 (1.00), 0.3.7-R3 0x6670 (1.00), 0.3.7-R3-1 0x6670 (1.00), 0.3.7-R4 0x6890 (1.00), 0.3.7-R5 0x68A0 (1.00) |
+| 0.3.7-R1 | `0x6660` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x6670 (1.00): as close to 0.3.7-R3 CLocalPlayer::SendGiveDamage (0x6780); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x6630` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6660 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6660 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendGiveDamage (0x6770); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x6670` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6670 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6660 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendGiveDamage (0x6770); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x6670` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6660 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendGiveDamage (0x6770); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x6890` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x68A0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6660 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendGiveDamage (0x6770); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x68A0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6660 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendGiveDamage (0x6770); look-alike code; identity not settled |
+| 0.3.DL | `0x66B0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6660 (1.00): as close to 0.3.7-R1 CLocalPlayer::SendGiveDamage (0x6770); look-alike code; identity not settled |
 
 ### `CLocalPlayer::UpdateSurfing`
 
@@ -1060,7 +1060,7 @@ Signature: `bool __thiscall(CLocalPlayer* this, CameraTarget* pInfo)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x4260` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x4290 (1.00), 0.3.7-R3-1 0x4290 (1.00), 0.3.7-R4 0x4420 (1.00), 0.3.7-R5 0x4440 (1.00), 0.3.DL 0x4300 (1.00) |
+| 0.3.7-R1 | `0x4260` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x4290 (1.00): 0.3.7-R3 code is as close to an unmapped function at 0x4265; look-alike code; identity not settled |
 | 0.3.7-R2 | `0x4280` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x4260 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x4260 (1.00), 0.3.7-R3 0x4290 (1.00), 0.3.7-R3-1 0x4290 (1.00), 0.3.7-R4 0x4420 (1.00), 0.3.7-R5 0x4440 (1.00), 0.3.DL 0x4300 (1.00) |
 | 0.3.7-R3 | `0x4290` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x4290 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x4260 (1.00), 0.3.7-R2 0x4280 (1.00), 0.3.7-R3-1 0x4290 (1.00), 0.3.7-R4 0x4420 (1.00), 0.3.7-R5 0x4440 (1.00), 0.3.DL 0x4300 (1.00) |
 | 0.3.7-R3-1 | `0x4290` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x4260 (1.00), 0.3.7-R2 0x4280 (1.00), 0.3.7-R4 0x4420 (1.00), 0.3.7-R5 0x4440 (1.00), 0.3.DL 0x4300 (1.00) |
@@ -1183,13 +1183,13 @@ Type: `CPed*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 87 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2D60 |
-| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 87/87 aligned access(es) use 0x0; 87 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2D60 |
-| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 88/88 aligned access(es) use 0x0; 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2D50 |
-| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2D50 |
-| 0.3.7-R4 | `0x104` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x104: 88/88 aligned access(es) use 0x104; 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x104]` in CLocalPlayer::GetPed at 0x2D70 |
-| 0.3.7-R5 | `0x104` | verified | struct-access | sampapi | auto: 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x104]` in CLocalPlayer::GetPed at 0x2D70 |
-| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2DA0 |
+| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 87 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2D60; same instruction uses it in 0.3.7-R3 (87), 0.3.7-R3-1 (87), 0.3.7-R4 (85), 0.3.7-R5 (85), 0.3.DL (87) |
+| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 87/87 aligned access(es) use 0x0; 87 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2D60; same instruction uses it in 0.3.7-R1 (87), 0.3.7-R3 (87), 0.3.7-R3-1 (87), 0.3.7-R4 (85), 0.3.7-R5 (85), 0.3.DL (87) |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 88/88 aligned access(es) use 0x0; 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2D50; same instruction uses it in 0.3.7-R1 (87), 0.3.7-R2 (87), 0.3.7-R3-1 (88), 0.3.7-R4 (86), 0.3.7-R5 (86), 0.3.DL (88) |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2D50; same instruction uses it in 0.3.7-R1 (87), 0.3.7-R2 (87), 0.3.7-R4 (86), 0.3.7-R5 (86), 0.3.DL (88) |
+| 0.3.7-R4 | `0x104` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x104: 88/88 aligned access(es) use 0x104; 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x104]` in CLocalPlayer::GetPed at 0x2D70; same instruction uses it in 0.3.7-R1 (85), 0.3.7-R2 (85), 0.3.7-R3 (86), 0.3.7-R3-1 (86), 0.3.7-R5 (88), 0.3.DL (86) |
+| 0.3.7-R5 | `0x104` | verified | struct-access | sampapi | auto: 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x104]` in CLocalPlayer::GetPed at 0x2D70; same instruction uses it in 0.3.7-R1 (85), 0.3.7-R2 (85), 0.3.7-R3 (86), 0.3.7-R3-1 (86), 0.3.DL (86) |
+| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 88 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CLocalPlayer::GetPed at 0x2DA0; same instruction uses it in 0.3.7-R1 (87), 0.3.7-R2 (87), 0.3.7-R3 (88), 0.3.7-R3-1 (88), 0.3.7-R4 (86), 0.3.7-R5 (86) |
 
 ### `CLocalPlayer::m_animation`
 
@@ -1215,13 +1215,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], ebx` in CLocalPlayer::ResetData at 0x2F48 |
-| 0.3.7-R2 | `0x104` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x8: 1/1 aligned access(es) use 0x104; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x104], ebx` in CLocalPlayer::ResetData at 0x2F4E |
-| 0.3.7-R3 | `0x104` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x104: 2/2 aligned access(es) use 0x104; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x104], ebx` in CLocalPlayer::ResetData at 0x2F3E |
-| 0.3.7-R3-1 | `0x104` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x104], ebx` in CLocalPlayer::ResetData at 0x2F3E |
-| 0.3.7-R4 | `0x100` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x100: 2/2 aligned access(es) use 0x100; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x100], ebx` in CLocalPlayer::ResetData at 0x2F5D |
-| 0.3.7-R5 | `0x100` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x100], ebx` in CLocalPlayer::ResetData at 0x2F5D |
-| 0.3.DL | `0x104` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x104], ebx` in CLocalPlayer::ResetData at 0x2F8E |
+| 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], ebx` in CLocalPlayer::ResetData at 0x2F48; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x104` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x8: 1/1 aligned access(es) use 0x104; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x104], ebx` in CLocalPlayer::ResetData at 0x2F4E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x104` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x104: 2/2 aligned access(es) use 0x104; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x104], ebx` in CLocalPlayer::ResetData at 0x2F3E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x104` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x104], ebx` in CLocalPlayer::ResetData at 0x2F3E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x100` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x100: 2/2 aligned access(es) use 0x100; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x100], ebx` in CLocalPlayer::ResetData at 0x2F5D; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x100` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x100], ebx` in CLocalPlayer::ResetData at 0x2F5D; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x104` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x104], ebx` in CLocalPlayer::ResetData at 0x2F8E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_bIsActive`
 
@@ -1231,13 +1231,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], ebx` in CLocalPlayer::EnableSpectating at 0x4034 |
-| 0.3.7-R2 | `0xF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xC: 4/4 aligned access(es) use 0xF4; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::EnableSpectating at 0x4034 |
-| 0.3.7-R3 | `0xF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xF4: 5/5 aligned access(es) use 0xF4; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::EnableSpectating at 0x4044 |
-| 0.3.7-R3-1 | `0xF4` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::EnableSpectating at 0x4044 |
-| 0.3.7-R4 | `0xF0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xF0: 5/5 aligned access(es) use 0xF0; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf0], ebx` in CLocalPlayer::EnableSpectating at 0x41D4 |
-| 0.3.7-R5 | `0xF0` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf0], ebx` in CLocalPlayer::EnableSpectating at 0x41F4 |
-| 0.3.DL | `0xF4` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::EnableSpectating at 0x40B4 |
+| 0.3.7-R1 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], ebx` in CLocalPlayer::EnableSpectating at 0x4034; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0xF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xC: 4/4 aligned access(es) use 0xF4; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::EnableSpectating at 0x4034; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0xF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xF4: 5/5 aligned access(es) use 0xF4; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::EnableSpectating at 0x4044; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3-1 | `0xF4` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::EnableSpectating at 0x4044; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R4 | `0xF0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xF0: 5/5 aligned access(es) use 0xF0; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf0], ebx` in CLocalPlayer::EnableSpectating at 0x41D4; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R5 | `0xF0` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf0], ebx` in CLocalPlayer::EnableSpectating at 0x41F4; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.DL (5) |
+| 0.3.DL | `0xF4` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::EnableSpectating at 0x40B4; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5) |
 
 ### `CLocalPlayer::m_bIsWasted`
 
@@ -1247,13 +1247,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x10` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `cmp dword ptr [esi + 0x10], ebp` in CLocalPlayer::Process at 0x72A9 |
-| 0.3.7-R2 | `0xF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x10: 2/2 aligned access(es) use 0xF8; 2 access(es) of width 4, e.g. `cmp dword ptr [esi + 0xf8], ebp` in CLocalPlayer::Process at 0x727C |
-| 0.3.7-R3 | `0xF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xF8: 3/3 aligned access(es) use 0xF8; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf8], ebx` in CLocalPlayer::CLocalPlayer at 0x4AD2 |
-| 0.3.7-R3-1 | `0xF8` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf8], ebx` in CLocalPlayer::CLocalPlayer at 0x4AD2 |
-| 0.3.7-R4 | `0xF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xF4: 3/3 aligned access(es) use 0xF4; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::CLocalPlayer at 0x4C86 |
-| 0.3.7-R5 | `0xF4` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::CLocalPlayer at 0x4CA6 |
-| 0.3.DL | `0xF8` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf8], ebx` in CLocalPlayer::CLocalPlayer at 0x4B42 |
+| 0.3.7-R1 | `0x10` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `cmp dword ptr [esi + 0x10], ebp` in CLocalPlayer::Process at 0x72A9; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0xF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x10: 2/2 aligned access(es) use 0xF8; 2 access(es) of width 4, e.g. `cmp dword ptr [esi + 0xf8], ebp` in CLocalPlayer::Process at 0x727C; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0xF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xF8: 3/3 aligned access(es) use 0xF8; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf8], ebx` in CLocalPlayer::CLocalPlayer at 0x4AD2; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0xF8` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf8], ebx` in CLocalPlayer::CLocalPlayer at 0x4AD2; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0xF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xF4: 3/3 aligned access(es) use 0xF4; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::CLocalPlayer at 0x4C86; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0xF4` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf4], ebx` in CLocalPlayer::CLocalPlayer at 0x4CA6; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0xF8` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0xf8], ebx` in CLocalPlayer::CLocalPlayer at 0x4B42; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CLocalPlayer::m_nCurrentVehicle`
 
@@ -1279,13 +1279,13 @@ Type: `ID`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x16` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x16], dx` in CLocalPlayer::ResetData at 0x2EAB |
-| 0.3.7-R2 | `0xFE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x16: 3/3 aligned access(es) use 0xFE; 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfe], dx` in CLocalPlayer::ResetData at 0x2EAB |
-| 0.3.7-R3 | `0xFE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xFE: 3/3 aligned access(es) use 0xFE; 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfe], dx` in CLocalPlayer::ResetData at 0x2E9B |
-| 0.3.7-R3-1 | `0xFE` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfe], dx` in CLocalPlayer::ResetData at 0x2E9B |
-| 0.3.7-R4 | `0xFA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xFA: 3/3 aligned access(es) use 0xFA; 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfa], dx` in CLocalPlayer::ResetData at 0x2EBB |
-| 0.3.7-R5 | `0xFA` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfa], dx` in CLocalPlayer::ResetData at 0x2EBB |
-| 0.3.DL | `0xFE` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfe], dx` in CLocalPlayer::ResetData at 0x2EEB |
+| 0.3.7-R1 | `0x16` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0x16], dx` in CLocalPlayer::ResetData at 0x2EAB; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0xFE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x16: 3/3 aligned access(es) use 0xFE; 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfe], dx` in CLocalPlayer::ResetData at 0x2EAB; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0xFE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xFE: 3/3 aligned access(es) use 0xFE; 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfe], dx` in CLocalPlayer::ResetData at 0x2E9B; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0xFE` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfe], dx` in CLocalPlayer::ResetData at 0x2E9B; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0xFA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xFA: 3/3 aligned access(es) use 0xFA; 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfa], dx` in CLocalPlayer::ResetData at 0x2EBB; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0xFA` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfa], dx` in CLocalPlayer::ResetData at 0x2EBB; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0xFE` | verified | struct-access | sampapi | auto: 3 access(es) of width 2, e.g. `mov word ptr [esi + 0xfe], dx` in CLocalPlayer::ResetData at 0x2EEB; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CLocalPlayer::m_onfootData`
 
@@ -1391,13 +1391,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x136` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x136], ebx` in CLocalPlayer::ResetData at 0x2E8D |
-| 0.3.7-R2 | `0x171` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x136: 5/5 aligned access(es) use 0x171; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x171], ebx` in CLocalPlayer::ResetData at 0x2E8D |
-| 0.3.7-R3 | `0x17D` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x17D: 5/5 aligned access(es) use 0x17D; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], ebx` in CLocalPlayer::ResetData at 0x2E7D |
-| 0.3.7-R3-1 | `0x17D` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], ebx` in CLocalPlayer::ResetData at 0x2E7D |
-| 0.3.7-R4 | `0x17D` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x17D: 4/4 aligned access(es) use 0x17D; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], ebx` in CLocalPlayer::ResetData at 0x2E9D |
-| 0.3.7-R5 | `0x17D` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], ebx` in CLocalPlayer::ResetData at 0x2E9D |
-| 0.3.DL | `0x181` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], ebx` in CLocalPlayer::ResetData at 0x2ECD |
+| 0.3.7-R1 | `0x136` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x136], ebx` in CLocalPlayer::ResetData at 0x2E8D; same instruction uses it in 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (4), 0.3.DL (5) |
+| 0.3.7-R2 | `0x171` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x136: 5/5 aligned access(es) use 0x171; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x171], ebx` in CLocalPlayer::ResetData at 0x2E8D; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (4), 0.3.DL (5) |
+| 0.3.7-R3 | `0x17D` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x17D: 5/5 aligned access(es) use 0x17D; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], ebx` in CLocalPlayer::ResetData at 0x2E7D; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (4), 0.3.DL (5) |
+| 0.3.7-R3-1 | `0x17D` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], ebx` in CLocalPlayer::ResetData at 0x2E7D; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R4 (5), 0.3.7-R5 (4), 0.3.DL (5) |
+| 0.3.7-R4 | `0x17D` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x17D: 4/4 aligned access(es) use 0x17D; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], ebx` in CLocalPlayer::ResetData at 0x2E9D; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R5 (4), 0.3.DL (5) |
+| 0.3.7-R5 | `0x17D` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], ebx` in CLocalPlayer::ResetData at 0x2E9D; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x181` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], ebx` in CLocalPlayer::ResetData at 0x2ECD; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_bClearedToSpawn`
 
@@ -1407,13 +1407,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x13A` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13a], 0` in CLocalPlayer::PrepareForClassSelection at 0x3EE8 |
-| 0.3.7-R2 | `0x175` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x13A: 4/4 aligned access(es) use 0x175; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x175], 0` in CLocalPlayer::PrepareForClassSelection at 0x3EE8 |
-| 0.3.7-R3 | `0x143` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x143: 4/4 aligned access(es) use 0x143; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x3EF8 |
-| 0.3.7-R3-1 | `0x143` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x3EF8 |
-| 0.3.7-R4 | `0x143` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x143: 4/4 aligned access(es) use 0x143; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x407C |
-| 0.3.7-R5 | `0x143` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x408C |
-| 0.3.DL | `0x143` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x3F68 |
+| 0.3.7-R1 | `0x13A` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13a], 0` in CLocalPlayer::PrepareForClassSelection at 0x3EE8; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x175` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x13A: 4/4 aligned access(es) use 0x175; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x175], 0` in CLocalPlayer::PrepareForClassSelection at 0x3EE8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x143` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x143: 4/4 aligned access(es) use 0x143; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x3EF8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x143` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x3EF8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x143` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x143: 4/4 aligned access(es) use 0x143; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x407C; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x143` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x408C; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x143` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x143], 0` in CLocalPlayer::PrepareForClassSelection at 0x3F68; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_lastSelectionTick`
 
@@ -1423,13 +1423,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x13E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13e], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F1F |
-| 0.3.7-R2 | `0x179` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x13E: 1/1 aligned access(es) use 0x179; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x179], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F1F |
-| 0.3.7-R3 | `0x147` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x147: 2/2 aligned access(es) use 0x147; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F2F |
-| 0.3.7-R3-1 | `0x147` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F2F |
-| 0.3.7-R4 | `0x147` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x147: 2/2 aligned access(es) use 0x147; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x40BB |
-| 0.3.7-R5 | `0x147` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x40CB |
-| 0.3.DL | `0x147` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F9F |
+| 0.3.7-R1 | `0x13E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13e], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F1F; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x179` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x13E: 1/1 aligned access(es) use 0x179; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x179], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F1F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x147` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x147: 2/2 aligned access(es) use 0x147; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F2F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x147` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F2F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x147` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x147: 2/2 aligned access(es) use 0x147; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x40BB; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x147` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x40CB; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x147` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x147], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F9F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_initialSelectionTick`
 
@@ -1439,13 +1439,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x142` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x142], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F16 |
-| 0.3.7-R2 | `0x17D` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x142: 1/1 aligned access(es) use 0x17D; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F16 |
-| 0.3.7-R3 | `0x14B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14B: 1/1 aligned access(es) use 0x14B; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F26 |
-| 0.3.7-R3-1 | `0x14B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F26 |
-| 0.3.7-R4 | `0x14B` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x14B: 1/1 aligned access(es) use 0x14B; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x40B2 |
-| 0.3.7-R5 | `0x14B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x40C2 |
-| 0.3.DL | `0x14B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F96 |
+| 0.3.7-R1 | `0x142` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x142], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F16; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x17D` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x142: 1/1 aligned access(es) use 0x17D; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x17d], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F16; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x14B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14B: 1/1 aligned access(es) use 0x14B; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F26; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x14B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F26; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x14B` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x14B: 1/1 aligned access(es) use 0x14B; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x40B2; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x14B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x40C2; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x14B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14b], eax` in CLocalPlayer::PrepareForClassSelection at 0x3F96; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::m_bDoesSpectating`
 
@@ -1455,13 +1455,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x146` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x146]` in CLocalPlayer::EnableSpectating at 0x4004 |
-| 0.3.7-R2 | `0x108` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x146: 4/4 aligned access(es) use 0x108; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x4004 |
-| 0.3.7-R3 | `0x108` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x108: 5/5 aligned access(es) use 0x108; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x4014 |
-| 0.3.7-R3-1 | `0x108` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x4014 |
-| 0.3.7-R4 | `0x108` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x108: 5/5 aligned access(es) use 0x108; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x41A4 |
-| 0.3.7-R5 | `0x108` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x41C4 |
-| 0.3.DL | `0x12C` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x12c]` in CLocalPlayer::EnableSpectating at 0x4084 |
+| 0.3.7-R1 | `0x146` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x146]` in CLocalPlayer::EnableSpectating at 0x4004; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x108` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x146: 4/4 aligned access(es) use 0x108; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x4004; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x108` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x108: 5/5 aligned access(es) use 0x108; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x4014; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3-1 | `0x108` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x4014; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R4 | `0x108` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x108: 5/5 aligned access(es) use 0x108; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x41A4; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R5 | `0x108` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x108]` in CLocalPlayer::EnableSpectating at 0x41C4; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.DL (5) |
+| 0.3.DL | `0x12C` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x12c]` in CLocalPlayer::EnableSpectating at 0x4084; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5) |
 
 ### `CLocalPlayer::m_nTeam`
 
@@ -1473,11 +1473,11 @@ Type: `NUMBER`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x14A` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10C: 1/1 aligned access(es) use 0x10C; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4B4F |
-| 0.3.7-R3-1 | `0x10C` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4B4F |
-| 0.3.7-R4 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10C: 1/1 aligned access(es) use 0x10C; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4D03 |
-| 0.3.7-R5 | `0x10C` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4D23 |
-| 0.3.DL | `0x130` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x130], 0xff` in CLocalPlayer::CLocalPlayer at 0x4BBF |
+| 0.3.7-R3 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10C: 1/1 aligned access(es) use 0x10C; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4B4F; same instruction uses it in 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x10C` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4B4F; same instruction uses it in 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10C: 1/1 aligned access(es) use 0x10C; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4D03; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x10C` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4D23; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x130` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x130], 0xff` in CLocalPlayer::CLocalPlayer at 0x4BBF; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::field_14b`
 
@@ -1505,11 +1505,11 @@ Type: `TICK`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x14D` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x10F` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10F: 2/2 aligned access(es) use 0x10F; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10f], eax` in CLocalPlayer::CLocalPlayer at 0x4AE7 |
-| 0.3.7-R3-1 | `0x10F` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10f], eax` in CLocalPlayer::CLocalPlayer at 0x4AE7 |
-| 0.3.7-R4 | `0x10F` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10F: 2/2 aligned access(es) use 0x10F; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10f], eax` in CLocalPlayer::CLocalPlayer at 0x4C9B |
-| 0.3.7-R5 | `0x10F` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10f], eax` in CLocalPlayer::CLocalPlayer at 0x4CBB |
-| 0.3.DL | `0x133` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x133], eax` in CLocalPlayer::CLocalPlayer at 0x4B57 |
+| 0.3.7-R3 | `0x10F` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10F: 2/2 aligned access(es) use 0x10F; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10f], eax` in CLocalPlayer::CLocalPlayer at 0x4AE7; same instruction uses it in 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x10F` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10f], eax` in CLocalPlayer::CLocalPlayer at 0x4AE7; same instruction uses it in 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x10F` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10F: 2/2 aligned access(es) use 0x10F; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10f], eax` in CLocalPlayer::CLocalPlayer at 0x4C9B; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x10F` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10f], eax` in CLocalPlayer::CLocalPlayer at 0x4CBB; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x133` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x133], eax` in CLocalPlayer::CLocalPlayer at 0x4B57; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_lastSpecUpdate`
 
@@ -1519,13 +1519,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x151` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x151]` in CLocalPlayer::ProcessSpectating at 0x63D3 |
-| 0.3.7-R2 | `0x113` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x151: 2/2 aligned access(es) use 0x113; 2 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x113]` in CLocalPlayer::ProcessSpectating at 0x63A3 |
-| 0.3.7-R3 | `0x113` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x113: 3/3 aligned access(es) use 0x113; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x113], eax` in CLocalPlayer::CLocalPlayer at 0x4AEF |
-| 0.3.7-R3-1 | `0x113` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x113], eax` in CLocalPlayer::CLocalPlayer at 0x4AEF |
-| 0.3.7-R4 | `0x113` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x113: 3/3 aligned access(es) use 0x113; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x113], eax` in CLocalPlayer::CLocalPlayer at 0x4CA3 |
-| 0.3.7-R5 | `0x113` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x113], eax` in CLocalPlayer::CLocalPlayer at 0x4CC3 |
-| 0.3.DL | `0x137` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x137], eax` in CLocalPlayer::CLocalPlayer at 0x4B5F |
+| 0.3.7-R1 | `0x151` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x151]` in CLocalPlayer::ProcessSpectating at 0x63D3; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x113` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x151: 2/2 aligned access(es) use 0x113; 2 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x113]` in CLocalPlayer::ProcessSpectating at 0x63A3; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x113` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x113: 3/3 aligned access(es) use 0x113; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x113], eax` in CLocalPlayer::CLocalPlayer at 0x4AEF; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x113` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x113], eax` in CLocalPlayer::CLocalPlayer at 0x4AEF; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x113` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x113: 3/3 aligned access(es) use 0x113; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x113], eax` in CLocalPlayer::CLocalPlayer at 0x4CA3; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x113` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x113], eax` in CLocalPlayer::CLocalPlayer at 0x4CC3; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x137` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x137], eax` in CLocalPlayer::CLocalPlayer at 0x4B5F; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CLocalPlayer::m_lastAimUpdate`
 
@@ -1535,13 +1535,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x155` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `sub eax, dword ptr [ebp + 0x155]` in CLocalPlayer::SendPassengerData at 0x559A |
-| 0.3.7-R2 | `0x117` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x155: 6/6 aligned access(es) use 0x117; 6 access(es) of width 4, e.g. `sub eax, dword ptr [ebp + 0x117]` in CLocalPlayer::SendPassengerData at 0x5597 |
-| 0.3.7-R3 | `0x117` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x117: 7/7 aligned access(es) use 0x117; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x117], eax` in CLocalPlayer::CLocalPlayer at 0x4B05 |
-| 0.3.7-R3-1 | `0x117` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x117], eax` in CLocalPlayer::CLocalPlayer at 0x4B05 |
-| 0.3.7-R4 | `0x117` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x117: 7/7 aligned access(es) use 0x117; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x117], eax` in CLocalPlayer::CLocalPlayer at 0x4CB9 |
-| 0.3.7-R5 | `0x117` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x117], eax` in CLocalPlayer::CLocalPlayer at 0x4CD9 |
-| 0.3.DL | `0x13B` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13b], eax` in CLocalPlayer::CLocalPlayer at 0x4B75 |
+| 0.3.7-R1 | `0x155` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `sub eax, dword ptr [ebp + 0x155]` in CLocalPlayer::SendPassengerData at 0x559A; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x117` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x155: 6/6 aligned access(es) use 0x117; 6 access(es) of width 4, e.g. `sub eax, dword ptr [ebp + 0x117]` in CLocalPlayer::SendPassengerData at 0x5597; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x117` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x117: 7/7 aligned access(es) use 0x117; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x117], eax` in CLocalPlayer::CLocalPlayer at 0x4B05; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3-1 | `0x117` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x117], eax` in CLocalPlayer::CLocalPlayer at 0x4B05; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R4 | `0x117` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x117: 7/7 aligned access(es) use 0x117; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x117], eax` in CLocalPlayer::CLocalPlayer at 0x4CB9; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R5 | `0x117` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x117], eax` in CLocalPlayer::CLocalPlayer at 0x4CD9; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.DL (7) |
+| 0.3.DL | `0x13B` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13b], eax` in CLocalPlayer::CLocalPlayer at 0x4B75; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7) |
 
 ### `CLocalPlayer::m_lastStatsUpdate`
 
@@ -1553,11 +1553,11 @@ Type: `TICK`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x159` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x11B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11B: 1/1 aligned access(es) use 0x11B; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11b], eax` in CLocalPlayer::CLocalPlayer at 0x4B0B |
-| 0.3.7-R3-1 | `0x11B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11b], eax` in CLocalPlayer::CLocalPlayer at 0x4B0B |
-| 0.3.7-R4 | `0x11B` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x11B: 1/1 aligned access(es) use 0x11B; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11b], eax` in CLocalPlayer::CLocalPlayer at 0x4CBF |
-| 0.3.7-R5 | `0x11B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11b], eax` in CLocalPlayer::CLocalPlayer at 0x4CDF |
-| 0.3.DL | `0x13F` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13f], eax` in CLocalPlayer::CLocalPlayer at 0x4B7B |
+| 0.3.7-R3 | `0x11B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11B: 1/1 aligned access(es) use 0x11B; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11b], eax` in CLocalPlayer::CLocalPlayer at 0x4B0B; same instruction uses it in 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x11B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11b], eax` in CLocalPlayer::CLocalPlayer at 0x4B0B; same instruction uses it in 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x11B` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x11B: 1/1 aligned access(es) use 0x11B; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11b], eax` in CLocalPlayer::CLocalPlayer at 0x4CBF; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x11B` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11b], eax` in CLocalPlayer::CLocalPlayer at 0x4CDF; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x13F` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x13f], eax` in CLocalPlayer::CLocalPlayer at 0x4B7B; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::m_lastWeaponsUpdate`
 
@@ -1567,13 +1567,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x15D` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x15d], eax` in CLocalPlayer::ResetData at 0x2F5B |
-| 0.3.7-R2 | `0x181` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x15D: 1/1 aligned access(es) use 0x181; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F64 |
-| 0.3.7-R3 | `0x181` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x181: 2/2 aligned access(es) use 0x181; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F54 |
-| 0.3.7-R3-1 | `0x181` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F54 |
-| 0.3.7-R4 | `0x181` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x181: 2/2 aligned access(es) use 0x181; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F73 |
-| 0.3.7-R5 | `0x181` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F73 |
-| 0.3.DL | `0x185` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x185], eax` in CLocalPlayer::ResetData at 0x2FA4 |
+| 0.3.7-R1 | `0x15D` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x15d], eax` in CLocalPlayer::ResetData at 0x2F5B; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x181` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x15D: 1/1 aligned access(es) use 0x181; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F64; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x181` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x181: 2/2 aligned access(es) use 0x181; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F54; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x181` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F54; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x181` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x181: 2/2 aligned access(es) use 0x181; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F73; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x181` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x181], eax` in CLocalPlayer::ResetData at 0x2F73; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x185` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x185], eax` in CLocalPlayer::ResetData at 0x2FA4; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_weaponsData.m_nAimedPlayer`
 
@@ -1583,13 +1583,13 @@ Type: `ID`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x161` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x161], dx` in CLocalPlayer::ResetData at 0x2F4B |
-| 0.3.7-R2 | `0x185` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x161: 2/2 aligned access(es) use 0x185; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F54 |
-| 0.3.7-R3 | `0x185` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x185: 2/2 aligned access(es) use 0x185; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F44 |
-| 0.3.7-R3-1 | `0x185` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F44 |
-| 0.3.7-R4 | `0x185` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x185: 2/2 aligned access(es) use 0x185; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F63 |
-| 0.3.7-R5 | `0x185` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F63 |
-| 0.3.DL | `0x189` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x189], dx` in CLocalPlayer::ResetData at 0x2F94 |
+| 0.3.7-R1 | `0x161` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x161], dx` in CLocalPlayer::ResetData at 0x2F4B; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x185` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x161: 2/2 aligned access(es) use 0x185; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F54; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x185` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x185: 2/2 aligned access(es) use 0x185; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F44; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x185` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F44; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x185` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x185: 2/2 aligned access(es) use 0x185; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F63; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x185` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x185], dx` in CLocalPlayer::ResetData at 0x2F63; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x189` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x189], dx` in CLocalPlayer::ResetData at 0x2F94; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_weaponsData.m_nAimedActor`
 
@@ -1599,13 +1599,13 @@ Type: `ID`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x163` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x163], dx` in CLocalPlayer::ResetData at 0x2F52 |
-| 0.3.7-R2 | `0x187` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x163: 2/2 aligned access(es) use 0x187; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F5B |
-| 0.3.7-R3 | `0x187` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x187: 2/2 aligned access(es) use 0x187; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F4B |
-| 0.3.7-R3-1 | `0x187` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F4B |
-| 0.3.7-R4 | `0x187` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x187: 2/2 aligned access(es) use 0x187; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F6A |
-| 0.3.7-R5 | `0x187` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F6A |
-| 0.3.DL | `0x18B` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x18b], dx` in CLocalPlayer::ResetData at 0x2F9B |
+| 0.3.7-R1 | `0x163` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x163], dx` in CLocalPlayer::ResetData at 0x2F52; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x187` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x163: 2/2 aligned access(es) use 0x187; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F5B; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x187` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x187: 2/2 aligned access(es) use 0x187; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F4B; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x187` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F4B; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x187` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x187: 2/2 aligned access(es) use 0x187; 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F6A; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x187` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x187], dx` in CLocalPlayer::ResetData at 0x2F6A; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x18B` | verified | struct-access | sampapi | auto: 2 access(es) of width 2, e.g. `mov word ptr [esi + 0x18b], dx` in CLocalPlayer::ResetData at 0x2F9B; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_weaponsData.m_nCurrentWeapon`
 
@@ -1615,13 +1615,13 @@ Type: `NUMBER`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x165` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x165], bl` in CLocalPlayer::ResetData at 0x2F61 |
-| 0.3.7-R2 | `0x189` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x165: 2/2 aligned access(es) use 0x189; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F6A |
-| 0.3.7-R3 | `0x189` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x189: 2/2 aligned access(es) use 0x189; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F5A |
-| 0.3.7-R3-1 | `0x189` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F5A |
-| 0.3.7-R4 | `0x189` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x189: 2/2 aligned access(es) use 0x189; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F79 |
-| 0.3.7-R5 | `0x189` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F79 |
-| 0.3.DL | `0x18D` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x18d], bl` in CLocalPlayer::ResetData at 0x2FAA |
+| 0.3.7-R1 | `0x165` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x165], bl` in CLocalPlayer::ResetData at 0x2F61; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x189` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x165: 2/2 aligned access(es) use 0x189; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F6A; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x189` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x189: 2/2 aligned access(es) use 0x189; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F5A; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x189` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F5A; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x189` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x189: 2/2 aligned access(es) use 0x189; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F79; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x189` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x189], bl` in CLocalPlayer::ResetData at 0x2F79; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x18D` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x18d], bl` in CLocalPlayer::ResetData at 0x2FAA; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_weaponsData.m_aLastWeapon`
 
@@ -1663,13 +1663,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1A7` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1a7]` in CLocalPlayer::SendPassengerData at 0x5584 |
-| 0.3.7-R2 | `0x1CB` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1A7: 2/2 aligned access(es) use 0x1CB; 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x5581 |
-| 0.3.7-R3 | `0x1CB` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1CB: 2/2 aligned access(es) use 0x1CB; 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x55B7 |
-| 0.3.7-R3-1 | `0x1CB` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x55B7 |
-| 0.3.7-R4 | `0x1CB` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1CB: 2/2 aligned access(es) use 0x1CB; 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x57A2 |
-| 0.3.7-R5 | `0x1CB` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x57B0 |
-| 0.3.DL | `0x1CF` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cf]` in CLocalPlayer::SendPassengerData at 0x5601 |
+| 0.3.7-R1 | `0x1A7` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1a7]` in CLocalPlayer::SendPassengerData at 0x5584; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x1CB` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1A7: 2/2 aligned access(es) use 0x1CB; 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x5581; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1CB` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1CB: 2/2 aligned access(es) use 0x1CB; 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x55B7; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x1CB` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x55B7; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x1CB` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1CB: 2/2 aligned access(es) use 0x1CB; 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x57A2; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x1CB` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cb]` in CLocalPlayer::SendPassengerData at 0x57B0; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x1CF` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x1cf]` in CLocalPlayer::SendPassengerData at 0x5601; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_nCurrentInterior`
 
@@ -1679,13 +1679,13 @@ Type: `char`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1AB` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1ab], bl` in CLocalPlayer::ResetData at 0x2EA5 |
-| 0.3.7-R2 | `0x1CF` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AB: 2/2 aligned access(es) use 0x1CF; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2EA5 |
-| 0.3.7-R3 | `0x1CF` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1CF: 2/2 aligned access(es) use 0x1CF; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2E95 |
-| 0.3.7-R3-1 | `0x1CF` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2E95 |
-| 0.3.7-R4 | `0x1CF` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1CF: 2/2 aligned access(es) use 0x1CF; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2EB5 |
-| 0.3.7-R5 | `0x1CF` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2EB5 |
-| 0.3.DL | `0x1D3` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1d3], bl` in CLocalPlayer::ResetData at 0x2EE5 |
+| 0.3.7-R1 | `0x1AB` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1ab], bl` in CLocalPlayer::ResetData at 0x2EA5; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x1CF` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AB: 2/2 aligned access(es) use 0x1CF; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2EA5; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1CF` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1CF: 2/2 aligned access(es) use 0x1CF; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2E95; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x1CF` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2E95; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x1CF` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1CF: 2/2 aligned access(es) use 0x1CF; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2EB5; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x1CF` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1cf], bl` in CLocalPlayer::ResetData at 0x2EB5; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x1D3` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x1d3], bl` in CLocalPlayer::ResetData at 0x2EE5; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_bInRCMode`
 
@@ -1695,13 +1695,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1AC` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CLocalPlayer::ResetData at 0x2EAF |
-| 0.3.7-R2 | `0x1D0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AC: 3/3 aligned access(es) use 0x1D0; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EB2 |
-| 0.3.7-R3 | `0x1D0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1D0: 4/4 aligned access(es) use 0x1D0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EA2 |
-| 0.3.7-R3-1 | `0x1D0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EA2 |
-| 0.3.7-R4 | `0x1D0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1D0: 4/4 aligned access(es) use 0x1D0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EC2 |
-| 0.3.7-R5 | `0x1D0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EC2 |
-| 0.3.DL | `0x1D4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d4], ebx` in CLocalPlayer::ResetData at 0x2EF2 |
+| 0.3.7-R1 | `0x1AC` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1ac], ebx` in CLocalPlayer::ResetData at 0x2EAF; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x1D0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AC: 3/3 aligned access(es) use 0x1D0; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EB2; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0x1D0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1D0: 4/4 aligned access(es) use 0x1D0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EA2; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x1D0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EA2; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x1D0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1D0: 4/4 aligned access(es) use 0x1D0; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EC2; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x1D0` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d0], ebx` in CLocalPlayer::ResetData at 0x2EC2; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x1D4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1d4], ebx` in CLocalPlayer::ResetData at 0x2EF2; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_cameraTarget`
 
@@ -1744,12 +1744,12 @@ Type: `TICK`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1C8` | verified | struct-access | analysis | `mov edx, [esi+0x1c8]` in ProcessHead at 0x2FDB is aligned with R3-1 `mov edx, [esi+0x137]` (m_head.m_lastUpdate); SAMP-API has 0x1C4 |
-| 0.3.7-R2 | `0x137` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C8: 2/2 aligned access(es) use 0x137; 2 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x2FEB |
-| 0.3.7-R3 | `0x137` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x137: 3/3 aligned access(es) use 0x137; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x2FDB |
-| 0.3.7-R3-1 | `0x137` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x2FDB |
-| 0.3.7-R4 | `0x137` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x137: 3/3 aligned access(es) use 0x137; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x3003 |
-| 0.3.7-R5 | `0x137` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x3003 |
-| 0.3.DL | `0x120` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x120]` in CLocalPlayer::ProcessHead at 0x302B |
+| 0.3.7-R2 | `0x137` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C8: 2/2 aligned access(es) use 0x137; 2 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x2FEB; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x137` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x137: 3/3 aligned access(es) use 0x137; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x2FDB; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x137` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x2FDB; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x137` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x137: 3/3 aligned access(es) use 0x137; 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x3003; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x137` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x137]` in CLocalPlayer::ProcessHead at 0x3003; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x120` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov edx, dword ptr [esi + 0x120]` in CLocalPlayer::ProcessHead at 0x302B; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CLocalPlayer::m_head.m_lastLook`
 
@@ -1760,12 +1760,12 @@ Type: `TICK`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x1CC` | verified | struct-access | analysis | `mov ecx, [esi+0x1cc]` in ProcessHead at 0x3048 is aligned with R3-1 `mov ecx, [esi+0x13b]` (m_head.m_lastLook); SAMP-API's R1 header calls this field m_lastHeadUpdate; SAMP-API has 0x1C8 |
-| 0.3.7-R2 | `0x13B` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1CC: 2/2 aligned access(es) use 0x13B; 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3058 |
-| 0.3.7-R3 | `0x13B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x13B: 3/3 aligned access(es) use 0x13B; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3048 |
-| 0.3.7-R3-1 | `0x13B` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3048 |
-| 0.3.7-R4 | `0x13B` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x13B: 3/3 aligned access(es) use 0x13B; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3070 |
-| 0.3.7-R5 | `0x13B` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3070 |
-| 0.3.DL | `0x124` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x124]` in CLocalPlayer::ProcessHead at 0x3098 |
+| 0.3.7-R2 | `0x13B` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1CC: 2/2 aligned access(es) use 0x13B; 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3058; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x13B` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x13B: 3/3 aligned access(es) use 0x13B; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3048; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x13B` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3048; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x13B` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x13B: 3/3 aligned access(es) use 0x13B; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3070; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x13B` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x13b]` in CLocalPlayer::ProcessHead at 0x3070; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x124` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x124]` in CLocalPlayer::ProcessHead at 0x3098; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CLocalPlayer::m_lastAnyUpdate`
 
@@ -1775,13 +1775,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1D0` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x1d0]` in CLocalPlayer::SendAimData at 0x50F6 |
-| 0.3.7-R2 | `0x13F` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1D0: 6/6 aligned access(es) use 0x13F; 8 access(es) of width 4, e.g. `sub eax, dword ptr [ebp + 0x13f]` in CLocalPlayer::SendOnfootData at 0x4F5C |
-| 0.3.7-R3 | `0x13F` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x13F: 11/11 aligned access(es) use 0x13F; 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x13f]` in CLocalPlayer::NeedsToUpdate at 0x392C |
-| 0.3.7-R3-1 | `0x13F` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x13f]` in CLocalPlayer::NeedsToUpdate at 0x392C |
-| 0.3.7-R4 | `0x13F` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x13F: 11/11 aligned access(es) use 0x13F; 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x13f]` in CLocalPlayer::NeedsToUpdate at 0x3A6C |
-| 0.3.7-R5 | `0x13F` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x13f]` in CLocalPlayer::NeedsToUpdate at 0x3A6C |
-| 0.3.DL | `0x128` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x128]` in CLocalPlayer::NeedsToUpdate at 0x397C |
+| 0.3.7-R1 | `0x1D0` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x1d0]` in CLocalPlayer::SendAimData at 0x50F6; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x13F` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1D0: 6/6 aligned access(es) use 0x13F; 8 access(es) of width 4, e.g. `sub eax, dword ptr [ebp + 0x13f]` in CLocalPlayer::SendOnfootData at 0x4F5C; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3 | `0x13F` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x13F: 11/11 aligned access(es) use 0x13F; 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x13f]` in CLocalPlayer::NeedsToUpdate at 0x392C; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (8), 0.3.7-R3-1 (11), 0.3.7-R4 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R3-1 | `0x13F` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x13f]` in CLocalPlayer::NeedsToUpdate at 0x392C; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (8), 0.3.7-R4 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R4 | `0x13F` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x13F: 11/11 aligned access(es) use 0x13F; 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x13f]` in CLocalPlayer::NeedsToUpdate at 0x3A6C; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (8), 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R5 | `0x13F` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x13f]` in CLocalPlayer::NeedsToUpdate at 0x3A6C; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (8), 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.DL (11) |
+| 0.3.DL | `0x128` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `sub eax, dword ptr [ebx + 0x128]` in CLocalPlayer::NeedsToUpdate at 0x397C; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (8), 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.7-R4 (11), 0.3.7-R5 (11) |
 
 ### `CLocalPlayer::m_szName`
 
@@ -1807,13 +1807,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2D4` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2d4]` in CLocalPlayer::ProcessSurfing at 0x373B |
-| 0.3.7-R2 | `0x2E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2D4: 3/3 aligned access(es) use 0x2E2; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x374B |
-| 0.3.7-R3 | `0x2E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2E2: 4/4 aligned access(es) use 0x2E2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x373B |
-| 0.3.7-R3-1 | `0x2E2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x373B |
-| 0.3.7-R4 | `0x2E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2E2: 4/4 aligned access(es) use 0x2E2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x387B |
-| 0.3.7-R5 | `0x2E2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x387A |
-| 0.3.DL | `0x2E6` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e6]` in CLocalPlayer::ProcessSurfing at 0x378B |
+| 0.3.7-R1 | `0x2D4` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2d4]` in CLocalPlayer::ProcessSurfing at 0x373B; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x2E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2D4: 3/3 aligned access(es) use 0x2E2; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x374B; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0x2E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2E2: 4/4 aligned access(es) use 0x2E2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x373B; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x2E2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x373B; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x2E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2E2: 4/4 aligned access(es) use 0x2E2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x387B; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x2E2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e2]` in CLocalPlayer::ProcessSurfing at 0x387A; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x2E6` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2e6]` in CLocalPlayer::ProcessSurfing at 0x378B; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_surfing.m_position`
 
@@ -1855,13 +1855,13 @@ Type: `ID`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2E8` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2e8]` in CLocalPlayer::SendOnfootData at 0x4EED |
-| 0.3.7-R2 | `0x2D4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2E8: 1/1 aligned access(es) use 0x2D4; 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x4F0D |
-| 0.3.7-R3 | `0x2D4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D4: 1/1 aligned access(es) use 0x2D4; 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x4F39 |
-| 0.3.7-R3-1 | `0x2D4` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x4F39 |
-| 0.3.7-R4 | `0x2D4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2D4: 1/1 aligned access(es) use 0x2D4; 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x50FE |
-| 0.3.7-R5 | `0x2D4` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x510E |
-| 0.3.DL | `0x2D8` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d8]` in CLocalPlayer::SendOnfootData at 0x4F8D |
+| 0.3.7-R1 | `0x2E8` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2e8]` in CLocalPlayer::SendOnfootData at 0x4EED; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x2D4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2E8: 1/1 aligned access(es) use 0x2D4; 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x4F0D; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x2D4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D4: 1/1 aligned access(es) use 0x2D4; 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x4F39; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x2D4` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x4F39; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x2D4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2D4: 1/1 aligned access(es) use 0x2D4; 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x50FE; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x2D4` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d4]` in CLocalPlayer::SendOnfootData at 0x510E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x2D8` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov cx, word ptr [ebp + 0x2d8]` in CLocalPlayer::SendOnfootData at 0x4F8D; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::m_surfing.m_lastUpdate`
 
@@ -1873,11 +1873,11 @@ Type: `TICK`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x2EA` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x2D6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D6: 1/1 aligned access(es) use 0x2D6; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d6], eax` in CLocalPlayer::CLocalPlayer at 0x4AB3 |
-| 0.3.7-R3-1 | `0x2D6` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d6], eax` in CLocalPlayer::CLocalPlayer at 0x4AB3 |
-| 0.3.7-R4 | `0x2D6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2D6: 1/1 aligned access(es) use 0x2D6; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d6], eax` in CLocalPlayer::CLocalPlayer at 0x4C63 |
-| 0.3.7-R5 | `0x2D6` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d6], eax` in CLocalPlayer::CLocalPlayer at 0x4C83 |
-| 0.3.DL | `0x2DA` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], eax` in CLocalPlayer::CLocalPlayer at 0x4B23 |
+| 0.3.7-R3 | `0x2D6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D6: 1/1 aligned access(es) use 0x2D6; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d6], eax` in CLocalPlayer::CLocalPlayer at 0x4AB3; same instruction uses it in 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x2D6` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d6], eax` in CLocalPlayer::CLocalPlayer at 0x4AB3; same instruction uses it in 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x2D6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2D6: 1/1 aligned access(es) use 0x2D6; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d6], eax` in CLocalPlayer::CLocalPlayer at 0x4C63; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x2D6` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d6], eax` in CLocalPlayer::CLocalPlayer at 0x4C83; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x2DA` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], eax` in CLocalPlayer::CLocalPlayer at 0x4B23; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::m_surfing.m_pVehicle`
 
@@ -1887,13 +1887,13 @@ Type: `CVehicle*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2EE` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2ee], ebx` in CLocalPlayer::ResetData at 0x2F6A |
-| 0.3.7-R2 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2EE: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F73 |
-| 0.3.7-R3 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2DA: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F63 |
-| 0.3.7-R3-1 | `0x2DA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F63 |
-| 0.3.7-R4 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2DA: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F82 |
-| 0.3.7-R5 | `0x2DA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F82 |
-| 0.3.DL | `0x2DE` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2FB3 |
+| 0.3.7-R1 | `0x2EE` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2ee], ebx` in CLocalPlayer::ResetData at 0x2F6A; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2EE: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F73; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2DA: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F63; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x2DA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F63; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2DA: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F82; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x2DA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F82; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x2DE` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2FB3; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CLocalPlayer::m_surfing.m_pObject`
 
@@ -1903,13 +1903,13 @@ Type: `CObject*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2EE` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2ee], ebx` in CLocalPlayer::ResetData at 0x2F6A |
-| 0.3.7-R2 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2EE: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F73 |
-| 0.3.7-R3 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2DA: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F63 |
-| 0.3.7-R3-1 | `0x2DA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F63 |
-| 0.3.7-R4 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2DA: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F82 |
-| 0.3.7-R5 | `0x2DA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F82 |
-| 0.3.DL | `0x2DE` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2FB3 |
+| 0.3.7-R1 | `0x2EE` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2ee], ebx` in CLocalPlayer::ResetData at 0x2F6A; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2EE: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F73; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2DA: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F63; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x2DA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F63; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2DA: 6/6 aligned access(es) use 0x2DA; 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F82; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x2DA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2da], ebx` in CLocalPlayer::ResetData at 0x2F82; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x2DE` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2FB3; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CLocalPlayer::m_surfing.m_bStuck`
 
@@ -1919,13 +1919,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2F2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CLocalPlayer::ResetData at 0x2F70 |
-| 0.3.7-R2 | `0x2DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2F2: 4/4 aligned access(es) use 0x2DE; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F79 |
-| 0.3.7-R3 | `0x2DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2DE: 4/4 aligned access(es) use 0x2DE; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F69 |
-| 0.3.7-R3-1 | `0x2DE` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F69 |
-| 0.3.7-R4 | `0x2DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2DE: 4/4 aligned access(es) use 0x2DE; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F88 |
-| 0.3.7-R5 | `0x2DE` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F88 |
-| 0.3.DL | `0x2E2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2e2], ebx` in CLocalPlayer::ResetData at 0x2FB9 |
+| 0.3.7-R1 | `0x2F2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CLocalPlayer::ResetData at 0x2F70; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x2DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2F2: 4/4 aligned access(es) use 0x2DE; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F79; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x2DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2DE: 4/4 aligned access(es) use 0x2DE; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F69; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x2DE` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F69; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x2DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2DE: 4/4 aligned access(es) use 0x2DE; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F88; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x2DE` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2de], ebx` in CLocalPlayer::ResetData at 0x2F88; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x2E2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2e2], ebx` in CLocalPlayer::ResetData at 0x2FB9; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_surfing.m_nMode`
 
@@ -1935,13 +1935,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2F6` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3745 |
-| 0.3.7-R2 | `0x2F6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2F6: 1/1 aligned access(es) use 0x2F6; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3755 |
-| 0.3.7-R3 | `0x2F6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F6: 2/2 aligned access(es) use 0x2F6; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3745 |
-| 0.3.7-R3-1 | `0x2F6` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3745 |
-| 0.3.7-R4 | `0x2F6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2F6: 2/2 aligned access(es) use 0x2F6; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3885 |
-| 0.3.7-R5 | `0x2F6` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3884 |
-| 0.3.DL | `0x2FA` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], edi` in CLocalPlayer::ProcessSurfing at 0x3795 |
+| 0.3.7-R1 | `0x2F6` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3745; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x2F6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2F6: 1/1 aligned access(es) use 0x2F6; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3755; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x2F6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F6: 2/2 aligned access(es) use 0x2F6; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3745; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x2F6` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3745; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x2F6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2F6: 2/2 aligned access(es) use 0x2F6; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3885; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x2F6` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f6], edi` in CLocalPlayer::ProcessSurfing at 0x3884; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x2FA` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], edi` in CLocalPlayer::ProcessSurfing at 0x3795; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_classSelection.m_bEnableAfterDeath`
 
@@ -1951,13 +1951,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2FA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2E93 |
-| 0.3.7-R2 | `0x2FA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2FA: 4/4 aligned access(es) use 0x2FA; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2E93 |
-| 0.3.7-R3 | `0x2FA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2FA: 4/4 aligned access(es) use 0x2FA; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2E83 |
-| 0.3.7-R3-1 | `0x2FA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2E83 |
-| 0.3.7-R4 | `0x2FA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2FA: 4/4 aligned access(es) use 0x2FA; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2EA3 |
-| 0.3.7-R5 | `0x2FA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2EA3 |
-| 0.3.DL | `0x2FE` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2ED3 |
+| 0.3.7-R1 | `0x2FA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2E93; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x2FA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2FA: 4/4 aligned access(es) use 0x2FA; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2E93; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x2FA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2FA: 4/4 aligned access(es) use 0x2FA; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2E83; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x2FA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2E83; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x2FA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2FA: 4/4 aligned access(es) use 0x2FA; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2EA3; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x2FA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fa], ebx` in CLocalPlayer::ResetData at 0x2EA3; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x2FE` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2ED3; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_classSelection.m_nSelected`
 
@@ -1967,13 +1967,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2FE` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2E9F |
-| 0.3.7-R2 | `0x2FE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2FE: 9/9 aligned access(es) use 0x2FE; 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2E9F |
-| 0.3.7-R3 | `0x2FE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2FE: 9/9 aligned access(es) use 0x2FE; 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2E8F |
-| 0.3.7-R3-1 | `0x2FE` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2E8F |
-| 0.3.7-R4 | `0x2FE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2FE: 9/9 aligned access(es) use 0x2FE; 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2EAF |
-| 0.3.7-R5 | `0x2FE` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2EAF |
-| 0.3.DL | `0x302` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2EDF |
+| 0.3.7-R1 | `0x2FE` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2E9F; same instruction uses it in 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R2 | `0x2FE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2FE: 9/9 aligned access(es) use 0x2FE; 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2E9F; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R3 | `0x2FE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2FE: 9/9 aligned access(es) use 0x2FE; 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2E8F; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3-1 (9), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R3-1 | `0x2FE` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2E8F; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R4 | `0x2FE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2FE: 9/9 aligned access(es) use 0x2FE; 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2EAF; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R5 | `0x2FE` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2fe], ebx` in CLocalPlayer::ResetData at 0x2EAF; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.DL (9) |
+| 0.3.DL | `0x302` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2EDF; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.7-R4 (9), 0.3.7-R5 (9) |
 
 ### `CLocalPlayer::m_classSelection.m_bWaitingForSpawnRequestReply`
 
@@ -1983,13 +1983,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x302` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2E99 |
-| 0.3.7-R2 | `0x302` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x302: 2/2 aligned access(es) use 0x302; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2E99 |
-| 0.3.7-R3 | `0x302` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x302: 2/2 aligned access(es) use 0x302; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2E89 |
-| 0.3.7-R3-1 | `0x302` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2E89 |
-| 0.3.7-R4 | `0x302` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x302: 2/2 aligned access(es) use 0x302; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2EA9 |
-| 0.3.7-R5 | `0x302` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2EA9 |
-| 0.3.DL | `0x306` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x306], ebx` in CLocalPlayer::ResetData at 0x2ED9 |
+| 0.3.7-R1 | `0x302` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2E99; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x302` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x302: 2/2 aligned access(es) use 0x302; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2E99; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x302` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x302: 2/2 aligned access(es) use 0x302; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2E89; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x302` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2E89; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x302` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x302: 2/2 aligned access(es) use 0x302; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2EA9; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x302` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x302], ebx` in CLocalPlayer::ResetData at 0x2EA9; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x306` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x306], ebx` in CLocalPlayer::ResetData at 0x2ED9; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_classSelection.m_bIsActive`
 
@@ -1999,13 +1999,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x306` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x3EC3 |
-| 0.3.7-R2 | `0x306` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x306: 5/5 aligned access(es) use 0x306; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x3EC3 |
-| 0.3.7-R3 | `0x306` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x306: 6/6 aligned access(es) use 0x306; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x3ED3 |
-| 0.3.7-R3-1 | `0x306` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x3ED3 |
-| 0.3.7-R4 | `0x306` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x306: 6/6 aligned access(es) use 0x306; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x4053 |
-| 0.3.7-R5 | `0x306` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x4063 |
-| 0.3.DL | `0x30A` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x30a]` in CLocalPlayer::RequestSpawn at 0x3F43 |
+| 0.3.7-R1 | `0x306` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x3EC3; same instruction uses it in 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R2 | `0x306` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x306: 5/5 aligned access(es) use 0x306; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x3EC3; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3 | `0x306` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x306: 6/6 aligned access(es) use 0x306; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x3ED3; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x306` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x3ED3; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x306` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x306: 6/6 aligned access(es) use 0x306; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x4053; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x306` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x306]` in CLocalPlayer::RequestSpawn at 0x4063; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x30A` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x30a]` in CLocalPlayer::RequestSpawn at 0x3F43; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CLocalPlayer::m_zoneDisplayingEnd`
 
@@ -2017,11 +2017,11 @@ Type: `TICK`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x30A` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x30A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30A: 1/1 aligned access(es) use 0x30A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30a], ebx` in CLocalPlayer::CLocalPlayer at 0x4ADF |
-| 0.3.7-R3-1 | `0x30A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30a], ebx` in CLocalPlayer::CLocalPlayer at 0x4ADF |
-| 0.3.7-R4 | `0x30A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x30A: 1/1 aligned access(es) use 0x30A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30a], ebx` in CLocalPlayer::CLocalPlayer at 0x4C93 |
-| 0.3.7-R5 | `0x30A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30a], ebx` in CLocalPlayer::CLocalPlayer at 0x4CB3 |
-| 0.3.DL | `0x30E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30e], ebx` in CLocalPlayer::CLocalPlayer at 0x4B4F |
+| 0.3.7-R3 | `0x30A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30A: 1/1 aligned access(es) use 0x30A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30a], ebx` in CLocalPlayer::CLocalPlayer at 0x4ADF; same instruction uses it in 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x30A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30a], ebx` in CLocalPlayer::CLocalPlayer at 0x4ADF; same instruction uses it in 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x30A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x30A: 1/1 aligned access(es) use 0x30A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30a], ebx` in CLocalPlayer::CLocalPlayer at 0x4C93; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x30A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30a], ebx` in CLocalPlayer::CLocalPlayer at 0x4CB3; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x30E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30e], ebx` in CLocalPlayer::CLocalPlayer at 0x4B4F; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::m_spectating.m_nMode`
 
@@ -2031,13 +2031,13 @@ Type: `char`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x30E` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x6598 |
-| 0.3.7-R2 | `0x30E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x30E: 2/2 aligned access(es) use 0x30E; 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x6567 |
-| 0.3.7-R3 | `0x30E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30E: 2/2 aligned access(es) use 0x30E; 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x65AB |
-| 0.3.7-R3-1 | `0x30E` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x65AB |
-| 0.3.7-R4 | `0x30E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x30E: 2/2 aligned access(es) use 0x30E; 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x67CE |
-| 0.3.7-R5 | `0x30E` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x67D6 |
-| 0.3.DL | `0x312` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x312]` in CLocalPlayer::ProcessSpectating at 0x65E7 |
+| 0.3.7-R1 | `0x30E` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x6598; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x30E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x30E: 2/2 aligned access(es) use 0x30E; 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x6567; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x30E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30E: 2/2 aligned access(es) use 0x30E; 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x65AB; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x30E` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x65AB; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x30E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x30E: 2/2 aligned access(es) use 0x30E; 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x67CE; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x30E` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x30e]` in CLocalPlayer::ProcessSpectating at 0x67D6; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x312` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `movzx edx, byte ptr [esi + 0x312]` in CLocalPlayer::ProcessSpectating at 0x65E7; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CLocalPlayer::m_spectating.m_nType`
 
@@ -2047,13 +2047,13 @@ Type: `char`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x30F` | verified | struct-access | sampapi | auto: 9 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4044 |
-| 0.3.7-R2 | `0x30F` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x30F: 9/9 aligned access(es) use 0x30F; 9 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4047 |
-| 0.3.7-R3 | `0x30F` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30F: 10/10 aligned access(es) use 0x30F; 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4057 |
-| 0.3.7-R3-1 | `0x30F` | verified | struct-access | sampapi | auto: 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4057 |
-| 0.3.7-R4 | `0x30F` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x30F: 10/10 aligned access(es) use 0x30F; 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x41E7 |
-| 0.3.7-R5 | `0x30F` | verified | struct-access | sampapi | auto: 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4207 |
-| 0.3.DL | `0x313` | verified | struct-access | sampapi | auto: 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x313], bl` in CLocalPlayer::EnableSpectating at 0x40C7 |
+| 0.3.7-R1 | `0x30F` | verified | struct-access | sampapi | auto: 9 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4044; same instruction uses it in 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R2 | `0x30F` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x30F: 9/9 aligned access(es) use 0x30F; 9 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4047; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R3 | `0x30F` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30F: 10/10 aligned access(es) use 0x30F; 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4057; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R3-1 | `0x30F` | verified | struct-access | sampapi | auto: 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4057; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R4 | `0x30F` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x30F: 10/10 aligned access(es) use 0x30F; 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x41E7; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R5 | `0x30F` | verified | struct-access | sampapi | auto: 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x30f], bl` in CLocalPlayer::EnableSpectating at 0x4207; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.DL (10) |
+| 0.3.DL | `0x313` | verified | struct-access | sampapi | auto: 10 access(es) of width 1, e.g. `mov byte ptr [esi + 0x313], bl` in CLocalPlayer::EnableSpectating at 0x40C7; same instruction uses it in 0.3.7-R1 (9), 0.3.7-R2 (9), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10) |
 
 ### `CLocalPlayer::m_spectating.m_nObject`
 
@@ -2063,13 +2063,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x310` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4050 |
-| 0.3.7-R2 | `0x310` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x310: 8/8 aligned access(es) use 0x310; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4053 |
-| 0.3.7-R3 | `0x310` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x310: 9/9 aligned access(es) use 0x310; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4063 |
-| 0.3.7-R3-1 | `0x310` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4063 |
-| 0.3.7-R4 | `0x310` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x310: 9/9 aligned access(es) use 0x310; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x41F3 |
-| 0.3.7-R5 | `0x310` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4213 |
-| 0.3.DL | `0x314` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x40D3 |
+| 0.3.7-R1 | `0x310` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4050; same instruction uses it in 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R2 | `0x310` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x310: 8/8 aligned access(es) use 0x310; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4053; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3 | `0x310` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x310: 9/9 aligned access(es) use 0x310; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4063; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3-1 (9), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R3-1 | `0x310` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4063; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R4 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R4 | `0x310` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x310: 9/9 aligned access(es) use 0x310; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x41F3; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.7-R5 (9), 0.3.DL (9) |
+| 0.3.7-R5 | `0x310` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x310], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x4213; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.DL (9) |
+| 0.3.DL | `0x314` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], 0xffffffff` in CLocalPlayer::EnableSpectating at 0x40D3; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (9), 0.3.7-R3-1 (9), 0.3.7-R4 (9), 0.3.7-R5 (9) |
 
 ### `CLocalPlayer::m_spectating.m_bProcessed`
 
@@ -2079,13 +2079,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x314` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x404A |
-| 0.3.7-R2 | `0x314` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x314: 8/8 aligned access(es) use 0x314; 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x404D |
-| 0.3.7-R3 | `0x314` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x314: 8/8 aligned access(es) use 0x314; 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x405D |
-| 0.3.7-R3-1 | `0x314` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x405D |
-| 0.3.7-R4 | `0x314` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x314: 8/8 aligned access(es) use 0x314; 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x41ED |
-| 0.3.7-R5 | `0x314` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x420D |
-| 0.3.DL | `0x318` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x318], ebx` in CLocalPlayer::EnableSpectating at 0x40CD |
+| 0.3.7-R1 | `0x314` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x404A; same instruction uses it in 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R2 | `0x314` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x314: 8/8 aligned access(es) use 0x314; 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x404D; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3 | `0x314` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x314: 8/8 aligned access(es) use 0x314; 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x405D; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3-1 | `0x314` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x405D; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R4 | `0x314` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x314: 8/8 aligned access(es) use 0x314; 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x41ED; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R5 | `0x314` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x314], ebx` in CLocalPlayer::EnableSpectating at 0x420D; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.DL (8) |
+| 0.3.DL | `0x318` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x318], ebx` in CLocalPlayer::EnableSpectating at 0x40CD; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8) |
 
 ### `CLocalPlayer::m_damage.m_nVehicleUpdating`
 
@@ -2095,13 +2095,13 @@ Type: `ID`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x318` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EB5 |
-| 0.3.7-R2 | `0x318` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x318: 4/4 aligned access(es) use 0x318; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EB8 |
-| 0.3.7-R3 | `0x318` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x318: 4/4 aligned access(es) use 0x318; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EA8 |
-| 0.3.7-R3-1 | `0x318` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EA8 |
-| 0.3.7-R4 | `0x318` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x318: 4/4 aligned access(es) use 0x318; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EC8 |
-| 0.3.7-R5 | `0x318` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EC8 |
-| 0.3.DL | `0x31C` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x31c], dx` in CLocalPlayer::ResetData at 0x2EF8 |
+| 0.3.7-R1 | `0x318` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EB5; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x318` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x318: 4/4 aligned access(es) use 0x318; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EB8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x318` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x318: 4/4 aligned access(es) use 0x318; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EA8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x318` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EA8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x318` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x318: 4/4 aligned access(es) use 0x318; 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EC8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x318` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x318], dx` in CLocalPlayer::ResetData at 0x2EC8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x31C` | verified | struct-access | sampapi | auto: 4 access(es) of width 2, e.g. `mov word ptr [esi + 0x31c], dx` in CLocalPlayer::ResetData at 0x2EF8; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_damage.m_nBumper`
 
@@ -2111,13 +2111,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x31A` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C44 |
-| 0.3.7-R2 | `0x31A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x31A: 4/4 aligned access(es) use 0x31A; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C14 |
-| 0.3.7-R3 | `0x31A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x31A: 4/4 aligned access(es) use 0x31A; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C54 |
-| 0.3.7-R3-1 | `0x31A` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C54 |
-| 0.3.7-R4 | `0x31A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x31A: 4/4 aligned access(es) use 0x31A; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5E44 |
-| 0.3.7-R5 | `0x31A` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5E53 |
-| 0.3.DL | `0x31E` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C94 |
+| 0.3.7-R1 | `0x31A` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C44; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x31A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x31A: 4/4 aligned access(es) use 0x31A; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C14; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x31A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x31A: 4/4 aligned access(es) use 0x31A; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C54; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x31A` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C54; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x31A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x31A: 4/4 aligned access(es) use 0x31A; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5E44; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x31A` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31a], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5E53; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x31E` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C94; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_damage.m_nDoor`
 
@@ -2127,13 +2127,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x31E` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C51 |
-| 0.3.7-R2 | `0x31E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x31E: 4/4 aligned access(es) use 0x31E; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C21 |
-| 0.3.7-R3 | `0x31E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x31E: 4/4 aligned access(es) use 0x31E; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C61 |
-| 0.3.7-R3-1 | `0x31E` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C61 |
-| 0.3.7-R4 | `0x31E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x31E: 4/4 aligned access(es) use 0x31E; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5E51 |
-| 0.3.7-R5 | `0x31E` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5E60 |
-| 0.3.DL | `0x322` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x322], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5CA1 |
+| 0.3.7-R1 | `0x31E` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C51; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x31E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x31E: 4/4 aligned access(es) use 0x31E; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C21; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x31E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x31E: 4/4 aligned access(es) use 0x31E; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C61; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x31E` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5C61; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x31E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x31E: 4/4 aligned access(es) use 0x31E; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5E51; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x31E` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x31e], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5E60; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x322` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x322], eax` in CLocalPlayer::UpdateVehicleDamage at 0x5CA1; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_damage.m_bLight`
 
@@ -2143,13 +2143,13 @@ Type: `char`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x322` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C5E |
-| 0.3.7-R2 | `0x322` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x322: 4/4 aligned access(es) use 0x322; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C2E |
-| 0.3.7-R3 | `0x322` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x322: 4/4 aligned access(es) use 0x322; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C6E |
-| 0.3.7-R3-1 | `0x322` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C6E |
-| 0.3.7-R4 | `0x322` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x322: 4/4 aligned access(es) use 0x322; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5E5E |
-| 0.3.7-R5 | `0x322` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5E6D |
-| 0.3.DL | `0x326` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x326], al` in CLocalPlayer::UpdateVehicleDamage at 0x5CAE |
+| 0.3.7-R1 | `0x322` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C5E; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x322` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x322: 4/4 aligned access(es) use 0x322; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C2E; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x322` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x322: 4/4 aligned access(es) use 0x322; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C6E; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x322` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C6E; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x322` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x322: 4/4 aligned access(es) use 0x322; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5E5E; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x322` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x322], al` in CLocalPlayer::UpdateVehicleDamage at 0x5E6D; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x326` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x326], al` in CLocalPlayer::UpdateVehicleDamage at 0x5CAE; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::m_damage.m_bWheel`
 
@@ -2159,13 +2159,13 @@ Type: `char`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x323` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C69 |
-| 0.3.7-R2 | `0x323` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x323: 4/4 aligned access(es) use 0x323; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C39 |
-| 0.3.7-R3 | `0x323` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x323: 4/4 aligned access(es) use 0x323; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C79 |
-| 0.3.7-R3-1 | `0x323` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C79 |
-| 0.3.7-R4 | `0x323` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x323: 4/4 aligned access(es) use 0x323; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5E69 |
-| 0.3.7-R5 | `0x323` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5E78 |
-| 0.3.DL | `0x327` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x327], al` in CLocalPlayer::UpdateVehicleDamage at 0x5CB9 |
+| 0.3.7-R1 | `0x323` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C69; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x323` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x323: 4/4 aligned access(es) use 0x323; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C39; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x323` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x323: 4/4 aligned access(es) use 0x323; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C79; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x323` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5C79; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x323` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x323: 4/4 aligned access(es) use 0x323; 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5E69; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x323` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x323], al` in CLocalPlayer::UpdateVehicleDamage at 0x5E78; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x327` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov byte ptr [esi + 0x327], al` in CLocalPlayer::UpdateVehicleDamage at 0x5CB9; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CLocalPlayer::field_10d`
 
@@ -2177,11 +2177,11 @@ Type: `short`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | unknown | | | |  |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x10D` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10D: 1/1 aligned access(es) use 0x10D; 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x10d], bx` in CLocalPlayer::CLocalPlayer at 0x4AD8 |
-| 0.3.7-R3-1 | `0x10D` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x10d], bx` in CLocalPlayer::CLocalPlayer at 0x4AD8 |
-| 0.3.7-R4 | `0x10D` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10D: 1/1 aligned access(es) use 0x10D; 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x10d], bx` in CLocalPlayer::CLocalPlayer at 0x4C8C |
-| 0.3.7-R5 | `0x10D` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x10d], bx` in CLocalPlayer::CLocalPlayer at 0x4CAC |
-| 0.3.DL | `0x131` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x131], bx` in CLocalPlayer::CLocalPlayer at 0x4B48 |
+| 0.3.7-R3 | `0x10D` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10D: 1/1 aligned access(es) use 0x10D; 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x10d], bx` in CLocalPlayer::CLocalPlayer at 0x4AD8; same instruction uses it in 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x10D` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x10d], bx` in CLocalPlayer::CLocalPlayer at 0x4AD8; same instruction uses it in 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x10D` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x10D: 1/1 aligned access(es) use 0x10D; 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x10d], bx` in CLocalPlayer::CLocalPlayer at 0x4C8C; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x10D` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x10d], bx` in CLocalPlayer::CLocalPlayer at 0x4CAC; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x131` | verified | struct-access | sampapi | auto: 1 access(es) of width 2, e.g. `mov word ptr [esi + 0x131], bx` in CLocalPlayer::CLocalPlayer at 0x4B48; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::m_lastCameraTargetUpdate`
 
@@ -2191,13 +2191,13 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x127: 1/1 aligned access(es) use 0x1B8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b8], eax` in CLocalPlayer::ResetData at 0x2F76 |
-| 0.3.7-R2 | `0x127` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1B8: 1/1 aligned access(es) use 0x127; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F7F |
-| 0.3.7-R3 | `0x127` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x127: 1/1 aligned access(es) use 0x127; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F6F |
-| 0.3.7-R3-1 | `0x127` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F6F |
-| 0.3.7-R4 | `0x127` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x127: 1/1 aligned access(es) use 0x127; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F8E |
-| 0.3.7-R5 | `0x127` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F8E |
-| 0.3.DL | `0x110` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], eax` in CLocalPlayer::ResetData at 0x2FBF |
+| 0.3.7-R1 | `0x1B8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x127: 1/1 aligned access(es) use 0x1B8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1b8], eax` in CLocalPlayer::ResetData at 0x2F76; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x127` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1B8: 1/1 aligned access(es) use 0x127; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F7F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x127` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x127: 1/1 aligned access(es) use 0x127; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F6F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x127` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F6F; same instruction uses it in 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x127` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x127: 1/1 aligned access(es) use 0x127; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F8E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x127` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x127], eax` in CLocalPlayer::ResetData at 0x2F8E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x110` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x110], eax` in CLocalPlayer::ResetData at 0x2FBF; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CLocalPlayer::m_surfing.field_`
 

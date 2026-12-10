@@ -391,13 +391,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1AF11 |
-| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1AFF1 |
-| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E2B1 |
-| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E2B1 |
-| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E9B1 |
-| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1EA01 |
-| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E4C1 |
+| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1AF11; same instruction uses it in 0.3.7-R3 (13), 0.3.7-R3-1 (13), 0.3.7-R4 (13), 0.3.7-R5 (13), 0.3.DL (13) |
+| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1AFF1; same instruction uses it in 0.3.7-R1 (13), 0.3.7-R3 (13), 0.3.7-R3-1 (13), 0.3.7-R4 (13), 0.3.7-R5 (13), 0.3.DL (13) |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E2B1; same instruction uses it in 0.3.7-R1 (13), 0.3.7-R2 (13), 0.3.7-R3-1 (13), 0.3.7-R4 (13), 0.3.7-R5 (13), 0.3.DL (13) |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E2B1; same instruction uses it in 0.3.7-R1 (13), 0.3.7-R2 (13), 0.3.7-R4 (13), 0.3.7-R5 (13), 0.3.DL (13) |
+| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 14/14 aligned access(es) use 0x0; 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E9B1; same instruction uses it in 0.3.7-R1 (13), 0.3.7-R2 (13), 0.3.7-R3 (13), 0.3.7-R3-1 (13), 0.3.7-R5 (13), 0.3.DL (13) |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1EA01; same instruction uses it in 0.3.7-R1 (13), 0.3.7-R2 (13), 0.3.7-R3 (13), 0.3.7-R3-1 (13), 0.3.DL (13) |
+| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov dword ptr [ecx], esi` in CVehiclePool::UpdateCount at 0x1E4C1; same instruction uses it in 0.3.7-R1 (13), 0.3.7-R2 (13), 0.3.7-R3 (13), 0.3.7-R3-1 (13), 0.3.7-R4 (13), 0.3.7-R5 (13) |
 
 ### `CVehiclePool::m_waiting.m_entry`
 
@@ -599,12 +599,12 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1B283 |
-| 0.3.7-R2 | `0x17894` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1B363 |
-| 0.3.7-R3 | `0x17894` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E623 |
-| 0.3.7-R3-1 | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E623 |
-| 0.3.7-R4 | `0x17894` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1ED23 |
-| 0.3.7-R5 | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1ED73 |
-| 0.3.DL | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E833 |
+| 0.3.7-R1 | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1B283; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x17894` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1B363; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x17894` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E623; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E623; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x17894` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x17894: 1/1 aligned access(es) use 0x17894; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1ED23; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1ED73; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x17894` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x17894]` in CVehiclePool::ConstructLicensePlates at 0x1E833; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 </details>

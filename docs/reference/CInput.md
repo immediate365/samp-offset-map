@@ -29,13 +29,13 @@ Type: `CInput*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x21A0E8` | verified | xref | sampapi | auto: in .data; 67 instruction(s) use it; 44 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1021a0e8] at 0x5D891 -> ecx -> call CInput::Open |
-| 0.3.7-R2 | `0x21A0F0` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0E8: 6/6 aligned instruction(s) use 0x21A0F0; in .data; 67 instruction(s) use it; 44 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1021a0f0] at 0x5D961 -> ecx -> call CInput::Open |
-| 0.3.7-R3 | `0x26E8CC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8CC: 6/6 aligned instruction(s) use 0x26E8CC; in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1026e8cc] at 0x60C31 -> ecx -> call CInput::Open |
-| 0.3.7-R3-1 | `0x26E8CC` | verified | xref | sampapi | auto: in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1026e8cc] at 0x60C31 -> ecx -> call CInput::Open |
-| 0.3.7-R4 | `0x26E9FC` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB84: 6/6 aligned instruction(s) use 0x26E9FC; in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1026e9fc] at 0x61361 -> ecx -> call CInput::Open |
-| 0.3.7-R5 | `0x26EB84` | verified | xref | sampapi | auto: in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1026eb84] at 0x613A1 -> ecx -> call CInput::Open |
-| 0.3.DL | `0x2ACA14` | verified | xref | sampapi | auto: in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x102aca14] at 0x60E21 -> ecx -> call CInput::Open |
+| 0.3.7-R1 | `0x21A0E8` | verified | xref | sampapi | auto: in .data; 67 instruction(s) use it; 44 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1021a0e8] at 0x5D891 -> ecx -> call CInput::Open; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x21A0F0` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0E8: 6/6 aligned instruction(s) use 0x21A0F0; in .data; 67 instruction(s) use it; 44 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1021a0f0] at 0x5D961 -> ecx -> call CInput::Open; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x26E8CC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8CC: 6/6 aligned instruction(s) use 0x26E8CC; in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1026e8cc] at 0x60C31 -> ecx -> call CInput::Open; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x26E8CC` | verified | xref | sampapi | auto: in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1026e8cc] at 0x60C31 -> ecx -> call CInput::Open; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x26E9FC` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB84: 6/6 aligned instruction(s) use 0x26E9FC; in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1026e9fc] at 0x61361 -> ecx -> call CInput::Open; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x26EB84` | verified | xref | sampapi | auto: in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x1026eb84] at 0x613A1 -> ecx -> call CInput::Open; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x2ACA14` | verified | xref | sampapi | auto: in .data; 70 instruction(s) use it; 46 load(s) used as this for CInput methods, e.g. mov ecx, dword ptr [0x102aca14] at 0x60E21 -> ecx -> call CInput::Open; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 </details>
 
@@ -331,13 +331,13 @@ Type: `IDirect3DDevice9*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x65739 |
-| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x65809 |
-| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x68C69 |
-| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x68C69 |
-| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x69399 |
-| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x693D9 |
-| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x68E19 |
+| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x65739; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x65809; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x68C69; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x68C69; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x69399; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x693D9; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], ecx` in CInput::CInput at 0x68E19; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CInput::m_pGameUi`
 
@@ -347,13 +347,13 @@ Type: `CDXUTDialog*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x657B4 |
-| 0.3.7-R2 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x4: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x65884 |
-| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x68CE4 |
-| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x68CE4 |
-| 0.3.7-R4 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x4: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x69414 |
-| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x69454 |
-| 0.3.DL | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x68E94 |
+| 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x657B4; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x4: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x65884; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x68CE4; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x68CE4; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x4: 6/6 aligned access(es) use 0x4; 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x69414; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x69454; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x4` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 4]` in CInput::GetRect at 0x68E94; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CInput::m_pEditbox`
 
@@ -363,13 +363,13 @@ Type: `CDXUTEditBox*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x6574D |
-| 0.3.7-R2 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x8: 18/18 aligned access(es) use 0x8; 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x6581D |
-| 0.3.7-R3 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8: 18/18 aligned access(es) use 0x8; 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x68C7D |
-| 0.3.7-R3-1 | `0x8` | verified | struct-access | sampapi | auto: 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x68C7D |
-| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x8: 18/18 aligned access(es) use 0x8; 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x693AD |
-| 0.3.7-R5 | `0x8` | verified | struct-access | sampapi | auto: 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x693ED |
-| 0.3.DL | `0x8` | verified | struct-access | sampapi | auto: 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x68E2D |
+| 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x6574D; same instruction uses it in 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.7-R4 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R2 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x8: 18/18 aligned access(es) use 0x8; 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x6581D; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.7-R4 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R3 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8: 18/18 aligned access(es) use 0x8; 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x68C7D; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R3-1 (18), 0.3.7-R4 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R3-1 | `0x8` | verified | struct-access | sampapi | auto: 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x68C7D; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R4 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x8: 18/18 aligned access(es) use 0x8; 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x693AD; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R5 | `0x8` | verified | struct-access | sampapi | auto: 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x693ED; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.DL (18) |
+| 0.3.DL | `0x8` | verified | struct-access | sampapi | auto: 17 access(es) of width 4, e.g. `mov dword ptr [edx + 8], eax` in CInput::CInput at 0x68E2D; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.7-R4 (18), 0.3.7-R5 (18) |
 
 ### `CInput::m_pCommandProc`
 
@@ -411,13 +411,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x14DC` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x65741 |
-| 0.3.7-R2 | `0x14DC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x14DC: 6/6 aligned access(es) use 0x14DC; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x65811 |
-| 0.3.7-R3 | `0x14DC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14DC: 6/6 aligned access(es) use 0x14DC; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x68C71 |
-| 0.3.7-R3-1 | `0x14DC` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x68C71 |
-| 0.3.7-R4 | `0x14DC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x14DC: 6/6 aligned access(es) use 0x14DC; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x693A1 |
-| 0.3.7-R5 | `0x14DC` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x693E1 |
-| 0.3.DL | `0x14DC` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x68E21 |
+| 0.3.7-R1 | `0x14DC` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x65741; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x14DC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x14DC: 6/6 aligned access(es) use 0x14DC; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x65811; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x14DC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14DC: 6/6 aligned access(es) use 0x14DC; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x68C71; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x14DC` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x68C71; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x14DC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x14DC: 6/6 aligned access(es) use 0x14DC; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x693A1; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x14DC` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x693E1; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x14DC` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14dc], eax` in CInput::CInput at 0x68E21; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CInput::m_bEnabled`
 
@@ -427,13 +427,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x14E0` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x6573B |
-| 0.3.7-R2 | `0x14E0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x14E0: 8/8 aligned access(es) use 0x14E0; 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x6580B |
-| 0.3.7-R3 | `0x14E0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14E0: 8/8 aligned access(es) use 0x14E0; 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x68C6B |
-| 0.3.7-R3-1 | `0x14E0` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x68C6B |
-| 0.3.7-R4 | `0x14E0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x14E0: 8/8 aligned access(es) use 0x14E0; 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x6939B |
-| 0.3.7-R5 | `0x14E0` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x693DB |
-| 0.3.DL | `0x14E0` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x68E1B |
+| 0.3.7-R1 | `0x14E0` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x6573B; same instruction uses it in 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R2 | `0x14E0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x14E0: 8/8 aligned access(es) use 0x14E0; 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x6580B; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3 | `0x14E0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14E0: 8/8 aligned access(es) use 0x14E0; 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x68C6B; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3-1 | `0x14E0` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x68C6B; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R4 | `0x14E0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x14E0: 8/8 aligned access(es) use 0x14E0; 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x6939B; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R5 | `0x14E0` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x693DB; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.DL (8) |
+| 0.3.DL | `0x14E0` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14e0], eax` in CInput::CInput at 0x68E1B; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8) |
 
 ### `CInput::m_szInput`
 
@@ -491,13 +491,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1AF0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x65750 |
-| 0.3.7-R2 | `0x1AF0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AF0: 7/7 aligned access(es) use 0x1AF0; 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x65820 |
-| 0.3.7-R3 | `0x1AF0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AF0: 7/7 aligned access(es) use 0x1AF0; 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x68C80 |
-| 0.3.7-R3-1 | `0x1AF0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x68C80 |
-| 0.3.7-R4 | `0x1AF0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1AF0: 7/7 aligned access(es) use 0x1AF0; 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x693B0 |
-| 0.3.7-R5 | `0x1AF0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x693F0 |
-| 0.3.DL | `0x1AF0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x68E30 |
+| 0.3.7-R1 | `0x1AF0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x65750; same instruction uses it in 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R2 | `0x1AF0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AF0: 7/7 aligned access(es) use 0x1AF0; 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x65820; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3 | `0x1AF0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AF0: 7/7 aligned access(es) use 0x1AF0; 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x68C80; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3-1 | `0x1AF0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x68C80; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R4 | `0x1AF0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1AF0: 7/7 aligned access(es) use 0x1AF0; 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x693B0; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R5 | `0x1AF0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x693F0; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.DL (7) |
+| 0.3.DL | `0x1AF0` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af0], 0xffffffff` in CInput::CInput at 0x68E30; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7) |
 
 ### `CInput::m_nTotalRecall`
 
@@ -507,13 +507,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1AF4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x65747 |
-| 0.3.7-R2 | `0x1AF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AF4: 4/4 aligned access(es) use 0x1AF4; 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x65817 |
-| 0.3.7-R3 | `0x1AF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AF4: 4/4 aligned access(es) use 0x1AF4; 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x68C77 |
-| 0.3.7-R3-1 | `0x1AF4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x68C77 |
-| 0.3.7-R4 | `0x1AF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1AF4: 4/4 aligned access(es) use 0x1AF4; 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x693A7 |
-| 0.3.7-R5 | `0x1AF4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x693E7 |
-| 0.3.DL | `0x1AF4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x68E27 |
+| 0.3.7-R1 | `0x1AF4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x65747; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x1AF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AF4: 4/4 aligned access(es) use 0x1AF4; 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x65817; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x1AF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AF4: 4/4 aligned access(es) use 0x1AF4; 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x68C77; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x1AF4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x68C77; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x1AF4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1AF4: 4/4 aligned access(es) use 0x1AF4; 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x693A7; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x1AF4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x693E7; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x1AF4` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1af4], eax` in CInput::CInput at 0x68E27; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CInput::m_pDefaultCommand`
 
@@ -523,12 +523,12 @@ Type: `CMDPROC`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1AF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x65AC4 |
-| 0.3.7-R2 | `0x1AF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AF8: 2/2 aligned access(es) use 0x1AF8; 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x65B94 |
-| 0.3.7-R3 | `0x1AF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AF8: 2/2 aligned access(es) use 0x1AF8; 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x68FF4 |
-| 0.3.7-R3-1 | `0x1AF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x68FF4 |
-| 0.3.7-R4 | `0x1AF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1AF8: 2/2 aligned access(es) use 0x1AF8; 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x69724 |
-| 0.3.7-R5 | `0x1AF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x69764 |
-| 0.3.DL | `0x1AF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x691A4 |
+| 0.3.7-R1 | `0x1AF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x65AC4; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x1AF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1AF8: 2/2 aligned access(es) use 0x1AF8; 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x65B94; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1AF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1AF8: 2/2 aligned access(es) use 0x1AF8; 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x68FF4; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x1AF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x68FF4; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x1AF8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1AF8: 2/2 aligned access(es) use 0x1AF8; 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x69724; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x1AF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x69764; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x1AF8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x1af8], eax` in CInput::SetDefaultCommand at 0x691A4; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 </details>

@@ -77,9 +77,13 @@ passing CI, squash-merged.
 - `sampmap pipeline --sampapi <checkout>` runs every matching and verification step in
   [data/pipeline.yaml](data/pipeline.yaml); run it after any map change. With `SAMPAPI_DIR` set,
   `pytest` checks that re-running it changes nothing.
-- Changing the matcher? Run `sampmap match SRC DST --evaluate` for pairs of SAMP-API builds
-  first: it must report no wrong values (see "Measuring the matcher" in
-  [docs/verification.md](docs/verification.md)).
+- Changing the matcher or the verifier? Run `sampmap selftest` first. It plants wrong values
+  in every build (none may come out verified) and re-derives each SAMP-API build from the
+  others with `match --evaluate` (none may come out wrong). See "Checking the checks" in
+  [docs/verification.md](docs/verification.md).
+- Found another error in imported data? Correct it as described in
+  [docs/verification.md](docs/verification.md) and add it to
+  [data/known-answers.yaml](data/known-answers.yaml), so it can never come back.
 
 - Anyone can raise confidence by adding reproducible evidence; reviewers check it against
   their own copy of the build (hashes in `data/versions.yaml` guarantee everyone has the same

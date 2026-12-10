@@ -32,13 +32,13 @@ Type: `CNetGame*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x21A0F8` | verified | xref | sampapi | auto: in .data; 292 instruction(s) use it; 12 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a0f8] at 0x12908 -> ecx -> call CNetGame::GetCounter |
-| 0.3.7-R2 | `0x21A100` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0F8: 80/80 aligned instruction(s) use 0x21A100; in .data; 300 instruction(s) use it; 13 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a100] at 0x12A2C -> ecx -> call CNetGame::GetCounter |
-| 0.3.7-R3 | `0x26E8DC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8DC: 83/83 aligned instruction(s) use 0x26E8DC; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic |
-| 0.3.7-R3-1 | `0x26E8DC` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic |
-| 0.3.7-R4 | `0x26EA0C` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB94: 83/83 aligned instruction(s) use 0x26EA0C; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026ea0c] at 0x109E3 -> ecx -> call CNetGame::InitializeGameLogic |
-| 0.3.7-R5 | `0x26EB94` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026eb94] at 0x10A03 -> ecx -> call CNetGame::InitializeGameLogic |
-| 0.3.DL | `0x2ACA24` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x102aca24] at 0x108D2 -> ecx -> call CNetGame::InitializeGameLogic |
+| 0.3.7-R1 | `0x21A0F8` | verified | xref | sampapi | auto: in .data; 292 instruction(s) use it; 12 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a0f8] at 0x12908 -> ecx -> call CNetGame::GetCounter; same instruction uses it in 0.3.7-R3 (81), 0.3.7-R3-1 (81), 0.3.7-R4 (81), 0.3.7-R5 (81), 0.3.DL (81) |
+| 0.3.7-R2 | `0x21A100` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0F8: 80/80 aligned instruction(s) use 0x21A100; in .data; 300 instruction(s) use it; 13 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a100] at 0x12A2C -> ecx -> call CNetGame::GetCounter; same instruction uses it in 0.3.7-R1 (80), 0.3.7-R3 (80), 0.3.7-R3-1 (80), 0.3.7-R4 (80), 0.3.7-R5 (80), 0.3.DL (80) |
+| 0.3.7-R3 | `0x26E8DC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8DC: 83/83 aligned instruction(s) use 0x26E8DC; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R3-1 (83), 0.3.7-R4 (83), 0.3.7-R5 (83), 0.3.DL (83) |
+| 0.3.7-R3-1 | `0x26E8DC` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R4 (83), 0.3.7-R5 (83), 0.3.DL (83) |
+| 0.3.7-R4 | `0x26EA0C` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB94: 83/83 aligned instruction(s) use 0x26EA0C; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026ea0c] at 0x109E3 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R3 (83), 0.3.7-R3-1 (83), 0.3.7-R5 (83), 0.3.DL (83) |
+| 0.3.7-R5 | `0x26EB94` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026eb94] at 0x10A03 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R3 (83), 0.3.7-R3-1 (83), 0.3.DL (83) |
+| 0.3.DL | `0x2ACA24` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x102aca24] at 0x108D2 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R3 (83), 0.3.7-R3-1 (83), 0.3.7-R4 (83), 0.3.7-R5 (83) |
 
 ### `CNetGame::VehiclePoolProcessFlag`
 
@@ -48,13 +48,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x10496C` | verified | xref | sampapi | auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R2 | `0x10496C` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x10496C: 3/3 aligned instruction(s) use 0x10496C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R3 | `0x1189EC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189EC: 3/3 aligned instruction(s) use 0x1189EC; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R3-1 | `0x1189EC` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x10496C: 2/2 aligned instruction(s) use 0x1189EC; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R4 | `0x118A0C` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x118A0C: 3/3 aligned instruction(s) use 0x118A0C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R5 | `0x118A0C` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x10496C: 2/2 aligned instruction(s) use 0x118A0C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.DL | `0x156B2C` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189EC: 3/3 aligned instruction(s) use 0x156B2C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
+| 0.3.7-R1 | `0x10496C` | verified | xref | sampapi | auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R4 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x10496C` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x10496C: 3/3 aligned instruction(s) use 0x10496C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1189EC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189EC: 3/3 aligned instruction(s) use 0x1189EC; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x1189EC` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x10496C: 2/2 aligned instruction(s) use 0x1189EC; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3) |
+| 0.3.7-R4 | `0x118A0C` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x118A0C: 3/3 aligned instruction(s) use 0x118A0C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x118A0C` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x10496C: 2/2 aligned instruction(s) use 0x118A0C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x156B2C` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189EC: 3/3 aligned instruction(s) use 0x156B2C; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CNetGame::PickupPoolProcessFlag`
 
@@ -64,13 +64,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x104970` | verified | xref | sampapi | auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R2 | `0x104970` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104970: 3/3 aligned instruction(s) use 0x104970; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R3 | `0x1189F0` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F0: 3/3 aligned instruction(s) use 0x1189F0; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R3-1 | `0x1189F0` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104970: 2/2 aligned instruction(s) use 0x1189F0; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R4 | `0x118A10` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x118A10: 3/3 aligned instruction(s) use 0x118A10; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.7-R5 | `0x118A10` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104970: 2/2 aligned instruction(s) use 0x118A10; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
-| 0.3.DL | `0x156B30` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F0: 3/3 aligned instruction(s) use 0x156B30; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff |
+| 0.3.7-R1 | `0x104970` | verified | xref | sampapi | auto: in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R4 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x104970` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104970: 3/3 aligned instruction(s) use 0x104970; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1189F0` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F0: 3/3 aligned instruction(s) use 0x1189F0; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x1189F0` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104970: 2/2 aligned instruction(s) use 0x1189F0; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (3), 0.3.7-R5 (3) |
+| 0.3.7-R4 | `0x118A10` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x118A10: 3/3 aligned instruction(s) use 0x118A10; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x118A10` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104970: 2/2 aligned instruction(s) use 0x118A10; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x156B30` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F0: 3/3 aligned instruction(s) use 0x156B30; in .data; 4 instruction(s) use it; used by CNetGame::ProcessGameStuff; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CNetGame::LastPlayersUpdateRequest`
 
@@ -80,11 +80,11 @@ Type: `TICK`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x104978` | verified | xref | sampapi | auto: in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers |
-| 0.3.7-R2 | `0x104978` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104978: 2/2 aligned instruction(s) use 0x104978; in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers |
-| 0.3.7-R3 | `0x1189F8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F8: 2/2 aligned instruction(s) use 0x1189F8; in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers |
+| 0.3.7-R1 | `0x104978` | verified | xref | sampapi | auto: in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x104978` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x104978: 2/2 aligned instruction(s) use 0x104978; in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x1189F8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x1189F8: 2/2 aligned instruction(s) use 0x1189F8; in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
 | 0.3.7-R3-1 | `0x1189F8` | verified | xref | analysis | the instructions aligned with R1's uses of 0x104978 (2/2) use 0x1189F8; SAMP-API's 0x1189F0 is PickupPoolProcessFlag; SAMP-API has 0x1189F0 |
-| 0.3.7-R4 | `0x118A18` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x118A18: 2/2 aligned instruction(s) use 0x118A18; in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers |
+| 0.3.7-R4 | `0x118A18` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x118A18: 2/2 aligned instruction(s) use 0x118A18; in .data; 2 instruction(s) use it; used by CNetGame::UpdatePlayers; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
 | 0.3.7-R5 | `0x118A18` | verified | xref | analysis | the instructions aligned with R1's uses of 0x104978 (2/2) use 0x118A18; SAMP-API's 0x118A10 is PickupPoolProcessFlag; SAMP-API has 0x118A10 |
 | 0.3.DL | `0x156B38` | verified | xref | analysis | the instructions aligned with R1's uses of 0x104978 (2/2) use 0x156B38; SAMP-API's 0x156B30 is PickupPoolProcessFlag; SAMP-API has 0x156B30 |
 
@@ -131,18 +131,18 @@ Type: `TICK`
 | `GetState` | `0x2E20` | `0x2E20` | `0x2E10` | `0x2E10` | `0x2E30` | `0x2E30` | `0x2E60` |
 | `LanMode` | `0x2E30` | ? | `0x2E20` | `0x2E20` | `0x2E40` | `0x2E40` | `0x2E70` |
 | `ProcessGameStuff` | `0x8680` ?? | `0x8690` ~ | `0x87B0` | `0x87B0` | `0x8B10` | `0x8B20` | `0x8810` |
-| `Packet_RSAPublicKeyMismatch` | `0x8850` | `0x8860` | `0x89E0` | `0x89E0` | `0x8D40` | `0x8D50` | `0x8A40` |
-| `Packet_ConnectionBanned` | `0x8870` | `0x8880` | `0x8A00` | `0x8A00` | `0x8D60` | `0x8D70` | `0x8A60` |
-| `Packet_NoFreeIncomingConnections` | `0x88B0` | `0x88C0` | `0x8A40` | `0x8A40` | `0x8DA0` | `0x8DB0` | `0x8AA0` |
+| `Packet_RSAPublicKeyMismatch` | `0x8850` ~ | `0x8860` ~ | `0x89E0` ~ | `0x89E0` ~ | `0x8D40` ~ | `0x8D50` ~ | `0x8A40` ~ |
+| `Packet_ConnectionBanned` | `0x8870` ~ | `0x8880` ~ | `0x8A00` ~ | `0x8A00` ~ | `0x8D60` ~ | `0x8D70` ~ | `0x8A60` ~ |
+| `Packet_NoFreeIncomingConnections` | `0x88B0` ~ | `0x88C0` ~ | `0x8A40` ~ | `0x8A40` ~ | `0x8DA0` ~ | `0x8DB0` ~ | `0x8AA0` ~ |
 | `Packet_InvalidPassword` | `0x8920` | `0x8930` | `0x8AB0` | `0x8AB0` | `0x8E10` | `0x8E20` | `0x8B10` |
-| `Packet_ConnectionAttemptFailed` | `0x8960` | `0x8970` | `0x8AF0` | `0x8AF0` | `0x8E50` | `0x8E60` | `0x8B50` |
+| `Packet_ConnectionAttemptFailed` | `0x8960` ~ | `0x8970` ~ | `0x8AF0` ~ | `0x8AF0` ~ | `0x8E50` ~ | `0x8E60` ~ | `0x8B50` ~ |
 | `UpdatePlayers` | `0x8A10` | `0x8A20` | `0x8BA0` | `0x8BA0` | `0x8F00` | `0x8F10` | `0x8C00` |
 | `InitializePools` | `0x8160` | `0x8170` | `0x81D0` | `0x81D0` | `0x8530` | `0x8540` | `0x8230` |
 | `InitialNotification` | `0x8380` | `0x8390` | `0x83F0` | `0x83F0` | `0x8750` | `0x8760` | `0x8450` |
 | `GetRakClient` | `0x1A40` | `0x1A50` | `0x1A40` | `0x1A40` | `0x1A50` | `0x1A50` | `0x1A90` |
-| `GetCounter` | `0x8500` | `0x8510` | `0x8570` | `0x8570` | `0x88D0` | `0x88E0` | `0x85D0` |
+| `GetCounter` | `0x8500` ~ | `0x8510` ~ | `0x8570` ~ | `0x8570` ~ | `0x88D0` ~ | `0x88E0` ~ | `0x85D0` ~ |
 | `ResetPlayerPool` | `0x8AE0` | `0x8AF0` | `0x8C70` | `0x8C70` | `0x8FD0` | `0x8FE0` | `0x8CD0` |
-| `Packet_ConnectionRequestAcepted` | `0x8890` | `0x88A0` | `0x8A20` | `0x8A20` | `0x8D80` | `0x8D90` | `0x8A80` |
+| `Packet_ConnectionRequestAcepted` | `0x8890` ~ | `0x88A0` ~ | `0x8A20` ~ | `0x8A20` ~ | `0x8D80` ~ | `0x8D90` ~ | `0x8A80` ~ |
 | `ResetPools` | `0xA010` | `0xA000` | `0xA190` | `0xA190` | `0xA4E0` | `0xA4F0` | `0xA1E0` |
 | `CNetGame` | ? | ? | `0xB5F0` | `0xB5F0` | `0xB920` | `0xB930` | `0xB610` |
 | `Connect` | ? | ? | `0x85D0` | `0x85D0` | `0x8930` | `0x8940` | `0x8630` |
@@ -751,13 +751,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8850` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.7-R2 | `0x8860` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8850 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.7-R3 | `0x89E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x89E0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.7-R3-1 | `0x89E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.7-R4 | `0x8D40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8D50 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R5 0x8D50 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.7-R5 | `0x8D50` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.DL 0x8A40 (1.00) |
-| 0.3.DL | `0x8A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8850 (1.00), 0.3.7-R2 0x8860 (1.00), 0.3.7-R3 0x89E0 (1.00), 0.3.7-R3-1 0x89E0 (1.00), 0.3.7-R4 0x8D40 (1.00), 0.3.7-R5 0x8D50 (1.00) |
+| 0.3.7-R1 | `0x8850` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x89E0 (1.00): as close to 0.3.7-R3 CNetGame::Packet_ConnectionBanned (0x8A00); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x8860` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8850 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret [4]; argument sizes unknown; similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8850 (1.00): as close to 0.3.7-R1 CNetGame::Packet_ConnectionBanned (0x8870); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x89E0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x89E0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8850 (1.00): as close to 0.3.7-R1 CNetGame::Packet_ConnectionBanned (0x8870); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x89E0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8850 (1.00): as close to 0.3.7-R1 CNetGame::Packet_ConnectionBanned (0x8870); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x8D40` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8D50 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8850 (1.00): as close to 0.3.7-R1 CNetGame::Packet_ConnectionBanned (0x8870); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x8D50` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8850 (1.00): as close to 0.3.7-R1 CNetGame::Packet_ConnectionBanned (0x8870); look-alike code; identity not settled |
+| 0.3.DL | `0x8A40` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8850 (1.00): as close to 0.3.7-R1 CNetGame::Packet_ConnectionBanned (0x8870); look-alike code; identity not settled |
 
 ### `CNetGame::Packet_ConnectionBanned`
 
@@ -767,13 +767,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8870` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.7-R2 | `0x8880` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8870 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.7-R3 | `0x8A00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A00 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.7-R3-1 | `0x8A00` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.7-R4 | `0x8D60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8D70 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R5 0x8D70 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.7-R5 | `0x8D70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.DL 0x8A60 (1.00) |
-| 0.3.DL | `0x8A60` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8870 (1.00), 0.3.7-R2 0x8880 (1.00), 0.3.7-R3 0x8A00 (1.00), 0.3.7-R3-1 0x8A00 (1.00), 0.3.7-R4 0x8D60 (1.00), 0.3.7-R5 0x8D70 (1.00) |
+| 0.3.7-R1 | `0x8870` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x8A00 (1.00): as close to 0.3.7-R3 CNetGame::Packet_RSAPublicKeyMismatch (0x89E0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x8880` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8870 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret [4]; argument sizes unknown; similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8870 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x8A00` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A00 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8870 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x8A00` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8870 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x8D60` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8D70 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8870 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x8D70` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8870 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.DL | `0x8A60` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8870 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
 
 ### `CNetGame::Packet_NoFreeIncomingConnections`
 
@@ -783,13 +783,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x88B0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8A40 (0.90), 0.3.7-R3-1 0x8A40 (0.90), 0.3.7-R4 0x8DA0 (0.90), 0.3.7-R5 0x8DB0 (0.90), 0.3.DL 0x8AA0 (0.90) |
-| 0.3.7-R2 | `0x88C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x88B0 (similarity 1.00; start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R1 0x88B0 (1.00), 0.3.7-R3 0x8A40 (0.90), 0.3.7-R3-1 0x8A40 (0.90), 0.3.7-R4 0x8DA0 (0.90), 0.3.7-R5 0x8DB0 (0.90), 0.3.DL 0x8AA0 (0.90) |
-| 0.3.7-R3 | `0x8A40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R3-1 0x8A40 (1.00), 0.3.7-R4 0x8DA0 (1.00), 0.3.7-R5 0x8DB0 (1.00), 0.3.DL 0x8AA0 (1.00) |
-| 0.3.7-R3-1 | `0x8A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R4 0x8DA0 (1.00), 0.3.7-R5 0x8DB0 (1.00), 0.3.DL 0x8AA0 (1.00) |
-| 0.3.7-R4 | `0x8DA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8DB0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R3 0x8A40 (1.00), 0.3.7-R3-1 0x8A40 (1.00), 0.3.7-R5 0x8DB0 (1.00), 0.3.DL 0x8AA0 (1.00) |
-| 0.3.7-R5 | `0x8DB0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R3 0x8A40 (1.00), 0.3.7-R3-1 0x8A40 (1.00), 0.3.DL 0x8AA0 (1.00) |
-| 0.3.DL | `0x8AA0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x88B0 (0.90), 0.3.7-R2 0x88C0 (0.90), 0.3.7-R3 0x8A40 (1.00), 0.3.7-R3-1 0x8A40 (1.00), 0.3.7-R4 0x8DA0 (1.00), 0.3.7-R5 0x8DB0 (1.00) |
+| 0.3.7-R1 | `0x88B0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x8A40 (0.90): as close to 0.3.7-R3 CNetGame::Packet_ConnectionAttemptFailed (0x8AF0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x88C0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x88B0 (similarity 1.00; start (16-byte aligned after padding); ret [4]; argument sizes unknown; similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x88B0 (1.00): as close to 0.3.7-R1 CNetGame::Packet_ConnectionAttemptFailed (0x8960); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x8A40` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x88B0 (0.90): as close to 0.3.7-R1 CNetGame::Packet_ConnectionAttemptFailed (0x8960); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x8A40` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x88B0 (0.90): as close to 0.3.7-R1 CNetGame::Packet_ConnectionAttemptFailed (0x8960); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x8DA0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8DB0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x88B0 (0.90): as close to 0.3.7-R1 CNetGame::Packet_ConnectionAttemptFailed (0x8960); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x8DB0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x88B0 (0.90): as close to 0.3.7-R1 CNetGame::Packet_ConnectionAttemptFailed (0x8960); look-alike code; identity not settled |
+| 0.3.DL | `0x8AA0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x88B0 (0.90): as close to 0.3.7-R1 CNetGame::Packet_ConnectionAttemptFailed (0x8960); look-alike code; identity not settled |
 
 ### `CNetGame::Packet_InvalidPassword`
 
@@ -815,13 +815,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8960` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R3 0x8AF0 (0.90), 0.3.7-R3-1 0x8AF0 (0.90), 0.3.7-R4 0x8E50 (0.90), 0.3.7-R5 0x8E60 (0.90), 0.3.DL 0x8B50 (0.90) |
-| 0.3.7-R2 | `0x8970` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8960 (similarity 1.00; start (16-byte aligned after padding); ret [4]; argument sizes unknown; same code as 0.3.7-R1 0x8960 (1.00), 0.3.7-R3 0x8AF0 (0.90), 0.3.7-R3-1 0x8AF0 (0.90), 0.3.7-R4 0x8E50 (0.90), 0.3.7-R5 0x8E60 (0.90), 0.3.DL 0x8B50 (0.90) |
-| 0.3.7-R3 | `0x8AF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8AF0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.7-R4 0x8E50 (1.00), 0.3.7-R5 0x8E60 (1.00), 0.3.DL 0x8B50 (1.00) |
-| 0.3.7-R3-1 | `0x8AF0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R4 0x8E50 (1.00), 0.3.7-R5 0x8E60 (1.00), 0.3.DL 0x8B50 (1.00) |
-| 0.3.7-R4 | `0x8E50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8E60 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R3 0x8AF0 (1.00), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.7-R5 0x8E60 (1.00), 0.3.DL 0x8B50 (1.00) |
-| 0.3.7-R5 | `0x8E60` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R3 0x8AF0 (1.00), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.DL 0x8B50 (1.00) |
-| 0.3.DL | `0x8B50` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8960 (0.90), 0.3.7-R2 0x8970 (0.90), 0.3.7-R3 0x8AF0 (1.00), 0.3.7-R3-1 0x8AF0 (1.00), 0.3.7-R4 0x8E50 (1.00), 0.3.7-R5 0x8E60 (1.00) |
+| 0.3.7-R1 | `0x8960` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret [4]; argument sizes unknown; similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x8AF0 (0.90): as close to 0.3.7-R3 CNetGame::Packet_NoFreeIncomingConnections (0x8A40); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x8970` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8960 (similarity 1.00; start (16-byte aligned after padding); ret [4]; argument sizes unknown; similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8960 (1.00): as close to 0.3.7-R1 CNetGame::Packet_NoFreeIncomingConnections (0x88B0); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x8AF0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8AF0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8960 (0.90): as close to 0.3.7-R1 CNetGame::Packet_NoFreeIncomingConnections (0x88B0); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x8AF0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8960 (0.90): as close to 0.3.7-R1 CNetGame::Packet_NoFreeIncomingConnections (0x88B0); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x8E50` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8E60 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8960 (0.90): as close to 0.3.7-R1 CNetGame::Packet_NoFreeIncomingConnections (0x88B0); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x8E60` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8960 (0.90): as close to 0.3.7-R1 CNetGame::Packet_NoFreeIncomingConnections (0x88B0); look-alike code; identity not settled |
+| 0.3.DL | `0x8B50` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8960 (0.90): as close to 0.3.7-R1 CNetGame::Packet_NoFreeIncomingConnections (0x88B0); look-alike code; identity not settled |
 
 ### `CNetGame::UpdatePlayers`
 
@@ -879,13 +879,13 @@ Signature: `RakClientInterface* __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00) |
-| 0.3.7-R2 | `0x1A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x1A40 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00) |
-| 0.3.7-R3 | `0x1A40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1A40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00) |
-| 0.3.7-R3-1 | `0x1A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00) |
-| 0.3.7-R4 | `0x1A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x1A50 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R5 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00) |
+| 0.3.7-R1 | `0x1A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x1A50 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
+| 0.3.7-R2 | `0x1A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x1A40 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x1A50 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
+| 0.3.7-R3 | `0x1A40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1A40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.DL 0x1A90 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x1A50 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
+| 0.3.7-R3-1 | `0x1A40` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R4 0x1A50 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x1A50 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
+| 0.3.7-R4 | `0x1A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x1A50 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.DL 0x1A90 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x1A50 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
 | 0.3.7-R5 | `0x1A50` | verified | call-pattern | analysis | `mov eax, [ecx]; ret` reads m_pRakClient (offset 0 in R5) and directly follows CPlayerPool::GetLocalPlayer (0x1A40), as GetRakClient does in R1 and R3-1 (0x1A40 after 0x1A30); SAMP-API's 0xBBC0 is another getter, identical to the one at the same place in R3-1 (0xB880); SAMP-API has 0xBBC0 |
-| 0.3.DL | `0x1A90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1A40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00), 0.3.7-R5 0x1A50 (1.00) |
+| 0.3.DL | `0x1A90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x1A40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1A40 (1.00), 0.3.7-R2 0x1A50 (1.00), 0.3.7-R3 0x1A40 (1.00), 0.3.7-R3-1 0x1A40 (1.00), 0.3.7-R4 0x1A50 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x1A50 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
 
 ### `CNetGame::GetCounter`
 
@@ -895,13 +895,13 @@ Signature: `__int64 __thiscall(CNetGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8500` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.7-R2 | `0x8510` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8500 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.7-R3 | `0x8570` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8570 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.7-R3-1 | `0x8570` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.7-R4 | `0x88D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x88E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R5 0x88E0 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.7-R5 | `0x88E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.DL 0x85D0 (1.00) |
-| 0.3.DL | `0x85D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x8500 (1.00), 0.3.7-R2 0x8510 (1.00), 0.3.7-R3 0x8570 (1.00), 0.3.7-R3-1 0x8570 (1.00), 0.3.7-R4 0x88D0 (1.00), 0.3.7-R5 0x88E0 (1.00) |
+| 0.3.7-R1 | `0x8500` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x8570 (1.00): as close to 0.3.7-R3 CChat::~CChat (0x66C90); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x8510` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8500 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8500 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x8570` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8570 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8500 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x8570` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8500 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x88D0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x88E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8500 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x88E0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8500 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840); look-alike code; identity not settled |
+| 0.3.DL | `0x85D0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8500 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840); look-alike code; identity not settled |
 
 ### `CNetGame::ResetPlayerPool`
 
@@ -927,13 +927,13 @@ Signature: `void __thiscall(CNetGame* this, Packet* pPacket)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8890` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.7-R2 | `0x88A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8890 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.7-R3 | `0x8A20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A20 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.7-R3-1 | `0x8A20` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.7-R4 | `0x8D80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8D90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R5 0x8D90 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.7-R5 | `0x8D90` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.DL 0x8A80 (1.00) |
-| 0.3.DL | `0x8A80` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x8890 (1.00), 0.3.7-R2 0x88A0 (1.00), 0.3.7-R3 0x8A20 (1.00), 0.3.7-R3-1 0x8A20 (1.00), 0.3.7-R4 0x8D80 (1.00), 0.3.7-R5 0x8D90 (1.00) |
+| 0.3.7-R1 | `0x8890` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x8A20 (1.00): as close to 0.3.7-R3 CNetGame::Packet_RSAPublicKeyMismatch (0x89E0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x88A0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x8890 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8890 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x8A20` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x8A20 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8890 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x8A20` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8890 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x8D80` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x8D90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8890 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x8D90` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8890 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
+| 0.3.DL | `0x8A80` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x8890 (1.00): as close to 0.3.7-R1 CNetGame::Packet_RSAPublicKeyMismatch (0x8850); look-alike code; identity not settled |
 
 ### `CNetGame::ResetPools`
 
@@ -1097,11 +1097,11 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x222` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x232` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x232: 1/1 aligned access(es) use 0x232; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xB78D |
-| 0.3.7-R3-1 | `0x232` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xB78D |
-| 0.3.7-R4 | `0x232` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x232: 1/1 aligned access(es) use 0x232; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xBABA |
-| 0.3.7-R5 | `0x232` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xBAC7 |
-| 0.3.DL | `0x232` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xB7AA |
+| 0.3.7-R3 | `0x232` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x232: 1/1 aligned access(es) use 0x232; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xB78D; same instruction uses it in 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x232` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xB78D; same instruction uses it in 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x232` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x232: 1/1 aligned access(es) use 0x232; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xBABA; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x232` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xBAC7; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x232` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x232], bl` in CNetGame::CNetGame at 0xB7AA; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CNetGame::m_bUpdateCameraTarget`
 
@@ -1113,11 +1113,11 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x223` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x233` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x233: 1/1 aligned access(es) use 0x233; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xB793 |
-| 0.3.7-R3-1 | `0x233` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xB793 |
-| 0.3.7-R4 | `0x233` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x233: 1/1 aligned access(es) use 0x233; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xBAC0 |
-| 0.3.7-R5 | `0x233` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xBACD |
-| 0.3.DL | `0x233` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xB7B0 |
+| 0.3.7-R3 | `0x233` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x233: 1/1 aligned access(es) use 0x233; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xB793; same instruction uses it in 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x233` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xB793; same instruction uses it in 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x233` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x233: 1/1 aligned access(es) use 0x233; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xBAC0; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x233` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xBACD; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x233` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x233], bl` in CNetGame::CNetGame at 0xB7B0; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CNetGame::m_bNametagStatus`
 
@@ -1129,11 +1129,11 @@ Type: `bool`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x224` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x234` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x234: 2/2 aligned access(es) use 0x234; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xB768 |
-| 0.3.7-R3-1 | `0x234` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xB768 |
-| 0.3.7-R4 | `0x234` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x234: 2/2 aligned access(es) use 0x234; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xBA95 |
-| 0.3.7-R5 | `0x234` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xBAA2 |
-| 0.3.DL | `0x234` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xB785 |
+| 0.3.7-R3 | `0x234` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x234: 2/2 aligned access(es) use 0x234; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xB768; same instruction uses it in 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x234` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xB768; same instruction uses it in 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x234` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x234: 2/2 aligned access(es) use 0x234; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xBA95; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x234` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xBAA2; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x234` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x234], 1` in CNetGame::CNetGame at 0xB785; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CNetGame::m_nPort`
 
@@ -1145,11 +1145,11 @@ Type: `int`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x225` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x235` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x235: 3/3 aligned access(es) use 0x235; 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x85F2 |
-| 0.3.7-R3-1 | `0x235` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x85F2 |
-| 0.3.7-R4 | `0x235` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x235: 3/3 aligned access(es) use 0x235; 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x8952 |
-| 0.3.7-R5 | `0x235` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x8962 |
-| 0.3.DL | `0x235` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x8652 |
+| 0.3.7-R3 | `0x235` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x235: 3/3 aligned access(es) use 0x235; 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x85F2; same instruction uses it in 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x235` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x85F2; same instruction uses it in 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x235` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x235: 3/3 aligned access(es) use 0x235; 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x8952; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x235` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x8962; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x235` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x8652; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CNetGame::m_bLanMode`
 
@@ -1159,13 +1159,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x229` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x229]` in CNetGame::LanMode at 0x2E30 |
+| 0.3.7-R1 | `0x229` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x229]` in CNetGame::LanMode at 0x2E30; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x239` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x239: 2/2 aligned access(es) use 0x239; 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E20 |
-| 0.3.7-R3-1 | `0x239` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E20 |
-| 0.3.7-R4 | `0x239` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x239: 2/2 aligned access(es) use 0x239; 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E40 |
-| 0.3.7-R5 | `0x239` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E40 |
-| 0.3.DL | `0x239` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E70 |
+| 0.3.7-R3 | `0x239` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x239: 2/2 aligned access(es) use 0x239; 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E20; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x239` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E20; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x239` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x239: 2/2 aligned access(es) use 0x239; 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E40; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x239` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E40; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x239` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x239]` in CNetGame::LanMode at 0x2E70; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CNetGame::m_aMapIcons`
 
@@ -1191,13 +1191,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x3BD` | verified | struct-access | sampapi | auto: 14 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3bd]` in CNetGame::GetState at 0x2E20 |
-| 0.3.7-R2 | `0x3B9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3BD: 14/14 aligned access(es) use 0x3B9; 14 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3b9]` in CNetGame::GetState at 0x2E20 |
-| 0.3.7-R3 | `0x3CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3CD: 20/20 aligned access(es) use 0x3CD; 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E10 |
-| 0.3.7-R3-1 | `0x3CD` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E10 |
-| 0.3.7-R4 | `0x3CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3CD: 20/20 aligned access(es) use 0x3CD; 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E30 |
-| 0.3.7-R5 | `0x3CD` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E30 |
-| 0.3.DL | `0x3CD` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E60 |
+| 0.3.7-R1 | `0x3BD` | verified | struct-access | sampapi | auto: 14 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3bd]` in CNetGame::GetState at 0x2E20; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x3B9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3BD: 14/14 aligned access(es) use 0x3B9; 14 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3b9]` in CNetGame::GetState at 0x2E20; same instruction uses it in 0.3.7-R1 (14), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x3CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3CD: 20/20 aligned access(es) use 0x3CD; 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E10; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (20), 0.3.7-R4 (20), 0.3.7-R5 (20), 0.3.DL (20) |
+| 0.3.7-R3-1 | `0x3CD` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E10; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (20), 0.3.7-R5 (20), 0.3.DL (20) |
+| 0.3.7-R4 | `0x3CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3CD: 20/20 aligned access(es) use 0x3CD; 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E30; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (20), 0.3.7-R3-1 (20), 0.3.7-R5 (20), 0.3.DL (20) |
+| 0.3.7-R5 | `0x3CD` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E30; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (20), 0.3.7-R3-1 (20), 0.3.DL (20) |
+| 0.3.DL | `0x3CD` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetState at 0x2E60; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (20), 0.3.7-R3-1 (20), 0.3.7-R4 (20), 0.3.7-R5 (20) |
 
 ### `CNetGame::m_lastConnectAttempt`
 
@@ -1209,11 +1209,11 @@ Type: `TICK`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x3C1` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x3D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3D1: 3/3 aligned access(es) use 0x3D1; 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x85DC |
-| 0.3.7-R3-1 | `0x3D1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x85DC |
-| 0.3.7-R4 | `0x3D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3D1: 3/3 aligned access(es) use 0x3D1; 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x893C |
-| 0.3.7-R5 | `0x3D1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x894C |
-| 0.3.DL | `0x3D1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x863C |
+| 0.3.7-R3 | `0x3D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3D1: 3/3 aligned access(es) use 0x3D1; 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x85DC; same instruction uses it in 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x3D1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x85DC; same instruction uses it in 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x3D1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3D1: 3/3 aligned access(es) use 0x3D1; 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x893C; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x3D1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x894C; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x3D1` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [esi + 0x3d1]` in CNetGame::Connect at 0x863C; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CNetGame::m_pSettings`
 
@@ -1223,13 +1223,13 @@ Type: `Settings*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x3C5` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3c5]` in CNetGame::InitializeGameLogic at 0x8513 |
-| 0.3.7-R2 | `0x3C1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3C5: 20/20 aligned access(es) use 0x3C1; 20 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3c1]` in CNetGame::InitializeGameLogic at 0x8523 |
-| 0.3.7-R3 | `0x3D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3D5: 36/36 aligned access(es) use 0x3D5; 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x8583 |
-| 0.3.7-R3-1 | `0x3D5` | verified | struct-access | sampapi | auto: 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x8583 |
-| 0.3.7-R4 | `0x3D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3D5: 36/36 aligned access(es) use 0x3D5; 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x88E3 |
-| 0.3.7-R5 | `0x3D5` | verified | struct-access | sampapi | auto: 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x88F3 |
-| 0.3.DL | `0x3D5` | verified | struct-access | sampapi | auto: 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x85E3 |
+| 0.3.7-R1 | `0x3C5` | verified | struct-access | sampapi | auto: 20 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3c5]` in CNetGame::InitializeGameLogic at 0x8513; same instruction uses it in 0.3.7-R3 (19), 0.3.7-R3-1 (19), 0.3.7-R4 (19), 0.3.7-R5 (19), 0.3.DL (19) |
+| 0.3.7-R2 | `0x3C1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3C5: 20/20 aligned access(es) use 0x3C1; 20 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3c1]` in CNetGame::InitializeGameLogic at 0x8523; same instruction uses it in 0.3.7-R1 (20), 0.3.7-R3 (19), 0.3.7-R3-1 (19), 0.3.7-R4 (19), 0.3.7-R5 (19), 0.3.DL (19) |
+| 0.3.7-R3 | `0x3D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3D5: 36/36 aligned access(es) use 0x3D5; 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x8583; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R3-1 (36), 0.3.7-R4 (36), 0.3.7-R5 (36), 0.3.DL (36) |
+| 0.3.7-R3-1 | `0x3D5` | verified | struct-access | sampapi | auto: 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x8583; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R4 (36), 0.3.7-R5 (36), 0.3.DL (36) |
+| 0.3.7-R4 | `0x3D5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3D5: 36/36 aligned access(es) use 0x3D5; 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x88E3; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R3 (36), 0.3.7-R3-1 (36), 0.3.7-R5 (36), 0.3.DL (36) |
+| 0.3.7-R5 | `0x3D5` | verified | struct-access | sampapi | auto: 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x88F3; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R3 (36), 0.3.7-R3-1 (36), 0.3.DL (36) |
+| 0.3.DL | `0x3D5` | verified | struct-access | sampapi | auto: 36 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x3d5]` in CNetGame::InitializeGameLogic at 0x85E3; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R3 (36), 0.3.7-R3-1 (36), 0.3.7-R4 (36), 0.3.7-R5 (36) |
 
 ### `CNetGame::m_pRakClient`
 
@@ -1239,13 +1239,13 @@ Type: `RakClientInterface*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x3C9` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3c9]` in CNetGame::GetRakClient at 0x1A40 |
-| 0.3.7-R2 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3C9: 11/11 aligned access(es) use 0x18; 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x18]` in CNetGame::GetRakClient at 0x1A50 |
-| 0.3.7-R3 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C: 19/19 aligned access(es) use 0x2C; 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A40 |
-| 0.3.7-R3-1 | `0x2C` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A40 |
-| 0.3.7-R4 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 18/18 aligned access(es) use 0x2C; 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A50 |
-| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CNetGame::GetRakClient at 0x1A50 |
-| 0.3.DL | `0x2C` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A90 |
+| 0.3.7-R1 | `0x3C9` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3c9]` in CNetGame::GetRakClient at 0x1A40; same instruction uses it in 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.7-R4 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R2 | `0x18` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3C9: 11/11 aligned access(es) use 0x18; 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x18]` in CNetGame::GetRakClient at 0x1A50; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.7-R4 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R3 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C: 19/19 aligned access(es) use 0x2C; 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A40; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R3-1 (19), 0.3.7-R4 (19), 0.3.7-R5 (18), 0.3.DL (19) |
+| 0.3.7-R3-1 | `0x2C` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A40; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R4 (19), 0.3.7-R5 (18), 0.3.DL (19) |
+| 0.3.7-R4 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 18/18 aligned access(es) use 0x2C; 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A50; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R3 (19), 0.3.7-R3-1 (19), 0.3.7-R5 (18), 0.3.DL (19) |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx]` in CNetGame::GetRakClient at 0x1A50; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.DL (18) |
+| 0.3.DL | `0x2C` | verified | struct-access | sampapi | auto: 19 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x2c]` in CNetGame::GetRakClient at 0x1A90; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R3 (19), 0.3.7-R3-1 (19), 0.3.7-R4 (19), 0.3.7-R5 (18) |
 
 ### `CNetGame::m_pPools`
 
@@ -1255,13 +1255,13 @@ Type: `Pools*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x3CD` | verified | struct-access | sampapi | auto: 72 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetPlayerPool at 0x1160 |
-| 0.3.7-R2 | `0x3C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3CD: 72/72 aligned access(es) use 0x3C5; 72 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3c5]` in CNetGame::GetPlayerPool at 0x1170 |
-| 0.3.7-R3 | `0x3DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3DE: 76/76 aligned access(es) use 0x3DE; 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1160 |
-| 0.3.7-R3-1 | `0x3DE` | verified | struct-access | sampapi | auto: 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1160 |
-| 0.3.7-R4 | `0x3DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3DE: 76/76 aligned access(es) use 0x3DE; 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1170 |
-| 0.3.7-R5 | `0x3DE` | verified | struct-access | sampapi | auto: 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1170 |
-| 0.3.DL | `0x3DE` | verified | struct-access | sampapi | auto: 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1170 |
+| 0.3.7-R1 | `0x3CD` | verified | struct-access | sampapi | auto: 72 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3cd]` in CNetGame::GetPlayerPool at 0x1160; same instruction uses it in 0.3.7-R3 (68), 0.3.7-R3-1 (68), 0.3.7-R4 (68), 0.3.7-R5 (68), 0.3.DL (68) |
+| 0.3.7-R2 | `0x3C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x3CD: 72/72 aligned access(es) use 0x3C5; 72 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3c5]` in CNetGame::GetPlayerPool at 0x1170; same instruction uses it in 0.3.7-R1 (72), 0.3.7-R3 (68), 0.3.7-R3-1 (68), 0.3.7-R4 (68), 0.3.7-R5 (68), 0.3.DL (68) |
+| 0.3.7-R3 | `0x3DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3DE: 76/76 aligned access(es) use 0x3DE; 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1160; same instruction uses it in 0.3.7-R1 (68), 0.3.7-R2 (68), 0.3.7-R3-1 (76), 0.3.7-R4 (76), 0.3.7-R5 (76), 0.3.DL (76) |
+| 0.3.7-R3-1 | `0x3DE` | verified | struct-access | sampapi | auto: 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1160; same instruction uses it in 0.3.7-R1 (68), 0.3.7-R2 (68), 0.3.7-R4 (76), 0.3.7-R5 (76), 0.3.DL (76) |
+| 0.3.7-R4 | `0x3DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3DE: 76/76 aligned access(es) use 0x3DE; 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1170; same instruction uses it in 0.3.7-R1 (68), 0.3.7-R2 (68), 0.3.7-R3 (76), 0.3.7-R3-1 (76), 0.3.7-R5 (76), 0.3.DL (76) |
+| 0.3.7-R5 | `0x3DE` | verified | struct-access | sampapi | auto: 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1170; same instruction uses it in 0.3.7-R1 (68), 0.3.7-R2 (68), 0.3.7-R3 (76), 0.3.7-R3-1 (76), 0.3.DL (76) |
+| 0.3.DL | `0x3DE` | verified | struct-access | sampapi | auto: 76 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 0x3de]` in CNetGame::GetPlayerPool at 0x1170; same instruction uses it in 0.3.7-R1 (68), 0.3.7-R2 (68), 0.3.7-R3 (76), 0.3.7-R3-1 (76), 0.3.7-R4 (76), 0.3.7-R5 (76) |
 
 ### `CNetGame::pad_2`
 
@@ -1273,10 +1273,10 @@ Type: `char[5]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | unknown | | | |  |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x3D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3D9: 3/3 aligned access(es) use 0x3D9; 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x87DD |
-| 0.3.7-R3-1 | `0x3D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x87DD |
-| 0.3.7-R4 | `0x3D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3D9: 3/3 aligned access(es) use 0x3D9; 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x8B3D |
-| 0.3.7-R5 | `0x3D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x8B4D |
-| 0.3.DL | `0x3D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x883D |
+| 0.3.7-R3 | `0x3D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x3D9: 3/3 aligned access(es) use 0x3D9; 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x87DD; same instruction uses it in 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x3D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x87DD; same instruction uses it in 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x3D9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x3D9: 3/3 aligned access(es) use 0x3D9; 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x8B3D; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x3D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x8B4D; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x3D9` | verified | struct-access | sampapi | auto: 3 access(es) of width 1, e.g. `cmp byte ptr [esi + 0x3d9], bl` in CNetGame::ProcessGameStuff at 0x883D; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 </details>

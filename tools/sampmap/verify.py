@@ -13,7 +13,7 @@ from pathlib import Path
 from capstone import CS_OP_MEM, CS_OP_REG
 from capstone import x86_const as X
 
-from . import BINARIES_DIR
+from . import BINARIES_DIR, crossbuild
 from .analysis import (
     Binary,
     Function,
@@ -101,6 +101,9 @@ class Context:
     )
     binaries: dict[str, Binary] = field(default_factory=dict)
     known_starts: frozenset[int] = frozenset()
+    docs: list = field(default_factory=list)  # (path, doc) pairs of the whole map
+    others: dict = field(default_factory=dict)  # per-build contexts of other builds
+    memo: dict = field(default_factory=dict)  # crossbuild caches
 
     def fn(self, rva: int) -> Function:
         return self.binary.function(rva, self.known_starts)
@@ -183,23 +186,36 @@ def check_function(ctx: Context, cls: str, item: dict, rva: int) -> Result:
         sim = similarity(fn, ctx.binary_for(other_vid).function(orva))
         if sim >= SIM_THRESHOLD:
             matches.append((other_vid, orva, sim))
-    if matches:
+    # A match only identifies the function if nothing else is as close (look-alikes).
+    distinct, ambiguous = [], []
+    for m in matches:
+        why = crossbuild.distinct_match(ctx, rva, m[0], m[1], cls)
+        (ambiguous if why else distinct).append((m, why))
+    if distinct:
         facts.append(
-            "same code as " + ", ".join(f"{v} {_h(r)} ({sim:.2f})" for v, r, sim in matches)
+            "same code as " + ", ".join(f"{v} {_h(r)} ({sim:.2f})" for (v, r, sim), _ in distinct)
         )
+    if ambiguous:
+        (v, r, sim), why = ambiguous[0]
+        facts.append(
+            f"similar to {len(ambiguous)} more build(s) but not distinctly, "
+            f"e.g. {v} {_h(r)} ({sim:.2f}): {why}"
+        )
+    distinct_matches = [m for m, _ in distinct]
     evidence = "; ".join(facts)
     if stack_ok is False or not this_ok:
         return Result("unverified", "reference", evidence, "ABI check failed")
     origin = matched_origin(item["versions"].get(ctx.vid, {}))
     if origin:  # derived by matching: inherits the identity of a verified origin entry
         src = ctx.entries[(cls, item["name"])].get(origin, {})
-        ok = [m for m in matches if m[0] == origin and m[2] >= 0.9]
+        ok = [m for m in distinct_matches if m[0] == origin and m[2] >= 0.9]
         if ok and src.get("confidence") == "verified":
             return Result("verified", "call-pattern", evidence)
-    if len(matches) >= 2:
+    if len(distinct_matches) >= 2:
         return Result("verified", "call-pattern", evidence)
     if matches or (stack_ok and expected):
-        return Result("likely", "call-pattern" if matches else "xref", evidence)
+        note = None if distinct_matches or not matches else "look-alike code; identity not settled"
+        return Result("likely", "call-pattern" if matches else "xref", evidence, note)
     return Result("unverified", "reference", evidence, "no independent corroboration")
 
 
@@ -294,10 +310,23 @@ def check_global(ctx: Context, cls: str, item: dict, rva: int) -> Result:
                 users.append(f"{cls}::{name}")
         if users:
             link = "used by " + ", ".join(users[:3]) + (" ..." if len(users) > 3 else "")
+    agree, disagree, seen = crossbuild.global_agreement(ctx, item, rva)
+    verdict = crossbuild.verdict(agree, disagree)
+    cross = crossbuild.describe(agree, disagree, seen)
     if link:
         facts.append(link)
+    if cross:
+        facts.append(cross)
+    if verdict == "disagree":
+        return Result(
+            "unverified", "reference", "; ".join(facts), "other builds' code uses another address"
+        )
+    if link and verdict == "agree":
         return Result("verified", "xref", "; ".join(facts))
-    return Result("likely", "xref", "; ".join(facts))
+    note = None
+    if link and verdict == "none":
+        note = "no aligned use in another build; neighbouring globals not ruled out"
+    return Result("likely", "xref", "; ".join(facts), note)
 
 
 # -------------------------------------------------------------------------------- members
@@ -354,7 +383,16 @@ def nested_accesses(
     return out, owner
 
 
-def check_member(item: dict, off: int, accesses: list[tuple[str, object]], cls: str) -> Result:
+def check_member(
+    item: dict,
+    off: int,
+    accesses: list[tuple[str, object]],
+    cls: str,
+    ctx: Context | None = None,
+    struct: str | None = None,
+) -> Result:
+    """`cls` names where the accesses come from (the owner class, for a nested struct);
+    `struct` is the type the member belongs to (`CNetGame.Pools`), default `cls`."""
     t = item.get("type", "")
     etype, count = element(t)
     width = type_size(etype) if count else type_size(t)
@@ -363,11 +401,27 @@ def check_member(item: dict, off: int, accesses: list[tuple[str, object]], cls: 
     good = [(n, a) for n, a in exact if width and a.size == width]
     if good:
         n, a = good[0]
-        return Result(
-            "verified",
-            "struct-access",
-            f"{len(good)} access(es) of width {width}, e.g. `{a.text}` in {cls}::{n} at {_h(a.at)}",
+        ev = f"{len(good)} access(es) of width {width}, e.g. `{a.text}` in {cls}::{n} at {_h(a.at)}"
+        if ctx is None:
+            return Result("verified", "struct-access", ev)
+        struct = struct or cls
+        owner = struct.split(".")[0]
+        agree, disagree, seen = crossbuild.member_agreement(ctx, item, off, accesses, owner, struct)
+        verdict = crossbuild.verdict(agree, disagree)
+        cross = crossbuild.describe(agree, disagree, seen)
+        ev = f"{ev}; {cross}" if cross else ev
+        if verdict == "agree":
+            return Result("verified", "struct-access", ev)
+        if verdict == "disagree":
+            return Result(
+                "unverified", "reference", ev, "other builds' code uses another offset here"
+            )
+        note = (
+            "no aligned access in another build; neighbouring fields not ruled out"
+            if verdict == "none"
+            else "other builds partly disagree"
         )
+        return Result("likely", "struct-access", ev, note)
     inside = [(n, a) for n, a in accesses if off <= a.disp < off + total]
     if exact or inside:
         n, a = (exact or inside)[0]
@@ -481,6 +535,7 @@ def check_nested_size(ctx: Context, docs, nested: str, size: int) -> Result | No
 
 def _build_context(vid: str, docs: list[tuple[Path, dict]], sampapi_root: Path | None) -> Context:
     ctx = Context(vid, Binary.load(BINARIES_DIR / vid / "samp.dll"))
+    ctx.docs = docs
     starts = set()
     for _, doc in docs:
         for f in doc.get("functions") or []:
@@ -554,7 +609,8 @@ def verify(
             for m in doc["members"]:
                 e = m["versions"].get(vid, {})
                 if owned(e):
-                    record("members", m["versions"], check_member(m, e["offset"], acc, via))
+                    res = check_member(m, e["offset"], acc, via, ctx, cls)
+                    record("members", m["versions"], res)
         se = (doc.get("size") or {}).get(vid, {})
         if owned(se):
             if "." in cls:

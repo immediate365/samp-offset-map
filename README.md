@@ -17,19 +17,17 @@ version.
 Full fingerprints (SHA-256, size, sections) are in [`data/versions.yaml`](data/versions.yaml).
 These are the builds shipped by the open.mp launcher.
 
-> **Status:** milestone 5: core classes mapped and machine-verified for all seven builds
+> **Status:** milestone 6: core classes mapped and machine-verified for all seven builds
 > (see [coverage](#coverage)), resolvable by name from C++, with a
-> [porting guide](docs/porting-guide.md). See [Roadmap](#roadmap).
+> [porting guide](docs/porting-guide.md). "Verified" now also rules out look-alikes and
+> neighbouring fields, and the checks themselves are tested: none of 6,663 deliberately planted
+> wrong values passes ([how](docs/verification.md#telling-look-alikes-apart)). See
+> [Roadmap](#roadmap).
 
-> [!WARNING]
-> **"Verified" is weaker than it sounds for functions, globals and members.** The checks
-> confirm that a value *looks right* (a real function of the right shape, a global the class
-> uses, an offset the class accesses with the right width), not that it is *this* item rather
-> than a look-alike or a neighbour. Mutation testing on 0.3.7-R1 showed that most planted
-> look-alike functions and neighbouring members still came out "verified". Sizes and the
-> "slot past the member" case were caught. Stricter cross-build checks are being added in
-> milestone 6 (see [Roadmap](#roadmap) and [docs/verification.md](docs/verification.md#known-limitation-look-alikes-and-neighbours)).
-> Until then, test any address you depend on in-game, and please report anything wrong.
+> [!NOTE]
+> Verification is static analysis of the binaries. It proves that a value is the item the
+> community name points to in every build, not that the program behaves as the name suggests.
+> Nothing has been tested in-game yet (planned). Please report anything wrong.
 
 ## What's in the repo
 
@@ -147,7 +145,7 @@ not mapped in that build yet. Per-type tables and the full matrix are generated 
 
 | | R1 | R2 | R3 | R3-1 | R4 | R5 | DL |
 |---|---|---|---|---|---|---|---|
-| Functions (319) | 307 / 6 / 1 | 306 / 4 / 0 | 316 / 3 / 0 | 316 / 3 / 0 | 318 / 0 / 0 | 316 / 3 / 0 | 319 / 0 / 0 |
+| Functions (319) | 281 / 32 / 1 | 280 / 30 / 0 | 291 / 28 / 0 | 291 / 28 / 0 | 291 / 27 / 0 | 291 / 28 / 0 | 295 / 24 / 0 |
 | Globals (16) | 15 / 1 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 1 |
 | Members (296) | 175 / 53 / 57 | 170 / 53 / 29 | 189 / 58 / 38 | 189 / 58 / 38 | 189 / 58 / 37 | 189 / 58 / 38 | 189 / 59 / 39 |
 | Sizes (15) | 4 / 5 / 6 | 3 / 4 / 2 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 |
@@ -159,8 +157,8 @@ SAMP-API errors that per-build checks had passed: swapped functions, look-alikes
 classes, and wrong DL layouts. All of them are corrected and listed in
 [docs/verification.md](docs/verification.md).
 
-"Unverified" means not proven yet, not wrong. "Verified" does not yet rule out look-alikes;
-see the warning at the top.
+"Unverified" means not proven yet, not wrong. Most *likely* functions are code identical to
+another function's (getters, packet handlers), which no static check can tell apart.
 
 ## Roadmap
 
@@ -170,8 +168,9 @@ see the warning at the top.
 3. ✅ Match R1 against R3 and R5 (plus R3-1; R3 derived by code matching)
 4. ✅ Remaining versions: R2, R4, DL (plus cross-build review of SAMP-API data)
 5. ✅ Address resolution in the C++ library + porting guide with a worked example
-6. 🚧 Verification hardening: mutation testing of the checks, cross-build agreement so that
-   look-alikes and neighbouring fields are rejected, a matcher regression test, `sampmap selftest`
+6. ✅ Verification hardening: cross-build checks that reject look-alikes and neighbouring
+   fields, `sampmap selftest` (mutation testing + matcher regression), known answers in CI
+7. In-game test plugin that checks the map against a running client
 
 ## Contributing
 

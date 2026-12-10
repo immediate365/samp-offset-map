@@ -29,13 +29,13 @@ Type: `CChat*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x21A0E4` | verified | xref | sampapi | auto: in .data; 97 instruction(s) use it; 15 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1021a0e4] at 0xC0FD -> ecx -> call CChat::AddMessage |
-| 0.3.7-R2 | `0x21A0EC` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0E4: 19/19 aligned instruction(s) use 0x21A0EC; in .data; 96 instruction(s) use it; 15 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1021a0ec] at 0xC0FD -> ecx -> call CChat::AddMessage |
-| 0.3.7-R3 | `0x26E8C8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8C8: 22/22 aligned instruction(s) use 0x26E8C8; in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026e8c8] at 0xECFD -> ecx -> call CChat::AddMessage |
-| 0.3.7-R3-1 | `0x26E8C8` | verified | xref | sampapi | auto: in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026e8c8] at 0xECFD -> ecx -> call CChat::AddMessage |
-| 0.3.7-R4 | `0x26E9F8` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB80: 22/22 aligned instruction(s) use 0x26E9F8; in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026e9f8] at 0xF00D -> ecx -> call CChat::AddMessage |
-| 0.3.7-R5 | `0x26EB80` | verified | xref | sampapi | auto: in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026eb80] at 0xF03D -> ecx -> call CChat::AddMessage |
-| 0.3.DL | `0x2ACA10` | verified | xref | sampapi | auto: in .data; 138 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x102aca10] at 0xEF0D -> ecx -> call CChat::AddMessage |
+| 0.3.7-R1 | `0x21A0E4` | verified | xref | sampapi | auto: in .data; 97 instruction(s) use it; 15 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1021a0e4] at 0xC0FD -> ecx -> call CChat::AddMessage; same instruction uses it in 0.3.7-R3 (19), 0.3.7-R3-1 (19), 0.3.7-R4 (19), 0.3.7-R5 (19), 0.3.DL (19) |
+| 0.3.7-R2 | `0x21A0EC` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0E4: 19/19 aligned instruction(s) use 0x21A0EC; in .data; 96 instruction(s) use it; 15 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1021a0ec] at 0xC0FD -> ecx -> call CChat::AddMessage; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R3 (19), 0.3.7-R3-1 (19), 0.3.7-R4 (19), 0.3.7-R5 (19), 0.3.DL (19) |
+| 0.3.7-R3 | `0x26E8C8` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8C8: 22/22 aligned instruction(s) use 0x26E8C8; in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026e8c8] at 0xECFD -> ecx -> call CChat::AddMessage; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R3-1 (22), 0.3.7-R4 (22), 0.3.7-R5 (22), 0.3.DL (22) |
+| 0.3.7-R3-1 | `0x26E8C8` | verified | xref | sampapi | auto: in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026e8c8] at 0xECFD -> ecx -> call CChat::AddMessage; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R4 (22), 0.3.7-R5 (22), 0.3.DL (22) |
+| 0.3.7-R4 | `0x26E9F8` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB80: 22/22 aligned instruction(s) use 0x26E9F8; in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026e9f8] at 0xF00D -> ecx -> call CChat::AddMessage; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R3 (22), 0.3.7-R3-1 (22), 0.3.7-R5 (22), 0.3.DL (22) |
+| 0.3.7-R5 | `0x26EB80` | verified | xref | sampapi | auto: in .data; 133 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x1026eb80] at 0xF03D -> ecx -> call CChat::AddMessage; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R3 (22), 0.3.7-R3-1 (22), 0.3.DL (22) |
+| 0.3.DL | `0x2ACA10` | verified | xref | sampapi | auto: in .data; 138 instruction(s) use it; 16 load(s) used as this for CChat methods, e.g. mov ecx, dword ptr [0x102aca10] at 0xEF0D -> ecx -> call CChat::AddMessage; same instruction uses it in 0.3.7-R1 (19), 0.3.7-R2 (19), 0.3.7-R3 (22), 0.3.7-R3-1 (22), 0.3.7-R4 (22), 0.3.7-R5 (22) |
 
 </details>
 
@@ -45,7 +45,7 @@ Type: `CChat*`
 |---|---|---|---|---|---|---|---|
 | `GetMode` | `0x5D7A0` | `0x5D870` | `0x60B40` | `0x60B40` | ? | `0x612B0` | `0x60D30` |
 | `CChat` | `0x647B0` | `0x64880` | `0x67C00` | `0x67C00` | `0x68340` | `0x68380` | `0x67DF0` |
-| `~CChat` | `0x63840` | `0x63910` | `0x66C90` | `0x66C90` | `0x673D0` | `0x67410` | `0x66E80` |
+| `~CChat` | `0x63840` ~ | `0x63910` ~ | `0x66C90` ~ | `0x66C90` ~ | `0x673D0` ~ | `0x67410` ~ | `0x66E80` ~ |
 | `SwitchMode` | `0x5D7B0` | `0x5D880` | `0x60B50` | `0x60B50` | `0x61280` | `0x612C0` | `0x60D40` |
 | `RecalcFontSize` | `0x63550` | `0x63620` | `0x669A0` | `0x669A0` | `0x670E0` | `0x67120` | `0x66B90` |
 | `OnLostDevice` | `0x635D0` | `0x636A0` | `0x66A20` | `0x66A20` | `0x67160` | `0x671A0` | `0x66C10` |
@@ -110,13 +110,13 @@ Signature: `void __thiscall(CChat* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63840` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R3 0x66C90 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.DL 0x66E80 (1.00) |
-| 0.3.7-R2 | `0x63910` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R3 0x66C90 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.7-R5 0x67410 (1.00), 0.3.DL 0x66E80 (1.00) |
-| 0.3.7-R3 | `0x66C90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.7-R5 0x67410 (1.00), 0.3.DL 0x66E80 (1.00) |
-| 0.3.7-R3-1 | `0x66C90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.7-R5 0x67410 (1.00) |
-| 0.3.7-R4 | `0x673D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67410 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R3 0x66C90 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.7-R5 0x67410 (1.00), 0.3.DL 0x66E80 (1.00) |
-| 0.3.7-R5 | `0x67410` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R3 0x66C90 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.DL 0x66E80 (1.00) |
-| 0.3.DL | `0x66E80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); same code as 0.3.7-R1 0x63840 (1.00), 0.3.7-R2 0x63910 (1.00), 0.3.7-R3 0x66C90 (1.00), 0.3.7-R3-1 0x66C90 (1.00), 0.3.7-R4 0x673D0 (1.00), 0.3.7-R5 0x67410 (1.00) |
+| 0.3.7-R1 | `0x63840` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); no ret (noreturn or tail call); similar to 3 more build(s) but not distinctly, e.g. 0.3.7-R3 0x66C90 (1.00): as close to 0.3.7-R3 CNetGame::GetCounter (0x8570); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x63910` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x63840 (1.00): as close to 0.3.7-R1 CNetGame::Packet_AuthKey (0x9C10); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x66C90` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x63840 (1.00): as close to 0.3.7-R1 CNetGame::Packet_AuthKey (0x9C10); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x66C90` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); similar to 4 more build(s) but not distinctly, e.g. 0.3.7-R1 0x63840 (1.00): as close to 0.3.7-R1 CNetGame::Packet_AuthKey (0x9C10); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x673D0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x67410 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x63840 (1.00): as close to 0.3.7-R1 CNetGame::Packet_AuthKey (0x9C10); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x67410` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x63840 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x63840 (1.00): as close to 0.3.7-R1 CNetGame::Packet_AuthKey (0x9C10); look-alike code; identity not settled |
+| 0.3.DL | `0x66E80` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x66C90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x63840 (1.00): as close to 0.3.7-R1 CNetGame::Packet_AuthKey (0x9C10); look-alike code; identity not settled |
 
 ### `CChat::SwitchMode`
 
@@ -499,13 +499,13 @@ Type: `unsigned int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x63664 |
-| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 12/12 aligned access(es) use 0x0; 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x63734 |
-| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 12/12 aligned access(es) use 0x0; 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x66AB4 |
-| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x66AB4 |
-| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 12/12 aligned access(es) use 0x0; 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x671F4 |
-| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x67234 |
-| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x66CA4 |
+| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x63664; same instruction uses it in 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (12), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 12/12 aligned access(es) use 0x0; 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x63734; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (12), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 12/12 aligned access(es) use 0x0; 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x66AB4; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (12), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x66AB4; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R4 (12), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 12/12 aligned access(es) use 0x0; 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x671F4; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x67234; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.DL (12) |
+| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `imul eax, dword ptr [esi]` in CChat::UpdateScrollbar at 0x66CA4; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (12), 0.3.7-R5 (12) |
 
 ### `CChat::m_szLastMessage`
 
@@ -531,13 +531,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x5D7A0 |
-| 0.3.7-R2 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x8: 12/12 aligned access(es) use 0x8; 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x5D870 |
-| 0.3.7-R3 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8: 12/12 aligned access(es) use 0x8; 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x60B40 |
-| 0.3.7-R3-1 | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x60B40 |
-| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x8: 11/11 aligned access(es) use 0x8; 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::SwitchMode at 0x61280 |
-| 0.3.7-R5 | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x612B0 |
-| 0.3.DL | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x60D30 |
+| 0.3.7-R1 | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x5D7A0; same instruction uses it in 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (11), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R2 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x8: 12/12 aligned access(es) use 0x8; 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x5D870; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (11), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R3 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8: 12/12 aligned access(es) use 0x8; 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x60B40; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (11), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R3-1 | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x60B40; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R4 (11), 0.3.7-R5 (12), 0.3.DL (12) |
+| 0.3.7-R4 | `0x8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x8: 11/11 aligned access(es) use 0x8; 11 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::SwitchMode at 0x61280; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R5 | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x612B0; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.DL (12) |
+| 0.3.DL | `0x8` | verified | struct-access | sampapi | auto: 12 access(es) of width 4, e.g. `mov eax, dword ptr [ecx + 8]` in CChat::GetMode at 0x60D30; same instruction uses it in 0.3.7-R1 (12), 0.3.7-R2 (12), 0.3.7-R3 (12), 0.3.7-R3-1 (12), 0.3.7-R4 (11), 0.3.7-R5 (12) |
 
 ### `CChat::m_bTimestamps`
 
@@ -547,13 +547,13 @@ Type: `bool`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x63E05 |
-| 0.3.7-R2 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xC: 4/4 aligned access(es) use 0xC; 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x63ED5 |
-| 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 4/4 aligned access(es) use 0xC; 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67255 |
-| 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67255 |
-| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xC: 4/4 aligned access(es) use 0xC; 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67995 |
-| 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x679D5 |
-| 0.3.DL | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67445 |
+| 0.3.7-R1 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x63E05; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xC: 4/4 aligned access(es) use 0xC; 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x63ED5; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 4/4 aligned access(es) use 0xC; 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67255; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67255; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xC: 4/4 aligned access(es) use 0xC; 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67995; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x679D5; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0xC` | verified | struct-access | sampapi | auto: 4 access(es) of width 1, e.g. `mov al, byte ptr [esi + 0xc]` in CChat::Render at 0x67445; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CChat::m_bDoesLogExist`
 
@@ -563,13 +563,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x63C11 |
-| 0.3.7-R2 | `0xD` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xD: 2/2 aligned access(es) use 0xD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x63CE1 |
-| 0.3.7-R3 | `0xD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xD: 2/2 aligned access(es) use 0xD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x67061 |
-| 0.3.7-R3-1 | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x67061 |
-| 0.3.7-R4 | `0xD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xD: 2/2 aligned access(es) use 0xD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x677A1 |
-| 0.3.7-R5 | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x677E1 |
-| 0.3.DL | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x67251 |
+| 0.3.7-R1 | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x63C11; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0xD` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xD: 2/2 aligned access(es) use 0xD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x63CE1; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0xD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xD: 2/2 aligned access(es) use 0xD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x67061; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x67061; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0xD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xD: 2/2 aligned access(es) use 0xD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x677A1; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x677E1; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0xD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0xd]` in CChat::Log at 0x67251; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CChat::m_szLogPath`
 
@@ -595,13 +595,13 @@ Type: `CDXUTDialog*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x63CEF |
-| 0.3.7-R2 | `0x116` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x116: 2/2 aligned access(es) use 0x116; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x63DBF |
-| 0.3.7-R3 | `0x116` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x116: 2/2 aligned access(es) use 0x116; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6713F |
-| 0.3.7-R3-1 | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6713F |
-| 0.3.7-R4 | `0x116` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x116: 2/2 aligned access(es) use 0x116; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6787F |
-| 0.3.7-R5 | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x678BF |
-| 0.3.DL | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6732F |
+| 0.3.7-R1 | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x63CEF; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x116` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x116: 2/2 aligned access(es) use 0x116; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x63DBF; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x116` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x116: 2/2 aligned access(es) use 0x116; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6713F; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6713F; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x116` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x116: 2/2 aligned access(es) use 0x116; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6787F; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x678BF; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x116` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x116], edi` in CChat::ResetDialogControls at 0x6732F; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CChat::m_pEditbox`
 
@@ -611,13 +611,13 @@ Type: `CDXUTEditBox*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x648B4 |
-| 0.3.7-R2 | `0x11A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x11A: 1/1 aligned access(es) use 0x11A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x64984 |
-| 0.3.7-R3 | `0x11A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11A: 1/1 aligned access(es) use 0x11A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x67D04 |
-| 0.3.7-R3-1 | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x67D04 |
-| 0.3.7-R4 | `0x11A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x11A: 1/1 aligned access(es) use 0x11A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x68444 |
-| 0.3.7-R5 | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x68484 |
-| 0.3.DL | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x67EF4 |
+| 0.3.7-R1 | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x648B4; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x11A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x11A: 1/1 aligned access(es) use 0x11A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x64984; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x11A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11A: 1/1 aligned access(es) use 0x11A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x67D04; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x67D04; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x11A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x11A: 1/1 aligned access(es) use 0x11A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x68444; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x68484; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x11A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x11a], ebx` in CChat::CChat at 0x67EF4; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CChat::m_pScrollbar`
 
@@ -627,13 +627,13 @@ Type: `CDXUTScrollBar*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x63633 |
-| 0.3.7-R2 | `0x11E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x11E: 21/21 aligned access(es) use 0x11E; 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x63703 |
-| 0.3.7-R3 | `0x11E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11E: 21/21 aligned access(es) use 0x11E; 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x66A83 |
-| 0.3.7-R3-1 | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x66A83 |
-| 0.3.7-R4 | `0x11E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x11E: 21/21 aligned access(es) use 0x11E; 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x671C3 |
-| 0.3.7-R5 | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x67203 |
-| 0.3.DL | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x66C73 |
+| 0.3.7-R1 | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x63633; same instruction uses it in 0.3.7-R3 (21), 0.3.7-R3-1 (21), 0.3.7-R4 (21), 0.3.7-R5 (21), 0.3.DL (21) |
+| 0.3.7-R2 | `0x11E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x11E: 21/21 aligned access(es) use 0x11E; 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x63703; same instruction uses it in 0.3.7-R1 (21), 0.3.7-R3 (21), 0.3.7-R3-1 (21), 0.3.7-R4 (21), 0.3.7-R5 (21), 0.3.DL (21) |
+| 0.3.7-R3 | `0x11E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x11E: 21/21 aligned access(es) use 0x11E; 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x66A83; same instruction uses it in 0.3.7-R1 (21), 0.3.7-R2 (21), 0.3.7-R3-1 (21), 0.3.7-R4 (21), 0.3.7-R5 (21), 0.3.DL (21) |
+| 0.3.7-R3-1 | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x66A83; same instruction uses it in 0.3.7-R1 (21), 0.3.7-R2 (21), 0.3.7-R4 (21), 0.3.7-R5 (21), 0.3.DL (21) |
+| 0.3.7-R4 | `0x11E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x11E: 21/21 aligned access(es) use 0x11E; 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x671C3; same instruction uses it in 0.3.7-R1 (21), 0.3.7-R2 (21), 0.3.7-R3 (21), 0.3.7-R3-1 (21), 0.3.7-R5 (21), 0.3.DL (21) |
+| 0.3.7-R5 | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x67203; same instruction uses it in 0.3.7-R1 (21), 0.3.7-R2 (21), 0.3.7-R3 (21), 0.3.7-R3-1 (21), 0.3.DL (21) |
+| 0.3.DL | `0x11E` | verified | struct-access | sampapi | auto: 21 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x11e]` in CChat::UpdateScrollbar at 0x66C73; same instruction uses it in 0.3.7-R1 (21), 0.3.7-R2 (21), 0.3.7-R3 (21), 0.3.7-R3-1 (21), 0.3.7-R4 (21), 0.3.7-R5 (21) |
 
 ### `CChat::m_textColor`
 
@@ -643,13 +643,13 @@ Type: `D3DCOLOR`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6447A |
-| 0.3.7-R2 | `0x122` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x122: 2/2 aligned access(es) use 0x122; 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6454A |
-| 0.3.7-R3 | `0x122` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x122: 2/2 aligned access(es) use 0x122; 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x678CA |
-| 0.3.7-R3-1 | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x678CA |
-| 0.3.7-R4 | `0x122` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x122: 2/2 aligned access(es) use 0x122; 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6800A |
-| 0.3.7-R5 | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6804A |
-| 0.3.DL | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x67ABA |
+| 0.3.7-R1 | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6447A; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x122` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x122: 2/2 aligned access(es) use 0x122; 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6454A; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x122` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x122: 2/2 aligned access(es) use 0x122; 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x678CA; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x678CA; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x122` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x122: 2/2 aligned access(es) use 0x122; 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6800A; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x6804A; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x122` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0x122]` in CChat::AddChatMessage at 0x67ABA; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CChat::m_infoColor`
 
@@ -659,13 +659,13 @@ Type: `D3DCOLOR`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x6480B |
-| 0.3.7-R2 | `0x126` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x126: 1/1 aligned access(es) use 0x126; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x648DB |
-| 0.3.7-R3 | `0x126` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x126: 1/1 aligned access(es) use 0x126; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x67C5B |
-| 0.3.7-R3-1 | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x67C5B |
-| 0.3.7-R4 | `0x126` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x126: 1/1 aligned access(es) use 0x126; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x6839B |
-| 0.3.7-R5 | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x683DB |
-| 0.3.DL | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x67E4B |
+| 0.3.7-R1 | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x6480B; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x126` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x126: 1/1 aligned access(es) use 0x126; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x648DB; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x126` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x126: 1/1 aligned access(es) use 0x126; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x67C5B; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x67C5B; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x126` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x126: 1/1 aligned access(es) use 0x126; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x6839B; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x683DB; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x126` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x126], 0xff88aa62` in CChat::CChat at 0x67E4B; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CChat::m_debugColor`
 
@@ -675,13 +675,13 @@ Type: `D3DCOLOR`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x64815 |
-| 0.3.7-R2 | `0x12A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x12A: 1/1 aligned access(es) use 0x12A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x648E5 |
-| 0.3.7-R3 | `0x12A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12A: 1/1 aligned access(es) use 0x12A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x67C65 |
-| 0.3.7-R3-1 | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x67C65 |
-| 0.3.7-R4 | `0x12A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x12A: 1/1 aligned access(es) use 0x12A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x683A5 |
-| 0.3.7-R5 | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x683E5 |
-| 0.3.DL | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x67E55 |
+| 0.3.7-R1 | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x64815; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x12A` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x12A: 1/1 aligned access(es) use 0x12A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x648E5; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x12A` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12A: 1/1 aligned access(es) use 0x12A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x67C65; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x67C65; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x12A` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x12A: 1/1 aligned access(es) use 0x12A; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x683A5; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x683E5; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x12A` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12a], 0xffa9c4e4` in CChat::CChat at 0x67E55; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CChat::m_nWindowBottom`
 
@@ -691,13 +691,13 @@ Type: `long`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x63FE6 |
-| 0.3.7-R2 | `0x12E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x12E: 1/1 aligned access(es) use 0x12E; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x640B6 |
-| 0.3.7-R3 | `0x12E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12E: 1/1 aligned access(es) use 0x12E; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67436 |
-| 0.3.7-R3-1 | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67436 |
-| 0.3.7-R4 | `0x12E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x12E: 1/1 aligned access(es) use 0x12E; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67B76 |
-| 0.3.7-R5 | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67BB6 |
-| 0.3.DL | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67626 |
+| 0.3.7-R1 | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x63FE6; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x12E` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x12E: 1/1 aligned access(es) use 0x12E; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x640B6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x12E` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12E: 1/1 aligned access(es) use 0x12E; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67436; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67436; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x12E` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x12E: 1/1 aligned access(es) use 0x12E; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67B76; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67BB6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x12E` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x12e], eax` in CChat::Render at 0x67626; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CChat::m_entry`
 
@@ -723,13 +723,13 @@ Type: `CFonts*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x63567 |
-| 0.3.7-R2 | `0x63A2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63A2: 6/6 aligned access(es) use 0x63A2; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x63637 |
-| 0.3.7-R3 | `0x63A2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63A2: 6/6 aligned access(es) use 0x63A2; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x669B7 |
-| 0.3.7-R3-1 | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x669B7 |
-| 0.3.7-R4 | `0x63A2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63A2: 6/6 aligned access(es) use 0x63A2; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x670F7 |
-| 0.3.7-R5 | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x67137 |
-| 0.3.DL | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x66BA7 |
+| 0.3.7-R1 | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x63567; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x63A2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63A2: 6/6 aligned access(es) use 0x63A2; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x63637; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x63A2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63A2: 6/6 aligned access(es) use 0x63A2; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x669B7; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x669B7; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x63A2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63A2: 6/6 aligned access(es) use 0x63A2; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x670F7; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x67137; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x63A2` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63a2]` in CChat::RecalcFontSize at 0x66BA7; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CChat::m_pTextSprite`
 
@@ -739,13 +739,13 @@ Type: `ID3DXSprite*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x6394F |
-| 0.3.7-R2 | `0x63A6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63A6: 14/14 aligned access(es) use 0x63A6; 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x63A1F |
-| 0.3.7-R3 | `0x63A6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63A6: 14/14 aligned access(es) use 0x63A6; 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x66D9F |
-| 0.3.7-R3-1 | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x66D9F |
-| 0.3.7-R4 | `0x63A6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63A6: 14/14 aligned access(es) use 0x63A6; 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x674DF |
-| 0.3.7-R5 | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x6751F |
-| 0.3.DL | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x66F8F |
+| 0.3.7-R1 | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x6394F; same instruction uses it in 0.3.7-R3 (14), 0.3.7-R3-1 (14), 0.3.7-R4 (14), 0.3.7-R5 (14), 0.3.DL (14) |
+| 0.3.7-R2 | `0x63A6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63A6: 14/14 aligned access(es) use 0x63A6; 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x63A1F; same instruction uses it in 0.3.7-R1 (14), 0.3.7-R3 (14), 0.3.7-R3-1 (14), 0.3.7-R4 (14), 0.3.7-R5 (14), 0.3.DL (14) |
+| 0.3.7-R3 | `0x63A6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63A6: 14/14 aligned access(es) use 0x63A6; 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x66D9F; same instruction uses it in 0.3.7-R1 (14), 0.3.7-R2 (14), 0.3.7-R3-1 (14), 0.3.7-R4 (14), 0.3.7-R5 (14), 0.3.DL (14) |
+| 0.3.7-R3-1 | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x66D9F; same instruction uses it in 0.3.7-R1 (14), 0.3.7-R2 (14), 0.3.7-R4 (14), 0.3.7-R5 (14), 0.3.DL (14) |
+| 0.3.7-R4 | `0x63A6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63A6: 14/14 aligned access(es) use 0x63A6; 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x674DF; same instruction uses it in 0.3.7-R1 (14), 0.3.7-R2 (14), 0.3.7-R3 (14), 0.3.7-R3-1 (14), 0.3.7-R5 (14), 0.3.DL (14) |
+| 0.3.7-R5 | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x6751F; same instruction uses it in 0.3.7-R1 (14), 0.3.7-R2 (14), 0.3.7-R3 (14), 0.3.7-R3-1 (14), 0.3.DL (14) |
+| 0.3.DL | `0x63A6` | verified | struct-access | sampapi | auto: 13 access(es) of width 4, e.g. `mov edx, dword ptr [ebx + 0x63a6]` in CChat::RenderEntry at 0x66F8F; same instruction uses it in 0.3.7-R1 (14), 0.3.7-R2 (14), 0.3.7-R3 (14), 0.3.7-R3-1 (14), 0.3.7-R4 (14), 0.3.7-R5 (14) |
 
 ### `CChat::m_pSprite`
 
@@ -755,13 +755,13 @@ Type: `ID3DXSprite*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x642A0 |
-| 0.3.7-R2 | `0x63AA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63AA: 4/4 aligned access(es) use 0x63AA; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x64370 |
-| 0.3.7-R3 | `0x63AA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63AA: 4/4 aligned access(es) use 0x63AA; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x676F0 |
-| 0.3.7-R3-1 | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x676F0 |
-| 0.3.7-R4 | `0x63AA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63AA: 4/4 aligned access(es) use 0x63AA; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x67E30 |
-| 0.3.7-R5 | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x67E70 |
-| 0.3.DL | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x678E0 |
+| 0.3.7-R1 | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x642A0; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x63AA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63AA: 4/4 aligned access(es) use 0x63AA; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x64370; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x63AA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63AA: 4/4 aligned access(es) use 0x63AA; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x676F0; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x676F0; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x63AA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63AA: 4/4 aligned access(es) use 0x63AA; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x67E30; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x67E70; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x63AA` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63aa]` in CChat::Draw at 0x678E0; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CChat::m_pDevice`
 
@@ -771,13 +771,13 @@ Type: `IDirect3DDevice9*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x64311 |
-| 0.3.7-R2 | `0x63AE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63AE: 3/3 aligned access(es) use 0x63AE; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x643E1 |
-| 0.3.7-R3 | `0x63AE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63AE: 3/3 aligned access(es) use 0x63AE; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67761 |
-| 0.3.7-R3-1 | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67761 |
-| 0.3.7-R4 | `0x63AE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63AE: 3/3 aligned access(es) use 0x63AE; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67EA1 |
-| 0.3.7-R5 | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67EE1 |
-| 0.3.DL | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67951 |
+| 0.3.7-R1 | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x64311; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x63AE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63AE: 3/3 aligned access(es) use 0x63AE; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x643E1; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0x63AE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63AE: 3/3 aligned access(es) use 0x63AE; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67761; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67761; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x63AE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63AE: 3/3 aligned access(es) use 0x63AE; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67EA1; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67EE1; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x63AE` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ae]` in CChat::RenderToSurface at 0x67951; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CChat::m_bRenderToSurface`
 
@@ -787,13 +787,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x6428C |
-| 0.3.7-R2 | `0x63B2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63B2: 4/4 aligned access(es) use 0x63B2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x6435C |
-| 0.3.7-R3 | `0x63B2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63B2: 4/4 aligned access(es) use 0x63B2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x676DC |
-| 0.3.7-R3-1 | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x676DC |
-| 0.3.7-R4 | `0x63B2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63B2: 4/4 aligned access(es) use 0x63B2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x67E1C |
-| 0.3.7-R5 | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x67E5C |
-| 0.3.DL | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x678CC |
+| 0.3.7-R1 | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x6428C; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x63B2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63B2: 4/4 aligned access(es) use 0x63B2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x6435C; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x63B2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63B2: 4/4 aligned access(es) use 0x63B2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x676DC; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x676DC; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x63B2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63B2: 4/4 aligned access(es) use 0x63B2; 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x67E1C; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x67E5C; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x63B2` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b2]` in CChat::Draw at 0x678CC; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CChat::m_pRenderToSurface`
 
@@ -803,13 +803,13 @@ Type: `ID3DXRenderToSurface*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x63607 |
-| 0.3.7-R2 | `0x63B6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63B6: 6/6 aligned access(es) use 0x63B6; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x636D7 |
-| 0.3.7-R3 | `0x63B6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63B6: 6/6 aligned access(es) use 0x63B6; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x66A57 |
-| 0.3.7-R3-1 | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x66A57 |
-| 0.3.7-R4 | `0x63B6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63B6: 6/6 aligned access(es) use 0x63B6; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x67197 |
-| 0.3.7-R5 | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x671D7 |
-| 0.3.DL | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x66C47 |
+| 0.3.7-R1 | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x63607; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x63B6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63B6: 6/6 aligned access(es) use 0x63B6; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x636D7; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x63B6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63B6: 6/6 aligned access(es) use 0x63B6; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x66A57; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x66A57; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x63B6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63B6: 6/6 aligned access(es) use 0x63B6; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x67197; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x671D7; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x63B6` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63b6]` in CChat::OnLostDevice at 0x66C47; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CChat::m_pTexture`
 
@@ -819,13 +819,13 @@ Type: `IDirect3DTexture9*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x635ED |
-| 0.3.7-R2 | `0x63BA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63BA: 7/7 aligned access(es) use 0x63BA; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x636BD |
-| 0.3.7-R3 | `0x63BA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63BA: 7/7 aligned access(es) use 0x63BA; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x66A3D |
-| 0.3.7-R3-1 | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x66A3D |
-| 0.3.7-R4 | `0x63BA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63BA: 7/7 aligned access(es) use 0x63BA; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x6717D |
-| 0.3.7-R5 | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x671BD |
-| 0.3.DL | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x66C2D |
+| 0.3.7-R1 | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x635ED; same instruction uses it in 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R2 | `0x63BA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63BA: 7/7 aligned access(es) use 0x63BA; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x636BD; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3 | `0x63BA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63BA: 7/7 aligned access(es) use 0x63BA; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x66A3D; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3-1 | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x66A3D; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R4 | `0x63BA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63BA: 7/7 aligned access(es) use 0x63BA; 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x6717D; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R5 | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x671BD; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.DL (7) |
+| 0.3.DL | `0x63BA` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63ba]` in CChat::OnLostDevice at 0x66C2D; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7) |
 
 ### `CChat::m_pSurface`
 
@@ -835,13 +835,13 @@ Type: `IDirect3DSurface9*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x635D3 |
-| 0.3.7-R2 | `0x63BE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63BE: 6/6 aligned access(es) use 0x63BE; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x636A3 |
-| 0.3.7-R3 | `0x63BE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63BE: 6/6 aligned access(es) use 0x63BE; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x66A23 |
-| 0.3.7-R3-1 | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x66A23 |
-| 0.3.7-R4 | `0x63BE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63BE: 6/6 aligned access(es) use 0x63BE; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x67163 |
-| 0.3.7-R5 | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x671A3 |
-| 0.3.DL | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x66C13 |
+| 0.3.7-R1 | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x635D3; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x63BE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63BE: 6/6 aligned access(es) use 0x63BE; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x636A3; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x63BE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63BE: 6/6 aligned access(es) use 0x63BE; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x66A23; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x66A23; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x63BE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63BE: 6/6 aligned access(es) use 0x63BE; 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x67163; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x671A3; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x63BE` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x63be]` in CChat::OnLostDevice at 0x66C13; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CChat::m_displayMode`
 
@@ -867,13 +867,13 @@ Type: `int[2]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x64898 |
-| 0.3.7-R2 | `0x63D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63D2: 1/1 aligned access(es) use 0x63D2; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x64968 |
-| 0.3.7-R3 | `0x63D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63D2: 1/1 aligned access(es) use 0x63D2; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x67CE8 |
-| 0.3.7-R3-1 | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x67CE8 |
-| 0.3.7-R4 | `0x63D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63D2: 1/1 aligned access(es) use 0x63D2; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x68428 |
-| 0.3.7-R5 | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x68468 |
-| 0.3.DL | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x67ED8 |
+| 0.3.7-R1 | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x64898; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x63D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63D2: 1/1 aligned access(es) use 0x63D2; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x64968; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x63D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63D2: 1/1 aligned access(es) use 0x63D2; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x67CE8; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x67CE8; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x63D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63D2: 1/1 aligned access(es) use 0x63D2; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x68428; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x68468; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x63D2` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63d2], eax` in CChat::CChat at 0x67ED8; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CChat::m_bRedraw`
 
@@ -883,13 +883,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x5D7BA |
-| 0.3.7-R2 | `0x63DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63DA: 4/4 aligned access(es) use 0x63DA; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x5D88A |
-| 0.3.7-R3 | `0x63DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63DA: 4/4 aligned access(es) use 0x63DA; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x60B5A |
-| 0.3.7-R3-1 | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x60B5A |
-| 0.3.7-R4 | `0x63DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63DA: 4/4 aligned access(es) use 0x63DA; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x6128A |
-| 0.3.7-R5 | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x612CA |
-| 0.3.DL | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x60D4A |
+| 0.3.7-R1 | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x5D7BA; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x63DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63DA: 4/4 aligned access(es) use 0x63DA; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x5D88A; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x63DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63DA: 4/4 aligned access(es) use 0x63DA; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x60B5A; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x60B5A; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x63DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63DA: 4/4 aligned access(es) use 0x63DA; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x6128A; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x612CA; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x63DA` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x63da], edx` in CChat::SwitchMode at 0x60D4A; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CChat::m_nScrollbarPos`
 
@@ -899,13 +899,13 @@ Type: `long`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6489E |
-| 0.3.7-R2 | `0x63DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63DE: 1/1 aligned access(es) use 0x63DE; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6496E |
-| 0.3.7-R3 | `0x63DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63DE: 1/1 aligned access(es) use 0x63DE; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x67CEE |
-| 0.3.7-R3-1 | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x67CEE |
-| 0.3.7-R4 | `0x63DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63DE: 1/1 aligned access(es) use 0x63DE; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6842E |
-| 0.3.7-R5 | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6846E |
-| 0.3.DL | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x67EDE |
+| 0.3.7-R1 | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6489E; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x63DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63DE: 1/1 aligned access(es) use 0x63DE; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6496E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x63DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63DE: 1/1 aligned access(es) use 0x63DE; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x67CEE; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x67CEE; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x63DE` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63DE: 1/1 aligned access(es) use 0x63DE; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6842E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x6846E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x63DE` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63de], 1` in CChat::CChat at 0x67EDE; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CChat::m_nCharHeight`
 
@@ -915,13 +915,13 @@ Type: `long`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x63596 |
-| 0.3.7-R2 | `0x63E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63E2: 3/3 aligned access(es) use 0x63E2; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x63666 |
-| 0.3.7-R3 | `0x63E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63E2: 3/3 aligned access(es) use 0x63E2; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x669E6 |
-| 0.3.7-R3-1 | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x669E6 |
-| 0.3.7-R4 | `0x63E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63E2: 3/3 aligned access(es) use 0x63E2; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x67126 |
-| 0.3.7-R5 | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x67166 |
-| 0.3.DL | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x66BD6 |
+| 0.3.7-R1 | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x63596; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x63E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63E2: 3/3 aligned access(es) use 0x63E2; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x63666; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0x63E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63E2: 3/3 aligned access(es) use 0x63E2; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x669E6; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x669E6; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x63E2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63E2: 3/3 aligned access(es) use 0x63E2; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x67126; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x67166; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x63E2` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e2], eax` in CChat::RecalcFontSize at 0x66BD6; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CChat::m_nTimestampWidth`
 
@@ -931,12 +931,12 @@ Type: `long`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x635BA |
-| 0.3.7-R2 | `0x63E6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63E6: 3/3 aligned access(es) use 0x63E6; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x6368A |
-| 0.3.7-R3 | `0x63E6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63E6: 3/3 aligned access(es) use 0x63E6; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x66A0A |
-| 0.3.7-R3-1 | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x66A0A |
-| 0.3.7-R4 | `0x63E6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63E6: 3/3 aligned access(es) use 0x63E6; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x6714A |
-| 0.3.7-R5 | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x6718A |
-| 0.3.DL | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x66BFA |
+| 0.3.7-R1 | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x635BA; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x63E6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x63E6: 3/3 aligned access(es) use 0x63E6; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x6368A; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0x63E6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x63E6: 3/3 aligned access(es) use 0x63E6; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x66A0A; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x66A0A; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x63E6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x63E6: 3/3 aligned access(es) use 0x63E6; 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x6714A; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x6718A; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x63E6` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x63e6], edx` in CChat::RecalcFontSize at 0x66BFA; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 </details>

@@ -29,13 +29,13 @@ Type: `CDialog*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x21A0B8` | verified | xref | sampapi | auto: in .data; 16 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1021a0b8] at 0xCD6B -> ecx -> call CDialog::Show |
-| 0.3.7-R2 | `0x21A0C0` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0B8: 1/1 aligned instruction(s) use 0x21A0C0; in .data; 16 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1021a0c0] at 0xCD6B -> ecx -> call CDialog::Show |
-| 0.3.7-R3 | `0x26E898` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E898: 1/1 aligned instruction(s) use 0x26E898; in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026e898] at 0xF96B -> ecx -> call CDialog::Show |
-| 0.3.7-R3-1 | `0x26E898` | verified | xref | sampapi | auto: in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026e898] at 0xF96B -> ecx -> call CDialog::Show |
-| 0.3.7-R4 | `0x26E9C8` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB50: 1/1 aligned instruction(s) use 0x26E9C8; in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026e9c8] at 0xFC8B -> ecx -> call CDialog::Show |
-| 0.3.7-R5 | `0x26EB50` | verified | xref | sampapi | auto: in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026eb50] at 0xFCAB -> ecx -> call CDialog::Show |
-| 0.3.DL | `0x2AC9E0` | verified | xref | sampapi | auto: in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x102ac9e0] at 0xFB7B -> ecx -> call CDialog::Show |
+| 0.3.7-R1 | `0x21A0B8` | verified | xref | sampapi | auto: in .data; 16 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1021a0b8] at 0xCD6B -> ecx -> call CDialog::Show; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x21A0C0` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0B8: 1/1 aligned instruction(s) use 0x21A0C0; in .data; 16 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1021a0c0] at 0xCD6B -> ecx -> call CDialog::Show; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x26E898` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E898: 1/1 aligned instruction(s) use 0x26E898; in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026e898] at 0xF96B -> ecx -> call CDialog::Show; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x26E898` | verified | xref | sampapi | auto: in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026e898] at 0xF96B -> ecx -> call CDialog::Show; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x26E9C8` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB50: 1/1 aligned instruction(s) use 0x26E9C8; in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026e9c8] at 0xFC8B -> ecx -> call CDialog::Show; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x26EB50` | verified | xref | sampapi | auto: in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x1026eb50] at 0xFCAB -> ecx -> call CDialog::Show; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x2AC9E0` | verified | xref | sampapi | auto: in .data; 17 instruction(s) use it; 8 load(s) used as this for CDialog methods, e.g. mov ecx, dword ptr [0x102ac9e0] at 0xFB7B -> ecx -> call CDialog::Show; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 </details>
 
@@ -231,13 +231,13 @@ Type: `IDirect3DDevice9*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6AE36 |
-| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6AEE6 |
-| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6ED36 |
-| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6ED36 |
-| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6F456 |
-| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6F486 |
-| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6EEC6 |
+| 0.3.7-R1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6AE36; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6AEE6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6ED36; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6ED36; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6F456; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6F486; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x0` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx], eax` in CDialog::CDialog at 0x6EEC6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CDialog::m_position`
 
@@ -247,13 +247,13 @@ Type: `unsigned long[2]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6AF20 |
-| 0.3.7-R2 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6AFD0 |
-| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6EE20 |
-| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6EE20 |
-| 0.3.7-R4 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6F540 |
-| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6F570 |
-| 0.3.DL | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6EFB0 |
+| 0.3.7-R1 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6AF20; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6AFD0; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6EE20; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6EE20; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x4: 2/2 aligned access(es) use 0x4; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6F540; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6F570; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x4` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ecx` in CDialog::UpdateRects at 0x6EFB0; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CDialog::m_size`
 
@@ -263,13 +263,13 @@ Type: `unsigned long[2]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6AE55 |
-| 0.3.7-R2 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xC: 11/11 aligned access(es) use 0xC; 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6AF05 |
-| 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 11/11 aligned access(es) use 0xC; 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6ED55 |
-| 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6ED55 |
-| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xC: 11/11 aligned access(es) use 0xC; 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6F475 |
-| 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6F4A5 |
-| 0.3.DL | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6EEE5 |
+| 0.3.7-R1 | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6AE55; same instruction uses it in 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.7-R4 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R2 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0xC: 11/11 aligned access(es) use 0xC; 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6AF05; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.7-R4 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R3 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xC: 11/11 aligned access(es) use 0xC; 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6ED55; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R3-1 (11), 0.3.7-R4 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R3-1 | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6ED55; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R4 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R4 | `0xC` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0xC: 11/11 aligned access(es) use 0xC; 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6F475; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.7-R5 (11), 0.3.DL (11) |
+| 0.3.7-R5 | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6F4A5; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.DL (11) |
+| 0.3.DL | `0xC` | verified | struct-access | sampapi | auto: 11 access(es) of width 4, e.g. `mov dword ptr [edx + 0xc], 0x258` in CDialog::CDialog at 0x6EEE5; same instruction uses it in 0.3.7-R1 (11), 0.3.7-R2 (11), 0.3.7-R3 (11), 0.3.7-R3-1 (11), 0.3.7-R4 (11), 0.3.7-R5 (11) |
 
 ### `CDialog::m_buttonOffset`
 
@@ -279,13 +279,13 @@ Type: `unsigned long[2]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6AE63 |
-| 0.3.7-R2 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x14: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6AF13 |
-| 0.3.7-R3 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6ED63 |
-| 0.3.7-R3-1 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6ED63 |
-| 0.3.7-R4 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x14: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6F483 |
-| 0.3.7-R5 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6F4B3 |
-| 0.3.DL | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6EEF3 |
+| 0.3.7-R1 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6AE63; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x14: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6AF13; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6ED63; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6ED63; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x14: 6/6 aligned access(es) use 0x14; 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6F483; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6F4B3; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x14` | verified | struct-access | sampapi | auto: 6 access(es) of width 4, e.g. `mov dword ptr [edx + 0x14], 0x64` in CDialog::CDialog at 0x6EEF3; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
 
 ### `CDialog::m_pDialog`
 
@@ -295,13 +295,13 @@ Type: `CDXUTDialog*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6AE3B |
-| 0.3.7-R2 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C: 18/18 aligned access(es) use 0x1C; 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6AEEB |
-| 0.3.7-R3 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C: 18/18 aligned access(es) use 0x1C; 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6ED3B |
-| 0.3.7-R3-1 | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6ED3B |
-| 0.3.7-R4 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1C: 18/18 aligned access(es) use 0x1C; 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6F45B |
-| 0.3.7-R5 | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6F48B |
-| 0.3.DL | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6EECB |
+| 0.3.7-R1 | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6AE3B; same instruction uses it in 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.7-R4 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R2 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1C: 18/18 aligned access(es) use 0x1C; 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6AEEB; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.7-R4 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R3 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1C: 18/18 aligned access(es) use 0x1C; 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6ED3B; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R3-1 (18), 0.3.7-R4 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R3-1 | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6ED3B; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R4 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R4 | `0x1C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1C: 18/18 aligned access(es) use 0x1C; 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6F45B; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.7-R5 (18), 0.3.DL (18) |
+| 0.3.7-R5 | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6F48B; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.DL (18) |
+| 0.3.DL | `0x1C` | verified | struct-access | sampapi | auto: 18 access(es) of width 4, e.g. `mov dword ptr [edx + 0x1c], eax` in CDialog::CDialog at 0x6EECB; same instruction uses it in 0.3.7-R1 (18), 0.3.7-R2 (18), 0.3.7-R3 (18), 0.3.7-R3-1 (18), 0.3.7-R4 (18), 0.3.7-R5 (18) |
 
 ### `CDialog::m_pListbox`
 
@@ -311,13 +311,13 @@ Type: `CDXUTListBox*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6B430 |
-| 0.3.7-R2 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x20: 10/10 aligned access(es) use 0x20; 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6B4E0 |
-| 0.3.7-R3 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x20: 10/10 aligned access(es) use 0x20; 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6F330 |
-| 0.3.7-R3-1 | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6F330 |
-| 0.3.7-R4 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x20: 10/10 aligned access(es) use 0x20; 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6FA50 |
-| 0.3.7-R5 | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6FA80 |
-| 0.3.DL | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6F4C0 |
+| 0.3.7-R1 | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6B430; same instruction uses it in 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R2 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x20: 10/10 aligned access(es) use 0x20; 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6B4E0; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R3 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x20: 10/10 aligned access(es) use 0x20; 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6F330; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R3-1 | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6F330; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R4 | `0x20` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x20: 10/10 aligned access(es) use 0x20; 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6FA50; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R5 | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6FA80; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.DL (10) |
+| 0.3.DL | `0x20` | verified | struct-access | sampapi | auto: 10 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], eax` in CDialog::ResetDialogControls at 0x6F4C0; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10) |
 
 ### `CDialog::m_pEditbox`
 
@@ -327,13 +327,13 @@ Type: `CDXUTIMEEditBox*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6B002 |
-| 0.3.7-R2 | `0x24` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x24: 4/4 aligned access(es) use 0x24; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6B0B2 |
-| 0.3.7-R3 | `0x24` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x24: 4/4 aligned access(es) use 0x24; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6EF02 |
-| 0.3.7-R3-1 | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6EF02 |
-| 0.3.7-R4 | `0x24` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x24: 4/4 aligned access(es) use 0x24; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6F622 |
-| 0.3.7-R5 | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6F652 |
-| 0.3.DL | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6F092 |
+| 0.3.7-R1 | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6B002; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x24` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x24: 4/4 aligned access(es) use 0x24; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6B0B2; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x24` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x24: 4/4 aligned access(es) use 0x24; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6EF02; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6EF02; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x24` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x24: 4/4 aligned access(es) use 0x24; 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6F622; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6F652; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x24` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x24]` in CDialog::UpdateRects at 0x6F092; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
 
 ### `CDialog::m_bIsActive`
 
@@ -343,13 +343,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6AE3E |
-| 0.3.7-R2 | `0x28` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x28: 5/5 aligned access(es) use 0x28; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6AEEE |
-| 0.3.7-R3 | `0x28` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x28: 5/5 aligned access(es) use 0x28; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6ED3E |
-| 0.3.7-R3-1 | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6ED3E |
-| 0.3.7-R4 | `0x28` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x28: 5/5 aligned access(es) use 0x28; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6F45E |
-| 0.3.7-R5 | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6F48E |
-| 0.3.DL | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6EECE |
+| 0.3.7-R1 | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6AE3E; same instruction uses it in 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R2 | `0x28` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x28: 5/5 aligned access(es) use 0x28; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6AEEE; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3 | `0x28` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x28: 5/5 aligned access(es) use 0x28; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6ED3E; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R3-1 | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6ED3E; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R4 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R4 | `0x28` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x28: 5/5 aligned access(es) use 0x28; 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6F45E; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R5 (5), 0.3.DL (5) |
+| 0.3.7-R5 | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6F48E; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.DL (5) |
+| 0.3.DL | `0x28` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [edx + 0x28], eax` in CDialog::CDialog at 0x6EECE; same instruction uses it in 0.3.7-R1 (5), 0.3.7-R2 (5), 0.3.7-R3 (5), 0.3.7-R3-1 (5), 0.3.7-R4 (5), 0.3.7-R5 (5) |
 
 ### `CDialog::m_nType`
 
@@ -359,13 +359,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6AE47 |
-| 0.3.7-R2 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6AEF7 |
-| 0.3.7-R3 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6ED47 |
-| 0.3.7-R3-1 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6ED47 |
-| 0.3.7-R4 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6F467 |
-| 0.3.7-R5 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6F497 |
-| 0.3.DL | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6EED7 |
+| 0.3.7-R1 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6AE47; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6AEF7; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6ED47; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6ED47; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x2C` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2C: 3/3 aligned access(es) use 0x2C; 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6F467; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6F497; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x2C` | verified | struct-access | sampapi | auto: 3 access(es) of width 4, e.g. `mov dword ptr [edx + 0x2c], eax` in CDialog::CDialog at 0x6EED7; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
 
 ### `CDialog::m_nId`
 
@@ -375,13 +375,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6AE44 |
-| 0.3.7-R2 | `0x30` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x30: 2/2 aligned access(es) use 0x30; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6AEF4 |
-| 0.3.7-R3 | `0x30` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30: 2/2 aligned access(es) use 0x30; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6ED44 |
-| 0.3.7-R3-1 | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6ED44 |
-| 0.3.7-R4 | `0x30` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x30: 2/2 aligned access(es) use 0x30; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6F464 |
-| 0.3.7-R5 | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6F494 |
-| 0.3.DL | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6EED4 |
+| 0.3.7-R1 | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6AE44; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x30` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x30: 2/2 aligned access(es) use 0x30; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6AEF4; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x30` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30: 2/2 aligned access(es) use 0x30; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6ED44; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6ED44; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x30` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x30: 2/2 aligned access(es) use 0x30; 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6F464; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6F494; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x30` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [edx + 0x30], eax` in CDialog::CDialog at 0x6EED4; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CDialog::m_szText`
 
@@ -391,13 +391,13 @@ Type: `char*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6AE41 |
-| 0.3.7-R2 | `0x34` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x34: 2/2 aligned access(es) use 0x34; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6AEF1 |
-| 0.3.7-R3 | `0x34` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x34: 2/2 aligned access(es) use 0x34; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6ED41 |
-| 0.3.7-R3-1 | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6ED41 |
-| 0.3.7-R4 | `0x34` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x34: 2/2 aligned access(es) use 0x34; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6F461 |
-| 0.3.7-R5 | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6F491 |
-| 0.3.DL | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6EED1 |
+| 0.3.7-R1 | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6AE41; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x34` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x34: 2/2 aligned access(es) use 0x34; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6AEF1; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x34` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x34: 2/2 aligned access(es) use 0x34; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6ED41; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6ED41; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x34` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x34: 2/2 aligned access(es) use 0x34; 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6F461; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6F491; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x34` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [edx + 0x34], eax` in CDialog::CDialog at 0x6EED1; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 ### `CDialog::m_textSize`
 
@@ -439,13 +439,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x6C13B |
-| 0.3.7-R2 | `0x81` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x81: 1/1 aligned access(es) use 0x81; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x6C1EB |
-| 0.3.7-R3 | `0x81` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x81: 1/1 aligned access(es) use 0x81; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7003B |
-| 0.3.7-R3-1 | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7003B |
-| 0.3.7-R4 | `0x81` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x81: 1/1 aligned access(es) use 0x81; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7075B |
-| 0.3.7-R5 | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7072B |
-| 0.3.DL | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x701CB |
+| 0.3.7-R1 | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x6C13B; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R2 | `0x81` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x81: 1/1 aligned access(es) use 0x81; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x6C1EB; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3 | `0x81` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x81: 1/1 aligned access(es) use 0x81; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7003B; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R3-1 | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7003B; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R4 | `0x81` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x81: 1/1 aligned access(es) use 0x81; 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7075B; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1) |
+| 0.3.7-R5 | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x7072B; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1) |
+| 0.3.DL | `0x81` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x81]` in CDialog::Close at 0x701CB; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1) |
 
 ### `CDialog::pad`
 
