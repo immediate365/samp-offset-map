@@ -37,7 +37,7 @@ using sampcompat::Confidence;
 using sampcompat::Item;
 using sampcompat::Kind;
 
-static const char* const kTestVersion = "1.3";
+static const char* const kTestVersion = "1.4";
 
 // ------------------------------------------------------------------------------ results
 
@@ -161,8 +161,11 @@ static std::string trim(const std::string& s) {
     return a == std::string::npos ? std::string() : s.substr(a, b - a + 1);
 }
 
-static void loadConfig() {
-    FILE* f = std::fopen((gameDir() + "sampcompat-test.ini").c_str(), "r");
+// sampcompat-test-<build>.ini first (one per build, for several games at once), then
+// sampcompat-test.ini.
+static void loadConfig(const char* build) {
+    FILE* f = std::fopen((gameDir() + "sampcompat-test-" + build + ".ini").c_str(), "r");
+    if (!f) f = std::fopen((gameDir() + "sampcompat-test.ini").c_str(), "r");
     if (!f) return;
     char line[512];
     while (std::fgets(line, sizeof line, f)) {
@@ -1173,6 +1176,21 @@ static void checkKnownValues(const Live& l) {
                 if (auto f = fn<BOOL, unsigned short>(off::CPlayerPool::IsNPC))
                     getter(off::CPlayerPool::IsNPC, (f(pp, uid) != 0) == (*npc == "1"),
                            fmt("%d", f(pp, uid)), *npc);
+            // Other test clients (several games at once) are players, not NPCs: IsNPC must be 0
+            // for them, so a function that returns 1 regardless cannot pass.
+            if (const auto* prefix = cfg("remote.humans"))
+                if (auto f = fn<BOOL, unsigned short>(off::CPlayerPool::IsNPC)) {
+                    auto getName = fn<const char*, unsigned short>(off::CPlayerPool::GetName);
+                    auto isConnected = fn<BOOL, unsigned short>(off::CPlayerPool::IsConnected);
+                    for (unsigned short h = 0; getName && isConnected && h < 1004; ++h) {
+                        std::string n;
+                        if (h == uid || !isConnected(pp, h) || !cstring(getName(pp, h), 25, &n) ||
+                            n.rfind(*prefix, 0) != 0)
+                            continue;
+                        getter(off::CPlayerPool::IsNPC, f(pp, h) == 0,
+                               fmt("%d for player \"%s\"", f(pp, h), n.c_str()), "0");
+                    }
+                }
             if (auto f = fn<int, unsigned short>(off::CPlayerPool::GetPing))
                 add(St::Info, "remote.ping",
                     fmt("GetPing(%d) %d (an NPC's ping is the server's "
@@ -1402,7 +1420,6 @@ static void waitForTestServer(const Live& l) {
 }
 
 static DWORD WINAPI worker(LPVOID) {
-    loadConfig();
     // ASI plugins load before samp.dll.
     while (!(g_samp = sampcompat::Samp::detect()).detected().base) ::Sleep(100);
     if (!g_samp) {
@@ -1419,6 +1436,7 @@ static DWORD WINAPI worker(LPVOID) {
         return 0;
     }
     g_loose = sampcompat::Samp(g_samp.detected(), sampcompat::Policy{Confidence::Unverified});
+    loadConfig(sampcompat::toString(g_samp.version()));
     staticChecks();
     write("static checks only: waiting for the game to connect");
 

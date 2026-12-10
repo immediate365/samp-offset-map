@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -106,6 +107,7 @@ def plugin_expectations(player: str | None) -> dict[str, str]:
         "local.money": str(PAWN["SCT_LOCAL_MONEY"]),
         "local.rgba": hex(PAWN["SCT_LOCAL_RGBA"]),
         "remote.name": NPC_NAME,
+        "remote.humans": "sctest_",  # other test games, when run in parallel: IsNPC must be 0
         "remote.score": str(PAWN["SCT_NPC_SCORE"]),
         "remote.npc": "1",
         "remote.rgba": hex(PAWN["SCT_NPC_RGBA"]),
@@ -188,13 +190,6 @@ def wait_or_kill(pid: int, seconds: float) -> bool:
         return True
     finally:
         kernel32.CloseHandle(h)
-
-
-def gta_running() -> bool:
-    out = subprocess.run(
-        ["tasklist", "/FI", "IMAGENAME eq gta_sa.exe", "/NH"], capture_output=True, text=True
-    ).stdout
-    return "gta_sa.exe" in out
 
 
 def start_server(server: Path, include: Path) -> subprocess.Popen:
@@ -319,6 +314,7 @@ def run_build(args, version: str, dll: Path) -> dict:
     player = f"sctest_{short}"
     report = game / f"sampcompat-test-{version}.txt"
     report.unlink(missing_ok=True)
+    report.with_suffix(".results").unlink(missing_ok=True)
     ini = [
         "# Written by tests/ingame/run_ingame.py; removed when the run ends.",
         "auto = 1",
@@ -326,7 +322,7 @@ def run_build(args, version: str, dll: Path) -> dict:
         f"wait = {args.wait}",
     ]
     ini += [f"{k} = {v}" for k, v in plugin_expectations(player).items()]
-    (game / "sampcompat-test.ini").write_text("\n".join(ini) + "\n", encoding="utf-8")
+    (game / f"sampcompat-test-{version}.ini").write_text("\n".join(ini) + "\n", encoding="utf-8")
 
     out = subprocess.run(
         [
@@ -409,6 +405,19 @@ def main() -> int:
         action="store_true",
         help="only run the test server; you start the game and connect yourself",
     )
+    ap.add_argument(
+        "--parallel",
+        type=int,
+        default=1,
+        help="games to run at once (needs a game that allows several instances)",
+    )
+    ap.add_argument(
+        "--multi-instance",
+        type=Path,
+        metavar="ASI",
+        help="a plugin that lets several games run at once (e.g. mpgtasa.asi): put next to "
+        "gta_sa.exe for the run and removed after it, unless it was there already",
+    )
     ap.add_argument("builds", nargs="*", default=BUILDS)
     args = ap.parse_args()
     if os.name != "nt":
@@ -425,30 +434,38 @@ def main() -> int:
     unknown = [b for b in args.builds if b not in BUILDS]
     if unknown:
         sys.exit(f"unknown build(s): {', '.join(unknown)}; known: {', '.join(BUILDS)}")
-    if gta_running():
-        sys.exit("gta_sa.exe is already running: close it first")
 
     install_plugin(asi, args.game)
+    added: Path | None = None
+    if args.multi_instance:
+        dst = args.game / args.multi_instance.name
+        if not dst.exists():
+            shutil.copy2(args.multi_instance, dst)
+            added = dst
+    elif args.parallel > 1:
+        print("note: without a multi-instance plugin the game quits when another one is running")
     server = start_server(args.server, args.game)
-    results = []
+
+    def one(v: str) -> dict:
+        dll = args.clients / v / "samp.dll"
+        if not dll.exists():
+            return {"version": v, "status": f"no samp.dll at {dll}"}
+        time.sleep(5 * (args.builds.index(v) % max(1, args.parallel)))  # stagger the starts
+        print(f"{v}: running ...", flush=True)
+        r = run_build(args, v, dll)
+        counts = f", {r['pass']} PASS, {r['fail']} FAIL, {r['warn']} WARN" if "pass" in r else ""
+        print(f"{v}: {r['status']}{counts}", flush=True)
+        return r
+
     try:
-        for v in args.builds:
-            dll = args.clients / v / "samp.dll"
-            if not dll.exists():
-                results.append({"version": v, "status": f"no samp.dll at {dll}"})
-                continue
-            print(f"{v}: running ...", flush=True)
-            results.append(run_build(args, v, dll))
-            r = results[-1]
-            print(
-                f"{v}: {r['status']}"
-                + (
-                    f", {r['pass']} PASS, {r['fail']} FAIL, {r['warn']} WARN" if "pass" in r else ""
-                ),
-                flush=True,
-            )
+        # Several games at once if the game allows it: they also see each other as players.
+        with ThreadPoolExecutor(max_workers=max(1, args.parallel)) as pool:
+            results = list(pool.map(one, args.builds))
     finally:
-        (args.game / "sampcompat-test.ini").unlink(missing_ok=True)
+        for v in BUILDS:
+            (args.game / f"sampcompat-test-{v}.ini").unlink(missing_ok=True)
+        if added:
+            added.unlink(missing_ok=True)
         server.terminate()
         try:
             server.wait(10)

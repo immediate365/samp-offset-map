@@ -1022,8 +1022,8 @@ Signature: `void __thiscall(CNetGame* this)`
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
 | `pad_0` | `0x0` ?? | ? | `0x0` ?? | `0x0` ?? | `0x0` ?? | `0x4` ?? | `0x0` ?? |
-| `m_szHostAddress` | `0x20` | ? | `0x30` ~ | `0x30` ~ | `0x30` ~ | `0x30` ~ | `0x30` ~ |
-| `m_szHostname` | `0x121` | ? | `0x131` ~ | `0x131` ~ | `0x131` ~ | `0x131` ~ | `0x131` ~ |
+| `m_szHostAddress` | `0x20` | ? | `0x30` | `0x30` | `0x30` | `0x30` | `0x30` |
+| `m_szHostname` | `0x121` | ? | `0x131` | `0x131` | `0x131` | `0x131` | `0x131` |
 | `m_bDisableCollision` | `0x222` ?? | ? | `0x232` | `0x232` | `0x232` | `0x232` | `0x232` |
 | `m_bUpdateCameraTarget` | `0x223` ?? | ? | `0x233` | `0x233` | `0x233` | `0x233` | `0x233` |
 | `m_bNametagStatus` | `0x224` ?? | ? | `0x234` | `0x234` | `0x234` | `0x234` | `0x234` |
@@ -1065,11 +1065,11 @@ Type: `char[257]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x20` | verified | manual | sampapi | in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's IP address, confirmed by hand |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x30` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30: 3/3 aligned access(es) use 0x30; 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9 |
-| 0.3.7-R3-1 | `0x30` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9 |
-| 0.3.7-R4 | `0x30` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x30: 3/3 aligned access(es) use 0x30; 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8959 |
-| 0.3.7-R5 | `0x30` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8969 |
-| 0.3.DL | `0x30` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8659 |
+| 0.3.7-R3 | `0x30` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read "127.0.0.1", expected "127.0.0.1" |
+| 0.3.7-R3-1 | `0x30` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read "127.0.0.1", expected "127.0.0.1" |
+| 0.3.7-R4 | `0x30` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read "127.0.0.1", expected "127.0.0.1" |
+| 0.3.7-R5 | `0x30` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read "127.0.0.1", expected "127.0.0.1" |
+| 0.3.DL | `0x30` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read "127.0.0.1", expected "127.0.0.1" |
 
 ### `CNetGame::m_szHostname`
 
@@ -1081,11 +1081,11 @@ Type: `char[257]`
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x121` | verified | manual | sampapi | in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's name, confirmed by hand |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0x131` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x131: 1/1 aligned access(es) use 0x131; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605 |
-| 0.3.7-R3-1 | `0x131` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605 |
-| 0.3.7-R4 | `0x131` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x131: 1/1 aligned access(es) use 0x131; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB935 |
-| 0.3.7-R5 | `0x131` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB945 |
-| 0.3.DL | `0x131` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB625 |
+| 0.3.7-R3 | `0x131` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read "sampcompat-test-server", expected "sampcompat-test-server" |
+| 0.3.7-R3-1 | `0x131` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read "sampcompat-test-server", expected "sampcompat-test-server" |
+| 0.3.7-R4 | `0x131` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read "sampcompat-test-server", expected "sampcompat-test-server" |
+| 0.3.7-R5 | `0x131` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read "sampcompat-test-server", expected "sampcompat-test-server" |
+| 0.3.DL | `0x131` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read "sampcompat-test-server", expected "sampcompat-test-server" |
 
 ### `CNetGame::m_bDisableCollision`
 

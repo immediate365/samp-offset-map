@@ -673,22 +673,22 @@ members:
   versions:
     0.3.7-R1: {offset: 0x20, confidence: verified, method: manual, source: sampapi, evidence: "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's IP address, confirmed by hand"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {offset: 0x30, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x30: 3/3 aligned access(es) use 0x30; 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9"}
-    0.3.7-R3-1: {offset: 0x30, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9"}
-    0.3.7-R4: {offset: 0x30, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x30: 3/3 aligned access(es) use 0x30; 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8959"}
-    0.3.7-R5: {offset: 0x30, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8969"}
-    0.3.DL: {offset: 0x30, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8659"}
+    0.3.7-R3: {offset: 0x30, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""}
+    0.3.7-R3-1: {offset: 0x30, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""}
+    0.3.7-R4: {offset: 0x30, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""}
+    0.3.7-R5: {offset: 0x30, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""}
+    0.3.DL: {offset: 0x30, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""}
 - name: m_szHostname
   description: "Field m_szHostname of CNetGame. (Imported from SAMP-API; description pending.)"
   type: "char[257]"
   versions:
     0.3.7-R1: {offset: 0x121, confidence: verified, method: manual, source: sampapi, evidence: "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's name, confirmed by hand"}
     0.3.7-R2: {status: unknown}
-    0.3.7-R3: {offset: 0x131, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x131: 1/1 aligned access(es) use 0x131; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605"}
-    0.3.7-R3-1: {offset: 0x131, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605"}
-    0.3.7-R4: {offset: 0x131, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x131: 1/1 aligned access(es) use 0x131; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB935"}
-    0.3.7-R5: {offset: 0x131, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB945"}
-    0.3.DL: {offset: 0x131, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB625"}
+    0.3.7-R3: {offset: 0x131, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""}
+    0.3.7-R3-1: {offset: 0x131, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""}
+    0.3.7-R4: {offset: 0x131, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""}
+    0.3.7-R5: {offset: 0x131, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""}
+    0.3.DL: {offset: 0x131, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""}
 - name: m_bDisableCollision
   description: "Field m_bDisableCollision of CNetGame. (Imported from SAMP-API; description pending.)"
   type: bool

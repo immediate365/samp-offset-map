@@ -18,6 +18,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import MAP_DIR
 from .fmt import format_doc, schema_ref_for
 from .mapfile import SECTIONS, load, map_files
 from .versions import version_ids
@@ -74,9 +75,9 @@ def weak(want: str) -> bool:
         return False
 
 
-def _items(vid: str):
+def _items(root: Path):
     """(path, doc, section, item, ident) for every map item."""
-    for path in map_files():
+    for path in map_files(root):
         doc = load(path)
         for section in SECTIONS:
             for item in doc.get(section) or []:
@@ -107,7 +108,9 @@ def how(ident: str, section: str) -> str:
     }.get(section, section)
 
 
-def plan(vid: str, results: list[Results]) -> dict[str, list[tuple[str, str, str]]]:
+def plan(
+    vid: str, results: list[Results], root: Path = MAP_DIR
+) -> dict[str, list[tuple[str, str, str]]]:
     """Category -> [(ident, confidence, covered)] for items not verified in `vid`."""
     covered: dict[str, str] = {}
     for r in results:
@@ -116,7 +119,7 @@ def plan(vid: str, results: list[Results]) -> dict[str, list[tuple[str, str, str
         for c in r.checks:
             covered[c.item] = "pass" if c.ok else "FAIL"
     out: dict[str, list[tuple[str, str, str]]] = {}
-    for _path, _doc, section, item, ident in _items(vid):
+    for _path, _doc, section, item, ident in _items(root):
         e = item["versions"].get(vid) or {}
         conf = e.get("confidence") or e.get("status", "unknown")
         if conf == "verified" or conf == "absent":
@@ -125,22 +128,19 @@ def plan(vid: str, results: list[Results]) -> dict[str, list[tuple[str, str, str
     return out
 
 
-def promote(results: list[Results], dry_run: bool = False) -> list[str]:
+def promote(results: list[Results], dry_run: bool = False, root: Path = MAP_DIR) -> list[str]:
     """Applies passing checks to the map. Returns one line per decision."""
     versions = version_ids()
-    by_build: dict[str, dict[str, tuple[Check, Results]]] = {}
+    by_build: dict[str, dict[str, list[tuple[Check, Results]]]] = {}
     for r in results:
         if r.build not in versions:
             raise ValueError(f"{r.path}: unknown build {r.build}")
         for c in r.checks:
-            # A failure in any run outweighs passes in others.
-            prev = by_build.setdefault(r.build, {}).get(c.item)
-            if prev is None or (prev[0].ok and not c.ok):
-                by_build[r.build][c.item] = (c, r)
+            by_build.setdefault(r.build, {}).setdefault(c.item, []).append((c, r))
 
     log: list[str] = []
     seen: set[tuple[str, str]] = set()
-    for path in map_files():
+    for path in map_files(root):
         doc = load(path)
         changed = False
         for section, key in list(SECTIONS.items()):
@@ -150,10 +150,12 @@ def promote(results: list[Results], dry_run: bool = False) -> list[str]:
                     if ident not in checks:
                         continue
                     seen.add((vid, ident))
-                    c, r = checks[ident]
+                    runs = checks[ident]
+                    # A failure in any check outweighs passes in others.
+                    c, r = next(((c, r) for c, r in runs if not c.ok), runs[0])
                     e = item["versions"].get(vid) or {}
                     where = f"{vid} {ident}"
-                    if e.get(key) != c.value:
+                    if any(e.get(key) != x.value for x, _ in runs):
                         log.append(
                             f"skipped  {where}: tested 0x{c.value:X}, the map now has "
                             f"{hex(e[key]) if key in e else 'nothing'}: run the test again"
@@ -165,7 +167,10 @@ def promote(results: list[Results], dry_run: bool = False) -> list[str]:
                             f"expected {c.want}"
                         )
                         continue
-                    target = "likely" if weak(c.want) else "verified"
+                    # Weak only if every check expected the same 0 or 1: a function that read 1
+                    # for an NPC and 0 for a player has been told apart from a constant.
+                    wants = {x.want.strip() for x, _ in runs}
+                    target = "likely" if len(wants) == 1 and weak(c.want) else "verified"
                     have = e.get("confidence", "unverified")
                     if RANK.get(have, 0) >= RANK[target]:
                         log.append(f"ok       {where}: already {have}")
@@ -175,7 +180,12 @@ def promote(results: list[Results], dry_run: bool = False) -> list[str]:
                             "confidence": target,
                             "method": "manual",
                             "evidence": f"in-game: sampcompat-test {r.test} on {vid} against the "
-                            f"test server ({r.date}) read {c.got}, expected {c.want}",
+                            f"test server ({r.date}) read {c.got}, expected {c.want}"
+                            + "".join(
+                                f"; read {x.got}, expected {x.want}"
+                                for x, _ in runs[1:]
+                                if x.want.strip() != c.want.strip()
+                            )[:200],
                         }
                     )
                     item["versions"][vid] = e

@@ -73,7 +73,8 @@ build's `samp.dll` (loaded from where it is: nothing in the game folder is repla
 waits while the server spawns the player, seats them in a vehicle and shows a dialog, runs the
 checks, writes the report and closes the game. About a minute per build; at the end it prints
 one line per build. Name builds to run only some (`... 0.3.7-R1 0.3.DL`); `--out <folder>` also
-copies the reports. Your other ASI plugins stay loaded, so a crash may come from one of them:
+copies the reports. If your game allows several instances, `--parallel 7` runs all builds at once
+(the test games then also check `IsNPC` on each other: 0 for a player, 1 for the NPC). Your other ASI plugins stay loaded, so a crash may come from one of them:
 the report says how far the test got.
 
 ### Turning results into map entries

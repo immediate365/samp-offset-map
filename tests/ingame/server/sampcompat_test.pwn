@@ -9,7 +9,7 @@
 #include <open.mp>
 #include "sampcompat_expect.inc"
 
-new g_vehicle = INVALID_VEHICLE_ID;
+new g_vehicle[MAX_PLAYERS] = {INVALID_VEHICLE_ID, ...};
 new g_npc = INVALID_PLAYER_ID;
 
 main() {}
@@ -21,9 +21,9 @@ public OnGameModeInit()
     SetWeather(SCT_WEATHER);
     AddPlayerClass(SCT_SKIN, SCT_SPAWN_X, SCT_SPAWN_Y, SCT_SPAWN_Z, SCT_SPAWN_ANGLE,
         WEAPON:SCT_WEAPON1, SCT_AMMO1, WEAPON:SCT_WEAPON2, SCT_AMMO2);
-    // A few vehicles around the spawn, the first one for the player.
-    g_vehicle = CreateVehicle(SCT_VEHICLE_MODEL, SCT_SPAWN_X + 4.0, SCT_SPAWN_Y, SCT_SPAWN_Z, 0.0, 1, 1, -1);
-    for (new i = 1; i < SCT_VEHICLE_COUNT; i++)
+    // A few vehicles around the spawn; each player gets one more of their own (several test
+    // games can be connected at once).
+    for (new i = 0; i < SCT_VEHICLE_COUNT; i++)
         CreateVehicle(SCT_VEHICLE_MODEL, SCT_SPAWN_X + 4.0 + 5.0 * i, SCT_SPAWN_Y + 6.0, SCT_SPAWN_Z, 90.0, 2, 2, -1);
     new npc = NPC_Create(SCT_NPC_NAME);
     if (npc != INVALID_NPC_ID) {
@@ -48,6 +48,13 @@ public SetUpNpc()
             SetPlayerColor(i, SCT_NPC_RGBA);
         }
     }
+    return 1;
+}
+
+public OnPlayerDisconnect(playerid, reason)
+{
+    if (g_vehicle[playerid] != INVALID_VEHICLE_ID) DestroyVehicle(g_vehicle[playerid]);
+    g_vehicle[playerid] = INVALID_VEHICLE_ID;
     return 1;
 }
 
@@ -109,7 +116,10 @@ public OnPlayerSpawn(playerid)
 forward EnterVehicle(playerid);
 public EnterVehicle(playerid)
 {
-    if (g_vehicle != INVALID_VEHICLE_ID) PutPlayerInVehicle(playerid, g_vehicle, 0);
+    if (g_vehicle[playerid] == INVALID_VEHICLE_ID)
+        g_vehicle[playerid] = CreateVehicle(SCT_VEHICLE_MODEL, SCT_SPAWN_X + 4.0 + 6.0 * (playerid % 10),
+            SCT_SPAWN_Y - 8.0 - 6.0 * (playerid / 10), SCT_SPAWN_Z, 0.0, 1, 1, -1);
+    if (g_vehicle[playerid] != INVALID_VEHICLE_ID) PutPlayerInVehicle(playerid, g_vehicle[playerid], 0);
     SetTimerEx("ShowTestDialog", 1500, false, "i", playerid);
     return 1;
 }

@@ -26,7 +26,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `Create` | `0x10D50` | `0x10E00` | `0x13E80` | `0x13E80` | `0x14200` | `0x14250` | `0x14100` |
 | `GetName` | `0x13CE0` | `0x13DA0` | `0x16F00` | `0x16F00` | `0x17570` | `0x175C0` | `0x170D0` |
 | `GetLocalPlayerPing` | `0x6A200` | `0x6A2C0` | `0x6E150` | `0x6E150` | `0x6E880` ~ | `0x6E8C0` | `0x6E2F0` |
-| `GetLocalPlayerScore` | `0x6A1F0` | `0x6A2B0` | `0x6E140` | `0x6E140` | `0x6E870` | `0x6E8B0` ~ | `0x6E2E0` |
+| `GetLocalPlayerScore` | `0x6A1F0` | `0x6A2B0` | `0x6E140` | `0x6E140` | `0x6E870` | `0x6E8B0` | `0x6E2E0` |
 | `Find` | `0x10420` | `0x104C0` | `0x13570` | `0x13570` | `0x13890` | `0x138C0` | `0x137C0` |
 | `GetCount` | `0x10520` | `0x105C0` | `0x13670` | `0x13670` | `0x139A0` | `0x139F0` | `0x138C0` |
 | `ForceCollision` | `0x107B0` | `0x10850` | `0x138C0` | `0x138C0` | `0x13C50` | `0x13C90` | `0x13B50` |
@@ -39,7 +39,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `SetPing` | `0xB6F0` | `0xB6E0` | `0xE1B0` | `0xE1B0` | `0xE4D0` | `0xE4F0` | `0xE380` |
 | `SetScore` | `0xB6C0` | `0xB6A0` | `0xE170` | `0xE170` | `0xE4A0` | `0xE4B0` | `0xE340` |
 | `GetLocalPlayer` | `0x1A30` | `0x1A40` | `0x1A30` | `0x1A30` | `0x1A40` | `0x1A40` | `0x1A80` |
-| `GetScore` | `0x6A190` ~ | `0x6A260` ~ | `0x6E0E0` ~ | `0x6E0E0` ~ | `0x6E810` ~ | `0x6E850` ~ | `0x6E290` ~ |
+| `GetScore` | `0x6A190` | `0x6A260` | `0x6E0E0` | `0x6E0E0` | `0x6E810` | `0x6E850` | `0x6E290` |
 | `GetPing` | `0x6A1C0` ~ | `0x6A280` ~ | `0x6E110` ~ | `0x6E110` ~ | `0x6E840` ~ | `0x6E880` ~ | `0x6E2B0` ~ |
 | `UpdateLargestId` | `0x102B0` | `0x10350` | `0x13400` | `0x13400` | `0x13720` | `0x13750` | `0x13650` |
 | `FindAccessory` | `0x106A0` | `0x10740` | `0x137F0` ~ | `0x137F0` ~ | `0x13B30` | `0x13B70` | `0x13A40` |
@@ -204,7 +204,7 @@ Signature: `int __thiscall(CPlayerPool* this)`
 | 0.3.7-R3 | `0x6E140` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E140 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
 | 0.3.7-R3-1 | `0x6E140` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
 | 0.3.7-R4 | `0x6E870` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E140 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
-| 0.3.7-R5 | `0x6E8B0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1F0 (1.00): 0.3.7-R1 code is as close to CNetGame::GetRakClient at 0x1A50; look-alike code; identity not settled |
+| 0.3.7-R5 | `0x6E8B0` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1234, expected 1234; look-alike code; identity not settled |
 | 0.3.DL | `0x6E2E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.7-R3 0x6E140 (1.00), 0.3.7-R3-1 0x6E140 (1.00), 0.3.7-R4 0x6E870 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20) |
 
 ### `CPlayerPool::Find`
@@ -407,13 +407,13 @@ Signature: `int __thiscall(CPlayerPool* this, ID nPlayer)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6A190` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x6E0E0 (1.00): as close to 0.3.7-R3 CPlayerPool::IsNPC (0xE130); look-alike code; identity not settled |
-| 0.3.7-R2 | `0x6A260` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x6A190 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
-| 0.3.7-R3 | `0x6E0E0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6E0E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
-| 0.3.7-R3-1 | `0x6E0E0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
-| 0.3.7-R4 | `0x6E810` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x6E850 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
-| 0.3.7-R5 | `0x6E850` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
-| 0.3.DL | `0x6E290` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680); look-alike code; identity not settled |
+| 0.3.7-R1 | `0x6A190` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 4321, expected 4321; look-alike code; identity not settled |
+| 0.3.7-R2 | `0x6A260` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 4321, expected 4321; look-alike code; identity not settled |
+| 0.3.7-R3 | `0x6E0E0` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 4321, expected 4321; look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x6E0E0` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 4321, expected 4321; look-alike code; identity not settled |
+| 0.3.7-R4 | `0x6E810` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 4321, expected 4321; look-alike code; identity not settled |
+| 0.3.7-R5 | `0x6E850` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 4321, expected 4321; look-alike code; identity not settled |
+| 0.3.DL | `0x6E290` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 4321, expected 4321; look-alike code; identity not settled |
 
 ### `CPlayerPool::GetPing`
 
