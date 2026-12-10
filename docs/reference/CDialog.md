@@ -217,7 +217,7 @@ Signature: `void __thiscall(CDialog* this, CDXUTDialog* pDialog)`
 | `m_nId` | `0x30` | `0x30` | `0x30` | `0x30` | `0x30` | `0x30` | `0x30` |
 | `m_szText` | `0x34` | `0x34` | `0x34` | `0x34` | `0x34` | `0x34` | `0x34` |
 | `m_textSize` | `0x38` ?? | ? | `0x38` ?? | `0x38` ?? | `0x38` ?? | `0x38` ?? | `0x38` ?? |
-| `m_szCaption` | `0x40` ?? | ? | `0x40` ?? | `0x40` ?? | `0x40` ?? | `0x40` ?? | `0x40` ?? |
+| `m_szCaption` | `0x40` | ? | `0x40` ?? | `0x40` ?? | `0x40` ?? | `0x40` ?? | `0x40` ?? |
 | `m_bServerside` | `0x81` | `0x81` | `0x81` | `0x81` | `0x81` | `0x81` | `0x81` |
 | `pad` | `0x85` ~ | ? | `0x85` ~ | `0x85` ~ | `0x85` ~ | `0x85` ~ | `0x85` ~ |
 
@@ -423,7 +423,7 @@ Type: `char[65]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x40` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x40` | verified | manual | sampapi | in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the caption of the dialog the server showed, confirmed by hand |
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x40` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x40: no aligned access, but every aligned access in CDialog kept its offset and the size is unchanged; no this-relative access in the mapped methods |
 | 0.3.7-R3-1 | `0x40` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |

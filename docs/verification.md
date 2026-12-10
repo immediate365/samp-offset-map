@@ -235,6 +235,20 @@ R1 and R2 ship with a code protector (`.poop0`–`.poop2` sections). The tooling
   not analysed, so some sizes and members cannot be verified from R1 alone. The same items are
   verified in R3-1 and R5, which are not protected.
 
+## Confirmed in-game
+
+Some values have no code that static analysis can follow (a string the server sends, read only
+by the renderer). The [in-game test](ingame-test.md) shows the live value of every member that
+is still unverified; when a person confirms it (the server name really is the server's name),
+the entry becomes `verified` with `method: manual` and evidence saying what was seen:
+
+| Item | Build | Seen in-game |
+|---|---|---|
+| `CNetGame::m_szHostAddress` | 0.3.7-R1 | the joined server's IP address |
+| `CNetGame::m_nPort` | 0.3.7-R1 | the joined server's port |
+| `CNetGame::m_szHostname` | 0.3.7-R1 | the joined server's name |
+| `CDialog::m_szCaption` | 0.3.7-R1 | the caption of the dialog the server showed |
+
 ## Hand-made entries and corrections
 
 When the automatic checks show a source is wrong, the value is corrected by hand (or by a `challenge` step, for layouts): `source:

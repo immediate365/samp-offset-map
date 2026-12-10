@@ -671,7 +671,7 @@ members:
   description: "Field m_szHostAddress of CNetGame. (Imported from SAMP-API; description pending.)"
   type: "char[257]"
   versions:
-    0.3.7-R1: {offset: 0x20, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R1: {offset: 0x20, confidence: verified, method: manual, source: sampapi, evidence: "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's IP address, confirmed by hand"}
     0.3.7-R2: {status: unknown}
     0.3.7-R3: {offset: 0x30, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x30: 3/3 aligned access(es) use 0x30; 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9"}
     0.3.7-R3-1: {offset: 0x30, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9"}
@@ -682,7 +682,7 @@ members:
   description: "Field m_szHostname of CNetGame. (Imported from SAMP-API; description pending.)"
   type: "char[257]"
   versions:
-    0.3.7-R1: {offset: 0x121, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R1: {offset: 0x121, confidence: verified, method: manual, source: sampapi, evidence: "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's name, confirmed by hand"}
     0.3.7-R2: {status: unknown}
     0.3.7-R3: {offset: 0x131, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x131: 1/1 aligned access(es) use 0x131; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605"}
     0.3.7-R3-1: {offset: 0x131, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605"}
@@ -726,7 +726,7 @@ members:
   description: "Field m_nPort of CNetGame. (Imported from SAMP-API; description pending.)"
   type: int
   versions:
-    0.3.7-R1: {offset: 0x225, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R1: {offset: 0x225, confidence: verified, method: manual, source: sampapi, evidence: "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the int at this offset was the joined server's port, confirmed by hand"}
     0.3.7-R2: {status: unknown}
     0.3.7-R3: {offset: 0x235, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x235: 3/3 aligned access(es) use 0x235; 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x85F2; same instruction uses it in 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3)"}
     0.3.7-R3-1: {offset: 0x235, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x235]` in CNetGame::Connect at 0x85F2; same instruction uses it in 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3)"}

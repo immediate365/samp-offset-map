@@ -261,7 +261,7 @@ members:
   description: "Field m_szCaption of CDialog. (Imported from SAMP-API; description pending.)"
   type: "char[65]"
   versions:
-    0.3.7-R1: {offset: 0x40, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R1: {offset: 0x40, confidence: verified, method: manual, source: sampapi, evidence: "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the caption of the dialog the server showed, confirmed by hand"}
     0.3.7-R2: {status: unknown}
     0.3.7-R3: {offset: 0x40, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x40: no aligned access, but every aligned access in CDialog kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
     0.3.7-R3-1: {offset: 0x40, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
