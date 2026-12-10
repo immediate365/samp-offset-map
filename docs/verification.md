@@ -238,16 +238,22 @@ R1 and R2 ship with a code protector (`.poop0`–`.poop2` sections). The tooling
 ## Confirmed in-game
 
 Some values have no code that static analysis can follow (a string the server sends, read only
-by the renderer). The [in-game test](ingame-test.md) shows the live value of every member that
-is still unverified; when a person confirms it (the server name really is the server's name),
-the entry becomes `verified` with `method: manual` and evidence saying what was seen:
+by the renderer). The [in-game test](ingame-test.md) checks them against a running game: on a
+local test server that sets known values (a server name, a spawn point, a score...), the plugin
+reads each item and records, per build, what it read, what was expected and the value the map
+gave. Then:
 
-| Item | Build | Seen in-game |
-|---|---|---|
-| `CNetGame::m_szHostAddress` | 0.3.7-R1 | the joined server's IP address |
-| `CNetGame::m_nPort` | 0.3.7-R1 | the joined server's port |
-| `CNetGame::m_szHostname` | 0.3.7-R1 | the joined server's name |
-| `CDialog::m_szCaption` | 0.3.7-R1 | the caption of the dialog the server showed |
+```
+sampmap ingame plan 0.3.7-R1 sampcompat-test-0.3.7-R1.results    # what is left, what passed
+sampmap ingame promote sampcompat-test-*.results                   # apply what passed
+sampmap build
+```
+
+`promote` makes an item `verified` with `method: manual` and evidence starting `in-game:`
+(what was read and expected). Two limits: an expected value of 0 or 1 only makes an item
+`likely`, since a wrong offset often holds one of those by chance; and an item whose map value
+changed since the run is skipped. A failing check never changes the map: it is printed, for a
+person to look at. The pipeline never rewrites entries whose evidence is not `auto:`.
 
 ## Hand-made entries and corrections
 

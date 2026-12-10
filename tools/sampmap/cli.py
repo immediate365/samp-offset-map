@@ -50,6 +50,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     st.add_argument("versions", nargs="*", help="builds to plant wrong values in (default: all)")
     st.add_argument("--no-evaluate", action="store_true", help="skip the matcher evaluation")
+    ig = sub.add_parser("ingame", help="in-game evidence: what is left, and promoting results")
+    igs = ig.add_subparsers(dest="ingame_cmd", required=True)
+    ip = igs.add_parser("plan", help="list a build's items that are not verified yet")
+    ip.add_argument("version", help="the build, e.g. 0.3.7-R1")
+    ip.add_argument("results", nargs="*", type=Path, help="sampcompat-test-*.results files")
+    ip.add_argument("--all", action="store_true", help="list every item, not only counts")
+    ipr = igs.add_parser("promote", help="raise the confidence of items the in-game test confirmed")
+    ipr.add_argument("results", nargs="+", type=Path, help="sampcompat-test-*.results files")
+    ipr.add_argument("--dry-run", action="store_true", help="only print what would change")
     b = sub.add_parser("build", help="generate offsets.json, docs/reference and C++ tables")
     b.add_argument("--check", action="store_true", help="fail if generated files are stale")
 
@@ -127,6 +136,34 @@ def main(argv: list[str] | None = None) -> int:
             print(prob)
         print(f"{len(map_files())} map file(s), {len(problems)} problem(s)")
         return 1 if problems else 0
+    elif args.cmd == "ingame":
+        from .ingame import parse_results, plan, promote
+
+        results = [parse_results(r) for r in args.results]
+        if args.ingame_cmd == "plan":
+            todo = plan(args.version, results)
+            total = sum(len(v) for v in todo.values())
+            print(f"{args.version}: {total} item(s) not verified")
+            for cat, rows in sorted(todo.items(), key=lambda kv: -len(kv[1])):
+                done = sum(1 for r in rows if r[2] == "pass")
+                fails = sum(1 for r in rows if r[2] == "FAIL")
+                print(
+                    f"\n{len(rows):>4}  {cat}"
+                    + (f"  [{done} pass, {fails} FAIL in the results]" if results else "")
+                )
+                if args.all or results:
+                    for ident, conf, cov in rows:
+                        print(f"      {cov or '-':<5} {conf:<11} {ident}")
+            return 0
+        log = promote(results, dry_run=args.dry_run)
+        for line in log:
+            print(line)
+        n = sum(line.startswith("promoted") for line in log)
+        print(
+            f"\n{n} item(s) {'would be ' if args.dry_run else ''}promoted"
+            + ("; now run `sampmap build`" if n and not args.dry_run else "")
+        )
+        return 1 if any(line.startswith("FAIL") for line in log) else 0
     elif args.cmd == "fmt":
         from .fmt import run
 

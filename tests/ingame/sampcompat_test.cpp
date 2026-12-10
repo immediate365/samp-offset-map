@@ -37,7 +37,7 @@ using sampcompat::Confidence;
 using sampcompat::Item;
 using sampcompat::Kind;
 
-static const char* const kTestVersion = "1.2";
+static const char* const kTestVersion = "1.3";
 
 // ------------------------------------------------------------------------------ results
 
@@ -334,11 +334,11 @@ constexpr std::uintptr_t PlayerPed = 0xB7CD98;   // CWorld::Players[0].m_pPed
 constexpr std::uintptr_t Money = 0xB7CE50;       // CWorld::Players[0].m_nMoney
 constexpr std::uintptr_t ClockHours = 0xB70153;  // CClock::ms_nGameClockHours
 constexpr std::uintptr_t ClockMinutes = 0xB70152;
-constexpr std::uintptr_t Gravity = 0x863984;     // float
-constexpr std::uintptr_t CurrArea = 0xB72914;    // CGame::currArea (interior)
-constexpr std::uintptr_t MenuActive = 0xBA67A4;  // FrontEndMenuManager.m_bMenuActive
+constexpr std::uintptr_t Gravity = 0x863984;        // float
+constexpr std::uintptr_t CurrArea = 0xB72914;       // CGame::currArea (interior)
+constexpr std::uintptr_t MenuActive = 0xBA67A4;     // FrontEndMenuManager.m_bMenuActive
 constexpr std::uintptr_t PlayerVehicle = 0xBA18FC;  // the vehicle the player is in
-constexpr std::uintptr_t D3DDevice = 0xC97C28;   // RwD3D9GetCurrentD3DDevice() result
+constexpr std::uintptr_t D3DDevice = 0xC97C28;      // RwD3D9GetCurrentD3DDevice() result
 }  // namespace gta
 
 template <typename T>
@@ -984,6 +984,21 @@ static void sanityPass(const Live& l) {
 /// A checked value of an item: PASS/FAIL when the map offers it at the default policy; for an
 /// item the map has only as unverified, INFO when it matches (evidence for promoting it) and
 /// WARN when it does not (the library does not use it, so it is not a FAIL of the map).
+// Every known-value check of a map item, for the results file that `sampmap ingame promote`
+// reads: the item, the value (RVA or offset) the map gave when it was tested, what was read and
+// what was expected.
+struct Evidence {
+    std::string id;
+    std::uint32_t value;
+    bool ok;
+    std::string got, want;
+};
+static std::vector<Evidence> g_evidence;
+
+static void record(const Item& it, bool ok, const std::string& got, const std::string& want) {
+    if (const auto v = g_loose.value(it)) g_evidence.push_back({it.id, *v, ok, got, want});
+}
+
 static void verdict(const Item& it, bool ok, const std::string& detail) {
     if (have(it))
         expect(ok, it.id, detail);
@@ -1053,7 +1068,8 @@ static bool compareValue(const std::string& decl, const unsigned char* p, const 
                                    : *reinterpret_cast<const int*>(q);
         *got += fmt("%s%lld", i ? ", " : "", v);
         const long long want_ = static_cast<long long>(w[i]);
-        ok &= v == want_ || (width == 4 && static_cast<unsigned>(v) == static_cast<unsigned>(want_));
+        ok &=
+            v == want_ || (width == 4 && static_cast<unsigned>(v) == static_cast<unsigned>(want_));
     }
     return ok;
 }
@@ -1105,57 +1121,69 @@ static void checkKnownValues(const Live& l) {
             }
             std::string got;
             const bool ok = compareValue(it->decl, p, want, &got);
+            record(*it, ok, got, want);
             verdict(*it, ok, fmt("%s, expected %s", got.c_str(), want.c_str()));
         }
 
         void* pp = l.playerPool;
-        if (const auto* name = cfg("local.name")) {
-            std::string got;
-            if (auto f = fn<const char*>(off::CPlayerPool::GetLocalPlayerName))
+        // A getter's result against the value the server set: evidence for the getter.
+        auto getter = [](const Item& it, bool ok, const std::string& got, const std::string& want) {
+            record(it, ok, got, want);
+            verdict(it, ok, fmt("%s, expected %s", got.c_str(), want.c_str()));
+        };
+        auto num = [](const std::string& s) { return std::strtoul(s.c_str(), nullptr, 0); };
+        if (const auto* name = cfg("local.name"))
+            if (auto f = fn<const char*>(off::CPlayerPool::GetLocalPlayerName)) {
+                std::string got;
                 cstring(f(pp), 25, &got);
-            expect(got == *name, "local.name", fmt("GetLocalPlayerName \"%s\", expected \"%s\"",
-                                                   got.c_str(), name->c_str()));
-        }
+                getter(off::CPlayerPool::GetLocalPlayerName, got == *name, "\"" + got + "\"",
+                       "\"" + *name + "\"");
+            }
         if (const auto* score = cfg("local.score"))
             if (auto f = fn<int>(off::CPlayerPool::GetLocalPlayerScore))
-                expect(f(pp) == std::atoi(score->c_str()), "local.score",
-                       fmt("GetLocalPlayerScore %d, expected %s", f(pp), score->c_str()));
+                getter(off::CPlayerPool::GetLocalPlayerScore,
+                       f(pp) == static_cast<int>(num(*score)), fmt("%d", f(pp)), *score);
         if (const auto* rgba = cfg("local.rgba"))
             if (auto f = fn<unsigned long>(off::CLocalPlayer::GetColorAsRGBA); f && l.localPlayer)
-                expect(f(l.localPlayer) == std::strtoul(rgba->c_str(), nullptr, 0), "local.rgba",
-                       fmt("GetColorAsRGBA 0x%08lX, expected %s", f(l.localPlayer), rgba->c_str()));
+                getter(off::CLocalPlayer::GetColorAsRGBA, f(l.localPlayer) == num(*rgba),
+                       fmt("0x%08lX", f(l.localPlayer)), *rgba);
         if (const auto* money = cfg("local.money"))
             if (auto f = fn<int>(off::CGame::GetPlayerMoney); f && l.game)
-                expect(f(l.game) == std::atoi(money->c_str()), "local.money",
-                       fmt("GetPlayerMoney %d, expected %s", f(l.game), money->c_str()));
+                getter(off::CGame::GetPlayerMoney, f(l.game) == static_cast<int>(num(*money)),
+                       fmt("%d", f(l.game)), *money);
 
         if (const auto* rname = cfg("remote.name")) {
             const int id = findPlayer(pp, *rname);
             if (id < 0) {
-                add(St::Fail, "remote player", fmt("\"%s\" is not connected (or GetName / "
-                                                   "IsConnected are wrong)", rname->c_str()));
+                add(St::Fail, "remote player",
+                    fmt("\"%s\" is not connected (or GetName / "
+                        "IsConnected are wrong)",
+                        rname->c_str()));
                 return;
             }
             const auto uid = static_cast<unsigned short>(id);
             add(St::Info, "remote player", fmt("\"%s\" has id %d", rname->c_str(), id));
+            getter(off::CPlayerPool::GetName, true, "\"" + *rname + "\" found",
+                   "\"" + *rname + "\"");
             if (const auto* score = cfg("remote.score"))
                 if (auto f = fn<int, unsigned short>(off::CPlayerPool::GetScore))
-                    expect(f(pp, uid) == std::atoi(score->c_str()), "remote.score",
-                           fmt("GetScore(%d) %d, expected %s", id, f(pp, uid), score->c_str()));
+                    getter(off::CPlayerPool::GetScore, f(pp, uid) == static_cast<int>(num(*score)),
+                           fmt("%d", f(pp, uid)), *score);
             if (const auto* npc = cfg("remote.npc"))
                 if (auto f = fn<BOOL, unsigned short>(off::CPlayerPool::IsNPC))
-                    expect((f(pp, uid) != 0) == (*npc == "1"), "remote.npc",
-                           fmt("IsNPC(%d) %d, expected %s", id, f(pp, uid), npc->c_str()));
+                    getter(off::CPlayerPool::IsNPC, (f(pp, uid) != 0) == (*npc == "1"),
+                           fmt("%d", f(pp, uid)), *npc);
             if (auto f = fn<int, unsigned short>(off::CPlayerPool::GetPing))
-                add(St::Info, "remote.ping", fmt("GetPing(%d) %d (an NPC's ping is the server's "
-                                                 "value for it; shown, not checked)",
-                                                 id, f(pp, uid)));
+                add(St::Info, "remote.ping",
+                    fmt("GetPing(%d) %d (an NPC's ping is the server's "
+                        "value for it; shown, not checked)",
+                        id, f(pp, uid)));
             auto getPlayer = fn<void*, unsigned short>(off::CPlayerPool::GetPlayer);
             void* rp = getPlayer ? getPlayer(pp, uid) : nullptr;
             if (const auto* rgba = cfg("remote.rgba"))
                 if (auto f = fn<unsigned long>(off::CRemotePlayer::GetColorAsRGBA); f && rp)
-                    expect(f(rp) == std::strtoul(rgba->c_str(), nullptr, 0), "remote.rgba",
-                           fmt("GetColorAsRGBA 0x%08lX, expected %s", f(rp), rgba->c_str()));
+                    getter(off::CRemotePlayer::GetColorAsRGBA, f(rp) == num(*rgba),
+                           fmt("0x%08lX", f(rp)), *rgba);
         }
         if (const auto* vmin = cfg("vehicles.min")) {
             int n = 0;
@@ -1181,6 +1209,10 @@ static void checkCurrentVehicle(const Live& l) {
         const unsigned short id =
             *reinterpret_cast<const unsigned short*>(static_cast<const char*>(l.localPlayer) + *o);
         const bool ok = id < 2000 && games[id] == gtaVehicle;
+        record(
+            off::CLocalPlayer::m_nCurrentVehicle, ok,
+            fmt("vehicle %u is %s", id, ok ? "GTA's player vehicle" : "not GTA's player vehicle"),
+            "the vehicle GTA has the player in");
         verdict(off::CLocalPlayer::m_nCurrentVehicle, ok,
                 fmt("id %u -> CVehiclePool::m_pGameObject[id] %p, GTA's player vehicle %p", id,
                     id < 2000 ? games[id] : nullptr, gtaVehicle));
@@ -1237,6 +1269,28 @@ static void write(const char* trigger) {
         }
     }
     std::fclose(f);
+
+    // Machine-readable evidence for `sampmap ingame promote` (tab-separated).
+    const std::string results = g_reportPath.substr(0, g_reportPath.size() - 4) + ".results";
+    if (g_evidence.empty()) {
+        std::remove(results.c_str());  // none from an earlier run either
+        return;
+    }
+    FILE* r = std::fopen(results.c_str(), "w");
+    if (!r) return;
+    std::fprintf(r,
+                 "# sampcompat in-game results 1: item, value tested, pass/fail, read, expected\n");
+    std::fprintf(r, "test\t%s\nbuild\t%s\ndate\t%04u-%02u-%02u\ntrigger\t%s\n", kTestVersion,
+                 sampcompat::toString(g_samp.version()), t.wYear, t.wMonth, t.wDay, trigger);
+    auto clean = [](std::string s) {
+        for (char& c : s)
+            if (c == '\t' || c == '\n' || c == '\r') c = ' ';
+        return s;
+    };
+    for (const auto& e : g_evidence)
+        std::fprintf(r, "%s\t0x%X\t%s\t%s\t%s\n", e.id.c_str(), static_cast<unsigned>(e.value),
+                     e.ok ? "pass" : "fail", clean(e.got).c_str(), clean(e.want).c_str());
+    std::fclose(r);
 }
 
 static void say(const Live& l, unsigned long color, const std::string& text) {
@@ -1249,6 +1303,7 @@ static volatile LONG g_busy = 0;
 static void runAll(const char* trigger) {
     if (::InterlockedExchange(&g_busy, 1)) return;  // /sctest typed during a run
     g_run.clear();
+    g_evidence.clear();
     g_out = &g_run;
     Live l = find();
     checkObjects(l);
@@ -1337,9 +1392,9 @@ static void waitForTestServer(const Live& l) {
     const int seconds = cfg("wait") ? std::atoi(cfg("wait")->c_str()) : 90;
     for (int i = 0; i < seconds * 10; ++i) {
         const bool inVehicle = gtaRead<void*>(gta::PlayerVehicle) != nullptr;
-        const bool dialog = active && l.dialog &&
-                            *reinterpret_cast<const BOOL*>(static_cast<const char*>(l.dialog) +
-                                                           *active) != 0;
+        const bool dialog =
+            active && l.dialog &&
+            *reinterpret_cast<const BOOL*>(static_cast<const char*>(l.dialog) + *active) != 0;
         if (inVehicle && dialog) break;
         ::Sleep(100);
     }

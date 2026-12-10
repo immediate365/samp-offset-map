@@ -42,29 +42,55 @@ NPC_NAME = "sctest_npc"
 DIALOG = {"id": 4242, "caption": "sampcompat dialog caption", "text": "sampcompat dialog text"}
 
 PAWN = {  # Pawn defines for sampcompat_expect.inc
-    "SCT_SPAWN_X": SPAWN[0], "SCT_SPAWN_Y": SPAWN[1], "SCT_SPAWN_Z": SPAWN[2],
-    "SCT_SPAWN_ANGLE": 123.0, "SCT_SKIN": 101, "SCT_TEAM": 7,
-    "SCT_WEAPON1": 24, "SCT_AMMO1": 50, "SCT_WEAPON2": 31, "SCT_AMMO2": 300,
-    "SCT_LOCAL_SCORE": 1234, "SCT_LOCAL_MONEY": 5678, "SCT_LOCAL_RGBA": 0x11AA33FF,
-    "SCT_NPC_NAME": NPC_NAME, "SCT_NPC_SCORE": 4321, "SCT_NPC_RGBA": 0x3366CCFF,
-    "SCT_VEHICLE_MODEL": 411, "SCT_VEHICLE_COUNT": 5,
-    "SCT_WORLD_HOUR": 13, "SCT_WEATHER": 17,
-    "SCT_DIALOG_ID": DIALOG["id"], "SCT_DIALOG_CAPTION": DIALOG["caption"],
+    "SCT_SPAWN_X": SPAWN[0],
+    "SCT_SPAWN_Y": SPAWN[1],
+    "SCT_SPAWN_Z": SPAWN[2],
+    "SCT_SPAWN_ANGLE": 123.0,
+    "SCT_SKIN": 101,
+    "SCT_TEAM": 7,
+    "SCT_WEAPON1": 24,
+    "SCT_AMMO1": 50,
+    "SCT_WEAPON2": 31,
+    "SCT_AMMO2": 300,
+    "SCT_LOCAL_SCORE": 1234,
+    "SCT_LOCAL_MONEY": 5678,
+    "SCT_LOCAL_RGBA": 0x11AA33FF,
+    "SCT_NPC_NAME": NPC_NAME,
+    "SCT_NPC_SCORE": 4321,
+    "SCT_NPC_RGBA": 0x3366CCFF,
+    "SCT_VEHICLE_MODEL": 411,
+    "SCT_VEHICLE_COUNT": 5,
+    "SCT_WORLD_HOUR": 13,
+    "SCT_WEATHER": 17,
+    "SCT_DIALOG_ID": DIALOG["id"],
+    "SCT_DIALOG_CAPTION": DIALOG["caption"],
     "SCT_DIALOG_TEXT": DIALOG["text"],
 }
 
 SERVER_CONFIG = {  # merged into the server's config.json
-    "name": SERVER_NAME, "announce": False, "max_players": 50, "max_bots": 4,
+    "name": SERVER_NAME,
+    "announce": False,
+    "max_players": 50,
+    "max_bots": 4,
     "artwork": {"enable": False},
     "network": {"port": PORT, "on_foot_sync_rate": 40, "in_vehicle_sync_rate": 50},
     "pawn": {"main_scripts": ["sampcompat_test 1"], "side_scripts": [], "legacy_plugins": []},
     "game": {
-        "gravity": 0.0123, "nametag_draw_radius": 44.5, "chat_radius": 33.0,
-        "use_chat_radius": True, "weather": PAWN["SCT_WEATHER"], "time": PAWN["SCT_WORLD_HOUR"],
-        "death_drop_amount": 77, "player_marker_mode": 2,
-        "use_zone_names": True, "use_nametags": True, "use_nametag_los": False,
-        "use_entry_exit_markers": False, "use_manual_engine_and_lights": True,
-        "use_vehicle_friendly_fire": True, "allow_interior_weapons": False,
+        "gravity": 0.0123,
+        "nametag_draw_radius": 44.5,
+        "chat_radius": 33.0,
+        "use_chat_radius": True,
+        "weather": PAWN["SCT_WEATHER"],
+        "time": PAWN["SCT_WORLD_HOUR"],
+        "death_drop_amount": 77,
+        "player_marker_mode": 2,
+        "use_zone_names": True,
+        "use_nametags": True,
+        "use_nametag_los": False,
+        "use_entry_exit_markers": False,
+        "use_manual_engine_and_lights": True,
+        "use_vehicle_friendly_fire": True,
+        "allow_interior_weapons": False,
         "use_player_ped_anims": True,
     },
 }
@@ -165,19 +191,31 @@ def wait_or_kill(pid: int, seconds: float) -> bool:
 
 
 def gta_running() -> bool:
-    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq gta_sa.exe", "/NH"],
-                         capture_output=True, text=True).stdout
+    out = subprocess.run(
+        ["tasklist", "/FI", "IMAGENAME eq gta_sa.exe", "/NH"], capture_output=True, text=True
+    ).stdout
     return "gta_sa.exe" in out
 
 
 def start_server(server: Path, include: Path) -> subprocess.Popen:
     (server / "gamemodes" / "sampcompat_test.pwn").write_bytes(
-        (HERE / "server" / "sampcompat_test.pwn").read_bytes())
+        (HERE / "server" / "sampcompat_test.pwn").read_bytes()
+    )
     (server / "gamemodes" / "sampcompat_expect.inc").write_text(pawn_include(), encoding="utf-8")
     qawno = server / "qawno"
-    r = subprocess.run([str(qawno / "pawncc.exe"), "sampcompat_test.pwn", f"-i{qawno / 'include'}",
-                        "-;+", "-(+", "-osampcompat_test.amx"],
-                       cwd=server / "gamemodes", capture_output=True, text=True)
+    r = subprocess.run(
+        [
+            str(qawno / "pawncc.exe"),
+            "sampcompat_test.pwn",
+            f"-i{qawno / 'include'}",
+            "-;+",
+            "-(+",
+            "-osampcompat_test.amx",
+        ],
+        cwd=server / "gamemodes",
+        capture_output=True,
+        text=True,
+    )
     if r.returncode != 0 or not (server / "gamemodes" / "sampcompat_test.amx").exists():
         sys.exit(f"the test gamemode did not compile:\n{r.stdout}{r.stderr}")
     cfg_path = server / "config.json"
@@ -185,9 +223,14 @@ def start_server(server: Path, include: Path) -> subprocess.Popen:
     merge(cfg, SERVER_CONFIG)
     cfg_path.write_text(json.dumps(cfg, indent=4), encoding="utf-8")
     log = open(server / "sampcompat-server-output.txt", "w", encoding="utf-8")
-    proc = subprocess.Popen([str(server / "omp-server.exe")], cwd=server, stdout=log,
-                            stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                            creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
+    proc = subprocess.Popen(
+        [str(server / "omp-server.exe")],
+        cwd=server,
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        stdin=subprocess.DEVNULL,
+        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,
+    )
     time.sleep(5)
     if proc.poll() is not None:
         sys.exit(f"the server stopped at once; see {server / 'sampcompat-server-output.txt'}")
@@ -208,15 +251,22 @@ def install_plugin(asi: Path, game: Path) -> None:
 # --------------------------------------------------------------------------- you play
 def serve(args) -> int:
     """--manual: run the server and wait for reports; the player starts the game themselves."""
-    ini = ["# Written by tests/ingame/run_ingame.py --manual; removed when it stops.",
-           "auto = 1", "quit = 0", f"wait = {args.wait}"]
+    ini = [
+        "# Written by tests/ingame/run_ingame.py --manual; removed when it stops.",
+        "auto = 1",
+        "quit = 0",
+        f"wait = {args.wait}",
+    ]
     ini += [f"{k} = {v}" for k, v in plugin_expectations(None).items()]
     (args.game / "sampcompat-test.ini").write_text("\n".join(ini) + "\n", encoding="utf-8")
     server = start_server(args.server, args.game)
     seen = {b: _stamp(args.game / f"sampcompat-test-{b}.txt") for b in BUILDS}
-    print(f"Test server running. In the launcher, connect to 127.0.0.1:{PORT} with any build;\n"
-          "the server spawns you, seats you in a car and shows a dialog, then the test runs\n"
-          "on its own (do not close the dialog). Ctrl+C here to stop.", flush=True)
+    print(
+        f"Test server running. In the launcher, connect to 127.0.0.1:{PORT} with any build;\n"
+        "the server spawns you, seats you in a car and shows a dialog, then the test runs\n"
+        "on its own (do not close the dialog). Ctrl+C here to stop.",
+        flush=True,
+    )
     try:
         while True:
             time.sleep(2)
@@ -232,8 +282,7 @@ def serve(args) -> int:
                 if "static checks only" in text or not m:
                     continue
                 if args.out:
-                    args.out.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(report, args.out / report.name)
+                    keep(report, args.out)
                 p, f, w, sk, _ = map(int, m.groups())
                 print(f"{b}: {p} PASS, {f} FAIL, {w} WARN, {sk} SKIP  ({report})", flush=True)
     except KeyboardInterrupt:
@@ -246,6 +295,14 @@ def serve(args) -> int:
         except subprocess.TimeoutExpired:
             server.kill()
     return 0
+
+
+def keep(report: Path, out: Path) -> None:
+    """Copies a report and its results file (if any) to `out`."""
+    out.mkdir(parents=True, exist_ok=True)
+    for f in (report, report.with_suffix(".results")):
+        if f.exists():
+            shutil.copy2(f, out / f.name)
 
 
 def _stamp(p: Path) -> float:
@@ -262,14 +319,31 @@ def run_build(args, version: str, dll: Path) -> dict:
     player = f"sctest_{short}"
     report = game / f"sampcompat-test-{version}.txt"
     report.unlink(missing_ok=True)
-    ini = ["# Written by tests/ingame/run_ingame.py; removed when the run ends.",
-           "auto = 1", "quit = 1", f"wait = {args.wait}"]
+    ini = [
+        "# Written by tests/ingame/run_ingame.py; removed when the run ends.",
+        "auto = 1",
+        "quit = 1",
+        f"wait = {args.wait}",
+    ]
     ini += [f"{k} = {v}" for k, v in plugin_expectations(player).items()]
     (game / "sampcompat-test.ini").write_text("\n".join(ini) + "\n", encoding="utf-8")
 
-    out = subprocess.run([str(args.launcher), str(game), str(dll),
-                          "-c", "-h", "127.0.0.1", "-p", str(PORT), "-n", player],
-                         capture_output=True, text=True)
+    out = subprocess.run(
+        [
+            str(args.launcher),
+            str(game),
+            str(dll),
+            "-c",
+            "-h",
+            "127.0.0.1",
+            "-p",
+            str(PORT),
+            "-n",
+            player,
+        ],
+        capture_output=True,
+        text=True,
+    )
     if out.returncode != 0:
         return {"version": version, "status": "not started: " + out.stderr.strip()}
     pid = int(out.stdout.strip())
@@ -279,35 +353,62 @@ def run_build(args, version: str, dll: Path) -> dict:
         return {"version": version, "status": "no report" + ("" if exited else " (timed out)")}
     text = report.read_text(encoding="utf-8", errors="replace")
     if args.out:
-        args.out.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(report, args.out / report.name)
+        keep(report, args.out)
     m = RESULT.search(text)
     if not m:
         return {"version": version, "status": "unreadable report"}
     p, f, w, s, i = map(int, m.groups())
-    status = "complete" if exited and "automatic, test server" in text else (
-        "timed out: static checks only" if not exited else "incomplete")
-    return {"version": version, "status": status, "pass": p, "fail": f, "warn": w, "skip": s,
-            "info": i, "report": report}
+    status = (
+        "complete"
+        if exited and "automatic, test server" in text
+        else ("timed out: static checks only" if not exited else "incomplete")
+    )
+    return {
+        "version": version,
+        "status": status,
+        "pass": p,
+        "fail": f,
+        "warn": w,
+        "skip": s,
+        "info": i,
+        "report": report,
+    }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--game", type=Path, required=True, help="GTA San Andreas folder (gta_sa.exe)")
-    ap.add_argument("--server", type=Path, required=True,
-                    help="open.mp server folder (omp-server.exe); its config.json is changed")
-    ap.add_argument("--clients", type=Path,
-                    default=Path(os.environ.get("LOCALAPPDATA", "")) / "mp.open.launcher" / "samp",
-                    help="folder with one <build>/samp.dll per build "
-                         "(default: the open.mp launcher's)")
-    ap.add_argument("--build-dir", type=Path, default=REPO / "build-x86",
-                    help="where sampcompat-test.asi and sampcompat-launch.exe were built")
+    ap.add_argument(
+        "--server",
+        type=Path,
+        required=True,
+        help="open.mp server folder (omp-server.exe); its config.json is changed",
+    )
+    ap.add_argument(
+        "--clients",
+        type=Path,
+        default=Path(os.environ.get("LOCALAPPDATA", "")) / "mp.open.launcher" / "samp",
+        help="folder with one <build>/samp.dll per build (default: the open.mp launcher's)",
+    )
+    ap.add_argument(
+        "--build-dir",
+        type=Path,
+        default=REPO / "build-x86",
+        help="where sampcompat-test.asi and sampcompat-launch.exe were built",
+    )
     ap.add_argument("--out", type=Path, help="also copy every report here")
     ap.add_argument("--timeout", type=float, default=240, help="seconds per build before giving up")
-    ap.add_argument("--wait", type=int, default=90,
-                    help="seconds the plugin waits for spawn, vehicle and dialog")
-    ap.add_argument("--manual", action="store_true",
-                    help="only run the test server; you start the game and connect yourself")
+    ap.add_argument(
+        "--wait",
+        type=int,
+        default=90,
+        help="seconds the plugin waits for spawn, vehicle and dialog",
+    )
+    ap.add_argument(
+        "--manual",
+        action="store_true",
+        help="only run the test server; you start the game and connect yourself",
+    )
     ap.add_argument("builds", nargs="*", default=BUILDS)
     args = ap.parse_args()
     if os.name != "nt":
@@ -339,9 +440,13 @@ def main() -> int:
             print(f"{v}: running ...", flush=True)
             results.append(run_build(args, v, dll))
             r = results[-1]
-            print(f"{v}: {r['status']}" + (
-                f", {r['pass']} PASS, {r['fail']} FAIL, {r['warn']} WARN" if "pass" in r else ""),
-                flush=True)
+            print(
+                f"{v}: {r['status']}"
+                + (
+                    f", {r['pass']} PASS, {r['fail']} FAIL, {r['warn']} WARN" if "pass" in r else ""
+                ),
+                flush=True,
+            )
     finally:
         (args.game / "sampcompat-test.ini").unlink(missing_ok=True)
         server.terminate()
@@ -355,12 +460,15 @@ def main() -> int:
     bad = 0
     for r in results:
         if "pass" in r:
-            print(f"{r['version']:<12} {r['status']:<30} {r['pass']:>4} {r['fail']:>4} "
-                  f"{r['warn']:>4} {r['skip']:>4}")
+            print(
+                f"{r['version']:<12} {r['status']:<30} {r['pass']:>4} {r['fail']:>4} "
+                f"{r['warn']:>4} {r['skip']:>4}"
+            )
         else:
             print(f"{r['version']:<12} {r['status']}")
         bad += r.get("fail", 1) > 0 or r["status"] != "complete"
     print(f"\nreports: {args.game}\\sampcompat-test-<build>.txt")
+    print("to promote what passed: sampmap ingame promote <the .results files>")
     return 1 if bad else 0
 
 

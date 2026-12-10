@@ -76,6 +76,16 @@ one line per build. Name builds to run only some (`... 0.3.7-R1 0.3.DL`); `--out
 copies the reports. Your other ASI plugins stay loaded, so a crash may come from one of them:
 the report says how far the test got.
 
+### Turning results into map entries
+
+Next to each report the plugin writes `sampcompat-test-<build>.results`: one line per checked
+map item. `sampmap ingame plan <build> <results>` lists what the build still has unverified,
+grouped by how it can be confirmed, and marks what the run covered; `sampmap ingame promote
+<results...>` raises the confidence of what passed (see
+[verification](verification.md#confirmed-in-game)). Adding a check for an unverified member
+is usually one line in the table at the top of `tests/ingame/run_ingame.py` (and, if the server
+has to do something new, a few lines in `tests/ingame/server/sampcompat_test.pwn`).
+
 ## Running it by hand (any server)
 
 You need GTA San Andreas 1.0 US with SA-MP (the open.mp launcher), and an **ASI loader** (for
