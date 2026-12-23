@@ -259,6 +259,23 @@ sampmap build
 changed since the run is skipped. A failing check never changes the map: it is printed, for a
 person to look at. The pipeline never rewrites entries whose evidence is not `auto:`.
 
+## Compared with other projects
+
+Lists of addresses kept by other projects, compared with the map on 2026-12-23. Agreement is not
+used as evidence for any entry: such lists often go back to the same origin (SAMP-API).
+
+| Project | Builds | Result |
+|---|---|---|
+| [moonsamp](https://github.com/akacross/moonsamp) | all seven | 196 of 196 addresses and 161 of 161 struct offsets agree. 14 items of the map come from it. |
+| [samp-asi-framework](https://github.com/equinnoxy/samp-asi-framework) (`37533a1`) | R1, R3-1, R5, DL | 196 of 196 addresses and player struct offsets agree. |
+| [chandling](https://github.com/dotSILENT/chandling) (`6ade726`) | all seven | 28 of 28 values agree. It also lists a second R4, see below. |
+| [samp-source](https://github.com/Dryxio/samp-source) (`6dff330`), an R5 decompilation | R5 | 857 of the map's functions are functions there too. Many have no name there; the two names that looked different were checked in the binary and the map's were kept. |
+
+**There are two R4 files.** chandling lists an "R4-2" where `m_pVehicle` is at `0x0` in
+`CNetGame.Pools` instead of `0xC`. The map's 0.3.7-R4 is the other one, which the open.mp launcher
+ships (hash in [`data/versions.yaml`](../data/versions.yaml)). R4-2 is not mapped: do not use the
+0.3.7-R4 values for it.
+
 ## Hand-made entries and corrections
 
 When the automatic checks show a source is wrong, the value is corrected by hand (or by a `challenge` step, for layouts): `source:
