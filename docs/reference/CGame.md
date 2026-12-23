@@ -108,7 +108,7 @@ Type: `BOOL`
 | `DisplayGameText` | `0x9C2C0` ~ | `0x9C370` ~ | `0xA05D0` | `0xA05D0` | `0xA0D10` | `0xA0CE0` ~ | `0xA0B20` |
 | `CreateMarker` | `0x9C340` | `0x9C3F0` | `0xA0660` | `0xA0660` | `0xA0DA0` | `0xA0D90` | `0xA0BB0` |
 | `IncreasePlayerMoney` | `0x9C520` | `0x9C5D0` | `0xA0840` | `0xA0840` | `0xA0F80` | `0xA0F70` | `0xA0D90` |
-| `GetPlayerMoney` | `0x9C540` ~ | `0x9C5F0` ~ | `0xA0860` ~ | `0xA0860` ~ | `0xA0FA0` ~ | `0xA0F90` ~ | `0xA0DB0` ~ |
+| `GetPlayerMoney` | `0x9C540` | `0x9C5F0` | `0xA0860` | `0xA0860` | `0xA0FA0` | `0xA0F90` | `0xA0DB0` |
 | `GetWeaponName` | `0x9C550` | `0x9C600` | `0xA0870` | `0xA0870` | `0xA0FB0` | `0xA0FA0` | `0xA0DC0` |
 | `CreateWeaponPickup` | `0x9C870` | `0x9C920` | `0xA0BA0` | `0xA0BA0` | `0xA12E0` | `0xA12D0` | `0xA10F0` |
 | `GetDevice` | `0x9C910` | `0x9C9C0` | `0xA0C40` | `0xA0C40` | `0xA1380` | `0xA1370` | `0xA1190` |
@@ -656,13 +656,13 @@ Signature: `int __thiscall(CGame* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x9C540` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xA0860 (1.00): as close to 0.3.7-R3 CGame::GetWindowHandle (0x2CF0); look-alike code; identity not settled |
-| 0.3.7-R2 | `0x9C5F0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x9C540 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00); look-alike code; identity not settled |
-| 0.3.7-R3 | `0xA0860` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA0860 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00); look-alike code; identity not settled |
-| 0.3.7-R3-1 | `0xA0860` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00); look-alike code; identity not settled |
-| 0.3.7-R4 | `0xA0FA0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xA0F90 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00); look-alike code; identity not settled |
-| 0.3.7-R5 | `0xA0F90` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00); look-alike code; identity not settled |
-| 0.3.DL | `0xA0DB0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00); look-alike code; identity not settled |
+| 0.3.7-R1 | `0x9C540` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 5678, expected 5678; look-alike code; identity not settled |
+| 0.3.7-R2 | `0x9C5F0` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 5678, expected 5678; look-alike code; identity not settled |
+| 0.3.7-R3 | `0xA0860` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 5678, expected 5678; look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xA0860` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 5678, expected 5678; look-alike code; identity not settled |
+| 0.3.7-R4 | `0xA0FA0` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 5678, expected 5678; look-alike code; identity not settled |
+| 0.3.7-R5 | `0xA0F90` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 5678, expected 5678; look-alike code; identity not settled |
+| 0.3.DL | `0xA0DB0` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 5678, expected 5678; look-alike code; identity not settled |
 
 ### `CGame::GetWeaponName`
 

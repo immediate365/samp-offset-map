@@ -235,6 +235,26 @@ R1 and R2 ship with a code protector (`.poop0`–`.poop2` sections). The tooling
   not analysed, so some sizes and members cannot be verified from R1 alone. The same items are
   verified in R3-1 and R5, which are not protected.
 
+## Confirmed in-game
+
+Some values have no code that static analysis can follow (a string the server sends, read only
+by the renderer). The [in-game test](ingame-test.md) checks them against a running game: on a
+local test server that sets known values (a server name, a spawn point, a score...), the plugin
+reads each item and records, per build, what it read, what was expected and the value the map
+gave. Then:
+
+```
+sampmap ingame plan 0.3.7-R1 sampcompat-test-0.3.7-R1.results    # what is left, what passed
+sampmap ingame promote sampcompat-test-*.results                   # apply what passed
+sampmap build
+```
+
+`promote` makes an item `verified` with `method: manual` and evidence starting `in-game:`
+(what was read and expected). Two limits: an expected value of 0 or 1 only makes an item
+`likely`, since a wrong offset often holds one of those by chance; and an item whose map value
+changed since the run is skipped. A failing check never changes the map: it is printed, for a
+person to look at. The pipeline never rewrites entries whose evidence is not `auto:`.
+
 ## Hand-made entries and corrections
 
 When the automatic checks show a source is wrong, the value is corrected by hand (or by a `challenge` step, for layouts): `source:

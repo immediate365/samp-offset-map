@@ -27,7 +27,7 @@ These are the builds shipped by the open.mp launcher.
 > [!NOTE]
 > Verification is static analysis of the binaries. It proves that a value is the item the
 > community name points to in every build, not that the program behaves as the name suggests.
-> Nothing has been tested in-game yet (planned). Please report anything wrong.
+> An [in-game test](docs/ingame-test.md) is being run on each build. Please report anything wrong.
 
 ## What's in the repo
 
@@ -47,6 +47,7 @@ These are the builds shipped by the open.mp launcher.
 | [`docs/map-format.md`](docs/map-format.md) | The map format in detail. |
 | [`docs/verification.md`](docs/verification.md) | What "verified" means and how each check works. |
 | [`docs/porting-guide.md`](docs/porting-guide.md) | Porting a single-build mod to every build, step by step. |
+| [`docs/ingame-test.md`](docs/ingame-test.md) | The in-game test plugin: checking the map against a running client. |
 
 ## Using the C++ library
 
@@ -145,9 +146,9 @@ not mapped in that build yet. Per-type tables and the full matrix are generated 
 
 | | R1 | R2 | R3 | R3-1 | R4 | R5 | DL |
 |---|---|---|---|---|---|---|---|
-| Functions (319) | 281 / 32 / 1 | 280 / 30 / 0 | 291 / 28 / 0 | 291 / 28 / 0 | 291 / 27 / 0 | 291 / 28 / 0 | 295 / 24 / 0 |
+| Functions (319) | 283 / 30 / 1 | 282 / 28 / 0 | 293 / 26 / 0 | 293 / 26 / 0 | 293 / 25 / 0 | 294 / 25 / 0 | 297 / 22 / 0 |
 | Globals (16) | 15 / 1 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 1 |
-| Members (296) | 175 / 53 / 57 | 170 / 53 / 29 | 189 / 58 / 38 | 189 / 58 / 38 | 189 / 58 / 37 | 189 / 58 / 38 | 189 / 59 / 39 |
+| Members (296) | 188 / 56 / 41 | 177 / 56 / 19 | 200 / 59 / 26 | 200 / 59 / 26 | 200 / 59 / 25 | 200 / 59 / 26 | 200 / 60 / 27 |
 | Sizes (15) | 4 / 5 / 6 | 3 / 4 / 2 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 |
 
 R2, R3 and R4 are not covered by SAMP-API: they were derived by code matching from the
@@ -170,7 +171,8 @@ another function's (getters, packet handlers), which no static check can tell ap
 5. ✅ Address resolution in the C++ library + porting guide with a worked example
 6. ✅ Verification hardening: cross-build checks that reject look-alikes and neighbouring
    fields, `sampmap selftest` (mutation testing + matcher regression), known answers in CI
-7. In-game test plugin that checks the map against a running client
+7. 🚧 [In-game test](docs/ingame-test.md): `sampcompat-test.asi` checks the map against a running
+   client (built; results from each build pending)
 
 ## Contributing
 

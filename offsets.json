@@ -6205,48 +6205,48 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 64,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the caption of the dialog the server showed, confirmed by hand"
         },
         "0.3.7-R2": {
           "status": "unknown"
         },
         "0.3.7-R3": {
           "offset": 64,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x40: no aligned access, but every aligned access in CDialog kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read \"sampcompat dialog caption\", expected \"sampcompat dialog caption\""
         },
         "0.3.7-R3-1": {
           "offset": 64,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read \"sampcompat dialog caption\", expected \"sampcompat dialog caption\""
         },
         "0.3.7-R4": {
           "offset": 64,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x40: no aligned access, but every aligned access in CDialog kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read \"sampcompat dialog caption\", expected \"sampcompat dialog caption\""
         },
         "0.3.7-R5": {
           "offset": 64,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read \"sampcompat dialog caption\", expected \"sampcompat dialog caption\""
         },
         "0.3.DL": {
           "offset": 64,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read \"sampcompat dialog caption\", expected \"sampcompat dialog caption\""
         }
       }
     },
@@ -8449,58 +8449,58 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 640320,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xA0860 (1.00): as close to 0.3.7-R3 CGame::GetWindowHandle (0x2CF0)",
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 5678, expected 5678",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R2": {
           "rva": 640496,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x9C540 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 5678, expected 5678",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3": {
           "rva": 657504,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0xA0860 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 5678, expected 5678",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3-1": {
           "rva": 657504,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 5678, expected 5678",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R4": {
           "rva": 659360,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0xA0F90 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 5678, expected 5678",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R5": {
           "rva": 659344,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 5678, expected 5678",
           "note": "look-alike code; identity not settled"
         },
         "0.3.DL": {
           "rva": 658864,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x9C540 (1.00): as close to 0.3.7-R1 CGame::GetWindowHandle (0x2D00)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 5678, expected 5678",
           "note": "look-alike code; identity not settled"
         }
       }
@@ -14232,52 +14232,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x108]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AA8"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 7, expected 7"
         },
         "0.3.7-R2": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x143]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AB8"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 7, expected 7"
         },
         "0.3.7-R3": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AA8"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 7, expected 7"
         },
         "0.3.7-R3-1": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AA8"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 7, expected 7"
         },
         "0.3.7-R4": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3BE8"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 7, expected 7"
         },
         "0.3.7-R5": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [ebx + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3BF9"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 7, expected 7"
         },
         "0.3.DL": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AF8"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 7, expected 7"
         }
       }
     },
@@ -14414,52 +14414,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 6,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5"
         },
         "0.3.7-R2": {
           "offset": 6,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x6: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5"
         },
         "0.3.7-R3": {
           "offset": 6,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x6: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5"
         },
         "0.3.7-R3-1": {
           "offset": 6,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5"
         },
         "0.3.7-R4": {
           "offset": 6,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x6: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5"
         },
         "0.3.7-R5": {
           "offset": 6,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5"
         },
         "0.3.DL": {
           "offset": 10,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5"
         }
       }
     },
@@ -14473,52 +14473,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 18,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 123, expected 123.0"
         },
         "0.3.7-R2": {
           "offset": 18,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x12: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 123, expected 123.0"
         },
         "0.3.7-R3": {
           "offset": 18,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x12: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 123, expected 123.0"
         },
         "0.3.7-R3-1": {
           "offset": 18,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 123, expected 123.0"
         },
         "0.3.7-R4": {
           "offset": 18,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x12: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 123, expected 123.0"
         },
         "0.3.7-R5": {
           "offset": 18,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 123, expected 123.0"
         },
         "0.3.DL": {
           "offset": 22,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 123, expected 123.0"
         }
       }
     },
@@ -14532,52 +14532,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 22,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0"
         },
         "0.3.7-R2": {
           "offset": 22,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x16: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0"
         },
         "0.3.7-R3": {
           "offset": 22,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x16: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0"
         },
         "0.3.7-R3-1": {
           "offset": 22,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0"
         },
         "0.3.7-R4": {
           "offset": 22,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x16: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0"
         },
         "0.3.7-R5": {
           "offset": 22,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0"
         },
         "0.3.DL": {
           "offset": 26,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0"
         }
       }
     },
@@ -14591,52 +14591,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 34,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0"
         },
         "0.3.7-R2": {
           "offset": 34,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x22: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0"
         },
         "0.3.7-R3": {
           "offset": 34,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x22: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0"
         },
         "0.3.7-R3-1": {
           "offset": 34,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0"
         },
         "0.3.7-R4": {
           "offset": 34,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x22: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0"
         },
         "0.3.7-R5": {
           "offset": 34,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0"
         },
         "0.3.DL": {
           "offset": 38,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0"
         }
       }
     },
@@ -18774,48 +18774,48 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 20,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read vehicle 1 is GTA's player vehicle, expected the vehicle GTA has the player in"
         },
         "0.3.7-R2": {
           "status": "unknown"
         },
         "0.3.7-R3": {
           "offset": 252,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0xFC: no aligned access, but every aligned access in CLocalPlayer kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read vehicle 6 is GTA's player vehicle, expected the vehicle GTA has the player in"
         },
         "0.3.7-R3-1": {
           "offset": 252,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read vehicle 6 is GTA's player vehicle, expected the vehicle GTA has the player in"
         },
         "0.3.7-R4": {
           "offset": 248,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0xF8: no aligned access, but every aligned access in CLocalPlayer kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read vehicle 6 is GTA's player vehicle, expected the vehicle GTA has the player in"
         },
         "0.3.7-R5": {
           "offset": 248,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read vehicle 6 is GTA's player vehicle, expected the vehicle GTA has the player in"
         },
         "0.3.DL": {
           "offset": 252,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read vehicle 7 is GTA's player vehicle, expected the vehicle GTA has the player in"
         }
       }
     },
@@ -19537,10 +19537,10 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 330,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 7, expected 7"
         },
         "0.3.7-R2": {
           "status": "unknown"
@@ -22978,52 +22978,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 21,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 0, expected 0"
         },
         "0.3.7-R2": {
           "offset": 21,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 0, expected 0"
         },
         "0.3.7-R3": {
           "offset": 21,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 0, expected 0"
         },
         "0.3.7-R3-1": {
           "offset": 21,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 0, expected 0"
         },
         "0.3.7-R4": {
           "offset": 21,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 0, expected 0"
         },
         "0.3.7-R5": {
           "offset": 21,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 0, expected 0"
         },
         "0.3.DL": {
           "offset": 21,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 0, expected 0"
         }
       }
     },
@@ -23155,52 +23155,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 27,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R2": {
           "offset": 27,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R3": {
           "offset": 27,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R3-1": {
           "offset": 27,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R4": {
           "offset": 27,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R5": {
           "offset": 27,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.DL": {
           "offset": 27,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 1, expected 1"
         }
       }
     },
@@ -23863,52 +23863,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 48,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 2, expected 2"
         },
         "0.3.7-R2": {
           "offset": 48,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 2, expected 2"
         },
         "0.3.7-R3": {
           "offset": 48,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 2, expected 2"
         },
         "0.3.7-R3-1": {
           "offset": 48,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 2, expected 2"
         },
         "0.3.7-R4": {
           "offset": 48,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 2, expected 2"
         },
         "0.3.7-R5": {
           "offset": 48,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 2, expected 2"
         },
         "0.3.DL": {
           "offset": 48,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 2, expected 2"
         }
       }
     },
@@ -23922,52 +23922,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 52,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 33, expected 33.0"
         },
         "0.3.7-R2": {
           "offset": 52,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 33, expected 33.0"
         },
         "0.3.7-R3": {
           "offset": 52,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 33, expected 33.0"
         },
         "0.3.7-R3-1": {
           "offset": 52,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 33, expected 33.0"
         },
         "0.3.7-R4": {
           "offset": 52,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 33, expected 33.0"
         },
         "0.3.7-R5": {
           "offset": 52,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 33, expected 33.0"
         },
         "0.3.DL": {
           "offset": 52,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 33, expected 33.0"
         }
       }
     },
@@ -23981,52 +23981,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 56,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R2": {
           "offset": 56,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R3": {
           "offset": 56,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R3-1": {
           "offset": 56,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R4": {
           "offset": 56,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R5": {
           "offset": 56,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.DL": {
           "offset": 56,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 1, expected 1"
         }
       }
     },
@@ -24040,52 +24040,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 57,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R2": {
           "offset": 57,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R3": {
           "offset": 57,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R3-1": {
           "offset": 57,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R4": {
           "offset": 57,
-          "confidence": "unverified",
-          "method": "struct-access",
+          "confidence": "likely",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.7-R5": {
           "offset": 57,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1, expected 1"
         },
         "0.3.DL": {
           "offset": 57,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 1, expected 1"
         }
       }
     },
@@ -27630,48 +27630,48 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 32,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's IP address, confirmed by hand"
         },
         "0.3.7-R2": {
           "status": "unknown"
         },
         "0.3.7-R3": {
           "offset": 48,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x30: 3/3 aligned access(es) use 0x30; 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""
         },
         "0.3.7-R3-1": {
           "offset": 48,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x85F9"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""
         },
         "0.3.7-R4": {
           "offset": 48,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x30: 3/3 aligned access(es) use 0x30; 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8959"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""
         },
         "0.3.7-R5": {
           "offset": 48,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8969"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""
         },
         "0.3.DL": {
           "offset": 48,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 3 access(es) at/inside the member, e.g. `lea edx, [esi + 0x30]` in CNetGame::Connect at 0x8659"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""
         }
       }
     },
@@ -27685,48 +27685,48 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 289,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's name, confirmed by hand"
         },
         "0.3.7-R2": {
           "status": "unknown"
         },
         "0.3.7-R3": {
           "offset": 305,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x131: 1/1 aligned access(es) use 0x131; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""
         },
         "0.3.7-R3-1": {
           "offset": 305,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB605"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""
         },
         "0.3.7-R4": {
           "offset": 305,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x131: 1/1 aligned access(es) use 0x131; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB935"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""
         },
         "0.3.7-R5": {
           "offset": 305,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB945"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""
         },
         "0.3.DL": {
           "offset": 305,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x131]` in CNetGame::CNetGame at 0xB625"
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read \"sampcompat-test-server\", expected \"sampcompat-test-server\""
         }
       }
     },
@@ -27905,10 +27905,10 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 549,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the int at this offset was the joined server's port, confirmed by hand"
         },
         "0.3.7-R2": {
           "status": "unknown"
@@ -28993,10 +28993,10 @@
         },
         "0.3.7-R5": {
           "rva": 452784,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1F0 (1.00): 0.3.7-R1 code is as close to CNetGame::GetRakClient at 0x1A50",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1234, expected 1234",
           "note": "look-alike code; identity not settled"
         },
         "0.3.DL": {
@@ -29744,63 +29744,63 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 434576,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x6E0E0 (1.00): as close to 0.3.7-R3 CPlayerPool::IsNPC (0xE130)",
+          "evidence": "in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 4321, expected 4321",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R2": {
           "rva": 434784,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x6A190 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 4321, expected 4321",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3": {
           "rva": 450784,
           "signature": "int __thiscall(CPlayerPool* this, ID nId)",
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x6E0E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 4321, expected 4321",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3-1": {
           "rva": 450784,
           "signature": "int __thiscall(CPlayerPool* this, ID nId)",
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 4321, expected 4321",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R4": {
           "rva": 452624,
           "signature": "int __thiscall(CPlayerPool* this, ID nId)",
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x6E850 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 4321, expected 4321",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R5": {
           "rva": 452688,
           "signature": "int __thiscall(CPlayerPool* this, ID nId)",
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 4321, expected 4321",
           "note": "look-alike code; identity not settled"
         },
         "0.3.DL": {
           "rva": 451216,
           "signature": "int __thiscall(CPlayerPool* this, ID nId)",
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A190 (1.00): as close to 0.3.7-R1 CPlayerPool::IsNPC (0xB680)",
+          "evidence": "in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 4321, expected 4321",
           "note": "look-alike code; identity not settled"
         }
       }

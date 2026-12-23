@@ -20,10 +20,10 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `m_bUseCJWalk` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` |
 | `m_nDeadDropsMoney` | `0x1` | `0x1` | `0x1` | `0x1` | `0x1` | `0x1` | `0x1` |
 | `m_fWorldBoundaries` | `0x5` | `0x5` | `0x5` | `0x5` | `0x5` | `0x5` | `0x5` |
-| `m_bAllowWeapons` | `0x15` ?? | `0x15` ?? | `0x15` ?? | `0x15` ?? | `0x15` ?? | `0x15` ?? | `0x15` ?? |
+| `m_bAllowWeapons` | `0x15` ~ | `0x15` ~ | `0x15` ~ | `0x15` ~ | `0x15` ~ | `0x15` ~ | `0x15` ~ |
 | `m_fGravity` | `0x16` | `0x16` | `0x16` | `0x16` | `0x16` | `0x16` | `0x16` |
 | `m_bEnterExit` | `0x1A` | `0x1A` | `0x1A` | `0x1A` | `0x1A` | `0x1A` | `0x1A` |
-| `m_bVehicleFriendlyFire` | `0x1B` ?? | `0x1B` ?? | `0x1B` ?? | `0x1B` ?? | `0x1B` ?? | `0x1B` ?? | `0x1B` ?? |
+| `m_bVehicleFriendlyFire` | `0x1B` ~ | `0x1B` ~ | `0x1B` ~ | `0x1B` ~ | `0x1B` ~ | `0x1B` ~ | `0x1B` ~ |
 | `m_bHoldTime` | `0x1F` | `0x1F` | `0x1F` | `0x1F` | `0x1F` | `0x1F` | `0x1F` |
 | `m_bInstagib` | `0x20` ?? | `0x20` ?? | `0x20` | `0x20` | `0x20` | `0x20` | `0x20` |
 | `m_bZoneNames` | `0x21` | `0x21` | `0x21` | `0x21` | `0x21` | `0x21` | `0x21` |
@@ -35,10 +35,10 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `m_nWorldTimeMinute` | `0x2D` | `0x2D` | `0x2D` | `0x2D` | `0x2D` | `0x2D` | `0x2D` |
 | `m_nWeather` | `0x2E` | `0x2E` | `0x2E` | `0x2E` | `0x2E` | `0x2E` | `0x2E` |
 | `m_bNoNametagsBehindWalls` | `0x2F` | `0x2F` | `0x2F` | `0x2F` | `0x2F` | `0x2F` | `0x2F` |
-| `m_nPlayerMarkersMode` | `0x30` ?? | `0x30` ?? | `0x30` ?? | `0x30` ?? | `0x30` ?? | `0x30` ?? | `0x30` ?? |
-| `m_fChatRadius` | `0x34` ?? | `0x34` ?? | `0x34` ?? | `0x34` ?? | `0x34` ?? | `0x34` ?? | `0x34` ?? |
-| `m_bNameTags` | `0x38` ?? | `0x38` ?? | `0x38` ?? | `0x38` ?? | `0x38` ?? | `0x38` ?? | `0x38` ?? |
-| `m_bLtdChatRadius` | `0x39` ?? | `0x39` ?? | `0x39` ?? | `0x39` ?? | `0x39` ?? | `0x39` ?? | `0x39` ?? |
+| `m_nPlayerMarkersMode` | `0x30` | `0x30` | `0x30` | `0x30` | `0x30` | `0x30` | `0x30` |
+| `m_fChatRadius` | `0x34` | `0x34` | `0x34` | `0x34` | `0x34` | `0x34` | `0x34` |
+| `m_bNameTags` | `0x38` ~ | `0x38` ~ | `0x38` ~ | `0x38` ~ | `0x38` ~ | `0x38` ~ | `0x38` ~ |
+| `m_bLtdChatRadius` | `0x39` ~ | `0x39` ~ | `0x39` ~ | `0x39` ~ | `0x39` ~ | `0x39` ~ | `0x39` ~ |
 
 <details><summary>Details</summary>
 
@@ -98,13 +98,13 @@ Type: `bool`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x15` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x15` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x15` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x15` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x15` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x15: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x15` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x15` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x15` | likely | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 0, expected 0 |
+| 0.3.7-R2 | `0x15` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 0, expected 0 |
+| 0.3.7-R3 | `0x15` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 0, expected 0 |
+| 0.3.7-R3-1 | `0x15` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 0, expected 0 |
+| 0.3.7-R4 | `0x15` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 0, expected 0 |
+| 0.3.7-R5 | `0x15` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 0, expected 0 |
+| 0.3.DL | `0x15` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 0, expected 0 |
 
 ### `CNetGame.Settings::m_fGravity`
 
@@ -146,13 +146,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1B` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x1B` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x1B` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x1B` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x1B` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x1B: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x1B` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x1B` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x1B` | likely | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R2 | `0x1B` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R3 | `0x1B` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R3-1 | `0x1B` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R4 | `0x1B` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R5 | `0x1B` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.DL | `0x1B` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 1, expected 1 |
 
 ### `CNetGame.Settings::m_bHoldTime`
 
@@ -338,13 +338,13 @@ Type: `int`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x30` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x30` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x30` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x30` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x30` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x30: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x30` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x30` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x30` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 2, expected 2 |
+| 0.3.7-R2 | `0x30` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 2, expected 2 |
+| 0.3.7-R3 | `0x30` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 2, expected 2 |
+| 0.3.7-R3-1 | `0x30` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 2, expected 2 |
+| 0.3.7-R4 | `0x30` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 2, expected 2 |
+| 0.3.7-R5 | `0x30` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 2, expected 2 |
+| 0.3.DL | `0x30` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 2, expected 2 |
 
 ### `CNetGame.Settings::m_fChatRadius`
 
@@ -354,13 +354,13 @@ Type: `float`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x34` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x34` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x34` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x34: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x34` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x34` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 33, expected 33.0 |
+| 0.3.7-R2 | `0x34` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 33, expected 33.0 |
+| 0.3.7-R3 | `0x34` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 33, expected 33.0 |
+| 0.3.7-R3-1 | `0x34` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 33, expected 33.0 |
+| 0.3.7-R4 | `0x34` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 33, expected 33.0 |
+| 0.3.7-R5 | `0x34` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 33, expected 33.0 |
+| 0.3.DL | `0x34` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 33, expected 33.0 |
 
 ### `CNetGame.Settings::m_bNameTags`
 
@@ -370,13 +370,13 @@ Type: `bool`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x38` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x38` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x38` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x38: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x38` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x38` | likely | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R2 | `0x38` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R3 | `0x38` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R3-1 | `0x38` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R4 | `0x38` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R5 | `0x38` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.DL | `0x38` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 1, expected 1 |
 
 ### `CNetGame.Settings::m_bLtdChatRadius`
 
@@ -386,12 +386,12 @@ Type: `bool`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x39` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x39` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x39` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x39` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x39` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0x39: no aligned access, but every aligned access in CNetGame.Settings kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x39` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x39` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x39` | likely | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R2 | `0x39` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R3 | `0x39` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R3-1 | `0x39` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R4 | `0x39` | likely | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.7-R5 | `0x39` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1, expected 1 |
+| 0.3.DL | `0x39` | likely | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 1, expected 1 |
 
 </details>

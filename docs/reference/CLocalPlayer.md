@@ -1111,7 +1111,7 @@ Signature: `void __thiscall(CLocalPlayer* this)`
 | `field_8` | `0x8` | `0x104` | `0x104` (field_1) | `0x104` (field_1) | `0x100` (field_100) | `0x100` (field_100) | `0x104` (field_104) |
 | `m_bIsActive` | `0xC` | `0xF4` | `0xF4` | `0xF4` | `0xF0` | `0xF0` | `0xF4` |
 | `m_bIsWasted` | `0x10` | `0xF8` | `0xF8` | `0xF8` | `0xF4` | `0xF4` | `0xF8` |
-| `m_nCurrentVehicle` | `0x14` ?? | ? | `0xFC` ?? | `0xFC` ?? | `0xF8` ?? | `0xF8` ?? | `0xFC` ?? |
+| `m_nCurrentVehicle` | `0x14` | ? | `0xFC` | `0xFC` | `0xF8` | `0xF8` | `0xFC` |
 | `m_nLastVehicle` | `0x16` | `0xFE` | `0xFE` | `0xFE` | `0xFA` | `0xFA` | `0xFE` |
 | `m_onfootData` | `0x18` ~ | `0x4` ~ | `0x98` ~ | `0x98` ~ | `0x94` ~ | `0x94` ~ | `0x3A` ~ |
 | `m_passengerData` | `0x5C` ~ | `0x48` ~ | `0xDC` ~ | `0xDC` ~ | `0xD8` ~ | `0xD8` ~ | `0x7E` ~ |
@@ -1124,7 +1124,7 @@ Signature: `void __thiscall(CLocalPlayer* this)`
 | `m_lastSelectionTick` | `0x13E` | `0x179` | `0x147` | `0x147` | `0x147` | `0x147` | `0x147` |
 | `m_initialSelectionTick` | `0x142` | `0x17D` | `0x14B` | `0x14B` | `0x14B` | `0x14B` | `0x14B` |
 | `m_bDoesSpectating` | `0x146` | `0x108` | `0x108` | `0x108` | `0x108` | `0x108` | `0x12C` |
-| `m_nTeam` | `0x14A` ?? | ? | `0x10C` | `0x10C` | `0x10C` | `0x10C` | `0x130` |
+| `m_nTeam` | `0x14A` | ? | `0x10C` | `0x10C` | `0x10C` | `0x10C` | `0x130` |
 | `field_14b` | `0x14B` ?? | ? | ? | ? | ? | ? | ? |
 | `m_lastUpdate` | `0x14D` ?? | ? | `0x10F` | `0x10F` | `0x10F` | `0x10F` | `0x133` |
 | `m_lastSpecUpdate` | `0x151` | `0x113` | `0x113` | `0x113` | `0x113` | `0x113` | `0x137` |
@@ -1263,13 +1263,13 @@ Type: `ID`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x14` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x14` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read vehicle 1 is GTA's player vehicle, expected the vehicle GTA has the player in |
 | 0.3.7-R2 | unknown | | | |  |
-| 0.3.7-R3 | `0xFC` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xFC: no aligned access, but every aligned access in CLocalPlayer kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0xFC` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0xF8` | unverified | struct-access | analysis | auto: matched from 0.3.7-R5 0xF8: no aligned access, but every aligned access in CLocalPlayer kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0xF8` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0xFC` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R3 | `0xFC` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read vehicle 6 is GTA's player vehicle, expected the vehicle GTA has the player in |
+| 0.3.7-R3-1 | `0xFC` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read vehicle 6 is GTA's player vehicle, expected the vehicle GTA has the player in |
+| 0.3.7-R4 | `0xF8` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read vehicle 6 is GTA's player vehicle, expected the vehicle GTA has the player in |
+| 0.3.7-R5 | `0xF8` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read vehicle 6 is GTA's player vehicle, expected the vehicle GTA has the player in |
+| 0.3.DL | `0xFC` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read vehicle 7 is GTA's player vehicle, expected the vehicle GTA has the player in |
 
 ### `CLocalPlayer::m_nLastVehicle`
 
@@ -1471,7 +1471,7 @@ Type: `NUMBER`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x14A` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x14A` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 7, expected 7 |
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | `0x10C` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x10C: 1/1 aligned access(es) use 0x10C; 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4B4F; same instruction uses it in 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
 | 0.3.7-R3-1 | `0x10C` | verified | struct-access | sampapi | auto: 1 access(es) of width 1, e.g. `mov byte ptr [esi + 0x10c], 0xff` in CLocalPlayer::CLocalPlayer at 0x4B4F; same instruction uses it in 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |

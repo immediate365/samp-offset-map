@@ -17,13 +17,13 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_nTeam` | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ |
+| `m_nTeam` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` |
 | `m_nSkin` | `0x1` | `0x1` | `0x1` | `0x1` | `0x1` | `0x1` | `0x1` |
 | `field_c` | `0x5` ?? | `0x5` ?? | `0x5` ?? | `0x5` ?? | `0x5` ?? | `0x5` ?? | `0x5` ?? (m_nCustomSkin) |
-| `m_position` | `0x6` ?? | `0x6` ?? | `0x6` ?? | `0x6` ?? | `0x6` ?? | `0x6` ?? | `0xA` ?? |
-| `m_fRotation` | `0x12` ?? | `0x12` ?? | `0x12` ?? | `0x12` ?? | `0x12` ?? | `0x12` ?? | `0x16` ?? |
-| `m_aWeapon` | `0x16` ?? | `0x16` ?? | `0x16` ?? | `0x16` ?? | `0x16` ?? | `0x16` ?? | `0x1A` ?? |
-| `m_aAmmo` | `0x22` ?? | `0x22` ?? | `0x22` ?? | `0x22` ?? | `0x22` ?? | `0x22` ?? | `0x26` ?? |
+| `m_position` | `0x6` | `0x6` | `0x6` | `0x6` | `0x6` | `0x6` | `0xA` |
+| `m_fRotation` | `0x12` | `0x12` | `0x12` | `0x12` | `0x12` | `0x12` | `0x16` |
+| `m_aWeapon` | `0x16` | `0x16` | `0x16` | `0x16` | `0x16` | `0x16` | `0x1A` |
+| `m_aAmmo` | `0x22` | `0x22` | `0x22` | `0x22` | `0x22` | `0x22` | `0x26` |
 | `field_9` | ? | ? | ? | ? | ? | ? | `0x9` ?? |
 
 <details><summary>Details</summary>
@@ -36,13 +36,13 @@ Type: `NUMBER`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x108]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AA8 |
-| 0.3.7-R2 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x143]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AB8 |
-| 0.3.7-R3 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AA8 |
-| 0.3.7-R3-1 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AA8 |
-| 0.3.7-R4 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3BE8 |
-| 0.3.7-R5 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [ebx + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3BF9 |
-| 0.3.DL | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [eax + 0x14f]` in CLocalPlayer::SetSpawnInfo via m_spawnInfo at 0x3AF8 |
+| 0.3.7-R1 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 7, expected 7 |
+| 0.3.7-R2 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 7, expected 7 |
+| 0.3.7-R3 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 7, expected 7 |
+| 0.3.7-R3-1 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 7, expected 7 |
+| 0.3.7-R4 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 7, expected 7 |
+| 0.3.7-R5 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 7, expected 7 |
+| 0.3.DL | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 7, expected 7 |
 
 ### `CLocalPlayer.SpawnInfo::m_nSkin`
 
@@ -84,13 +84,13 @@ Type: `CVector`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x6` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x6: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x6` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x6: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x6` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x6: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x6` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0xA` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x6` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5 |
+| 0.3.7-R2 | `0x6` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5 |
+| 0.3.7-R3 | `0x6` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5 |
+| 0.3.7-R3-1 | `0x6` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5 |
+| 0.3.7-R4 | `0x6` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5 |
+| 0.3.7-R5 | `0x6` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5 |
+| 0.3.DL | `0xA` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 1642.25, -2335.5, 13.5, expected 1642.25, -2335.5, 13.5 |
 
 ### `CLocalPlayer.SpawnInfo::m_fRotation`
 
@@ -100,13 +100,13 @@ Type: `float`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x12` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x12: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x12` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x12` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x12: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x12` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x12` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 123, expected 123.0 |
+| 0.3.7-R2 | `0x12` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 123, expected 123.0 |
+| 0.3.7-R3 | `0x12` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 123, expected 123.0 |
+| 0.3.7-R3-1 | `0x12` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 123, expected 123.0 |
+| 0.3.7-R4 | `0x12` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 123, expected 123.0 |
+| 0.3.7-R5 | `0x12` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 123, expected 123.0 |
+| 0.3.DL | `0x16` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 123, expected 123.0 |
 
 ### `CLocalPlayer.SpawnInfo::m_aWeapon`
 
@@ -116,13 +116,13 @@ Type: `int[3]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x16` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x16: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x16` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x16: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x16` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x16: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x16` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x1A` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x16` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0 |
+| 0.3.7-R2 | `0x16` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0 |
+| 0.3.7-R3 | `0x16` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0 |
+| 0.3.7-R3-1 | `0x16` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0 |
+| 0.3.7-R4 | `0x16` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0 |
+| 0.3.7-R5 | `0x16` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0 |
+| 0.3.DL | `0x1A` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 24, 31, 0, expected 24, 31, 0 |
 
 ### `CLocalPlayer.SpawnInfo::m_aAmmo`
 
@@ -132,13 +132,13 @@ Type: `int[3]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x22` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R2 | `0x22` | unverified | struct-access | analysis | auto: matched from 0.3.7-R1 0x22: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3 | `0x22` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x22: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R3-1 | `0x22` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.7-R4 | `0x22` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x22: no aligned access, but every aligned access in CLocalPlayer.SpawnInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods |
-| 0.3.7-R5 | `0x22` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x26` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x22` | verified | manual | sampapi | in-game: sampcompat-test 1.3 on 0.3.7-R1 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0 |
+| 0.3.7-R2 | `0x22` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R2 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0 |
+| 0.3.7-R3 | `0x22` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0 |
+| 0.3.7-R3-1 | `0x22` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0 |
+| 0.3.7-R4 | `0x22` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0 |
+| 0.3.7-R5 | `0x22` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R5 against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0 |
+| 0.3.DL | `0x26` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.DL against the test server (2026-12-10) read 50, 300, 0, expected 50, 300, 0 |
 
 ### `CLocalPlayer.SpawnInfo::field_9`
 
