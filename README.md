@@ -17,8 +17,8 @@ version.
 Full fingerprints (SHA-256, size, sections) are in [`data/versions.yaml`](data/versions.yaml).
 These are the builds shipped by the open.mp launcher.
 
-> **Status:** milestone 6: core classes mapped and machine-verified for all seven builds
-> (see [coverage](#coverage)), resolvable by name from C++, with a
+> **Status:** 1.0: nearly all of SAMP-API mapped for all seven builds, most of it
+> machine-verified (see [coverage](#coverage)), resolvable by name from C++, with a
 > [porting guide](docs/porting-guide.md). "Verified" now also rules out look-alikes and
 > neighbouring fields, and the checks themselves are tested: none of about 16,000 deliberately
 > planted wrong values passes ([how](docs/verification.md#telling-look-alikes-apart)). See

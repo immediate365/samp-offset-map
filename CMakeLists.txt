@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(sampcompat VERSION 0.5.0 LANGUAGES CXX)
+project(sampcompat VERSION 1.0.0 LANGUAGES CXX)
 
 # samp.dll is a 32-bit module; mods using this library must be built as Win32 (x86).
 add_library(sampcompat INTERFACE)
