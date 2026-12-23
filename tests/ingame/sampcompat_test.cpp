@@ -858,10 +858,13 @@ static St judge(const Item& it, const unsigned char* p, std::string* what) {
     }
     const unsigned v = *reinterpret_cast<const unsigned*>(p);
     if (t.find('[') != std::string::npos) {
-        if (t.rfind("char[", 0) == 0) {
+        // Padding is no text; of an array of strings the first is read, at its own length.
+        const bool padding = std::strstr(it.id, "::pad_") != nullptr;
+        if (t.rfind("char[", 0) == 0 && !padding) {
             std::string s;
-            const bool ok = cstring(reinterpret_cast<const char*>(p),
-                                    static_cast<std::size_t>(std::atoi(t.c_str() + 5)), &s);
+            const bool ok =
+                cstring(reinterpret_cast<const char*>(p),
+                        static_cast<std::size_t>(std::atoi(t.c_str() + t.rfind('[') + 1)), &s);
             *what = ok ? fmt("\"%s\"", s.substr(0, 60).c_str()) : "not a terminated string";
             return ok ? St::Pass : St::Warn;
         }
@@ -1337,6 +1340,8 @@ static bool holdsText(const void* obj, const Item& m, const std::string& want) {
 // Offsets in GTA's own entities (gta_sa.exe 1.0): the other side of the comparisons.
 namespace gta {
 constexpr std::uintptr_t EntityMatrix = 0x14, EntityModel = 0x22;
+// CModelInfo::ms_modelInfoPtrs; CBaseModelInfo::m_pColModel; the centre of its bounding sphere.
+constexpr std::uintptr_t ModelInfos = 0xA9B0C8, ModelCol = 0x14, ColCentre = 0x18;
 constexpr std::uintptr_t PedHealth = 0x540, PedArmour = 0x548, VehicleHealth = 0x4C0;
 }  // namespace gta
 
@@ -1606,6 +1611,28 @@ static void checkEntity(const char* name, void* entity, const void* game) {
     }
 }
 
+/// CObject::m_position is the centre of the model (not the object's origin), in the world: SA-MP
+/// computes it each time it draws the object.
+static void checkObjectPosition(void* object, const void* game) {
+    if (!readable(game, 0x40)) return;
+    const int model = entityRead<short>(game, gta::EntityModel);
+    const auto* m = entityRead<const float*>(game, gta::EntityMatrix);
+    if (model < 0 || model >= 20000 || !readable(m, 0x40)) return;
+    const void* info = gtaRead<void*>(gta::ModelInfos + model * 4);
+    const void* col = readable(info, 0x18) ? entityRead<void*>(info, gta::ModelCol) : nullptr;
+    float got[3];
+    if (!readable(col, 0x24) || !readLoose(object, off::CObject::m_position, &got)) return;
+    const float* c = reinterpret_cast<const float*>(static_cast<const char*>(col) + gta::ColCentre);
+    float want[3];
+    bool ok = true;
+    for (int i = 0; i < 3; ++i) {
+        want[i] = m[i] * c[0] + m[4 + i] * c[1] + m[8 + i] * c[2] + m[12 + i];
+        ok &= std::fabs(got[i] - want[i]) < 0.01f;
+    }
+    confirm(off::CObject::m_position, ok, fmt("(%.3f, %.3f, %.3f)", got[0], got[1], got[2]),
+            fmt("(%.3f, %.3f, %.3f) (centre of GTA's model)", want[0], want[1], want[2]));
+}
+
 static void checkPedAndVehicle(const Live& l) {
     void* gtaPed = gtaRead<void*>(gta::PlayerPed);
     void* gtaVehicle = gtaRead<void*>(gta::PlayerVehicle);
@@ -1655,8 +1682,10 @@ static void checkPedAndVehicle(const Live& l) {
     if (l.object)
         guarded("CObject", [&] {
             void* p = nullptr;
-            if (readLoose(l.object, off::CEntity::m_pGameEntity, &p))
+            if (readLoose(l.object, off::CEntity::m_pGameEntity, &p)) {
                 checkEntity("object", l.object, p);
+                checkObjectPosition(l.object, p);
+            }
         });
     if (l.npcInfo)
         guarded("CPlayerInfo", [&] {

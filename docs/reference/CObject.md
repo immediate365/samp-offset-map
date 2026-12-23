@@ -458,7 +458,7 @@ Type: `float`
 
 ### `CObject::m_position`
 
-Field m_position of CObject. (Imported from SAMP-API; description pending.)
+Centre of the object's model in the world (its collision sphere), not the object's origin. Updated each time the object is drawn.
 
 Type: `CVector`
 

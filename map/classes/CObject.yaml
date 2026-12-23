@@ -279,7 +279,7 @@ members:
     0.3.7-R5: {offset: 0x58, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `fstp dword ptr [ebp + 0x58]` in CObject::CObject at 0xA936C; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3)"}
     0.3.DL: {offset: 0x58, name: field_58, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `fstp dword ptr [ebp + 0x58]` in CObject::CObject at 0xA8F5C; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3)"}
 - name: m_position
-  description: "Field m_position of CObject. (Imported from SAMP-API; description pending.)"
+  description: Centre of the object's model in the world (its collision sphere), not the object's origin. Updated each time the object is drawn.
   type: CVector
   versions:
     0.3.7-R1: {offset: 0x5C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA48D9"}
