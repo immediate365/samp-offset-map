@@ -20,14 +20,15 @@ These are the builds shipped by the open.mp launcher.
 > **Status:** milestone 6: core classes mapped and machine-verified for all seven builds
 > (see [coverage](#coverage)), resolvable by name from C++, with a
 > [porting guide](docs/porting-guide.md). "Verified" now also rules out look-alikes and
-> neighbouring fields, and the checks themselves are tested: none of 6,663 deliberately planted
-> wrong values passes ([how](docs/verification.md#telling-look-alikes-apart)). See
+> neighbouring fields, and the checks themselves are tested: none of about 16,000 deliberately
+> planted wrong values passes ([how](docs/verification.md#telling-look-alikes-apart)). See
 > [Roadmap](#roadmap).
 
 > [!NOTE]
 > Verification is static analysis of the binaries. It proves that a value is the item the
 > community name points to in every build, not that the program behaves as the name suggests.
-> An [in-game test](docs/ingame-test.md) is being run on each build. Please report anything wrong.
+> An [in-game test](docs/ingame-test.md) (2026-12-23, no failures on any of the seven builds)
+> confirms about 100 items per build in the running client. Please report anything wrong.
 
 ## What's in the repo
 
@@ -47,6 +48,7 @@ These are the builds shipped by the open.mp launcher.
 | [`docs/map-format.md`](docs/map-format.md) | The map format in detail. |
 | [`docs/verification.md`](docs/verification.md) | What "verified" means and how each check works. |
 | [`docs/porting-guide.md`](docs/porting-guide.md) | Porting a single-build mod to every build, step by step. |
+| [`docs/maintenance.md`](docs/maintenance.md) | Keeping the project working: what to run after a change. |
 | [`docs/ingame-test.md`](docs/ingame-test.md) | The in-game test plugin: checking the map against a running client. |
 
 ## Using the C++ library
@@ -139,17 +141,21 @@ elsewhere, its `source`. Renames, signature changes and added/removed items are 
 
 ## Coverage
 
-15 types (CNetGame, CChat, CInput, CDialog, CGame, CPlayerPool, CLocalPlayer, CRemotePlayer,
-CVehiclePool and their nested structs) in every build. Verified / likely / unverified; `?` =
+67 types and their nested structs, 1,738 items in all: nearly everything SAMP-API covers
+(CNetGame and its pools, chat, dialogs, menus, the scoreboard, players, peds, vehicles, objects,
+pickups, text draws, labels, cameras, audio, RPC handlers and more); the DXUT and Direct3D
+globals (GUI); and the most used functions of RakNet (BitStream, StringCompressor, RakClient,
+RakPeer), DXUT list and edit boxes, animations and player colours. CCustomModels and
+CDownloadWindow exist only in 0.3.DL. Verified / likely / unverified; `?` =
 not mapped in that build yet. Per-type tables and the full matrix are generated in
 [docs/reference](docs/reference/README.md).
 
 | | R1 | R2 | R3 | R3-1 | R4 | R5 | DL |
 |---|---|---|---|---|---|---|---|
-| Functions (319) | 283 / 30 / 1 | 282 / 28 / 0 | 293 / 26 / 0 | 293 / 26 / 0 | 293 / 25 / 0 | 294 / 25 / 0 | 297 / 22 / 0 |
-| Globals (16) | 15 / 1 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 1 |
-| Members (296) | 188 / 56 / 41 | 177 / 56 / 19 | 200 / 59 / 26 | 200 / 59 / 26 | 200 / 59 / 25 | 200 / 59 / 26 | 200 / 60 / 27 |
-| Sizes (15) | 4 / 5 / 6 | 3 / 4 / 2 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 |
+| Functions (884) | 731 / 114 / 4 | 732 / 111 / 1 | 751 / 105 / 0 | 750 / 106 / 1 | 750 / 108 / 0 | 746 / 112 / 0 | 750 / 122 / 11 |
+| Globals (95) | 71 / 11 / 11 | 70 / 3 / 11 | 70 / 3 / 11 | 72 / 6 / 12 | 70 / 3 / 11 | 72 / 6 / 12 | 72 / 8 / 12 |
+| Members (695) | 415 / 105 / 127 | 401 / 105 / 55 | 428 / 108 / 71 | 431 / 109 / 109 | 428 / 107 / 72 | 431 / 108 / 111 | 431 / 137 / 116 |
+| Sizes (64) | 18 / 10 / 33 | 18 / 9 / 5 | 40 / 9 / 3 | 40 / 9 / 13 | 40 / 9 / 3 | 40 / 9 / 13 | 42 / 9 / 13 |
 
 R2, R3 and R4 are not covered by SAMP-API: they were derived by code matching from the
 nearest mapped builds and verified on their own. R1 and R2 ship with a code protector that
@@ -159,7 +165,9 @@ classes, and wrong DL layouts. All of them are corrected and listed in
 [docs/verification.md](docs/verification.md).
 
 "Unverified" means not proven yet, not wrong. Most *likely* functions are code identical to
-another function's (getters, packet handlers), which no static check can tell apart.
+another function's (getters, packet handlers), which no static check can tell apart. The
+others are mostly functions whose name comes from a single build: the code is the same in every
+build, but nothing else confirms the name.
 
 ## Roadmap
 
@@ -171,8 +179,8 @@ another function's (getters, packet handlers), which no static check can tell ap
 5. ✅ Address resolution in the C++ library + porting guide with a worked example
 6. ✅ Verification hardening: cross-build checks that reject look-alikes and neighbouring
    fields, `sampmap selftest` (mutation testing + matcher regression), known answers in CI
-7. 🚧 [In-game test](docs/ingame-test.md): `sampcompat-test.asi` checks the map against a running
-   client (built; results from each build pending)
+7. ✅ [In-game test](docs/ingame-test.md): `sampcompat-test.asi` checks the map against a running
+   client (run on all seven builds, no failures)
 
 ## Contributing
 
@@ -185,6 +193,10 @@ how it was identified, so it can be checked against the binaries.
   layouts and addresses for 0.3.7-R1, R3-1, R5-1 and 0.3.DL-1 used as a starting point.
   Every value taken from it is cited with `source: sampapi` and verified against the
   binaries before being marked `verified`.
+- [moonsamp](https://github.com/akacross/moonsamp) by akacross (GPL-3.0): addresses of 14 items
+  SAMP-API lacks (RakNet, DXUT controls, animations, player colours), each in one build, and one
+  member offset. No code is used. Its addresses for the other builds agree with the ones derived
+  here.
 
 SA-MP is a trademark of its respective owners; this project is not affiliated with SA-MP,
 open.mp or Rockstar Games. It contains no SA-MP binaries or code.

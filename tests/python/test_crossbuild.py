@@ -1,4 +1,5 @@
 from collections import Counter
+from types import SimpleNamespace
 
 import pytest
 from sampmap import BINARIES_DIR, crossbuild
@@ -107,3 +108,13 @@ def test_matcher_gets_no_verified_value_wrong(src, dst):
     result = evaluate(src, dst)
     assert dict(result.get("wrong", {})) == {}
     assert sum(result["functions"].values()) > 200
+
+
+def test_a_wrong_value_does_not_predict_its_own_place():
+    # Everything moved by 0x10 except the item at 0x5000, whose value here (0x100) is wrong.
+    def fn(name, there, here):
+        return {"name": name, "versions": {"other": {"rva": there}, "this": {"rva": here}}}
+
+    items = [fn("A", 0x4000, 0x4010), fn("Wrong", 0x5000, 0x100), fn("B", 0x5400, 0x5410)]
+    ctx = SimpleNamespace(vid="this", memo={}, docs=[(None, {"name": "C", "functions": items})])
+    assert crossbuild._predict(ctx, "other", 0x5000) == 0x5010

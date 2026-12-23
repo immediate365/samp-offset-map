@@ -77,6 +77,16 @@ Confirmed differences only: both builds have a value and the values differ, or t
   - `m_pPools`: offset `0x3CD` → `0x3C5`
   - `m_pRakClient`: offset `0x3C9` → `0x18`
   - `m_pSettings`: offset `0x3C5` → `0x3C1`
+  - `m_szHostAddress`: offset `0x20` → `0x1C`
+- **[CPed](CPed.md)**
+  - `field_2de`: type `char` → `unsigned char`
+  - `pad_2b1`: type `int[2]` → `unsigned int[2]`
+- **[CPlayerInfo](CPlayerInfo.md)**
+  - `m_bIsNPC`: offset `0x4` → `0x8`
+  - `m_nPing`: offset `0x28` → `0x4`
+  - `m_nScore`: offset `0x24` → `0x0`
+  - `m_pPlayer`: offset `0x0` → `0xC`
+  - `m_szNick`: offset `0xC` → `0x14`
 - **[CPlayerPool](CPlayerPool.md)**
   - `m_bNotEmpty`: offset `0xFDE` → `0xFD6`
   - `m_bPrevCollisionFlag`: offset `0x1F8E` → `0x1F86`
@@ -88,9 +98,11 @@ Confirmed differences only: both builds have a value and the values differ, or t
   - `m_nLargestId`: offset `0x0` → `0x22`
   - `m_pObject`: offset `0x2E` → `0x26`
 - **[CRemotePlayer](CRemotePlayer.md)**
+  - `field_af`: offset `0xAF` → `0x4`
   - `field_b`: offset `0xB` → `0x14`
   - `m_aimData`: offset `0x199` → `0xF5`
   - `m_bDrawLabels`: offset `0xB3` → `0x8`
+  - `m_bHasJetPack`: offset `0xB7` → `0xC`
   - `m_bMarkerState`: offset `0x1E9` → `0x1D5`
   - `m_bPassengerDriveBy`: offset `0xF` → `0x18`
   - `m_head.m_direction`: offset `0x1D5` → `0x1E9`
@@ -108,6 +120,7 @@ Confirmed differences only: both builds have a value and the values differ, or t
   - `m_nSeatId`: offset `0xA` → `0x13`
   - `m_nSpecialAction`: offset `0xBB` → `0x10`
   - `m_nState`: offset `0x9` → `0x12`
+  - `m_nTeam`: offset `0x8` → `0x11`
   - `m_nVehicleId`: offset `0xAD` → `0x2`
   - `m_onfootData`: offset `0xC8` → `0x24`
   - `m_onfootTargetPosition`: offset `0x7B` → `0x17C`
@@ -119,19 +132,61 @@ Confirmed differences only: both builds have a value and the values differ, or t
 - **[CVehiclePool](CVehiclePool.md)**
   - `pad_6ef4`: type `int[2000]` → `unsigned int[2000]`
 
-_54 item(s) not compared (not mapped in one of the two)._
+_188 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R2 → 0.3.7-R3
 
+- **[CObject](CObject.md)**
+  - size `0x1199` → `0x119C`
+  - `AttachToVehicle`: signature `void __thiscall(CObject* this, CVehicle* pVehicle pVehicle)` → `void __thiscall(CObject* this, CVehicle* pVehicle)`
+  - `CObject`: signature `void __thiscall(CObject* this, int nModel, CVector position, CVector rotation, float fDrawDistance, int arg5)` → `void __thiscall(CObject* this, int nModel, CVector position, CVector rotation, float fDrawDistance, int a10, char a11, char a12)`
+  - `Process`: signature `void __thiscall(CObject* this, float fTimeElapsed)` → `void __thiscall(CObject* this, float fElapsedTime)`
+  - `Rotate`: signature `void __thiscall(CObject* this, CVector vRotation)` → `void __thiscall(CObject* this, CVector vector)`
+  - `SetRotation`: signature `void __thiscall(CObject* this, const CVector* pRotation)` → `void __thiscall(CObject* this, const CVector* pVector)`
+  - `pad_9`: type `char[10]` → `char[13]`
+- **[CActor](CActor.md)**
+  - `CActor`: signature `void __thiscall(CActor* this, int nSkin, CVector vPos, float fRotation)` → `void __thiscall(CActor* this, int nModel, CVector position, float fRotation)`
+  - `SetInvulnerable`: signature `void __thiscall(CActor* this, bool bInv)` → `void __thiscall(CActor* this, bool bEnable)`
+  - `SetRotation`: signature `void __thiscall(CActor* this, float fValue)` → `void __thiscall(CActor* this, float fAngle)`
+- **[CActorPool](CActorPool.md)**
+  - `Create`: signature `BOOL __thiscall(CActorPool* this, const ActorInfo* pInfo)` → `BOOL __thiscall(CActorPool* this, ActorInfo* pInfo)`
+  - `Find`: signature `ID __thiscall(CActorPool* this, ::CPed* pPed)` → `ID __thiscall(CActorPool* this, ::CPed* pGamePed)`
+- **[CAudio](CAudio.md)**
+  - `StartRadio`: signature `void __thiscall(CAudio* this, unsigned char nStation)` → `void __thiscall(CAudio* this, int nStation)`
+- **[CCamera](CCamera.md)**
+  - `Attach`: signature `void __thiscall(CCamera* this, CEntity* pEntity)` → `void __thiscall(CCamera* this, CEntity* pOwner)`
+  - `Fade`: signature `void __thiscall(CCamera* this, bool bIn)` → `void __thiscall(CCamera* this, BOOL bIn)`
+  - `GetDistanceToPoint`: signature `float __thiscall(CCamera* this, CVector* pPosition)` → `float __thiscall(CCamera* this, CVector* pPoint)`
+  - `PointAt`: signature `void __thiscall(CCamera* this, CVector position, int nSwitchStyle)` → `void __thiscall(CCamera* this, CVector point, int nSwitchStyle)`
+  - `SetMoveVector`: signature `void __thiscall(CCamera* this, CVector* pCamera, CVector* pPosition, unsigned int nTime, bool bSmoothTransmition)` → `void __thiscall(CCamera* this, CVector* pCamera, CVector* pPosition, int nTime, bool bSmoothTransmition)`
+  - `SetTrackVector`: signature `void __thiscall(CCamera* this, CVector* pPointAt, CVector* pTransverseTo, unsigned int nTime, bool bSmooth)` → `void __thiscall(CCamera* this, CVector* pPointAt, CVector* pTransverseTo, int nTime, bool bSmooth)`
 - **[CChat](CChat.md)**
   - `AddChatMessage`: signature `void __thiscall(CChat* this, const char* pNick, D3DCOLOR dwNickColor, const char* pText)` → `void __thiscall(CChat* this, const char* szPrefix, D3DCOLOR prefixColor, const char* szText)`
   - `CChat`: signature `void __thiscall(CChat* this, IDirect3DDevice9* pDevice, CFonts* pFontRenderer, const char* pChatLogPath)` → `void __thiscall(CChat* this, IDirect3DDevice9* pDevice, CFonts* pFontRenderer, const char* szLogPath)`
   - `FilterOutInvalidChars`: signature `void __thiscall(CChat* this, char* szText)` → `void __thiscall(CChat* this, char* szString)`
   - `ResetDialogControls`: signature `void __thiscall(CChat* this, CDXUTDialog* pGameUI)` → `void __thiscall(CChat* this, CDXUTDialog* pGameUi)`
   - `SetPageSize`: signature `void __thiscall(CChat* this, int nPageSize)` → `void __thiscall(CChat* this, int nValue)`
+- **[CConfig](CConfig.md)**
+  - `DoesExist`: signature `BOOL __thiscall(CConfig* this, const char* szEntry)` → `bool __thiscall(CConfig* this, const char* szEntry)`
+  - `Write`: signature `void __thiscall(CConfig* this, const char* szEntry, const char* szBuffer)` → `void __thiscall(CConfig* this, const char* szEntry, char* szBuffer)`
+- **[CDeathWindow](CDeathWindow.md)**
+  - `CDeathWindow`: signature `void __thiscall(CDeathWindow* this, IDirect3DDevice9* pDevice pDevice)` → `void __thiscall(CDeathWindow* this, IDirect3DDevice9* pDevice)`
+  - `m_bAuxFontInited`: named `m_bAuxFontInited` → `m_bAuxFontInitialized`
 - **[CDialog](CDialog.md)**
   - `GetTextScreenLength`: signature `int __thiscall(CDialog* this, const char* pText)` → `int __thiscall(CDialog* this, const char* szString)`
   - `m_nId`: type `int` → `unsigned int`
+- **[CEntity](CEntity.md)**
+  - `DoesExist`: signature `int __thiscall(CEntity* this)` → `BOOL __thiscall(CEntity* this)`
+  - `EnforceWorldBoundries`: signature `int __thiscall(CEntity* this, float fPX, float fZX, float fPY, float fNY)` → `BOOL __thiscall(CEntity* this, float fPX, float fZX, float fPY, float fNY)`
+  - `GetBoundCentre`: signature `void __thiscall(CEntity* this, CVector* pCentre)` → `void __thiscall(CEntity* this, CVector* pVec)`
+  - `GetEulerInverted`: signature `void __thiscall(CEntity* this, float* pX, float* pY, float* pZ)` → `void __thiscall(CEntity* this, float* x, float* y, float* z)`
+  - `GetRwObject`: signature `RwObject* __thiscall(CEntity* this)` → `::RwObject* __thiscall(CEntity* this)`
+  - `GetTurnSpeed`: signature `void __thiscall(CEntity* this, CVector* pSpeed)` → `void __thiscall(CEntity* this, CVector* pVec)`
+  - `HasExceededWorldBoundries`: signature `int __thiscall(CEntity* this, float fPX, float fZX, float fPY, float fNY)` → `BOOL __thiscall(CEntity* this, float fPX, float fZX, float fPY, float fNY)`
+  - `SetTurnSpeed`: signature `void __thiscall(CEntity* this, CVector speed)` → `void __thiscall(CEntity* this, CVector vec)`
+- **[CFonts](CFonts.md)**
+  - `GetLittleTextScreenSize`: signature `void __thiscall(CFonts* this, void* pPoint, const char* pText, unsigned long nFormat)` → `void __thiscall(CFonts* this, void* pSize, const char* szText, int nFormat)`
+  - `GetTextScreenSize`: signature `void __thiscall(CFonts* this, void* pPoint, const char* pText, unsigned long nFormat)` → `void __thiscall(CFonts* this, void* pSize, const char* szText, int nFormat)`
 - **[CGame](CGame.md)**
   - `CreateMarker`: signature `unsigned long __thiscall(CGame* this, int nIcon, CVector position, D3DCOLOR nColor, int nType)` → `GTAREF __thiscall(CGame* this, int nIcon, CVector vPosition, int nColor, int nType)`
   - `CreateObject`: signature `CObject* __thiscall(CGame* this, int nModel, CVector position, CVector rotation, float fDrawDistance)` → `CObject* __thiscall(CGame* this, int nModel, CVector position, CVector rotation, float fDrawDistance, char a11, char a12)`
@@ -156,6 +211,8 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `SetDefaultCommand`: signature `void __thiscall(CInput* this, CMDPROC pProc)` → `void __thiscall(CInput* this, CMDPROC proc)`
   - `m_pCommandProc`: named `m_pCommandProc` → `m_commandProc`
   - `m_pGameUi`: named `m_pGameUi` → `m_pGameUI`
+- **[CLabel](CLabel.md)**
+  - `Draw`: signature `void __thiscall(CLabel* this, CVector* pPosition, const char* szText, D3DCOLOR color, bool bShadow, bool bNoObstacles)` → `void __thiscall(CLabel* this, CVector* pPosition, const char* szText, D3DCOLOR color, BOOL bShadow, bool bNoObstacles)`
 - **[CLocalPlayer](CLocalPlayer.md)**
   - `RequestClass`: signature `void __thiscall(CLocalPlayer* this, int nClass)` → `void __thiscall(CLocalPlayer* this, int nId)`
   - `SendUnoccupiedData`: signature `void __thiscall(CLocalPlayer* this, ID nVehicle, int arg4)` → `void __thiscall(CLocalPlayer* this, ID nVehicle, char arg4)`
@@ -176,6 +233,10 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `m_passengerData`: offset `0x48` → `0xDC`
   - `m_spawnInfo`: offset `0x143` → `0x14F`
   - `m_trailerData`: offset `0x60` → `0x62`
+- **[CMenu](CMenu.md)**
+  - `CMenu`: signature `void __thiscall(CMenu* this, const char* szTitle, float fX, float fY, float fFirstColumnWidth, float fSecondColumnWidth, const Interaction* pInteraction)` → `void __thiscall(CMenu* this, const char* szTitle, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const Interaction* pInteraction)`
+- **[CMenuPool](CMenuPool.md)**
+  - `m_nCurrent`: type `unsigned char` → `NUMBER`
 - **[CNetGame](CNetGame.md)**
   - `Packet_ConnectionAttemptFailed`: signature `void __thiscall(CNetGame* this, Packet* pPacket pPacket)` → `void __thiscall(CNetGame* this, Packet* pPacket)`
   - `Packet_ConnectionBanned`: signature `void __thiscall(CNetGame* this, Packet* pPacket pPacket)` → `void __thiscall(CNetGame* this, Packet* pPacket)`
@@ -188,6 +249,33 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `m_pPools`: offset `0x3C5` → `0x3DE`
   - `m_pRakClient`: offset `0x18` → `0x2C`
   - `m_pSettings`: offset `0x3C1` → `0x3D5`
+  - `m_szHostAddress`: offset `0x1C` → `0x30`
+- **[CObjectPool](CObjectPool.md)**
+  - `GetId`: signature `int __thiscall(CObjectPool* this, ::CObject* pObject)` → `int __thiscall(CObjectPool* this, ::CObject* pGameObject)`
+- **[CPed](CPed.md)**
+  - `CPed_unsigned_char`: named `CPed_unsigned_char` → `CPed_int`; signature `void __thiscall(CPed* this, unsigned char nPlayerNumber, int nModel, CVector position, float fRotation)` → `void __thiscall(CPed* this, int nPlayerNumber, int nModel, CVector position, float fRotation)`
+  - `EnterVehicle`: signature `void __thiscall(CPed* this, unsigned long vehicle, bool bAsPassenger)` → `void __thiscall(CPed* this, GTAREF vehicle, BOOL bAsPassenger)`
+  - `GetDeathInfo`: signature `unsigned char __thiscall(CPed* this, ID* pKiller)` → `char __thiscall(CPed* this, ID* pKiller)`
+  - `PutIntoVehicle`: signature `void __thiscall(CPed* this, unsigned long vehicle, int nSeat)` → `void __thiscall(CPed* this, GTAREF vehicle, int nSeat)`
+  - `SetDrunkLevel`: signature `void __thiscall(CPed* this, int nLevel)` → `void __thiscall(CPed* this, int nValue)`
+  - `SetImmunities`: signature `void __thiscall(CPed* this, int BP, int FP, int EP, int CP, int MP)` → `void __thiscall(CPed* this, BOOL BP, BOOL FP, BOOL EP, BOOL CP, BOOL MP)`
+  - `m_bIsDancing`: named `m_bIsDancing` → `m_bDoesDancing`
+  - `m_bIsUrinating`: named `m_bIsUrinating` → `m_bDoesUrinating`
+  - `m_nDanceStyle`: type `int` → `unsigned int`
+  - `m_nLastDanceMove`: type `int` → `unsigned int`
+  - `m_nPlayerNumber`: type `NUMBER` → `unsigned char`
+  - `m_stuff.m_nDrunkLevel`: type `int` → `unsigned int`
+  - `pad`: type `char[55]` → `unsigned char[55]`
+  - `pad_2a8`: type `int[2]` → `unsigned int[2]`
+  - `pad_2de`: type `char[20]` → `unsigned char[20]`
+- **[CPickupPool](CPickupPool.md)**
+  - `Create`: signature `void __thiscall(CPickupPool* this, Pickup* pPickup, int nId)` → `void __thiscall(CPickupPool* this, Pickup* pData, int nId)`
+- **[CPlayerInfo](CPlayerInfo.md)**
+  - `m_bIsNPC`: offset `0x8` → `0x28`
+  - `m_nPing`: type `unsigned int` → `int`
+  - `m_nScore`: offset `0x0` → `0x24`
+  - `m_pPlayer`: offset `0xC` → `0x0`
+  - `m_szNick`: offset `0x14` → `0xC`
 - **[CPlayerPool](CPlayerPool.md)**
   - `Delete`: signature `int __thiscall(CPlayerPool* this, ID nId, int nReason)` → `BOOL __thiscall(CPlayerPool* this, ID nId, int nReason)`
   - `Find`: signature `ID __thiscall(CPlayerPool* this, ::CPed* pPed)` → `ID __thiscall(CPlayerPool* this, ::CPed* pGamePed)`
@@ -208,9 +296,11 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `EnterVehicle`: signature `void __thiscall(CRemotePlayer* this, ID nVehicle, BOOL bPassenger)` → `void __thiscall(CRemotePlayer* this, ID nId, BOOL bPassenger)`
   - `Spawn`: signature `BOOL __thiscall(CRemotePlayer* this, int a2, int nModel, CVector* pPosition, float fRotation, D3DCOLOR color, char nFightingStyle)` → `BOOL __thiscall(CRemotePlayer* this, int a2, int nModel, int a4, CVector* pPosition, float fRotation, D3DCOLOR color, char nFightingStyle)`
   - `Surfing`: named `Surfing` → `SurfingOnVehicle`
+  - `field_af`: offset `0x4` → `0xC`; named `field_af` → `field_1`
   - `field_b`: offset `0x14` → `0x10C`; named `field_b` → `field_3`
   - `m_aimData`: offset `0xF5` → `0x8E`
   - `m_bDrawLabels`: offset `0x8` → `0x10`
+  - `m_bHasJetPack`: offset `0xC` → `0x14`; named `m_bHasJetPack` → `m_bHasJetpack`
   - `m_bMarkerState`: offset `0x1D5` → `0x1E9`
   - `m_bPassengerDriveBy`: offset `0x18` → `0x110`
   - `m_fReportedArmour`: offset `0x1B8` → `0x1AC`
@@ -230,6 +320,7 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `m_nSeatId`: offset `0x13` → `0x10B`; type `NUMBER` → `unsigned char`
   - `m_nSpecialAction`: offset `0x10` → `0x18`; type `NUMBER` → `unsigned char`
   - `m_nState`: offset `0x12` → `0x10A`; type `NUMBER` → `unsigned char`
+  - `m_nTeam`: offset `0x11` → `0x109`; type `NUMBER` → `unsigned char`
   - `m_nUpdateType`: type `NUMBER` → `unsigned char`
   - `m_nVehicleId`: offset `0x2` → `0xA`
   - `m_onfootData`: offset `0x24` → `0xC5`
@@ -239,6 +330,19 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `m_pVehicle`: offset `0x20` → `0x4`
   - `m_passengerData`: offset `0xDD` → `0xAD`
   - `m_positionDifference`: offset `0x154` → `0x190`
+- **[CScoreboard](CScoreboard.md)**
+  - `m_pListBox`: named `m_pListBox` → `m_pListbox`
+  - `pad`: named `pad` → `pad_`
+- **[CSpawnScreen](CSpawnScreen.md)**
+  - `SetText`: signature `void __thiscall(CSpawnScreen* this, const char* szText)` → `void __thiscall(CSpawnScreen* this, const char* szString)`
+- **[CTextDraw](CTextDraw.md)**
+  - `CTextDraw`: signature `void __thiscall(CTextDraw* this, Transmit* pTransmit, const char* szText)` → `void __thiscall(CTextDraw* this, Transmit* pData, const char* szText)`
+- **[CTextDrawPool](CTextDrawPool.md)**
+  - `Create`: signature `CTextDraw* __thiscall(CTextDrawPool* this, int nId, CTextDraw::Transmit* pTransmit, const char* szText)` → `CTextDraw* __thiscall(CTextDrawPool* this, int nId, CTextDraw::Transmit* pData, const char* szText)`
+- **[CVehicle](CVehicle.md)**
+  - `ChangeInterior`: signature `void __thiscall(CVehicle* this, int nInterior)` → `void __thiscall(CVehicle* this, int nId)`
+  - `SetLocked`: signature `void __thiscall(CVehicle* this, BOOL bLocked)` → `void __thiscall(CVehicle* this, BOOL bLock)`
+  - `SetTrailer`: signature `void __thiscall(CVehicle* this, CVehicle* pTrailer)` → `void __thiscall(CVehicle* this, CVehicle* pVehicle)`
 - **[CVehiclePool](CVehiclePool.md)**
   - `AddToWaitingList`: signature `void __thiscall(CVehiclePool* this, const VehicleInfo* pVehicle)` → `void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)`
   - `ChangeInterior`: signature `void __thiscall(CVehiclePool* this, ID nId, char nInteriorId)` → `void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)`
@@ -246,17 +350,49 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `SetParams`: signature `void __thiscall(CVehiclePool* this, ID nVehicle, bool bIsObjective, bool bIsLocked)` → `void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)`
   - `m_waiting.m_bNotEmpty`: named `m_waiting.m_bNotEmpty` → `m_waitingList.m_bNotEmpty`
   - `m_waiting.m_entry`: named `m_waiting.m_entry` → `m_waitingList.m_entry`
+- **[GUI](GUI.md)**
+  - `ClassSelectorEventHandler`: named `ClassSelectorEventHandler` → `ClassSelectionEventHandler`
+- **[KeyStuff](KeyStuff.md)**
+  - `ApplyKeys_int`: signature `void __cdecl(int nPlayerNumber)` → `void __cdecl(int nPlayer)`
+  - `GetInternalKeys`: signature `CPad* __cdecl()` → `::CPad* __cdecl()`
+  - `GetKeys_int`: signature `CPad* __cdecl(int nPlayerNumber)` → `::CPad* __cdecl(int nPlayer)`
+  - `ResetKeys`: signature `void __cdecl(int nPlayerNumber)` → `void __cdecl(int nPlayer)`
+  - `SetKeys`: signature `void __cdecl(int nPlayerNumber, const CPad* pPad)` → `void __cdecl(int nPlayer, const CPad* pKeys)`
+- **[Settings](Settings.md)**
+  - `GetFromCommandLine`: signature `void __cdecl(const char* szLine, char* szString)` → `void __cdecl(const char* szLine, char* szBuffer)`
+  - `GetFromQuotes`: signature `void __cdecl(const char* szLine, char* szString)` → `void __cdecl(const char* szLine, char* szBuffer)`
 
-_54 item(s) not compared (not mapped in one of the two)._
+_185 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R3 → 0.3.7-R3-1
 
 No confirmed differences.
 
-_12 item(s) not compared (not mapped in one of the two)._
+_127 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R3-1 → 0.3.7-R4
 
+- **[CMenu](CMenu.md)**
+  - size `0x3B8` → `0x3D3`
+  - `CMenu`: signature `void __thiscall(CMenu* this, const char* szTitle, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const Interaction* pInteraction)` → `void __thiscall(CMenu* this, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const Interaction* pInteraction)`
+  - `m_fFirstColumnWidth`: offset `0x369` → `0x384`
+  - `m_fPosX`: offset `0x361` → `0x37C`
+  - `m_fPosY`: offset `0x365` → `0x380`
+  - `m_fSecondColumnWidth`: offset `0x36D` → `0x388`
+  - `m_interaction`: offset `0x372` → `0x38D`
+  - `m_nColumnCount`: offset `0x3B2` → `0x3CD`
+  - `m_nColumns`: offset `0x371` → `0x38C`
+  - `m_panel`: offset `0x3B4` → `0x3CF`
+  - `m_szHeader`: offset `0x321` → `0x33A`; type `char[2][32]` → `char[2][33]`
+  - `m_szItems`: offset `0x21` → `0x22`; type `char[12][2][32]` → `char[12][2][33]`
+  - `m_szTitle`: type `char[32]` → `char[33]`
+- **[CPlayerInfo](CPlayerInfo.md)**
+  - size `0x2C` → `0x30`
+  - `m_bIsNPC`: offset `0x28` → `0x8`
+  - `m_nPing`: offset `0x4` → `0xC`
+  - `m_nScore`: offset `0x24` → `0x4`
+  - `m_pPlayer`: offset `0x0` → `0x10`
+  - `m_szNick`: offset `0xC` → `0x18`
 - **[CLocalPlayer](CLocalPlayer.md)**
   - `field_8`: offset `0x104` → `0x100`; named `field_1` → `field_100`
   - `m_aimData`: offset `0x43` → `0x3F`
@@ -270,6 +406,10 @@ _12 item(s) not compared (not mapped in one of the two)._
   - `m_pPed`: offset `0x0` → `0x104`
   - `m_passengerData`: offset `0xDC` → `0xD8`
   - `m_trailerData`: offset `0x62` → `0x5E`
+- **[CMenuPool](CMenuPool.md)**
+  - `Create`: signature `CMenu* __thiscall(CMenuPool* this, NUMBER nId, const char* szTitle, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const CMenu::Interaction* pInteraction)` → `CMenu* __thiscall(CMenuPool* this, NUMBER nId, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const CMenu::Interaction* pInteraction)`
+- **[CPickupPool](CPickupPool.md)**
+  - `Create`: signature `void __thiscall(CPickupPool* this, Pickup* pData, int nId)` → `void __thiscall(CPickupPool* this, Pickup* pPickup, int nId)`
 - **[CPlayerPool](CPlayerPool.md)**
   - `m_bNotEmpty`: offset `0xFB4` → `0xFDE`
   - `m_bPrevCollisionFlag`: offset `0x1F64` → `0x1F8E`
@@ -306,8 +446,18 @@ _12 item(s) not compared (not mapped in one of the two)._
   - `m_positionDifference`: offset `0x190` → `0x160`
   - `pad_1`: offset `0x144` → `0x114`
   - `pad_2`: offset `0x1B4` → `0xD`
+- **[CTextDraw.Data](CTextDraw.Data.md)**
+  - `field_9A7`: named `field_9A7` → `is_selectable`
+  - `field_9BF`: named `field_9BF` → `drawn_this_frame`
+  - `field_9C0`: named `field_9C0` → `text_contains_keys`
+  - `field_9C1`: named `field_9C1` → `computed_left`
+  - `field_9C5`: named `field_9C5` → `computed_top`
+  - `field_9C9`: named `field_9C9` → `computed_right`
+  - `field_9CD`: named `field_9CD` → `computed_bottom`
+  - `field_9D1`: named `field_9D1` → `is_selected`
+  - `field_9D2`: named `field_9D2` → `color_if_selected`
 
-_14 item(s) not compared (not mapped in one of the two)._
+_127 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R4 → 0.3.7-R5
 
@@ -335,7 +485,7 @@ _14 item(s) not compared (not mapped in one of the two)._
   - `m_nLargestId`: offset `0x0` → `0x2F3A`
   - `m_pObject`: offset `0x2E` → `0x1F8A`
 
-_14 item(s) not compared (not mapped in one of the two)._
+_125 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R3-1 → 0.3.DL
 
@@ -400,12 +550,28 @@ _14 item(s) not compared (not mapped in one of the two)._
   - `m_aWeapon`: offset `0x16` → `0x1A`
   - `m_fRotation`: offset `0x12` → `0x16`
   - `m_position`: offset `0x6` → `0xA`
+- **[CObjectPool](CObjectPool.md)**
+  - size `0x1F44` → `0x41A4`
+  - `m_bNotEmpty`: type `BOOL[1000]` → `BOOL[2100]`
+  - `m_pObject`: offset `0xFA4` → `0x20D4`; type `CObject*[1000]` → `CObject*[2100]`
+- **[CDeathWindow](CDeathWindow.md)**
+  - `m_bAuxFontInited`: named `m_bAuxFontInitialized` → `m_bAuxFontInited`
 - **[CDialog](CDialog.md)**
   - `m_nId`: type `unsigned int` → `int`
   - `m_textSize`: type `unsigned long[2]` → `int[2]`
 - **[CInput](CInput.md)**
   - `m_pCommandProc`: named `m_commandProc` → `m_pCommandProc`
   - `m_pGameUi`: named `m_pGameUI` → `m_pGameUi`
+- **[CMenu](CMenu.md)**
+  - `CMenu`: signature `void __thiscall(CMenu* this, const char* szTitle, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const Interaction* pInteraction)` → `void __thiscall(CMenu* this, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const Interaction* pInteraction)`
+- **[CMenuPool](CMenuPool.md)**
+  - `Create`: signature `CMenu* __thiscall(CMenuPool* this, NUMBER nId, const char* szTitle, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const CMenu::Interaction* pInteraction)` → `CMenu* __thiscall(CMenuPool* this, NUMBER nId, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const CMenu::Interaction* pInteraction)`
+- **[CPlayerInfo](CPlayerInfo.md)**
+  - `m_bIsNPC`: offset `0x28` → `0x4`
+  - `m_nPing`: offset `0x4` → `0xC`; type `int` → `unsigned int`
+  - `m_nScore`: offset `0x24` → `0x0`
+  - `m_pPlayer`: offset `0x0` → `0x8`
+  - `m_szNick`: offset `0xC` → `0x14`
 - **[CPlayerPool](CPlayerPool.md)**
   - `m_bNotEmpty`: offset `0xFB4` → `0xFD6`
   - `m_bPrevCollisionFlag`: offset `0x1F64` → `0x1F86`
@@ -437,9 +603,14 @@ _14 item(s) not compared (not mapped in one of the two)._
   - `m_pVehicle`: offset `0x4` → `0x8`
   - `m_passengerData`: offset `0xAD` → `0x24`
   - `m_trailerData`: offset `0x58` → `0xBF`
+- **[CScoreboard](CScoreboard.md)**
+  - `m_pListBox`: named `m_pListbox` → `m_pListBox`
+  - `pad`: named `pad_` → `pad`
+- **[CSpawnScreen](CSpawnScreen.md)**
+  - `m_pSprite`: type `ID3DXSprite*` → `void*`
 - **[CVehiclePool](CVehiclePool.md)**
   - `m_waiting.m_bNotEmpty`: named `m_waitingList.m_bNotEmpty` → `m_waiting.m_bNotEmpty`
   - `m_waiting.m_entry`: named `m_waitingList.m_entry` → `m_waiting.m_entry`
   - `pad_6ef4`: type `unsigned int[2000]` → `int[2000]`
 
-_15 item(s) not compared (not mapped in one of the two)._
+_82 item(s) not compared (not mapped in one of the two)._

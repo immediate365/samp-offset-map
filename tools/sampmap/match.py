@@ -31,6 +31,8 @@ from .analysis import (
     alloc_sites,
     candidate_starts,
     detail,
+    different_game_calls,
+    element,
     similarity,
 )
 from .fmt import format_doc, schema_ref_for
@@ -76,6 +78,28 @@ def _nested_or_union(a: dict, b: dict) -> bool:
     if x.startswith(y + ".") or y.startswith(x + "."):
         return True
     return y in (a.get("overlaps") or []) or x in (b.get("overlaps") or [])
+
+
+def embedded_room(docs, nested: str, src: str, dst: str) -> tuple[int, int] | None:
+    """Bytes the owner leaves for a struct it embeds by value (`CLocalPlayer.SpawnInfo` in
+    CLocalPlayer::m_spawnInfo), up to the same next member in both builds. None if the struct
+    is not embedded or a build does not know those members."""
+    owner, _, short = nested.rpartition(".")
+    odoc = next((d for _, d in docs if d["name"] == owner), None)
+    if odoc is None:
+        return None
+    at = [
+        (m["versions"][src]["offset"], m["versions"][dst]["offset"], m)
+        for m in odoc.get("members") or []
+        if "offset" in m["versions"].get(src, {}) and "offset" in m["versions"].get(dst, {})
+    ]
+    at.sort(key=lambda x: x[:2])
+    for i, (s, t, m) in enumerate(at):
+        if element(m.get("type", "").replace(f"{owner}::", ""))[0] != short:
+            continue
+        after = next(((s2, t2) for s2, t2, _ in at[i + 1 :] if s2 > s and t2 > t), None)
+        return (after[0] - s, after[1] - t) if after else None
+    return None
 
 
 def challengeable(entry: dict) -> bool:
@@ -197,6 +221,8 @@ class Matcher:
                 if res is None:
                     continue
                 rva, sim, why = res
+                if different_game_calls(self.S.function(s["rva"]), self.T.function(rva)):
+                    continue
                 owner = taken.get(rva)
                 if owner is not None:
                     if "rva" in owner["versions"].get(self.src, {}) or owner not in items:
@@ -364,6 +390,8 @@ class Matcher:
             fn = self.T.function(c)
             if not fn.insns or abs(fn.size - src_fn.size) > max(32, src_fn.size // 2):
                 continue
+            if different_game_calls(src_fn, fn):
+                continue
             scored.append((similarity(src_fn, fn), c))
         scored.sort(reverse=True)
         if not scored or scored[0][0] < (STRICT_SIM if strict else MIN_SIM):
@@ -512,6 +540,9 @@ class Matcher:
             identity = bool(votes) and all(
                 c.most_common(1)[0][0] == o for o, c in votes.items()
             )  # every aligned access kept its offset
+            room = embedded_room(self.docs, d["name"], self.src, self.dst)
+            if room and room[0] != room[1]:
+                identity = False  # the struct grew or shrank: fields may have moved
             self.identity[d["name"]] = identity
             for m in list(items):
                 s, t = m["versions"].get(self.src, {}), m["versions"].get(self.dst, {})
@@ -553,7 +584,8 @@ class Matcher:
                     best = o
                     why = (
                         f"{_h(o)}: no aligned access, but every aligned access in {d['name']} "
-                        "kept its offset and the size is unchanged"
+                        "kept its offset and the size is "
+                        + ("unchanged" if room or self.src_size_equal(d) else "not confirmed")
                     )
                 else:
                     self.stats["members"]["no match"] += 1

@@ -42,7 +42,7 @@ only echo this build back.
 
 Functions whose code is identical to another function's even after this (pure getters, the
 `Packet_*` handlers that differ only in a message) cannot be told apart statically. They are
-**likely**, with the note "look-alike code; identity not settled": about 25 per build.
+**likely**, with the note "look-alike code; identity not settled": 71 to 75 per build.
 
 ### Checking the checks (`sampmap selftest`)
 
@@ -54,14 +54,14 @@ member, a size ±4. None may come out verified:
 
 | Wrong value planted (all 7 builds) | Tried | Verified |
 |---|---|---|
-| function: a look-alike | 639 | 0 |
-| function: the next mapped function | 2181 | 0 |
-| function: the next unmapped function | 2188 | 0 |
-| global: the dword before or after | 130 | 0 |
-| global: another global of the same type | 35 | 0 |
-| member: the nearest member of the same width | 1280 | 0 |
-| member: the slot just past the member | 86 | 0 |
-| size: ±4 | 124 | 0 |
+| function: a look-alike | 1379 | 0 |
+| function: the next mapped function | 5155 | 0 |
+| function: the next unmapped function | 5162 | 0 |
+| global: the dword before or after | 527 | 0 |
+| global: another global of the same type | 277 | 0 |
+| member: the nearest member of the same width | 2701 | 0 |
+| member: the slot just past the member | 289 | 0 |
+| size: ±4 | 476 | 0 |
 
 On 0.3.7-R1 alone, before these checks, 86 of 92 look-alikes, 42 of 302 next functions, 5 of
 5 swapped globals and 143 of 171 neighbouring members came out verified.
@@ -77,16 +77,18 @@ the map still holds the right ones.
 
 | Check | Passes when |
 |---|---|
-| start | The address is in `.text`, decodes, and is called directly, referenced by an absolute pointer (vtable / callback), or 16-byte aligned after padding. |
+| start | The address is in `.text`, decodes, and is called directly, referenced by an absolute pointer (vtable / callback), or 16-byte aligned after padding. An absolute pointer alone is not enough when the address lies inside another function (jump tables and the protector's data point into code too). |
 | extent | Recursive-descent disassembly reaches a `ret` without running off into data. |
 | stack | Every `ret N` pops exactly the bytes the signature's stack arguments need (`__thiscall`/`__stdcall`), or `0` for `__cdecl`. |
 | this | `__thiscall`: `ecx` is read before it is written (or not used at all), and every `this`-relative access is inside `sizeof(class)`. |
 | cross-build | The function's address-independent instruction shape matches the function given **the same name** in other builds (similarity ≥ 0.75), and the match is **distinct** (see above). |
+| game calls | The fixed `gta_sa.exe` addresses it calls (`mov edx, 0x5E4280; call edx`) are the same for every `samp.dll` build. A function that shares none of them with its namesakes is another function: unverified, and never accepted as a match. |
 
 The signature checked is the version's own (`versions.<id>.signature`) when one is recorded.
 
 - **verified**: start, extent, stack (or no `ret`: a noreturn/tail-calling function) and this
-  pass, and the code distinctly matches in at least **two** other builds. An entry **matched**
+  pass, and the code distinctly matches in at least **two** other builds that
+  do not have the value from one another. An entry **matched**
   from another build (see below) is also verified when its origin entry is verified and the code
   is at least 90% identical to it and distinct.
 - **likely**: start, extent, stack and this pass, and either some build matches (distinctly or
@@ -180,7 +182,9 @@ kept in `aliases` and as that version's `name`.
   aligned accesses must agree, since constructors zero fields in declaration order and so pair
   up different fields when the layout is reordered. A member is never put on an offset that
   another mapped member already holds in that build. If a type's aligned accesses all kept their
-  offsets and its size is unchanged, unaccessed members keep their offsets too.
+  offsets and its size is unchanged, unaccessed members keep their offsets too. For a
+  struct embedded in another one, the room its owner leaves for it must not have changed
+  (`CLocalPlayer.SpawnInfo` grew by 4 bytes in 0.3.DL).
 - **Sizes**: the allocation before the matched constructor's call sites. For nested structs
   whose accesses all kept their offsets, the source size.
 
@@ -276,6 +280,23 @@ analysis`, evidence **without** the `auto:` prefix (so the tooling never overwri
 | `CPlayerPool::SetLocalPlayerName` | R5, DL | `0xB8A0`, `0xB580` | `0xB900`, `0xB5E0` | The real function does `add ecx, <m_szName>` before `std::string::assign`; SAMP-API's addresses are the assign helper. |
 | `CRemotePlayer::UpdateOnfootSpeedAndPosition` | R1 | `0x11840` | `0x11670` | Identical (1.00) to R3-1/R5 and called once; `0x11840` is the next function. |
 | `CLocalPlayer::UpdateWeapons` | DL | `0x5F40` (= `ProcessClassSelection`) | `0x60D0` | Identical (1.00) to R3-1's. |
+| `CTextDraw::SetText` | R5 | `0xB36E0` (= the constructor) | `0xB2F60` | Identical (1.00) to R3-1's; `0xB36E0` is identical to R3-1's constructor. |
+| `CDeathWindow`, all functions and `Instance` | DL | R5's addresses (the DL source file is a copy of R5's) | derived from R3-1, e.g. `Instance` `0x2ACA18` | Most of R5's addresses are not even function starts in the DL binary, and no instruction there uses R5's `Instance`. |
+| `CConfig::~CConfig`, `CPed::RemoveWeaponModel` | R1 | `0x62056`, `0xA817C` | `0x62040`, `0xA8170` | SAMP-API's addresses are inside the functions; the corrected ones are identical (1.00) to R3-1's. |
+| `CActorPool::Get`, `CHelpDialog::CHelpDialog` | DL | `0x1615`, `0x6B566` | `0x1610`, `0x6B560` | SAMP-API's addresses are inside the functions. |
+| `CHelpDialog::CHelpDialog` | R5 | `0x83D0` | `0x6BB20` | A look-alike constructor elsewhere; `0x6BB20` is directly before `Show`, as in every other build. |
+| `CPed::GetBonePosition` | R1 | `0xA8D70` | `0xA8D20` | The function after it, which calls gta_sa.exe `0x5E01C0`; the other builds call `0x5E4280`. |
+| `CPed::GetAim` | R5, DL | `0xABBF0`, `0xAB810` | `0xABC20`, `0xAB840` | The function before it. `GetAim` is a jump into AimStuff directly before `SetAim`, as in R1 and R3-1. |
+| `KeyStuff::ApplyKeys` / `UpdateKeys` | R1 | swapped | `0xA22A0` / `0xA2260` | `0xA22A0` writes the stored keys into the game, `0xA2260` reads them from it. |
+| `CCamera::Detach` / `Restore` | R1 | swapped | `0x991D0` / `0x990E0` | Each is identical (1.00) to the function with that name in R3-1, R5 and DL. |
+| `CPed::SetRotation` / `ForceRotation` | R1 | swapped | `0xA6820` / `0xA67D0` | As above. The code does not show which name fits better; the later builds' use is kept. |
+| `CPickupPool::Create`, `CPed::RemoveWeaponWhenEnteringVehicle` | R5 | `0x12F20`, `0xAC140` | `0x13270`, `0xAC110` | Identical (1.00) to R1's; SAMP-API's addresses are other code. |
+| `CFonts::OnLostDevice` | R5 | `0x70EA0` (= `CSpawnScreen::OnLostDevice`) | `0x6B180` | `0x70EA0` is identical to R3-1's `CSpawnScreen::OnLostDevice`. |
+| `CAudio::StopRadio`, `CFont::CFont` | DL | `0xA2260`, `0x6B8D0` | `0xA2080`, `0x6B310` | Identical (1.00) to R3-1's; SAMP-API's addresses are other code. |
+| `CConfig::DoesExist`, `CreateEntry` | DL | `0x65D30`, `0x657B0` | `0x657B0`, `0x657D0` | Identical (1.00) to R3-1's; `0x657B0` is `DoesExist`. |
+| `CPed::Extinguish`, `EnablePassengerDrivebyMode`, `GetCurrentWeaponAmmo` | DL | `0xAD0F0`, `0xACF90`, `0xAD150` | `0xACD10`, `0xACBB0`, `0xACD70` | Identical (1.00) to R3-1's; `0xAD0F0` is `CPed::OpenParachute`. |
+| `CDownloadWindow::FreePool`, `ResetDialogControl` | DL | separate items at the destructor's address | aliases of `~CDownloadWindow` | All three are `0x6A6E0`. |
+| `InputHandler::WindowProc` | all | 3 parameters | 4 (`hWnd` first) | `ret 0x10`. |
 | `CLocalPlayer::m_head.*` | R1 | `0x1B8`, `0x1C4`, `0x1C8` | `0x1BC`, `0x1C8`, `0x1CC` | SAMP-API's R1 header lacks `m_lastCameraTargetUpdate` (written at `0x1B8` in `ResetData`, aligned with R3-1 `0x127`); its `m_lastHeadUpdate` is `m_head.m_lastLook`. |
 | `CGame` checkpoints, cursor, clock, frame limiter | DL | header order | R3-1 offsets | DL's `SetCheckpoint`, `SetRacingCheckpoint`, `SetCursorMode`, `EnableClock` and `SetFrameLimiter` use exactly R3-1's offsets (17 members overruled by `challenge`). |
 | `CRemotePlayer` layout, `sizeof` | DL | members from `0x250`, size `0x2BD` | R3-1 offsets, `0x1FD` | DL allocates `0x1FD` bytes; aligned code uses R3-1's offsets (18 members overruled by `challenge`). |
@@ -286,7 +307,7 @@ analysis`, evidence **without** the `auto:` prefix (so the tooling never overwri
 ```sh
 sampmap verify 0.3.7-R1 --sampapi path/to/SAMP-API   # one build: rewrites tool-owned entries
 sampmap match 0.3.7-R3-1 0.3.7-R3                    # one matching step
-sampmap pipeline --sampapi path/to/SAMP-API          # everything in data/pipeline.yaml
+sampmap pipeline --sampapi path/to/SAMP-API --jobs 4 # everything in data/pipeline.yaml
 SAMPAPI_DIR=path/to/SAMP-API pytest -q               # includes a determinism check
 sampmap selftest                                     # check the checks (see above)
 ```

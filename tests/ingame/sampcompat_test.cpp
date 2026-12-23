@@ -37,7 +37,7 @@ using sampcompat::Confidence;
 using sampcompat::Item;
 using sampcompat::Kind;
 
-static const char* const kTestVersion = "1.4";
+static const char* const kTestVersion = "1.5";
 
 // ------------------------------------------------------------------------------ results
 
@@ -309,7 +309,32 @@ struct Live {
     void *netGame = nullptr, *pools = nullptr, *settings = nullptr, *playerPool = nullptr;
     void *localPlayer = nullptr, *vehiclePool = nullptr, *remote = nullptr;
     int remoteId = -1;
+    // The rest of the pools, and in each the thing the test server created (or the first one).
+    void *objectPool = nullptr, *pickupPool = nullptr, *labelPool = nullptr, *zonePool = nullptr;
+    void *textDrawPool = nullptr, *menuPool = nullptr, *actorPool = nullptr;
+    void *object = nullptr, *textDraw = nullptr, *menu = nullptr, *actor = nullptr;
+    void *ped = nullptr, *vehicle = nullptr, *npcInfo = nullptr, *camera = nullptr;
+    void* audio = nullptr;
+    int actorId = -1, menuId = -1;
 };
+
+static const char* fieldPtr(const void* obj, const Item& m);
+static int findPlayer(void* pp, const std::string& name);
+
+/// Calls f(slot, object) for every occupied slot of a pool that has a "used" flag array and an
+/// array of pointers, until f returns true; returns that object.
+template <typename F>
+static void* eachInPool(const void* pool, const Item& used, const Item& objects, int slots, F&& f) {
+    auto* flags = reinterpret_cast<const BOOL*>(fieldPtr(pool, used));
+    auto* ptrs = reinterpret_cast<void* const*>(fieldPtr(pool, objects));
+    if (!flags || !ptrs || !readable(flags, slots * 4) || !readable(ptrs, slots * 4))
+        return nullptr;
+    for (int i = 0; i < slots; ++i)
+        if (flags[i] && ptrs[i] && readable(ptrs[i], 4) && f(i, ptrs[i])) return ptrs[i];
+    return nullptr;
+}
+
+static void findNewClasses(Live& l);
 
 static Live find() {
     Live l;
@@ -328,6 +353,7 @@ static Live find() {
     }
     if (l.playerPool)
         readField(l.playerPool, off::CPlayerPool::m_localInfo_m_pObject, &l.localPlayer);
+    findNewClasses(l);
     return l;
 }
 
@@ -832,10 +858,13 @@ static St judge(const Item& it, const unsigned char* p, std::string* what) {
     }
     const unsigned v = *reinterpret_cast<const unsigned*>(p);
     if (t.find('[') != std::string::npos) {
-        if (t.rfind("char[", 0) == 0) {
+        // Padding is no text; of an array of strings the first is read, at its own length.
+        const bool padding = std::strstr(it.id, "::pad_") != nullptr;
+        if (t.rfind("char[", 0) == 0 && !padding) {
             std::string s;
-            const bool ok = cstring(reinterpret_cast<const char*>(p),
-                                    static_cast<std::size_t>(std::atoi(t.c_str() + 5)), &s);
+            const bool ok =
+                cstring(reinterpret_cast<const char*>(p),
+                        static_cast<std::size_t>(std::atoi(t.c_str() + t.rfind('[') + 1)), &s);
             *what = ok ? fmt("\"%s\"", s.substr(0, 60).c_str()) : "not a terminated string";
             return ok ? St::Pass : St::Warn;
         }
@@ -875,6 +904,28 @@ static St judge(const Item& it, const unsigned char* p, std::string* what) {
     return St::Info;
 }
 
+// The classes with one global instance; most of them keep the Direct3D device.
+struct Singleton {
+    const char* prefix;
+    const Item *instance, *size, *device;
+};
+static const Singleton kSingletons[] = {
+    {"CScoreboard::", &off::CScoreboard::Instance, &off::CScoreboard::Size,
+     &off::CScoreboard::m_pDevice},
+    {"CDeathWindow::", &off::CDeathWindow::Instance, &off::CDeathWindow::Size,
+     &off::CDeathWindow::m_pDevice},
+    {"CSpawnScreen::", &off::CSpawnScreen::Instance, &off::CSpawnScreen::Size,
+     &off::CSpawnScreen::m_pDevice},
+    {"CHelpDialog::", &off::CHelpDialog::Instance, &off::CHelpDialog::Size,
+     &off::CHelpDialog::m_pDevice},
+    {"CPlayerTags::", &off::CPlayerTags::Instance, &off::CPlayerTags::Size,
+     &off::CPlayerTags::m_pDevice},
+    {"CLabel::", &off::CLabel::Instance, &off::CLabel::Size, &off::CLabel::m_pDevice},
+    {"CNetStats::", &off::CNetStats::Instance, &off::CNetStats::Size, &off::CNetStats::m_pDevice},
+    {"CFonts::", &off::CFonts::Instance, &off::CFonts::Size, &off::CFonts::m_pDevice},
+    {"CConfig::", &off::CConfig::Instance, &off::CConfig::Size, nullptr},
+};
+
 static std::vector<Owner> buildOwners(const Live& l) {
     std::vector<Owner> owners = {
         {"CChat::", l.chat, &off::CChat::Size},
@@ -896,6 +947,34 @@ static std::vector<Owner> buildOwners(const Live& l) {
         owners.push_back({"CLocalPlayer.CameraTarget::", t, &off::CLocalPlayer_CameraTarget::Size});
     if (auto* s = fieldOf<const char>(l.localPlayer, off::CLocalPlayer::m_spawnInfo))
         owners.push_back({"CLocalPlayer.SpawnInfo::", s, &off::CLocalPlayer_SpawnInfo::Size});
+    for (const auto& s : kSingletons)
+        if (void* p = g_loose.instance<void>(*s.instance)) owners.push_back({s.prefix, p, s.size});
+    if (const auto v = g_loose.value(off::Settings::Constructor))
+        owners.push_back({"Settings::", reinterpret_cast<const void*>(g_samp.base() + *v),
+                          &off::Settings::Size});
+    const Owner more[] = {
+        {"CObjectPool::", l.objectPool, &off::CObjectPool::Size},
+        {"CPickupPool::", l.pickupPool, &off::CPickupPool::Size},
+        {"CLabelPool::", l.labelPool, &off::CLabelPool::Size},
+        {"CGangZonePool::", l.zonePool, &off::CGangZonePool::Size},
+        {"CTextDrawPool::", l.textDrawPool, &off::CTextDrawPool::Size},
+        {"CMenuPool::", l.menuPool, &off::CMenuPool::Size},
+        {"CActorPool::", l.actorPool, &off::CActorPool::Size},
+        {"CObject::", l.object, &off::CObject::Size},
+        {"CEntity::", l.object, &off::CEntity::Size},
+        {"CTextDraw::", l.textDraw, &off::CTextDraw::Size},
+        {"CTextDraw.Data::", fieldPtr(l.textDraw, off::CTextDraw::m_data),
+         &off::CTextDraw_Data::Size},
+        {"CMenu::", l.menu, &off::CMenu::Size},
+        {"CActor::", l.actor, &off::CActor::Size},
+        {"CPed::", l.ped, &off::CPed::Size},
+        {"CVehicle::", l.vehicle, &off::CVehicle::Size},
+        {"CPlayerInfo::", l.npcInfo, &off::CPlayerInfo::Size},
+        {"CCamera::", l.camera, &off::CCamera::Size},
+        {"CAudio::", l.audio, &off::CAudio::Size},
+    };
+    for (const Owner& o : more)
+        if (o.obj) owners.push_back(o);
     return owners;
 }
 
@@ -1213,6 +1292,451 @@ static void checkKnownValues(const Live& l) {
     });
 }
 
+// -------------------------------------------- pools, entities and singletons (1.5)
+
+/// Address of a member, unverified ones included; nullptr without object or offset.
+static const char* fieldPtr(const void* obj, const Item& m) {
+    const auto o = g_loose.offset(m);
+    return obj && o ? static_cast<const char*>(obj) + *o : nullptr;
+}
+
+template <typename T>
+static bool readLoose(const void* obj, const Item& m, T* out) {
+    const char* p = fieldPtr(obj, m);
+    if (!p || !readable(p, sizeof(T))) return false;
+    std::memcpy(out, p, sizeof(T));
+    return true;
+}
+
+/// Records and judges a check of an item, like the known values of the test server.
+static void confirm(const Item& it, bool ok, const std::string& got, const std::string& want) {
+    record(it, ok, got, want);
+    verdict(it, ok, fmt("%s, expected %s", got.c_str(), want.c_str()));
+}
+
+/// The same for a check that a wrong item could pass too (a flag, a lower bound): it is in the
+/// report, but it is no evidence for `sampmap ingame promote`.
+static void weak(const Item& it, bool ok, const std::string& got, const std::string& want) {
+    verdict(it, ok, fmt("%s, expected %s", got.c_str(), want.c_str()));
+}
+
+static int cfgInt(const char* key, int none = -1) {
+    const auto* v = cfg(key);
+    return v ? std::atoi(v->c_str()) : none;
+}
+
+/// Slots of the object pool: the flags end where the pointers start (1000, or 2100 in DL).
+static int objectSlots() {
+    const auto a = g_loose.offset(off::CObjectPool::m_bNotEmpty);
+    const auto b = g_loose.offset(off::CObjectPool::m_pObject);
+    return a && b && *b > *a && *b - *a <= 4 * 4096 ? static_cast<int>((*b - *a) / 4) : 0;
+}
+
+static bool holdsText(const void* obj, const Item& m, const std::string& want) {
+    std::string s;
+    return cstring(fieldPtr(obj, m), 801, &s) && s == want;
+}
+
+// Offsets in GTA's own entities (gta_sa.exe 1.0): the other side of the comparisons.
+namespace gta {
+constexpr std::uintptr_t EntityMatrix = 0x14, EntityModel = 0x22;
+// CModelInfo::ms_modelInfoPtrs; CBaseModelInfo::m_pColModel; the centre of its bounding sphere.
+constexpr std::uintptr_t ModelInfos = 0xA9B0C8, ModelCol = 0x14, ColCentre = 0x18;
+constexpr std::uintptr_t PedHealth = 0x540, PedArmour = 0x548, VehicleHealth = 0x4C0;
+}  // namespace gta
+
+template <typename T>
+static T entityRead(const void* entity, std::uintptr_t offset) {
+    return *reinterpret_cast<const T*>(static_cast<const char*>(entity) + offset);
+}
+
+static void findNewClasses(Live& l) {
+    // Called while the game starts too: nothing here may be required.
+    sehCall(
+        [](void* c) {
+            Live& l = *static_cast<Live*>(c);
+            using P = const Item&;
+            auto pool = [&](P m, void** out) {
+                if (l.pools) readLoose(l.pools, m, out);
+            };
+            pool(off::CNetGame_Pools::m_pObject, &l.objectPool);
+            pool(off::CNetGame_Pools::m_pPickup, &l.pickupPool);
+            pool(off::CNetGame_Pools::m_pLabel, &l.labelPool);
+            pool(off::CNetGame_Pools::m_pGangZone, &l.zonePool);
+            pool(off::CNetGame_Pools::m_pTextDraw, &l.textDrawPool);
+            pool(off::CNetGame_Pools::m_pMenu, &l.menuPool);
+            pool(off::CNetGame_Pools::m_pActor, &l.actorPool);
+            if (l.localPlayer) readLoose(l.localPlayer, off::CLocalPlayer::m_pPed, &l.ped);
+            if (l.game) {
+                readLoose(l.game, off::CGame::m_pCamera, &l.camera);
+                readLoose(l.game, off::CGame::m_pAudio, &l.audio);
+            }
+            const int model = cfgInt("object.model");
+            l.object = eachInPool(
+                l.objectPool, off::CObjectPool::m_bNotEmpty, off::CObjectPool::m_pObject,
+                objectSlots(), [&](int, void* o) {
+                    void* e = nullptr;
+                    return readLoose(o, off::CEntity::m_pGameEntity, &e) && readable(e, 0x24) &&
+                           (model < 0 || entityRead<short>(e, gta::EntityModel) == model);
+                });
+            const auto* text = cfg("textdraw.text");
+            l.textDraw =
+                eachInPool(l.textDrawPool, off::CTextDrawPool::m_bNotEmpty,
+                           off::CTextDrawPool::m_pObject, 2304, [&](int, void* o) {
+                               return !text || holdsText(o, off::CTextDraw::m_szText, *text);
+                           });
+            const auto* title = cfg("menu.title");
+            l.menu = eachInPool(l.menuPool, off::CMenuPool::m_bNotEmpty, off::CMenuPool::m_pObject,
+                                128, [&](int i, void* o) {
+                                    l.menuId = i;
+                                    return !title || holdsText(o, off::CMenu::m_szTitle, *title);
+                                });
+            l.actor = eachInPool(l.actorPool, off::CActorPool::m_bNotEmpty,
+                                 off::CActorPool::m_pObject, 1000, [&](int i, void*) {
+                                     l.actorId = i;
+                                     return true;
+                                 });
+            unsigned short vehicle = 0xFFFF;
+            auto* vehicles = reinterpret_cast<void* const*>(
+                fieldPtr(l.vehiclePool, off::CVehiclePool::m_pObject));
+            if (gtaRead<void*>(gta::PlayerVehicle) && l.localPlayer && vehicles &&
+                readLoose(l.localPlayer, off::CLocalPlayer::m_nCurrentVehicle, &vehicle) &&
+                vehicle < 2000)
+                l.vehicle = vehicles[vehicle];
+            auto* infos =
+                reinterpret_cast<void* const*>(fieldPtr(l.playerPool, off::CPlayerPool::m_pObject));
+            if (const auto* npc = cfg("remote.name"); npc && infos)
+                if (const int id = findPlayer(l.playerPool, *npc); id >= 0) l.npcInfo = infos[id];
+        },
+        &l);
+}
+
+/// Get(id) and the pool's arrays must agree for every occupied slot.
+static void checkGetter(void* pool, const Item& get, const Item& used, const Item& objects,
+                        int slots) {
+    auto f = fn<void*, unsigned short>(get);
+    if (!f) return;
+    int n = 0, bad = 0;
+    eachInPool(pool, used, objects, slots, [&](int i, void* o) {
+        ++n;
+        bad += f(pool, static_cast<unsigned short>(i)) != o;
+        return false;
+    });
+    if (n == 0)
+        add(St::Skip, get.id, "the pool is empty");
+    else
+        confirm(get, bad == 0, fmt("%d of %d slots differ from %s", bad, n, objects.id),
+                "0 differences");
+}
+
+static void checkPools(const Live& l) {
+    if (l.objectPool)
+        guarded("CObjectPool", [&] {
+            const int slots = objectSlots();
+            checkGetter(l.objectPool, off::CObjectPool::Get, off::CObjectPool::m_bNotEmpty,
+                        off::CObjectPool::m_pObject, slots);
+            int n = 0, largest = -1, max = -1;
+            eachInPool(l.objectPool, off::CObjectPool::m_bNotEmpty, off::CObjectPool::m_pObject,
+                       slots, [&](int i, void*) {
+                           ++n;
+                           largest = i;
+                           return false;
+                       });
+            if (auto f = fn<int>(off::CObjectPool::GetCount))
+                confirm(off::CObjectPool::GetCount, f(l.objectPool) == n,
+                        fmt("%d", f(l.objectPool)), fmt("%d (used slots)", n));
+            if (readLoose(l.objectPool, off::CObjectPool::m_nLargestId, &max) && n)
+                weak(off::CObjectPool::m_nLargestId, max >= largest && max < slots, fmt("%d", max),
+                     fmt("%d or more", largest));
+            if (cfg("object.model"))
+                confirm(off::CObjectPool::m_pObject, l.object != nullptr,
+                        l.object ? "the server's object is in it" : "no object with that model",
+                        "the server's object");
+            void* e = nullptr;
+            if (l.object && readLoose(l.object, off::CEntity::m_pGameEntity, &e) && e)
+                if (auto f = fn<void*, void*>(off::CObjectPool::Find))
+                    confirm(off::CObjectPool::Find, f(l.objectPool, e) == l.object,
+                            fmt("%p", f(l.objectPool, e)), fmt("%p", l.object));
+        });
+
+    if (l.pickupPool && cfg("pickup.model"))
+        guarded("CPickupPool", [&] {
+            // Pickup {int model; int type; CVector position}, 20 bytes.
+            auto* objects = fieldPtr(l.pickupPool, off::CPickupPool::m_object);
+            auto* ids =
+                reinterpret_cast<const int*>(fieldPtr(l.pickupPool, off::CPickupPool::m_nId));
+            int count = 0, slot = -1;
+            for (int i = 0; objects && i < 4096 && slot < 0; ++i)
+                if (entityRead<int>(objects, i * 20) == cfgInt("pickup.model")) slot = i;
+            confirm(off::CPickupPool::m_object, slot >= 0, fmt("found in slot %d", slot),
+                    "the server's pickup");
+            if (slot < 0) return;
+            if (readLoose(l.pickupPool, off::CPickupPool::m_nCount, &count))
+                weak(off::CPickupPool::m_nCount, count >= 1 && count <= 4096, fmt("%d", count),
+                     "1 or more");
+            if (auto f = fn<int, int>(off::CPickupPool::GetIndex); f && ids)
+                confirm(off::CPickupPool::GetIndex, f(l.pickupPool, ids[slot]) == slot,
+                        fmt("id %d -> slot %d", ids[slot], f(l.pickupPool, ids[slot])),
+                        fmt("slot %d", slot));
+        });
+
+    if (const auto* want = cfg("label.text"); want && l.labelPool)
+        guarded("CLabelPool", [&] {
+            // TextLabel starts with `char* m_pText` and is 29 bytes.
+            auto* objects = fieldPtr(l.labelPool, off::CLabelPool::m_object);
+            auto* used =
+                reinterpret_cast<const BOOL*>(fieldPtr(l.labelPool, off::CLabelPool::m_bNotEmpty));
+            int slot = -1;
+            for (int i = 0; objects && used && i < 2048 && slot < 0; ++i) {
+                std::string s;
+                if (used[i] == 1 && cstring(entityRead<const char*>(objects, i * 29), 2048, &s) &&
+                    s == *want)
+                    slot = i;
+            }
+            const std::string got = fmt("found in slot %d", slot);
+            confirm(off::CLabelPool::m_object, slot >= 0, got, "the server's label");
+            confirm(off::CLabelPool::m_bNotEmpty, slot >= 0, got, "the server's label");
+        });
+
+    std::vector<double> rect;
+    if (const auto* want = cfg("zone.rect"); want && l.zonePool && parseList(*want, &rect))
+        guarded("CGangZonePool", [&] {
+            // GangZone starts with its four coordinates (their order is not assumed here).
+            void* zone =
+                eachInPool(l.zonePool, off::CGangZonePool::m_bNotEmpty,
+                           off::CGangZonePool::m_pObject, 1024, [&](int, void* o) {
+                               int hits = 0;
+                               for (double w : rect)
+                                   for (int k = 0; k < 4; ++k)
+                                       hits += entityRead<float>(o, k * 4) == static_cast<float>(w);
+                               return hits == 4;
+                           });
+            const std::string got = zone ? "found" : "not found";
+            confirm(off::CGangZonePool::m_pObject, zone != nullptr, got, "the server's zone");
+            confirm(off::CGangZonePool::m_bNotEmpty, zone != nullptr, got, "the server's zone");
+        });
+
+    if (cfg("textdraw.text") && l.textDrawPool)
+        guarded("CTextDrawPool", [&] {
+            const std::string got = l.textDraw ? "found" : "not found";
+            confirm(off::CTextDrawPool::m_pObject, l.textDraw != nullptr, got,
+                    "the server's text draw");
+            confirm(off::CTextDrawPool::m_bNotEmpty, l.textDraw != nullptr, got,
+                    "the server's text draw");
+        });
+
+    if (cfg("menu.title") && l.menuPool)
+        guarded("CMenuPool", [&] {
+            confirm(off::CMenuPool::m_pObject, l.menu != nullptr, l.menu ? "found" : "not found",
+                    "the server's menu");
+            if (!l.menu) return;
+            unsigned char current = 0xFF;
+            if (readLoose(l.menuPool, off::CMenuPool::m_nCurrent, &current))
+                weak(off::CMenuPool::m_nCurrent, current == l.menuId, fmt("%u", current),
+                     fmt("%d (the menu shown)", l.menuId));
+            std::string s;
+            if (auto f = fn<const char*>(off::CMenu::GetTitle)) {
+                cstring(f(l.menu), 32, &s);
+                confirm(off::CMenu::GetTitle, s == *cfg("menu.title"), "\"" + s + "\"",
+                        "\"" + *cfg("menu.title") + "\"");
+            }
+            const auto* item = cfg("menu.item");
+            if (auto f = fn<const char*, unsigned char, unsigned char>(off::CMenu::GetItem);
+                f && item) {
+                s.clear();
+                cstring(f(l.menu, 0, 0), 32, &s);
+                confirm(off::CMenu::GetItem, s == *item, "\"" + s + "\"", "\"" + *item + "\"");
+            }
+        });
+
+    if (l.actorPool)
+        guarded("CActorPool", [&] {
+            if (!l.actor) {
+                add(cfg("actor.model") ? St::Warn : St::Skip, "actors", "no actor streamed in");
+                return;
+            }
+            checkGetter(l.actorPool, off::CActorPool::Get, off::CActorPool::m_bNotEmpty,
+                        off::CActorPool::m_pObject, 1000);
+            const auto id = static_cast<unsigned short>(l.actorId);
+            if (auto f = fn<BOOL, unsigned short>(off::CActorPool::DoesExist))
+                confirm(off::CActorPool::DoesExist, f(l.actorPool, id) && !f(l.actorPool, 999),
+                        fmt("actor %u: %d, 999: %d", id, f(l.actorPool, id), f(l.actorPool, 999)),
+                        "1 and 0");
+            void* game = nullptr;
+            readLoose(l.actor, off::CActor::m_pGamePed, &game);
+            auto* games = reinterpret_cast<void* const*>(
+                fieldPtr(l.actorPool, off::CActorPool::m_pGameObject));
+            if (!readable(game, 0x550)) {
+                confirm(off::CActor::m_pGamePed, false, fmt("%p", game), "a GTA ped");
+                return;
+            }
+            const int model = entityRead<short>(game, gta::EntityModel);
+            if (cfg("actor.model"))
+                confirm(off::CActor::m_pGamePed, model == cfgInt("actor.model"),
+                        fmt("a ped with model %d", model), "model " + *cfg("actor.model"));
+            if (games)
+                confirm(off::CActorPool::m_pGameObject, games[id] == game, fmt("%p", games[id]),
+                        fmt("%p (CActor::m_pGamePed)", game));
+            if (auto f = fn<unsigned short, void*>(off::CActorPool::Find))
+                confirm(off::CActorPool::Find, f(l.actorPool, game) == id,
+                        fmt("%u", f(l.actorPool, game)), fmt("%u", id));
+            const float health = entityRead<float>(game, gta::PedHealth);
+            if (auto f = fn<float>(off::CActor::GetHealth))
+                confirm(off::CActor::GetHealth, f(l.actor) == health, fmt("%g", f(l.actor)),
+                        fmt("%g (GTA's ped)", health));
+            if (const auto* want = cfg("actor.health"))
+                add(std::fabs(health - std::atof(want->c_str())) < 0.5 ? St::Pass : St::Warn,
+                    "actor health from the server", fmt("%g, expected %s", health, want->c_str()));
+        });
+}
+
+/// What CEntity's functions say about an entity, against GTA's own object.
+static void checkEntity(const char* name, void* entity, const void* game) {
+    if (!entity || !readable(game, 0x40)) return;
+    if (auto f = fn<int>(off::CEntity::GetModelIndex)) {
+        const int want = entityRead<short>(game, gta::EntityModel);
+        confirm(off::CEntity::GetModelIndex, f(entity) == want, fmt("%s: %d", name, f(entity)),
+                fmt("%d (GTA)", want));
+    }
+    const void* matrix = entityRead<const void*>(game, gta::EntityMatrix);
+    if (auto f = fn<void, void*>(off::CEntity::GetMatrix); f && readable(matrix, 0x40)) {
+        float m[32] = {};
+        f(entity, m);
+        const float* p = &m[12];  // right, up, at, position: four floats each
+        const auto* g = reinterpret_cast<const float*>(static_cast<const char*>(matrix) + 0x30);
+        const bool ok =
+            std::fabs(p[0] - g[0]) < 2 && std::fabs(p[1] - g[1]) < 2 && std::fabs(p[2] - g[2]) < 2;
+        confirm(off::CEntity::GetMatrix, ok, fmt("%s: (%.1f, %.1f, %.1f)", name, p[0], p[1], p[2]),
+                fmt("(%.1f, %.1f, %.1f) (GTA)", g[0], g[1], g[2]));
+    }
+}
+
+/// CObject::m_position is the centre of the model (not the object's origin), in the world: SA-MP
+/// computes it each time it draws the object.
+static void checkObjectPosition(void* object, const void* game) {
+    if (!readable(game, 0x40)) return;
+    const int model = entityRead<short>(game, gta::EntityModel);
+    const auto* m = entityRead<const float*>(game, gta::EntityMatrix);
+    if (model < 0 || model >= 20000 || !readable(m, 0x40)) return;
+    const void* info = gtaRead<void*>(gta::ModelInfos + model * 4);
+    const void* col = readable(info, 0x18) ? entityRead<void*>(info, gta::ModelCol) : nullptr;
+    float got[3];
+    if (!readable(col, 0x24) || !readLoose(object, off::CObject::m_position, &got)) return;
+    const float* c = reinterpret_cast<const float*>(static_cast<const char*>(col) + gta::ColCentre);
+    float want[3];
+    bool ok = true;
+    for (int i = 0; i < 3; ++i) {
+        want[i] = m[i] * c[0] + m[4 + i] * c[1] + m[8 + i] * c[2] + m[12 + i];
+        ok &= std::fabs(got[i] - want[i]) < 0.01f;
+    }
+    confirm(off::CObject::m_position, ok, fmt("(%.3f, %.3f, %.3f)", got[0], got[1], got[2]),
+            fmt("(%.3f, %.3f, %.3f) (centre of GTA's model)", want[0], want[1], want[2]));
+}
+
+static void checkPedAndVehicle(const Live& l) {
+    void* gtaPed = gtaRead<void*>(gta::PlayerPed);
+    void* gtaVehicle = gtaRead<void*>(gta::PlayerVehicle);
+    if (l.ped && readable(gtaPed, 0x550))
+        guarded("CPed", [&] {
+            void* p = nullptr;
+            if (readLoose(l.ped, off::CPed::m_pGamePed, &p))
+                confirm(off::CPed::m_pGamePed, p == gtaPed, fmt("%p", p),
+                        fmt("%p (GTA's player ped)", gtaPed));
+            if (readLoose(l.ped, off::CEntity::m_pGameEntity, &p))
+                confirm(off::CEntity::m_pGameEntity, p == gtaPed, fmt("%p", p),
+                        fmt("%p (GTA's player ped)", gtaPed));
+            checkEntity("local ped", l.ped, gtaPed);
+            const float health = entityRead<float>(gtaPed, gta::PedHealth);
+            const float armour = entityRead<float>(gtaPed, gta::PedArmour);
+            if (auto f = fn<float>(off::CPed::GetHealth))
+                confirm(off::CPed::GetHealth, f(l.ped) == health, fmt("%g", f(l.ped)),
+                        fmt("%g (GTA)", health));
+            if (auto f = fn<float>(off::CPed::GetArmour))
+                confirm(off::CPed::GetArmour, f(l.ped) == armour, fmt("%g", f(l.ped)),
+                        fmt("%g (GTA)", armour));
+            if (const auto* want = cfg("local.armour"))
+                add(std::fabs(armour - std::atof(want->c_str())) < 0.5 ? St::Pass : St::Warn,
+                    "armour from the server", fmt("%g, expected %s", armour, want->c_str()));
+            if (auto f = fn<BOOL>(off::CPed::IsInVehicle))
+                weak(off::CPed::IsInVehicle, (f(l.ped) != 0) == (gtaVehicle != nullptr),
+                     fmt("%d", f(l.ped)), fmt("%d (GTA)", gtaVehicle != nullptr));
+            if (auto f = fn<BOOL>(off::CPed::IsDead))
+                weak(off::CPed::IsDead, (f(l.ped) != 0) == (health <= 0), fmt("%d", f(l.ped)),
+                     fmt("%d (health %g)", health <= 0, health));
+        });
+    if (l.vehicle && readable(gtaVehicle, 0x5A0))
+        guarded("CVehicle", [&] {
+            void* p = nullptr;
+            if (readLoose(l.vehicle, off::CVehicle::m_pGameVehicle, &p))
+                confirm(off::CVehicle::m_pGameVehicle, p == gtaVehicle, fmt("%p", p),
+                        fmt("%p (GTA's player vehicle)", gtaVehicle));
+            checkEntity("vehicle", l.vehicle, gtaVehicle);
+            const float health = entityRead<float>(gtaVehicle, gta::VehicleHealth);
+            if (auto f = fn<float>(off::CVehicle::GetHealth))
+                confirm(off::CVehicle::GetHealth, f(l.vehicle) == health, fmt("%g", f(l.vehicle)),
+                        fmt("%g (GTA)", health));
+            if (auto f = fn<BOOL>(off::CVehicle::IsOccupied))
+                weak(off::CVehicle::IsOccupied, f(l.vehicle) != 0, fmt("%d", f(l.vehicle)),
+                     "1: the player drives it");
+        });
+    if (l.object)
+        guarded("CObject", [&] {
+            void* p = nullptr;
+            if (readLoose(l.object, off::CEntity::m_pGameEntity, &p)) {
+                checkEntity("object", l.object, p);
+                checkObjectPosition(l.object, p);
+            }
+        });
+    if (l.npcInfo)
+        guarded("CPlayerInfo", [&] {
+            void* p = nullptr;
+            const int id = findPlayer(l.playerPool, *cfg("remote.name"));
+            auto f = fn<void*, unsigned short>(off::CPlayerPool::GetPlayer);
+            if (f && id >= 0 && readLoose(l.npcInfo, off::CPlayerInfo::m_pPlayer, &p)) {
+                void* want = f(l.playerPool, static_cast<unsigned short>(id));
+                confirm(off::CPlayerInfo::m_pPlayer, p == want, fmt("%p", p),
+                        fmt("%p (GetPlayer)", want));
+            }
+        });
+}
+
+static void checkSingletons(const Live& l) {
+    guarded("singletons (1.5)", [&] {
+        void* device = nullptr;  // the device SA-MP's classes were created with
+        if (l.chat) readField(l.chat, off::CChat::m_pDevice, &device);
+        for (const auto& s : kSingletons) {
+            void* obj = g_loose.instance<void>(*s.instance);
+            if (!readable(obj, 4)) {
+                add(St::Skip, s.instance->id, "not created yet");
+                continue;
+            }
+            void* d = nullptr;
+            if (!device || !s.device || !readLoose(obj, *s.device, &d)) continue;
+            const std::string got = fmt("%p", d), want = fmt("%p (CChat::m_pDevice)", device);
+            confirm(*s.device, d == device, got, want);
+            confirm(*s.instance, d == device, "its device is " + got, want);
+        }
+    });
+    guarded("CConfig", [&] {
+        void* c = g_loose.instance<void>(off::CConfig::Instance);
+        if (!c) return;
+        std::string file;
+        if (const char* p = fieldPtr(c, off::CConfig::m_szFilename)) {
+            const bool ok = cstring(p, 261, &file) && file.find("sa-mp.cfg") != std::string::npos;
+            // Only the file name: the folder has the player's Windows user name in it, and results
+            // go into the public map.
+            file = file.substr(file.find_last_of("\\/") + 1);
+            confirm(off::CConfig::m_szFilename, ok, "\"" + file + "\"", "a path to sa-mp.cfg");
+            confirm(off::CConfig::Instance, ok, "its file is \"" + file + "\"", "sa-mp.cfg");
+        }
+        if (auto f = fn<int, const char*>(off::CConfig::GetIndex)) {
+            const int a = f(c, "pagesize"), b = f(c, "sctest_no_such_entry");
+            confirm(off::CConfig::GetIndex, a >= 0 && a < 512 && b == -1,
+                    fmt("pagesize %d, missing entry %d", a, b), "an index and -1");
+        }
+    });
+}
+
 // The vehicle the map says the player is in must be the one GTA has the player in.
 static void checkCurrentVehicle(const Live& l) {
     void* gtaVehicle = gtaRead<void*>(gta::PlayerVehicle);
@@ -1334,6 +1858,9 @@ static void runAll(const char* trigger) {
     checkDialog(l);
     checkChat(l);
     checkCurrentVehicle(l);
+    checkPools(l);
+    checkPedAndVehicle(l);
+    checkSingletons(l);
     checkKnownValues(l);
     if (g_commandSeen) {
         g_group = "CInput";

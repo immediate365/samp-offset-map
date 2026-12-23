@@ -30,6 +30,7 @@ from .analysis import (
     element,
     pointer_member_accesses,
     shape,
+    similarity,
     type_size,
 )
 
@@ -37,7 +38,6 @@ MARGIN = 0.02  # a competitor scoring within this of the candidate makes the mat
 NEAR = 0x400  # reverse search window around the candidate and around its predicted address
 AGREEMENT = 0.85  # share of aligned instructions that must agree (members, globals)
 
-_tokens: dict[tuple[int, object], tuple[Function, list[str], list[str]]] = {}
 _MEM = re.compile(r"\[(\w+|-)\+([\w-]+)\*(\d)\+([0-9a-f]+|A)\](\d+)")
 FRAME_REGS = {"esp", "ebp"}  # stack slots: their offsets are kept as they are
 
@@ -121,31 +121,42 @@ def mask(tok: str, name: str | None) -> str:
     return _MEM.sub(sub, tok)
 
 
-def _tok(ctx, fn: Function, cls: str | None) -> tuple[list[str], list[str]]:
-    key = (id(fn), (ctx.vid, cls))
-    hit = _tokens.get(key)
-    if hit is None or hit[0] is not fn:
-        hit = (fn, shape(fn), layout_detail(ctx, fn, cls))
-        _tokens[key] = hit
-    return hit[1], hit[2]
+def _layout_tokens(ctx, fn: Function, cls: str | None) -> list[str]:
+    # Kept per context: the tokens name members, so they are only valid for its layouts.
+    key = ("tokens", id(fn), ctx.vid, cls)
+    hit = ctx.memo.get(key)
+    if hit is None:
+        hit = ctx.memo[key] = (fn, layout_detail(ctx, fn, cls))
+    return hit[1]
+
+
+def _shape_bound(a: Function, b: Function) -> float:
+    """Upper bound of the shape similarity: SequenceMatcher.quick_ratio with kept counts."""
+    ca, cb = (
+        f.memo.get("shape counts") or f.memo.setdefault("shape counts", Counter(shape(f)))
+        for f in (a, b)
+    )
+    if len(cb) < len(ca):
+        ca, cb = cb, ca
+    common = sum(min(n, cb[tok]) for tok, n in ca.items() if tok in cb)
+    return 2.0 * common / (len(a.insns) + len(b.insns))
 
 
 def score(ca, a: Function, cb, b: Function, cls: str | None, floor: float = 0.0) -> float:
     """Shape similarity + layout-aware detail similarity (0..2) of `a` (in context `ca`) and
     `b` (in `cb`), both read with `cls`'s layout. Returns 0 early when it cannot reach `floor`,
-    which keeps the many-competitor searches cheap."""
-    sa, da = _tok(ca, a, cls)
-    sb, db = _tok(cb, b, cls)
-    if not sa or not sb:
+    cheapest checks first, which keeps the many-competitor searches cheap."""
+    na, nb = len(a.insns), len(b.insns)
+    if not na or not nb:
         return 0.0
-    if 2 * min(len(sa), len(sb)) / (len(sa) + len(sb)) + 1 < floor:
+    if 2 * min(na, nb) / (na + nb) + 1 < floor:
         return 0.0
-    sm = SequenceMatcher(None, sa, sb, autojunk=False)
-    if sm.quick_ratio() + 1 < floor:
+    if _shape_bound(a, b) + 1 < floor:
         return 0.0
-    s = sm.ratio()
+    s = similarity(a, b)
     if s + 1 < floor:
         return 0.0
+    da, db = _layout_tokens(ca, a, cls), _layout_tokens(cb, b, cls)
     return s + SequenceMatcher(None, da, db, autojunk=False).ratio()
 
 
@@ -187,8 +198,12 @@ def _predict(ctx, other: str, orva: int) -> int | None:
     anchors = ctx.memo[key]
     if not anchors:
         return None
-    i = bisect.bisect_right(anchors, (orva, 1 << 32)) - 1
-    o, h = anchors[max(i, 0)]
+    # Not from `orva` itself: a wrong value would then confirm its own place.
+    i = bisect.bisect_left(anchors, (orva, -1))
+    near = [a for a in anchors[max(i - 1, 0) : i + 2] if a[0] != orva]
+    if not near:
+        return None
+    o, h = min(near, key=lambda a: abs(a[0] - orva))
     return orva + (h - o)
 
 

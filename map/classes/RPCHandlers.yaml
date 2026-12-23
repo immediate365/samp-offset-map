@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: RPCHandlers
+kind: module
+description: Handlers of the RPCs the server sends.
+sources: [sampapi]

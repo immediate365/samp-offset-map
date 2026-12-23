@@ -15,12 +15,15 @@ Main facilities:
 
 from __future__ import annotations
 
+import bisect
 import struct
+import sys
 from collections import defaultdict
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
-from functools import cache, cached_property, lru_cache
+from functools import cache, cached_property, lru_cache, wraps
 from pathlib import Path
+from typing import NamedTuple
 
 import pefile
 from capstone import CS_ARCH_X86, CS_MODE_32, CS_OP_IMM, CS_OP_MEM, CS_OP_REG, Cs
@@ -75,6 +78,69 @@ RARE = {
 MAX_FUNC = 0x8000  # bytes; larger extents are treated as analysis failure
 
 
+class Mem(NamedTuple):
+    base: int
+    index: int
+    scale: int
+    disp: int
+
+
+class Operand(NamedTuple):
+    """Only the field for its `type` is set: reg, imm or mem."""
+
+    type: int
+    size: int
+    access: int
+    reg: int | None
+    imm: int | None
+    mem: Mem | None
+
+
+class Insn:
+    """The parts of a capstone instruction the tools use, with the same names. A capstone object
+    takes about 5 KB, and a matching run keeps several hundred thousand instructions."""
+
+    __slots__ = ("address", "size", "id", "mnemonic", "op_str", "operands", "groups", "_regs")
+    _shared: dict = {}  # equal operands and register lists are one object
+    _names: dict[int, str] = {}
+
+    def __init__(self, src):
+        def share(value):
+            return self._shared.setdefault(value, value)
+
+        self.address, self.size, self.id = src.address, src.size, src.id
+        self.mnemonic, self.op_str = sys.intern(src.mnemonic), sys.intern(src.op_str)
+        ops = []
+        for o in src.operands:
+            m = o.mem if o.type == CS_OP_MEM else None
+            op = Operand(
+                o.type,
+                o.size,
+                o.access,
+                o.reg if o.type == CS_OP_REG else None,
+                o.imm if o.type == CS_OP_IMM else None,
+                Mem(m.base, m.index, m.scale, m.disp) if m is not None else None,
+            )
+            ops.append(share(op))
+            for r in (op.reg, *(op.mem[:2] if op.mem else ())):
+                if r and r not in self._names:
+                    self._names[r] = src.reg_name(r)
+        self.operands = share(tuple(ops))
+        self.groups = share(tuple(src.groups))
+        read, written = src.regs_access()
+        self._regs = share((tuple(read), tuple(written)))
+
+    def regs_access(self) -> tuple[tuple[int, ...], tuple[int, ...]]:
+        """(registers read, registers written)"""
+        return self._regs
+
+    def group(self, gid: int) -> bool:
+        return gid in self.groups
+
+    def reg_name(self, reg: int) -> str:
+        return self._names[reg]
+
+
 @dataclass
 class Access:
     disp: int
@@ -88,7 +154,7 @@ class Access:
 @dataclass
 class Function:
     rva: int
-    insns: list  # capstone instructions, sorted by address
+    insns: list  # Insn (or capstone instructions), sorted by address
     rets: set[int] = field(default_factory=set)  # stack bytes popped by `ret N`
     calls: list[tuple[int, int]] = field(default_factory=list)  # (site rva, target rva)
     tail_jumps: list[tuple[int, int]] = field(default_factory=list)
@@ -97,6 +163,9 @@ class Function:
     reads_ecx_first: bool = False  # ecx used before being written (thiscall-like)
     truncated: bool = False
     protected_stub: str | None = None  # section a `jmp` stub leads into (R1/R2 protector)
+    # Results of shape(), detail() and similarity(): each function is compared many times, and
+    # its instructions never change once it is disassembled.
+    memo: dict = field(default_factory=dict, repr=False, compare=False)
 
     @property
     def size(self) -> int:
@@ -104,6 +173,11 @@ class Function:
             return 0
         last = self.insns[-1]
         return last.address + last.size - self.rva
+
+
+@lru_cache(maxsize=64)
+def _sorted_starts(starts: frozenset[int]) -> list[int]:
+    return sorted(starts)
 
 
 class Binary:
@@ -218,10 +292,10 @@ class Binary:
             i = blob.find(b"\xe8", i + 1, end - 5)
         return out
 
-    def decode_at(self, rva: int):
+    def decode_at(self, rva: int) -> Insn | None:
         code = self.read(rva, 16)
         for insn in self.cs.disasm(code, rva, 1):
-            return insn
+            return Insn(insn)
         return None
 
     def decoded_call_sites(self, target: int) -> list[int]:
@@ -274,8 +348,22 @@ class Binary:
             reasons.append("standard prologue")
         if branched and not (callers or refs):
             return False, f"branched to from 0x{branched[0]:X} (inside a function)"
+        if refs and not callers and not aligned_after_pad:
+            # Something points here, but jump tables and the protector's data do that too.
+            outer = self.enclosing_function(rva)
+            if outer is not None:
+                return False, f"inside the function at 0x{outer:X}"
         ok = bool(reasons)
         return ok, ", ".join(reasons) if reasons else "no callers, references or alignment"
+
+    def enclosing_function(self, rva: int, window: int = 0x1000) -> int | None:
+        """The nearest 16-byte aligned function start before `rva` whose code runs through it."""
+        for start in range((rva - 1) & ~15, max(self.text_start, rva - window), -16):
+            before = self.read(start - 1, 1)
+            if before and before[0] in PADDING:
+                inside = any(i.address == rva for i in self.function(start).insns)
+                return start if inside else None
+        return None
 
     @cache  # noqa: B019
     def protector_skip(self, rva: int) -> int:
@@ -321,15 +409,21 @@ class Binary:
         return good
 
     # ---------------------------------------------------------------------- disassembly
-    @lru_cache(maxsize=65536)  # noqa: B019 - Binary objects live for the whole run
     def function(self, rva: int, stop_at: frozenset[int] = frozenset()) -> Function:
         """Recursive-descent disassembly. Jumps to addresses in `stop_at` (other known
         function starts) are treated as tail calls, not as part of this function."""
+        starts = _sorted_starts(stop_at)
+        i = bisect.bisect_right(starts, rva)
+        limit = min([rva + MAX_FUNC, *starts[i : i + 1]])
+        # Only the next start and whether `rva` is one itself matter, so the result (and what
+        # is remembered with it) is shared between callers that know different functions.
+        return self._function(rva, limit, i > 0 and starts[i - 1] == rva)
+
+    @lru_cache(maxsize=65536)  # noqa: B019 - Binary objects live for the whole run
+    def _function(self, rva: int, limit: int, is_start: bool) -> Function:
         insns: dict[int, object] = {}
         todo = [rva]
         fn = Function(rva=rva, insns=[])
-        later = [s for s in stop_at if s > rva]
-        limit = min([rva + MAX_FUNC, *later])
         while todo:
             pc = todo.pop()
             while pc not in insns:
@@ -366,7 +460,7 @@ class Binary:
                         tgt = op.imm
                         if pc == rva and self.is_protector(tgt):
                             fn.protected_stub = self.section_of(tgt)
-                        if tgt in stop_at or not (rva <= tgt < limit):
+                        if (is_start and tgt == rva) or not (rva <= tgt < limit):
                             fn.tail_jumps.append((pc, tgt))
                         else:
                             todo.append(tgt)
@@ -503,6 +597,20 @@ def pointer_member_accesses(fn: Function, member_offsets: set[int]) -> list[tupl
 # --------------------------------------------------------------------- similarity / shapes
 
 
+def _memoised(compute):
+    """Compute a function's token list once. Callers must not modify the list."""
+    key = compute.__name__
+
+    @wraps(compute)
+    def wrapper(fn: Function) -> list[str]:
+        if key not in fn.memo:
+            fn.memo[key] = compute(fn)
+        return fn.memo[key]
+
+    return wrapper
+
+
+@_memoised
 def shape(fn: Function) -> list[str]:
     """Address-independent token sequence: mnemonic + operand kinds. Register names are kept
     (stable within one compiler), displacements and immediates are bucketed so moved struct
@@ -529,6 +637,7 @@ def shape(fn: Function) -> list[str]:
     return toks
 
 
+@_memoised
 def detail(fn: Function) -> list[str]:
     """Like `shape`, but keeps struct displacements and small immediates exactly (addresses
     still become `A`). Separates look-alike functions such as `mov eax, [ecx+X]; ret` getters."""
@@ -557,18 +666,21 @@ def detail(fn: Function) -> list[str]:
     return toks
 
 
+def _ratio(tokens, a: Function, b: Function) -> float:
+    key = (tokens.__name__, id(b))
+    if key not in a.memo:
+        ta, tb = tokens(a), tokens(b)
+        value = SequenceMatcher(None, ta, tb, autojunk=False).ratio() if ta and tb else 0.0
+        a.memo[key] = (value, b)  # holding `b` keeps its id from being reused
+    return a.memo[key][0]
+
+
 def detail_similarity(a: Function, b: Function) -> float:
-    da, db = detail(a), detail(b)
-    if not da or not db:
-        return 0.0
-    return SequenceMatcher(None, da, db, autojunk=False).ratio()
+    return _ratio(detail, a, b)
 
 
 def similarity(a: Function, b: Function) -> float:
-    sa, sb = shape(a), shape(b)
-    if not sa or not sb:
-        return 0.0
-    return SequenceMatcher(None, sa, sb, autojunk=False).ratio()
+    return _ratio(shape, a, b)
 
 
 # --------------------------------------------------------------------- type sizes / ABI
@@ -601,7 +713,7 @@ SCALAR_SIZES = {
     "long long": 8,
     "unsigned long long": 8,
 }
-BYVALUE_SIZES = {"CVector": 12, "CRect": 16, "CPoint": 8, "CMatrix": 64}
+BYVALUE_SIZES = {"CVector": 12, "CRect": 16, "CPoint": 8, "CMatrix": 64, "PlayerID": 6}
 
 
 def type_size(t: str) -> int | None:
@@ -646,6 +758,34 @@ def align(a: Function, b: Function) -> dict[int, int]:
             for k in range(i2 - i1):
                 out[a.insns[i1 + k].address] = b.insns[j1 + k].address
     return out
+
+
+GAME_CODE = range(0x401000, 0x857000)  # .text of gta_sa.exe 1.0, which never moves
+
+
+def game_calls(fn: Function) -> frozenset[int]:
+    """Fixed gta_sa.exe addresses `fn` calls (`mov edx, 0x5E4280; ...; call edx`)."""
+    if "game calls" not in fn.memo:
+        held: dict[int, int] = {}
+        out = set()
+        for i in fn.insns:
+            ops = i.operands
+            if i.id == X.X86_INS_CALL and ops and ops[0].type == CS_OP_REG:
+                if ops[0].reg in held:
+                    out.add(held[ops[0].reg])
+            elif i.id == X.X86_INS_MOV and ops[0].type == CS_OP_REG:
+                held.pop(ops[0].reg, None)
+                if ops[1].type == CS_OP_IMM and ops[1].imm in GAME_CODE:
+                    held[ops[0].reg] = ops[1].imm
+        fn.memo["game calls"] = frozenset(out)
+    return fn.memo["game calls"]
+
+
+def different_game_calls(a: Function, b: Function) -> bool:
+    """Both call into the game, but to entirely different functions: the game's addresses are
+    the same for every samp.dll build, so `a` and `b` are not the same function."""
+    x, y = game_calls(a), game_calls(b)
+    return bool(x and y and not x & y)
 
 
 def candidate_starts(b: Binary, lo: int, hi: int) -> list[int]:

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CHelpDialog
+kind: class
+description: SA-MP class CHelpDialog. (Description pending.)
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x4, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {value: 0x4, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): `push 0x4; push 0x4; call <alloc> before CHelpDialog::CHelpDialog call at 0xC541D"}
+  0.3.7-R3-1: {value: 0x4, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x4; call <alloc> before CHelpDialog::CHelpDialog call at 0xC545D"}
+  0.3.7-R4: {value: 0x4, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): `push 0x4; push 0x4; call <alloc> before CHelpDialog::CHelpDialog call at 0xC4BED"}
+  0.3.7-R5: {value: 0x4, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x4; call <alloc> before CHelpDialog::CHelpDialog call at 0xC4BCD"}
+  0.3.DL: {value: 0x4, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x4; call <alloc> before CHelpDialog::CHelpDialog call at 0xC6292"}
+globals:
+- name: Instance
+  description: Pointer to the global CHelpDialog instance.
+  aliases: [RefHelpDialog]
+  type: CHelpDialog*
+  versions:
+    0.3.7-R1: {rva: 0x21A0D8, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read its device is 07227C78, expected 07227C78 (CChat::m_pDevice)", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {rva: 0x26E8BC, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read its device is 0718D028, expected 0718D028 (CChat::m_pDevice)", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {rva: 0x26EB74, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read its device is 070EE0A0, expected 070EE0A0 (CChat::m_pDevice)", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.DL: {rva: 0x2ACA04, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read its device is 071514D0, expected 071514D0 (CChat::m_pDevice)", note: "no aligned use in another build; neighbouring globals not ruled out"}
+functions:
+- name: CHelpDialog
+  description: "CHelpDialog::CHelpDialog. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CHelpDialog* this, IDirect3DDevice9* pDevice)
+  versions:
+    0.3.7-R1: {rva: 0x67440, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.DL 0x6B560 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x83D0 (1.00): as close to 0.3.7-R5 CHelpDialog::CHelpDialog (0x6BB20)"}
+    0.3.7-R2: {rva: 0x67510, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x67440 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00), 0.3.DL 0x6B560 (1.00)"}
+    0.3.7-R3: {rva: 0x6B3B0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6B3B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00), 0.3.DL 0x6B560 (1.00)"}
+    0.3.7-R3-1: {rva: 0x6B3B0, confidence: likely, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00)"}
+    0.3.7-R4: {rva: 0x6BAE0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x6BB20 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R5 0x6BB20 (1.00), 0.3.DL 0x6B560 (1.00)"}
+    0.3.7-R5: {rva: 0x6BB20, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x67440 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.DL 0x6B560 (1.00)"}
+    0.3.DL: {rva: 0x6B560, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6B3B0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00)"}
+- name: Show
+  description: "CHelpDialog::Show. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CHelpDialog* this)
+  versions:
+    0.3.7-R1: {rva: 0x67450, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6B3C0 (1.00), 0.3.7-R3-1 0x6B3C0 (1.00), 0.3.7-R4 0x6BAF0 (1.00), 0.3.7-R5 0x6BB30 (1.00), 0.3.DL 0x6B570 (1.00)"}
+    0.3.7-R2: {rva: 0x67520, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x67450 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x67450 (1.00), 0.3.7-R3 0x6B3C0 (1.00), 0.3.7-R3-1 0x6B3C0 (1.00), 0.3.7-R4 0x6BAF0 (1.00), 0.3.7-R5 0x6BB30 (1.00), 0.3.DL 0x6B570 (1.00)"}
+    0.3.7-R3: {rva: 0x6B3C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6B3C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x67450 (1.00), 0.3.7-R2 0x67520 (1.00), 0.3.7-R3-1 0x6B3C0 (1.00), 0.3.7-R4 0x6BAF0 (1.00), 0.3.7-R5 0x6BB30 (1.00), 0.3.DL 0x6B570 (1.00)"}
+    0.3.7-R3-1: {rva: 0x6B3C0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x67450 (1.00), 0.3.7-R2 0x67520 (1.00), 0.3.7-R4 0x6BAF0 (1.00), 0.3.7-R5 0x6BB30 (1.00), 0.3.DL 0x6B570 (1.00)"}
+    0.3.7-R4: {rva: 0x6BAF0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x6BB30 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x67450 (1.00), 0.3.7-R2 0x67520 (1.00), 0.3.7-R3 0x6B3C0 (1.00), 0.3.7-R3-1 0x6B3C0 (1.00), 0.3.7-R5 0x6BB30 (1.00), 0.3.DL 0x6B570 (1.00)"}
+    0.3.7-R5: {rva: 0x6BB30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x67450 (1.00), 0.3.7-R2 0x67520 (1.00), 0.3.7-R3 0x6B3C0 (1.00), 0.3.7-R3-1 0x6B3C0 (1.00), 0.3.DL 0x6B570 (1.00)"}
+    0.3.DL: {rva: 0x6B570, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x67450 (1.00), 0.3.7-R2 0x67520 (1.00), 0.3.7-R3 0x6B3C0 (1.00), 0.3.7-R3-1 0x6B3C0 (1.00), 0.3.7-R4 0x6BAF0 (1.00), 0.3.7-R5 0x6BB30 (1.00)"}
+members:
+- name: m_pDevice
+  description: "Field m_pDevice of CHelpDialog. (Imported from SAMP-API; description pending.)"
+  type: IDirect3DDevice9*
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [eax], ecx` in CHelpDialog::CHelpDialog at 0x67446; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [eax], ecx` in CHelpDialog::CHelpDialog at 0x67516; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [eax], ecx` in CHelpDialog::CHelpDialog at 0x6B3B6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [eax], ecx` in CHelpDialog::CHelpDialog at 0x6B3B6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [eax], ecx` in CHelpDialog::CHelpDialog at 0x6BAE6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [eax], ecx` in CHelpDialog::CHelpDialog at 0x6BB26; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [eax], ecx` in CHelpDialog::CHelpDialog at 0x6B566; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}

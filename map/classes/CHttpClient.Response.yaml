@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CHttpClient.Response
+kind: struct
+description: "CHttpClient::Response, nested in CHttpClient. (Description pending.)"
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CHttpClient::m_response at 0x1A and the next member m_error at 0x32 leave exactly 1 x 0x18 bytes"}
+  0.3.7-R2: {value: 0x18, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 (size): every aligned access to this nested struct kept its offset; CHttpClient::m_response at 0x1A and the next member m_error at 0x32 leave exactly 1 x 0x18 bytes"}
+  0.3.7-R3: {value: 0x18, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): every aligned access to this nested struct kept its offset; CHttpClient::m_response at 0x1A and the next member m_error at 0x32 leave exactly 1 x 0x18 bytes"}
+  0.3.7-R3-1: {value: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CHttpClient::m_response at 0x1A and the next member m_error at 0x32 leave exactly 1 x 0x18 bytes"}
+  0.3.7-R4: {value: 0x18, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): every aligned access to this nested struct kept its offset; CHttpClient::m_response at 0x1A and the next member m_error at 0x32 leave exactly 1 x 0x18 bytes"}
+  0.3.7-R5: {value: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CHttpClient::m_response at 0x1A and the next member m_error at 0x32 leave exactly 1 x 0x18 bytes"}
+  0.3.DL: {value: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: CHttpClient::m_response at 0x1A and the next member m_error at 0x32 leave exactly 1 x 0x18 bytes"}
+members:
+- name: m_szHeader
+  description: "Field m_szHeader of CHttpClient::Response. (Imported from SAMP-API; description pending.)"
+  type: char*
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1a]` in CHttpClient::~CHttpClient via m_response at 0x2379; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4)"}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 4/4 aligned access(es) use 0x0; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1a]` in CHttpClient::~CHttpClient via m_response at 0x2379; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4)"}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 4/4 aligned access(es) use 0x0; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1a]` in CHttpClient::~CHttpClient via m_response at 0x2369; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4)"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1a]` in CHttpClient::~CHttpClient via m_response at 0x2369; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4)"}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 4/4 aligned access(es) use 0x0; 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1a]` in CHttpClient::~CHttpClient via m_response at 0x2389; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4)"}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1a]` in CHttpClient::~CHttpClient via m_response at 0x2389; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4)"}
+    0.3.DL: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x1a]` in CHttpClient::~CHttpClient via m_response at 0x23B9; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4)"}
+- name: m_szResponse
+  description: "Field m_szResponse of CHttpClient::Response. (Imported from SAMP-API; description pending.)"
+  type: char*
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov esi, dword ptr [esi + 0x1e]` in CHttpClient::~CHttpClient via m_response at 0x2389; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) of width 4, e.g. `mov esi, dword ptr [esi + 0x1e]` in CHttpClient::~CHttpClient via m_response at 0x2389; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) of width 4, e.g. `mov esi, dword ptr [esi + 0x1e]` in CHttpClient::~CHttpClient via m_response at 0x2379; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov esi, dword ptr [esi + 0x1e]` in CHttpClient::~CHttpClient via m_response at 0x2379; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) of width 4, e.g. `mov esi, dword ptr [esi + 0x1e]` in CHttpClient::~CHttpClient via m_response at 0x2399; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov esi, dword ptr [esi + 0x1e]` in CHttpClient::~CHttpClient via m_response at 0x2399; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov esi, dword ptr [esi + 0x1e]` in CHttpClient::~CHttpClient via m_response at 0x23C9; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_nHeaderLen
+  description: "Field m_nHeaderLen of CHttpClient::Response. (Imported from SAMP-API; description pending.)"
+  type: unsigned int
+  versions:
+    0.3.7-R1: {offset: 0x8, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x8, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x8: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0x8, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x8: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x8, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {offset: 0x8, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x8: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x8, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x8, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nResponseLen
+  description: "Field m_nResponseLen of CHttpClient::Response. (Imported from SAMP-API; description pending.)"
+  type: unsigned int
+  versions:
+    0.3.7-R1: {offset: 0xC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0xC, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xC: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0xC, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xC: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0xC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {offset: 0xC, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xC: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0xC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0xC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nResponseCode
+  description: "Field m_nResponseCode of CHttpClient::Response. (Imported from SAMP-API; description pending.)"
+  type: unsigned int
+  versions:
+    0.3.7-R1: {offset: 0x10, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x10, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x10: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0x10, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x10: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x10, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {offset: 0x10, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x10: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x10, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x10, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nContentType
+  description: "Field m_nContentType of CHttpClient::Response. (Imported from SAMP-API; description pending.)"
+  type: unsigned int
+  versions:
+    0.3.7-R1: {offset: 0x14, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x14, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x14: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0x14, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x14: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x14, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {offset: 0x14, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x14: no aligned access, but every aligned access in CHttpClient.Response kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x14, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x14, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}

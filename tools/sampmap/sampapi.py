@@ -211,8 +211,9 @@ def dump_layouts(include_dir: Path, api_version: str, types: list[str], clang: s
     ns = api_namespace(api_version)
     headers = dict.fromkeys(t.split("::")[0] for t in types)
     tu = "".join(f'#include "sampapi/{api_version}/{c}.h"\n' for c in headers)
-    tu += f"namespace {{ using namespace sampapi::{ns};\n"
-    tu += "int sizes[] = {" + ", ".join(f"sizeof({t})" for t in types) + "}; }\n"
+    # Full names: some headers also forward-declare a global class of the same name (CPed).
+    sizes = ", ".join(f"sizeof(sampapi::{ns}::{t})" for t in types)
+    tu += f"namespace {{ int sizes[] = {{{sizes}}}; }}\n"
     vcvars = find_vcvars()
     with tempfile.TemporaryDirectory() as tmp:
         cpp = Path(tmp) / "layouts.cpp"
@@ -302,7 +303,7 @@ def parse_layouts(dump: str, ns_prefix: str) -> dict[str, Record]:
             else:
                 ftype, fname = rest, ""
             anonymous = "(anonymous" in ftype or "(unnamed" in ftype
-            parent = stack[-1][1] + "." if stack else ""
+            parent = stack[-1][1] + "." if stack and stack[-1][1] else ""
             path = parent + fname if fname else parent.rstrip(".")
             if fname:
                 fields.append(

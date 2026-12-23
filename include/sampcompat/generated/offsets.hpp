@@ -8,6 +8,145 @@
 namespace sampcompat {
 namespace off {
 
+namespace AimStuff {
+inline constexpr Item ApplyAim{"AimStuff::ApplyAim", Kind::Function, "void __stdcall()", {{0x98300u, Confidence::Verified}, {0x983A0u, Confidence::Verified}, {0x9C250u, Confidence::Verified}, {0x9C250u, Confidence::Verified}, {0x9C990u, Confidence::Verified}, {0x9C960u, Confidence::Verified}, {0x9C3E0u, Confidence::Verified}}};
+inline constexpr Item ApplyAim_int{"AimStuff::ApplyAim_int", Kind::Function, "void __stdcall(int nPlayer)", {{0x98360u, Confidence::Verified}, {0x98400u, Confidence::Verified}, {0x9C2B0u, Confidence::Verified}, {0x9C2B0u, Confidence::Verified}, {0x9C9F0u, Confidence::Verified}, {0x9C9C0u, Confidence::Verified}, {0x9C440u, Confidence::Verified}}};
+inline constexpr Item ApplyCameraExtZoomAndAspectRatio{"AimStuff::ApplyCameraExtZoomAndAspectRatio", Kind::Function, "void __stdcall()", {{0x98180u, Confidence::Verified}, {0x98220u, Confidence::Verified}, {0x9C0D0u, Confidence::Verified}, {0x9C0D0u, Confidence::Verified}, {0x9C810u, Confidence::Verified}, {0x9C7E0u, Confidence::Verified}, {0x9C260u, Confidence::Verified}}};
+inline constexpr Item ApplyCameraExtZoomAndAspectRatio_NUMBER{"AimStuff::ApplyCameraExtZoomAndAspectRatio_NUMBER", Kind::Function, "void __stdcall(NUMBER nPlayer)", {{0x981F0u, Confidence::Verified}, {0x98290u, Confidence::Verified}, {0x9C140u, Confidence::Verified}, {0x9C140u, Confidence::Verified}, {0x9C880u, Confidence::Verified}, {0x9C850u, Confidence::Verified}, {0x9C2D0u, Confidence::Verified}}};
+inline constexpr Item ArrayAspectRatio{"AimStuff::ArrayAspectRatio", Kind::Global, "float", {{0x132788u, Confidence::Unverified}, {0x132788u, Confidence::Unverified}, {0x146908u, Confidence::Unverified}, {0x146908u, Confidence::Unverified}, {0x146A30u, Confidence::Unverified}, {0x146BB8u, Confidence::Unverified}, {0x184A48u, Confidence::Unverified}}};
+inline constexpr Item ArrayCameraExtZoom{"AimStuff::ArrayCameraExtZoom", Kind::Global, "float", {{0x12FC80u, Confidence::Unverified}, {0x12FC80u, Confidence::Unverified}, {0x143E00u, Confidence::Unverified}, {0x143E00u, Confidence::Unverified}, {0x143F28u, Confidence::Unverified}, {0x1440B0u, Confidence::Unverified}, {0x181F40u, Confidence::Unverified}}};
+inline constexpr Item ArrayCameraMode{"AimStuff::ArrayCameraMode", Kind::Global, "char", {{0x12FBA8u, Confidence::Unverified}, {0x12FBA8u, Confidence::Unverified}, {0x143D28u, Confidence::Unverified}, {0x143D28u, Confidence::Unverified}, {0x143E50u, Confidence::Unverified}, {0x143FD8u, Confidence::Unverified}, {0x181E68u, Confidence::Unverified}}};
+inline constexpr Item ArrayPlayerAim{"AimStuff::ArrayPlayerAim", Kind::Global, "AimStuff::Aim", {{0x12FFF8u, Confidence::Unverified}, {0x12FFF8u, Confidence::Unverified}, {0x144178u, Confidence::Unverified}, {0x144178u, Confidence::Unverified}, {0x1442A0u, Confidence::Unverified}, {0x144428u, Confidence::Unverified}, {0x1822B8u, Confidence::Unverified}}};
+inline constexpr Item GetAim{"AimStuff::GetAim", Kind::Function, "Aim* __stdcall()", {{0x98320u, Confidence::Likely}, {0x983C0u, Confidence::Likely}, {0x9C270u, Confidence::Likely}, {0x9C270u, Confidence::Likely}, {0x9C9B0u, Confidence::Likely}, {0x9C980u, Confidence::Likely}, {0x9C400u, Confidence::Likely}}};
+inline constexpr Item GetAim_int{"AimStuff::GetAim_int", Kind::Function, "Aim* __stdcall(int nPlayer)", {{0x98390u, Confidence::Verified}, {0x98430u, Confidence::Verified}, {0x9C2E0u, Confidence::Verified}, {0x9C2E0u, Confidence::Verified}, {0x9CA20u, Confidence::Verified}, {0x9C9F0u, Confidence::Verified}, {0x9C470u, Confidence::Verified}}};
+inline constexpr Item GetAspectRatio{"AimStuff::GetAspectRatio", Kind::Function, "float __stdcall()", {{0x981C0u, Confidence::Verified}, {0x98260u, Confidence::Verified}, {0x9C110u, Confidence::Verified}, {0x9C110u, Confidence::Verified}, {0x9C850u, Confidence::Verified}, {0x9C820u, Confidence::Verified}, {0x9C2A0u, Confidence::Verified}}};
+inline constexpr Item GetCameraExtZoom{"AimStuff::GetCameraExtZoom", Kind::Function, "float __stdcall()", {{0x981D0u, Confidence::Verified}, {0x98270u, Confidence::Verified}, {0x9C120u, Confidence::Verified}, {0x9C120u, Confidence::Verified}, {0x9C860u, Confidence::Verified}, {0x9C830u, Confidence::Verified}, {0x9C2B0u, Confidence::Verified}}};
+inline constexpr Item GetCameraMode{"AimStuff::GetCameraMode", Kind::Function, "char __stdcall()", {{0x98260u, Confidence::Verified}, {0x98300u, Confidence::Verified}, {0x9C1B0u, Confidence::Verified}, {0x9C1B0u, Confidence::Verified}, {0x9C8F0u, Confidence::Verified}, {0x9C8C0u, Confidence::Verified}, {0x9C340u, Confidence::Verified}}};
+inline constexpr Item GetCameraMode_NUMBER{"AimStuff::GetCameraMode_NUMBER", Kind::Function, "char __stdcall(NUMBER nPlayer)", {{0x98250u, Confidence::Verified}, {0x982F0u, Confidence::Verified}, {0x9C1A0u, Confidence::Verified}, {0x9C1A0u, Confidence::Verified}, {0x9C8E0u, Confidence::Verified}, {0x9C8B0u, Confidence::Verified}, {0x9C330u, Confidence::Verified}}};
+inline constexpr Item Initialize{"AimStuff::Initialize", Kind::Function, "void __stdcall()", {{0x98270u, Confidence::Verified}, {0x98310u, Confidence::Verified}, {0x9C1C0u, Confidence::Verified}, {0x9C1C0u, Confidence::Verified}, {0x9C900u, Confidence::Verified}, {0x9C8D0u, Confidence::Verified}, {0x9C350u, Confidence::Verified}}};
+inline constexpr Item InternalAim{"AimStuff::InternalAim", Kind::Global, "AimStuff::Aim*", {{0xF1590u, Confidence::Verified}, {0xF1590u, Confidence::Verified}, {0x1039B0u, Confidence::Verified}, {0x1039B0u, Confidence::Verified}, {0x1039C8u, Confidence::Verified}, {0x1039C8u, Confidence::Verified}, {0x1419B0u, Confidence::Verified}}};
+inline constexpr Item InternalAspectRatio{"AimStuff::InternalAspectRatio", Kind::Global, "float*", {{0xF1598u, Confidence::Verified}, {0xF1598u, Confidence::Verified}, {0x1039B8u, Confidence::Verified}, {0x1039B8u, Confidence::Verified}, {0x1039D0u, Confidence::Verified}, {0x1039D0u, Confidence::Verified}, {0x1419B8u, Confidence::Verified}}};
+inline constexpr Item InternalCameraExtZoom{"AimStuff::InternalCameraExtZoom", Kind::Global, "float*", {{0xF159Cu, Confidence::Verified}, {0xF159Cu, Confidence::Verified}, {0x1039BCu, Confidence::Verified}, {0x1039BCu, Confidence::Verified}, {0x1039D4u, Confidence::Verified}, {0x1039D4u, Confidence::Verified}, {0x1419BCu, Confidence::Verified}}};
+inline constexpr Item InternalCameraMode{"AimStuff::InternalCameraMode", Kind::Global, "char*", {{0x10153Cu, Confidence::Verified}, {0x10153Cu, Confidence::Verified}, {0x11395Cu, Confidence::Verified}, {0x11395Cu, Confidence::Verified}, {0x113974u, Confidence::Verified}, {0x113974u, Confidence::Verified}, {0x15195Cu, Confidence::Verified}}};
+inline constexpr Item LocalPlayerAim{"AimStuff::LocalPlayerAim", Kind::Global, "AimStuff::Aim", {{0x12FFC8u, Confidence::Unverified}, {0x12FFC8u, Confidence::Unverified}, {0x144148u, Confidence::Unverified}, {0x144148u, Confidence::Unverified}, {0x144270u, Confidence::Unverified}, {0x1443F8u, Confidence::Unverified}, {0x182288u, Confidence::Unverified}}};
+inline constexpr Item LocalPlayerAspectRatio{"AimStuff::LocalPlayerAspectRatio", Kind::Global, "float", {{0x132758u, Confidence::Verified}, {0x132758u, Confidence::Verified}, {0x1468D8u, Confidence::Verified}, {0x1468D8u, Confidence::Verified}, {0x146A00u, Confidence::Verified}, {0x146B88u, Confidence::Verified}, {0x184A18u, Confidence::Verified}}};
+inline constexpr Item LocalPlayerCameraExtZoom{"AimStuff::LocalPlayerCameraExtZoom", Kind::Global, "float", {{0x12FBA0u, Confidence::Verified}, {0x12FBA0u, Confidence::Verified}, {0x143D20u, Confidence::Verified}, {0x143D20u, Confidence::Verified}, {0x143E48u, Confidence::Verified}, {0x143FD0u, Confidence::Verified}, {0x181E60u, Confidence::Verified}}};
+inline constexpr Item SetAim{"AimStuff::SetAim", Kind::Function, "void __stdcall(int nPlayer, const Aim* pAim)", {{0x98330u, Confidence::Verified}, {0x983D0u, Confidence::Verified}, {0x9C280u, Confidence::Verified}, {0x9C280u, Confidence::Verified}, {0x9C9C0u, Confidence::Verified}, {0x9C990u, Confidence::Verified}, {0x9C410u, Confidence::Verified}}};
+inline constexpr Item SetCameraExtZoomAndAspectRatio{"AimStuff::SetCameraExtZoomAndAspectRatio", Kind::Function, "void __stdcall(NUMBER nPlayer, float fCameraExtZoom, float fAspectRatio)", {{0x981A0u, Confidence::Verified}, {0x98240u, Confidence::Verified}, {0x9C0F0u, Confidence::Verified}, {0x9C0F0u, Confidence::Verified}, {0x9C830u, Confidence::Verified}, {0x9C800u, Confidence::Verified}, {0x9C280u, Confidence::Verified}}};
+inline constexpr Item SetCameraMode{"AimStuff::SetCameraMode", Kind::Function, "void __stdcall(char nMode, NUMBER nPlayer)", {{0x98230u, Confidence::Verified}, {0x982D0u, Confidence::Verified}, {0x9C180u, Confidence::Verified}, {0x9C180u, Confidence::Verified}, {0x9C8C0u, Confidence::Verified}, {0x9C890u, Confidence::Verified}, {0x9C310u, Confidence::Verified}}};
+inline constexpr Item UpdateAim{"AimStuff::UpdateAim", Kind::Function, "void __stdcall()", {{0x982E0u, Confidence::Verified}, {0x98380u, Confidence::Verified}, {0x9C230u, Confidence::Verified}, {0x9C230u, Confidence::Verified}, {0x9C970u, Confidence::Verified}, {0x9C940u, Confidence::Verified}, {0x9C3C0u, Confidence::Verified}}};
+inline constexpr Item UpdateCameraExtZoomAndAspectRatio{"AimStuff::UpdateCameraExtZoomAndAspectRatio", Kind::Function, "void __stdcall()", {{0x98160u, Confidence::Verified}, {0x98200u, Confidence::Verified}, {0x9C0B0u, Confidence::Verified}, {0x9C0B0u, Confidence::Verified}, {0x9C7F0u, Confidence::Verified}, {0x9C7C0u, Confidence::Verified}, {0x9C240u, Confidence::Verified}}};
+}  // namespace AimStuff
+
+namespace Animation {
+inline constexpr Item GetEntry{"Animation::GetEntry", Kind::Function, "const char* __cdecl(short nId)", {{0x98870u, Confidence::Likely}, {0x98910u, Confidence::Likely}, {0x9C7C0u, Confidence::Likely}, {0x9C7C0u, Confidence::Likely}, {0x9CF00u, Confidence::Likely}, {0x9CED0u, Confidence::Likely}, {0x9C950u, Confidence::Likely}}};
+}  // namespace Animation
+
+namespace BitStream {
+inline constexpr Item Constructor{"BitStream::BitStream", Kind::Function, "void __thiscall(BitStream* this)", {{0x1BC40u, Confidence::Likely}, {0x1BD20u, Confidence::Likely}, {0x1EFF0u, Confidence::Likely}, {0x1EFF0u, Confidence::Likely}, {0x1F6E0u, Confidence::Likely}, {0x1F730u, Confidence::Likely}, {0x1F1F0u, Confidence::Likely}}};
+inline constexpr Item Destructor{"BitStream::~BitStream", Kind::Function, "void __thiscall(BitStream* this)", {{0x1BDE0u, Confidence::Likely}, {0x1BEC0u, Confidence::Likely}, {0x1F190u, Confidence::Likely}, {0x1F190u, Confidence::Likely}, {0x1F880u, Confidence::Likely}, {0x1F8D0u, Confidence::Likely}, {0x1F390u, Confidence::Likely}}};
+}  // namespace BitStream
+
+namespace CActor {
+inline constexpr Item Size{"CActor::sizeof", Kind::Size, "", {{0x56u, Confidence::Verified}, {0x56u, Confidence::Verified}, {0x56u, Confidence::Verified}, {0x56u, Confidence::Verified}, {0x56u, Confidence::Verified}, {0x56u, Confidence::Verified}, {0x56u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CActor::CActor", Kind::Function, "void __thiscall(CActor* this, int nSkin, CVector vPos, float fRotation)", {{0x97C60u, Confidence::Verified}, {0x97D00u, Confidence::Verified}, {0x9BBA0u, Confidence::Verified}, {0x9BBA0u, Confidence::Verified}, {0x9C2E0u, Confidence::Verified}, {0x9C2B0u, Confidence::Verified}, {0x9BD30u, Confidence::Verified}}};
+inline constexpr Item Destroy{"CActor::Destroy", Kind::Function, "void __thiscall(CActor* this)", {{0x97DA0u, Confidence::Verified}, {0x97E40u, Confidence::Verified}, {0x9BCF0u, Confidence::Verified}, {0x9BCF0u, Confidence::Verified}, {0x9C430u, Confidence::Verified}, {0x9C400u, Confidence::Verified}, {0x9BE80u, Confidence::Verified}}};
+inline constexpr Item GetArmour{"CActor::GetArmour", Kind::Function, "float __thiscall(CActor* this)", {{0x97FB0u, Confidence::Likely}, {0x98050u, Confidence::Likely}, {0x9BF00u, Confidence::Likely}, {0x9BF00u, Confidence::Likely}, {0x9C640u, Confidence::Likely}, {0x9C610u, Confidence::Likely}, {0x9C090u, Confidence::Likely}}};
+inline constexpr Item GetHealth{"CActor::GetHealth", Kind::Function, "float __thiscall(CActor* this)", {{0x97F50u, Confidence::Verified}, {0x97FF0u, Confidence::Verified}, {0x9BEA0u, Confidence::Verified}, {0x9BEA0u, Confidence::Verified}, {0x9C5E0u, Confidence::Verified}, {0x9C5B0u, Confidence::Verified}, {0x9C030u, Confidence::Verified}}};
+inline constexpr Item GetState{"CActor::GetState", Kind::Function, "int __thiscall(CActor* this)", {{0x97FF0u, Confidence::Likely}, {0x98090u, Confidence::Likely}, {0x9BF40u, Confidence::Likely}, {0x9BF40u, Confidence::Likely}, {0x9C680u, Confidence::Likely}, {0x9C650u, Confidence::Likely}, {0x9C0D0u, Confidence::Likely}}};
+inline constexpr Item GetStatus{"CActor::GetStatus", Kind::Function, "int __thiscall(CActor* this)", {{0x98050u, Confidence::Likely}, {0x980F0u, Confidence::Likely}, {0x9BFA0u, Confidence::Likely}, {0x9BFA0u, Confidence::Likely}, {0x9C6E0u, Confidence::Likely}, {0x9C6B0u, Confidence::Likely}, {0x9C130u, Confidence::Likely}}};
+inline constexpr Item IsDead{"CActor::IsDead", Kind::Function, "BOOL __thiscall(CActor* this)", {{0x98020u, Confidence::Likely}, {0x980C0u, Confidence::Likely}, {0x9BF70u, Confidence::Likely}, {0x9BF70u, Confidence::Likely}, {0x9C6B0u, Confidence::Likely}, {0x9C680u, Confidence::Likely}, {0x9C100u, Confidence::Likely}}};
+inline constexpr Item PerformAnimation{"CActor::PerformAnimation", Kind::Function, "void __thiscall(CActor* this, const char* szAnim, const char* szIFP, float fFramedelta, int bLockA, int bLockX, int bLockY, int bLockF, int nTime)", {{0x97E00u, Confidence::Likely}, {0x97EA0u, Confidence::Likely}, {0x9BD50u, Confidence::Likely}, {0x9BD50u, Confidence::Likely}, {0x9C490u, Confidence::Likely}, {0x9C460u, Confidence::Likely}, {0x9BEE0u, Confidence::Likely}}};
+inline constexpr Item SetArmour{"CActor::SetArmour", Kind::Function, "void __thiscall(CActor* this, float fValue)", {{0x97FD0u, Confidence::Likely}, {0x98070u, Confidence::Likely}, {0x9BF20u, Confidence::Likely}, {0x9BF20u, Confidence::Likely}, {0x9C660u, Confidence::Likely}, {0x9C630u, Confidence::Likely}, {0x9C0B0u, Confidence::Likely}}};
+inline constexpr Item SetHealth{"CActor::SetHealth", Kind::Function, "void __thiscall(CActor* this, float fValue)", {{0x97F70u, Confidence::Verified}, {0x98010u, Confidence::Verified}, {0x9BEC0u, Confidence::Verified}, {0x9BEC0u, Confidence::Verified}, {0x9C600u, Confidence::Verified}, {0x9C5D0u, Confidence::Verified}, {0x9C050u, Confidence::Verified}}};
+inline constexpr Item SetInvulnerable{"CActor::SetInvulnerable", Kind::Function, "void __thiscall(CActor* this, bool bInv)", {{0x980A0u, Confidence::Verified}, {0x98140u, Confidence::Verified}, {0x9BFF0u, Confidence::Verified}, {0x9BFF0u, Confidence::Verified}, {0x9C730u, Confidence::Verified}, {0x9C700u, Confidence::Verified}, {0x9C180u, Confidence::Verified}}};
+inline constexpr Item SetRotation{"CActor::SetRotation", Kind::Function, "void __thiscall(CActor* this, float fValue)", {{0x97F10u, Confidence::Verified}, {0x97FB0u, Confidence::Verified}, {0x9BE60u, Confidence::Verified}, {0x9BE60u, Confidence::Verified}, {0x9C5A0u, Confidence::Verified}, {0x9C570u, Confidence::Verified}, {0x9BFF0u, Confidence::Verified}}};
+inline constexpr Item SetState{"CActor::SetState", Kind::Function, "void __thiscall(CActor* this, int nValue)", {{0x98000u, Confidence::Likely}, {0x980A0u, Confidence::Likely}, {0x9BF50u, Confidence::Likely}, {0x9BF50u, Confidence::Likely}, {0x9C690u, Confidence::Likely}, {0x9C660u, Confidence::Likely}, {0x9C0E0u, Confidence::Likely}}};
+inline constexpr Item SetStatus{"CActor::SetStatus", Kind::Function, "void __thiscall(CActor* this, int nValue)", {{0x98060u, Confidence::Likely}, {0x98100u, Confidence::Likely}, {0x9BFB0u, Confidence::Likely}, {0x9BFB0u, Confidence::Likely}, {0x9C6F0u, Confidence::Likely}, {0x9C6C0u, Confidence::Likely}, {0x9C140u, Confidence::Likely}}};
+inline constexpr Item m_arrow{"CActor::m_arrow", Kind::Member, "GTAREF", {{0x50u, Confidence::Unverified}, {0x50u, Confidence::Unverified}, {0x50u, Confidence::Unverified}, {0x50u, Confidence::Unverified}, {0x50u, Confidence::Unverified}, {0x50u, Confidence::Unverified}, {0x50u, Confidence::Unverified}}};
+inline constexpr Item m_bInvulnerable{"CActor::m_bInvulnerable", Kind::Member, "bool", {{0x55u, Confidence::Verified}, {0x55u, Confidence::Verified}, {0x55u, Confidence::Verified}, {0x55u, Confidence::Verified}, {0x55u, Confidence::Verified}, {0x55u, Confidence::Verified}, {0x55u, Confidence::Verified}}};
+inline constexpr Item m_bNeedsToCreateMarker{"CActor::m_bNeedsToCreateMarker", Kind::Member, "bool", {{0x54u, Confidence::Unverified}, {0x54u, Confidence::Unverified}, {0x54u, Confidence::Unverified}, {0x54u, Confidence::Unverified}, {0x54u, Confidence::Unverified}, {0x54u, Confidence::Unverified}, {0x54u, Confidence::Unverified}}};
+inline constexpr Item m_marker{"CActor::m_marker", Kind::Member, "GTAREF", {{0x4Cu, Confidence::Unverified}, {0x4Cu, Confidence::Unverified}, {0x4Cu, Confidence::Unverified}, {0x4Cu, Confidence::Unverified}, {0x4Cu, Confidence::Unverified}, {0x4Cu, Confidence::Unverified}, {0x4Cu, Confidence::Unverified}}};
+inline constexpr Item m_pGamePed{"CActor::m_pGamePed", Kind::Member, "::CPed*", {{0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}}};
+}  // namespace CActor
+
+namespace CActorPool {
+inline constexpr Item Size{"CActorPool::sizeof", Kind::Size, "", {{0x4E24u, Confidence::Verified}, {0x4E24u, Confidence::Verified}, {0x4E24u, Confidence::Verified}, {0x4E24u, Confidence::Verified}, {0x4E24u, Confidence::Verified}, {0x4E24u, Confidence::Verified}, {0x4E24u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CActorPool::CActorPool", Kind::Function, "void __thiscall(CActorPool* this)", {{0x16B0u, Confidence::Verified}, {0x16C0u, Confidence::Verified}, {0x16B0u, Confidence::Verified}, {0x16B0u, Confidence::Verified}, {0x16C0u, Confidence::Verified}, {0x16C0u, Confidence::Verified}, {0x16C0u, Confidence::Verified}}};
+inline constexpr Item Create{"CActorPool::Create", Kind::Function, "BOOL __thiscall(CActorPool* this, const ActorInfo* pInfo)", {{0x18F0u, Confidence::Verified}, {0x1900u, Confidence::Verified}, {0x18F0u, Confidence::Verified}, {0x18F0u, Confidence::Verified}, {0x1900u, Confidence::Verified}, {0x1900u, Confidence::Verified}, {0x1900u, Confidence::Verified}}};
+inline constexpr Item Delete{"CActorPool::Delete", Kind::Function, "BOOL __thiscall(CActorPool* this, ID nId)", {{0x16E0u, Confidence::Verified}, {0x16F0u, Confidence::Verified}, {0x16E0u, Confidence::Verified}, {0x16E0u, Confidence::Verified}, {0x16F0u, Confidence::Verified}, {0x16F0u, Confidence::Verified}, {0x16F0u, Confidence::Verified}}};
+inline constexpr Item DoesExist{"CActorPool::DoesExist", Kind::Function, "BOOL __thiscall(CActorPool* this, ID nId)", {{0x1630u, Confidence::Verified}, {0x1640u, Confidence::Verified}, {0x1630u, Confidence::Verified}, {0x1630u, Confidence::Verified}, {0x1640u, Confidence::Verified}, {0x1640u, Confidence::Verified}, {0x1640u, Confidence::Verified}}};
+inline constexpr Item Find{"CActorPool::Find", Kind::Function, "ID __thiscall(CActorPool* this, ::CPed* pPed)", {{0x18A0u, Confidence::Verified}, {0x18B0u, Confidence::Verified}, {0x18A0u, Confidence::Verified}, {0x18A0u, Confidence::Verified}, {0x18B0u, Confidence::Verified}, {0x18B0u, Confidence::Verified}, {0x18B0u, Confidence::Verified}}};
+inline constexpr Item Get{"CActorPool::Get", Kind::Function, "CActor* __thiscall(CActorPool* this, ID nId)", {{0x1600u, Confidence::Verified}, {0x1610u, Confidence::Verified}, {0x1600u, Confidence::Verified}, {0x1600u, Confidence::Verified}, {0x1610u, Confidence::Verified}, {0x1610u, Confidence::Verified}, {0x1610u, Confidence::Verified}}};
+inline constexpr Item UpdateLargestId{"CActorPool::UpdateLargestId", Kind::Function, "void __thiscall(CActorPool* this)", {{0x1650u, Confidence::Verified}, {0x1660u, Confidence::Verified}, {0x1650u, Confidence::Verified}, {0x1650u, Confidence::Verified}, {0x1660u, Confidence::Verified}, {0x1660u, Confidence::Verified}, {0x1660u, Confidence::Verified}}};
+inline constexpr Item m_bNotEmpty{"CActorPool::m_bNotEmpty", Kind::Member, "BOOL[1000]", {{0xFA4u, Confidence::Likely}, {0xFA4u, Confidence::Likely}, {0xFA4u, Confidence::Likely}, {0xFA4u, Confidence::Likely}, {0xFA4u, Confidence::Likely}, {0xFA4u, Confidence::Likely}, {0xFA4u, Confidence::Likely}}};
+inline constexpr Item m_nLargestId{"CActorPool::m_nLargestId", Kind::Member, "int", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pGameObject{"CActorPool::m_pGameObject", Kind::Member, "::CPed*[1000]", {{0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}}};
+inline constexpr Item m_pObject{"CActorPool::m_pObject", Kind::Member, "CActor*[1000]", {{0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}}};
+inline constexpr Item pad_2ee4{"CActorPool::pad_2ee4", Kind::Member, "int[1000]", {{0x2EE4u, Confidence::Likely}, {0x2EE4u, Confidence::Likely}, {0x2EE4u, Confidence::Likely}, {0x2EE4u, Confidence::Likely}, {0x2EE4u, Confidence::Likely}, {0x2EE4u, Confidence::Likely}, {0x2EE4u, Confidence::Likely}}};
+inline constexpr Item pad_3e84{"CActorPool::pad_3e84", Kind::Member, "int[1000]", {{0x3E84u, Confidence::Likely}, {0x3E84u, Confidence::Likely}, {0x3E84u, Confidence::Likely}, {0x3E84u, Confidence::Likely}, {0x3E84u, Confidence::Likely}, {0x3E84u, Confidence::Likely}, {0x3E84u, Confidence::Likely}}};
+inline constexpr Item Destructor{"CActorPool::~CActorPool", Kind::Function, "void __thiscall(CActorPool* this)", {{0x18D0u, Confidence::Verified}, {0x18E0u, Confidence::Verified}, {0x18D0u, Confidence::Verified}, {0x18D0u, Confidence::Verified}, {0x18E0u, Confidence::Verified}, {0x18E0u, Confidence::Verified}, {0x18E0u, Confidence::Verified}}};
+}  // namespace CActorPool
+
+namespace CAudio {
+inline constexpr Item Size{"CAudio::sizeof", Kind::Size, "", {{0x4u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x5u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x5u, Confidence::Unverified}, {0x5u, Confidence::Unverified}}};
+inline constexpr Item GetRadioStation{"CAudio::GetRadioStation", Kind::Function, "int __thiscall(CAudio* this)", {{0x9D830u, Confidence::Verified}, {0x9D840u, Confidence::Verified}, {0xA1AE0u, Confidence::Verified}, {0xA1AE0u, Confidence::Verified}, {0xA2220u, Confidence::Verified}, {0xA2210u, Confidence::Verified}, {0xA2030u, Confidence::Verified}}};
+inline constexpr Item GetRadioVolume{"CAudio::GetRadioVolume", Kind::Function, "float __thiscall(CAudio* this)", {{0x9D8A0u, Confidence::Verified}, {0x9D8B0u, Confidence::Verified}, {0xA1B50u, Confidence::Verified}, {0xA1B50u, Confidence::Verified}, {0xA2290u, Confidence::Verified}, {0xA2280u, Confidence::Verified}, {0xA20A0u, Confidence::Verified}}};
+inline constexpr Item IsOutdoorAmbienceTrackDisabled{"CAudio::IsOutdoorAmbienceTrackDisabled", Kind::Function, "bool __thiscall(CAudio* this)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xA1C70u, Confidence::Verified}, {0xA23B0u, Confidence::Verified}, {0xA23A0u, Confidence::Verified}, {0xA21C0u, Confidence::Verified}}};
+inline constexpr Item Play{"CAudio::Play", Kind::Function, "void __thiscall(CAudio* this, int nSound, CVector location)", {{0x9D730u, Confidence::Likely}, {0x9D8F0u, Confidence::Verified}, {0xA1B90u, Confidence::Verified}, {0xA1B90u, Confidence::Verified}, {0xA22D0u, Confidence::Verified}, {0xA22C0u, Confidence::Verified}, {0xA20E0u, Confidence::Verified}}};
+inline constexpr Item SetOutdoorAmbienceTrack{"CAudio::SetOutdoorAmbienceTrack", Kind::Function, "void __thiscall(CAudio* this, int nSound)", {{0x0u, Confidence::Unknown}, {0x9D8D0u, Confidence::Verified}, {0xA1B70u, Confidence::Verified}, {0xA1B70u, Confidence::Verified}, {0xA22B0u, Confidence::Verified}, {0xA22A0u, Confidence::Verified}, {0xA20C0u, Confidence::Verified}}};
+inline constexpr Item StartRadio{"CAudio::StartRadio", Kind::Function, "void __thiscall(CAudio* this, unsigned char nStation)", {{0x9D860u, Confidence::Verified}, {0x9D870u, Confidence::Verified}, {0xA1B10u, Confidence::Verified}, {0xA1B10u, Confidence::Verified}, {0xA2250u, Confidence::Verified}, {0xA2240u, Confidence::Verified}, {0xA2060u, Confidence::Verified}}};
+inline constexpr Item StopOutdoorAmbienceTrack{"CAudio::StopOutdoorAmbienceTrack", Kind::Function, "void __thiscall(CAudio* this)", {{0x0u, Confidence::Unknown}, {0x9D8C0u, Confidence::Verified}, {0xA1B60u, Confidence::Verified}, {0xA1B60u, Confidence::Verified}, {0xA22A0u, Confidence::Verified}, {0xA2290u, Confidence::Verified}, {0xA20B0u, Confidence::Verified}}};
+inline constexpr Item StopRadio{"CAudio::StopRadio", Kind::Function, "void __thiscall(CAudio* this)", {{0x9D880u, Confidence::Verified}, {0x9D890u, Confidence::Verified}, {0xA1B30u, Confidence::Verified}, {0xA1B30u, Confidence::Verified}, {0xA2270u, Confidence::Verified}, {0xA2260u, Confidence::Likely}, {0xA2080u, Confidence::Verified}}};
+inline constexpr Item m_bOutdoorAmbienceTrackDisabled{"CAudio::m_bOutdoorAmbienceTrackDisabled", Kind::Member, "bool", {{0x0u, Confidence::Unknown}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_bSoundLoaded{"CAudio::m_bSoundLoaded", Kind::Member, "BOOL", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+}  // namespace CAudio
+
+namespace CAudioStream {
+inline constexpr Item Size{"CAudioStream::sizeof", Kind::Size, "", {{0x1u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1u, Confidence::Unverified}, {0x1u, Confidence::Unverified}}};
+inline constexpr Item ArrayIcyName{"CAudioStream::ArrayIcyName", Kind::Global, "char", {{0x11A1F0u, Confidence::Unverified}, {0x11A1F0u, Confidence::Unverified}, {0x12E270u, Confidence::Unverified}, {0x12E270u, Confidence::Unverified}, {0x12E398u, Confidence::Unverified}, {0x12E398u, Confidence::Unverified}, {0x16C3B0u, Confidence::Unverified}}};
+inline constexpr Item ArrayIcyUrl{"CAudioStream::ArrayIcyUrl", Kind::Global, "char", {{0x11A508u, Confidence::Unverified}, {0x11A508u, Confidence::Unverified}, {0x12E588u, Confidence::Unverified}, {0x12E588u, Confidence::Unverified}, {0x12E6B0u, Confidence::Unverified}, {0x12E6B0u, Confidence::Unverified}, {0x16C6C8u, Confidence::Unverified}}};
+inline constexpr Item ArrayInfo{"CAudioStream::ArrayInfo", Kind::Global, "char", {{0x11A400u, Confidence::Unverified}, {0x11A400u, Confidence::Unverified}, {0x12E480u, Confidence::Unverified}, {0x12E480u, Confidence::Unverified}, {0x12E5A8u, Confidence::Unverified}, {0x12E5A8u, Confidence::Unverified}, {0x16C5C0u, Confidence::Unverified}}};
+inline constexpr Item ArrayUrl{"CAudioStream::ArrayUrl", Kind::Global, "char", {{0x11A2F8u, Confidence::Unverified}, {0x11A2F8u, Confidence::Unverified}, {0x12E378u, Confidence::Unverified}, {0x12E378u, Confidence::Unverified}, {0x12E4A0u, Confidence::Unverified}, {0x12E4A0u, Confidence::Unverified}, {0x16C4B8u, Confidence::Unverified}}};
+inline constexpr Item ConstructInfo{"CAudioStream::ConstructInfo", Kind::Function, "void __cdecl()", {{0x62A00u, Confidence::Verified}, {0x62AD0u, Confidence::Verified}, {0x65E50u, Confidence::Verified}, {0x65E50u, Confidence::Verified}, {0x66580u, Confidence::Verified}, {0x665C0u, Confidence::Verified}, {0x66040u, Confidence::Verified}}};
+inline constexpr Item ControlGameRadio{"CAudioStream::ControlGameRadio", Kind::Function, "void __thiscall(CAudioStream* this)", {{0x62EC0u, Confidence::Verified}, {0x62F90u, Confidence::Verified}, {0x66310u, Confidence::Verified}, {0x66310u, Confidence::Verified}, {0x66A40u, Confidence::Verified}, {0x66A80u, Confidence::Verified}, {0x66500u, Confidence::Verified}}};
+inline constexpr Item DrawInfo{"CAudioStream::DrawInfo", Kind::Function, "void __thiscall(CAudioStream* this)", {{0x62EF0u, Confidence::Verified}, {0x62FC0u, Confidence::Verified}, {0x66340u, Confidence::Verified}, {0x66340u, Confidence::Verified}, {0x66A70u, Confidence::Verified}, {0x66AB0u, Confidence::Verified}, {0x66530u, Confidence::Verified}}};
+inline constexpr Item Instance{"CAudioStream::Instance", Kind::Global, "CAudioStream*", {{0x21A0F0u, Confidence::Verified}, {0x21A0F8u, Confidence::Verified}, {0x26E8D4u, Confidence::Verified}, {0x26E8D4u, Confidence::Verified}, {0x26EA04u, Confidence::Verified}, {0x26EB8Cu, Confidence::Verified}, {0x2ACA1Cu, Confidence::Verified}}};
+inline constexpr Item Is3d{"CAudioStream::Is3d", Kind::Global, "bool", {{0x11A620u, Confidence::Verified}, {0x11A620u, Confidence::Verified}, {0x12E6A0u, Confidence::Verified}, {0x12E6A0u, Confidence::Verified}, {0x12E7C8u, Confidence::Verified}, {0x12E7C8u, Confidence::Verified}, {0x16C7E0u, Confidence::Verified}}};
+inline constexpr Item IsPlaying{"CAudioStream::IsPlaying", Kind::Global, "bool", {{0x11A610u, Confidence::Verified}, {0x11A610u, Confidence::Verified}, {0x12E690u, Confidence::Verified}, {0x12E690u, Confidence::Verified}, {0x12E7B8u, Confidence::Verified}, {0x12E7B8u, Confidence::Verified}, {0x16C7D0u, Confidence::Verified}}};
+inline constexpr Item NeedsToDestroy{"CAudioStream::NeedsToDestroy", Kind::Global, "bool", {{0xF03AAu, Confidence::Verified}, {0xF03AAu, Confidence::Verified}, {0x1027BAu, Confidence::Verified}, {0x1027BAu, Confidence::Verified}, {0x1027D2u, Confidence::Verified}, {0x1027D2u, Confidence::Verified}, {0x1407BAu, Confidence::Verified}}};
+inline constexpr Item Play{"CAudioStream::Play", Kind::Function, "BOOL __thiscall(CAudioStream* this, const char* szUrl, CVector position, float fRadius, bool bIs3d)", {{0x62DA0u, Confidence::Verified}, {0x62E70u, Confidence::Verified}, {0x661F0u, Confidence::Verified}, {0x661F0u, Confidence::Verified}, {0x66920u, Confidence::Verified}, {0x66960u, Confidence::Verified}, {0x663E0u, Confidence::Verified}}};
+inline constexpr Item Position{"CAudioStream::Position", Kind::Global, "CVector", {{0x11A614u, Confidence::Verified}, {0x11A614u, Confidence::Verified}, {0x12E694u, Confidence::Verified}, {0x12E694u, Confidence::Verified}, {0x12E7BCu, Confidence::Verified}, {0x12E7BCu, Confidence::Verified}, {0x16C7D4u, Confidence::Verified}}};
+inline constexpr Item Process{"CAudioStream::Process", Kind::Function, "void __cdecl(void* arglist)", {{0x62B40u, Confidence::Verified}, {0x62C10u, Confidence::Verified}, {0x65F90u, Confidence::Verified}, {0x65F90u, Confidence::Verified}, {0x666C0u, Confidence::Verified}, {0x66700u, Confidence::Verified}, {0x66180u, Confidence::Verified}}};
+inline constexpr Item Radius{"CAudioStream::Radius", Kind::Global, "float", {{0xF03ACu, Confidence::Verified}, {0xF03ACu, Confidence::Verified}, {0x1027BCu, Confidence::Verified}, {0x1027BCu, Confidence::Verified}, {0x1027D4u, Confidence::Verified}, {0x1027D4u, Confidence::Verified}, {0x1407BCu, Confidence::Verified}}};
+inline constexpr Item Reset{"CAudioStream::Reset", Kind::Function, "BOOL __thiscall(CAudioStream* this)", {{0x628C0u, Confidence::Verified}, {0x62990u, Confidence::Verified}, {0x65D10u, Confidence::Verified}, {0x65D10u, Confidence::Verified}, {0x66440u, Confidence::Verified}, {0x66480u, Confidence::Verified}, {0x65F00u, Confidence::Verified}}};
+inline constexpr Item Stop{"CAudioStream::Stop", Kind::Function, "BOOL __thiscall(CAudioStream* this, bool bWait)", {{0x629A0u, Confidence::Verified}, {0x62A70u, Confidence::Verified}, {0x65DF0u, Confidence::Verified}, {0x65DF0u, Confidence::Verified}, {0x66520u, Confidence::Verified}, {0x66560u, Confidence::Verified}, {0x65FE0u, Confidence::Verified}}};
+inline constexpr Item Stream{"CAudioStream::Stream", Kind::Global, "int", {{0x11A60Cu, Confidence::Verified}, {0x11A60Cu, Confidence::Verified}, {0x12E68Cu, Confidence::Verified}, {0x12E68Cu, Confidence::Verified}, {0x12E7B4u, Confidence::Verified}, {0x12E7B4u, Confidence::Verified}, {0x16C7CCu, Confidence::Verified}}};
+inline constexpr Item SyncProc{"CAudioStream::SyncProc", Kind::Function, "void __stdcall(int handle, int channel, int data, void* user)", {{0x62B30u, Confidence::Verified}, {0x62C00u, Confidence::Verified}, {0x65F80u, Confidence::Verified}, {0x65F80u, Confidence::Verified}, {0x666B0u, Confidence::Verified}, {0x666F0u, Confidence::Verified}, {0x66170u, Confidence::Verified}}};
+inline constexpr Item m_bInitialized{"CAudioStream::m_bInitialized", Kind::Member, "bool", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+}  // namespace CAudioStream
+
+namespace CCamera {
+inline constexpr Item Size{"CCamera::sizeof", Kind::Size, "", {{0x8u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}}};
+inline constexpr Item Attach{"CCamera::Attach", Kind::Function, "void __thiscall(CCamera* this, CEntity* pEntity)", {{0x99000u, Confidence::Verified}, {0x990A0u, Confidence::Verified}, {0x9CF50u, Confidence::Verified}, {0x9CF50u, Confidence::Verified}, {0x9D690u, Confidence::Verified}, {0x9D660u, Confidence::Verified}, {0x9D4A0u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CCamera::CCamera", Kind::Function, "void __thiscall(CCamera* this)", {{0x9B5A0u, Confidence::Verified}, {0x9B640u, Confidence::Verified}, {0x9F850u, Confidence::Verified}, {0x9F850u, Confidence::Verified}, {0x9FF90u, Confidence::Verified}, {0x9FF60u, Confidence::Verified}, {0x9FDA0u, Confidence::Verified}}};
+inline constexpr Item Detach{"CCamera::Detach", Kind::Function, "void __thiscall(CCamera* this)", {{0x991D0u, Confidence::Verified}, {0x99270u, Confidence::Verified}, {0x9D120u, Confidence::Verified}, {0x9D120u, Confidence::Verified}, {0x9D860u, Confidence::Verified}, {0x9D830u, Confidence::Verified}, {0x9D670u, Confidence::Verified}}};
+inline constexpr Item Fade{"CCamera::Fade", Kind::Function, "void __thiscall(CCamera* this, bool bIn)", {{0x98DE0u, Confidence::Verified}, {0x98E80u, Confidence::Verified}, {0x9CD30u, Confidence::Verified}, {0x9CD30u, Confidence::Verified}, {0x9D470u, Confidence::Verified}, {0x9D440u, Confidence::Verified}, {0x9D280u, Confidence::Verified}}};
+inline constexpr Item GetDistanceToPoint{"CCamera::GetDistanceToPoint", Kind::Function, "float __thiscall(CCamera* this, CVector* pPosition)", {{0x990A0u, Confidence::Verified}, {0x99140u, Confidence::Verified}, {0x9CFF0u, Confidence::Verified}, {0x9CFF0u, Confidence::Verified}, {0x9D730u, Confidence::Verified}, {0x9D700u, Confidence::Verified}, {0x9D540u, Confidence::Verified}}};
+inline constexpr Item GetMatrix{"CCamera::GetMatrix", Kind::Function, "void __thiscall(CCamera* this, CMatrix* pMatrix)", {{0x98E00u, Confidence::Verified}, {0x98EA0u, Confidence::Verified}, {0x9CD50u, Confidence::Verified}, {0x9CD50u, Confidence::Verified}, {0x9D490u, Confidence::Verified}, {0x9D460u, Confidence::Verified}, {0x9D2A0u, Confidence::Verified}}};
+inline constexpr Item PointAt{"CCamera::PointAt", Kind::Function, "void __thiscall(CCamera* this, CVector position, int nSwitchStyle)", {{0x99180u, Confidence::Verified}, {0x99220u, Confidence::Verified}, {0x9D0D0u, Confidence::Verified}, {0x9D0D0u, Confidence::Verified}, {0x9D810u, Confidence::Verified}, {0x9D7E0u, Confidence::Verified}, {0x9D620u, Confidence::Verified}}};
+inline constexpr Item Restore{"CCamera::Restore", Kind::Function, "void __thiscall(CCamera* this)", {{0x990E0u, Confidence::Verified}, {0x99180u, Confidence::Verified}, {0x9D030u, Confidence::Verified}, {0x9D030u, Confidence::Verified}, {0x9D770u, Confidence::Verified}, {0x9D740u, Confidence::Verified}, {0x9D580u, Confidence::Verified}}};
+inline constexpr Item Set{"CCamera::Set", Kind::Function, "void __thiscall(CCamera* this, CVector position, CVector rotation)", {{0x99120u, Confidence::Verified}, {0x991C0u, Confidence::Verified}, {0x9D070u, Confidence::Verified}, {0x9D070u, Confidence::Verified}, {0x9D7B0u, Confidence::Verified}, {0x9D780u, Confidence::Verified}, {0x9D5C0u, Confidence::Verified}}};
+inline constexpr Item SetMatrix{"CCamera::SetMatrix", Kind::Function, "void __thiscall(CCamera* this, CMatrix matrix)", {{0x98E80u, Confidence::Verified}, {0x98F20u, Confidence::Verified}, {0x9CDD0u, Confidence::Verified}, {0x9CDD0u, Confidence::Verified}, {0x9D510u, Confidence::Verified}, {0x9D4E0u, Confidence::Verified}, {0x9D320u, Confidence::Verified}}};
+inline constexpr Item SetMoveVector{"CCamera::SetMoveVector", Kind::Function, "void __thiscall(CCamera* this, CVector* pCamera, CVector* pPosition, unsigned int nTime, bool bSmoothTransmition)", {{0x98F30u, Confidence::Verified}, {0x98FD0u, Confidence::Verified}, {0x9CE80u, Confidence::Verified}, {0x9CE80u, Confidence::Verified}, {0x9D5C0u, Confidence::Verified}, {0x9D590u, Confidence::Verified}, {0x9D3D0u, Confidence::Verified}}};
+inline constexpr Item SetToOwner{"CCamera::SetToOwner", Kind::Function, "void __thiscall(CCamera* this)", {{0x99050u, Confidence::Verified}, {0x990F0u, Confidence::Verified}, {0x9CFA0u, Confidence::Verified}, {0x9CFA0u, Confidence::Verified}, {0x9D6E0u, Confidence::Verified}, {0x9D6B0u, Confidence::Verified}, {0x9D4F0u, Confidence::Verified}}};
+inline constexpr Item SetTrackVector{"CCamera::SetTrackVector", Kind::Function, "void __thiscall(CCamera* this, CVector* pPointAt, CVector* pTransverseTo, unsigned int nTime, bool bSmooth)", {{0x98FA0u, Confidence::Verified}, {0x99040u, Confidence::Verified}, {0x9CEF0u, Confidence::Verified}, {0x9CEF0u, Confidence::Verified}, {0x9D630u, Confidence::Verified}, {0x9D600u, Confidence::Verified}, {0x9D440u, Confidence::Verified}}};
+inline constexpr Item TakeControl{"CCamera::TakeControl", Kind::Function, "void __thiscall(CCamera* this, ::CEntity* pTarget, short nModeToGoTo, short nTypeOfSwitch)", {{0x98F10u, Confidence::Verified}, {0x98FB0u, Confidence::Verified}, {0x9CE60u, Confidence::Verified}, {0x9CE60u, Confidence::Verified}, {0x9D5A0u, Confidence::Verified}, {0x9D570u, Confidence::Verified}, {0x9D3B0u, Confidence::Verified}}};
+inline constexpr Item m_pAttachedTo{"CCamera::m_pAttachedTo", Kind::Member, "CEntity*", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pMatrix{"CCamera::m_pMatrix", Kind::Member, "CMatrix*", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CCamera::~CCamera", Kind::Function, "void __thiscall(CCamera* this)", {{0x9B5B0u, Confidence::Likely}, {0x9B650u, Confidence::Verified}, {0x9F860u, Confidence::Verified}, {0x9F860u, Confidence::Verified}, {0x9FFA0u, Confidence::Verified}, {0x9FF70u, Confidence::Verified}, {0x9FDB0u, Confidence::Verified}}};
+}  // namespace CCamera
+
 namespace CChat {
 inline constexpr Item Size{"CChat::sizeof", Kind::Size, "", {{0x63EAu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x63EAu, Confidence::Verified}, {0x63EAu, Confidence::Verified}, {0x63EAu, Confidence::Verified}, {0x63EAu, Confidence::Verified}, {0x63EAu, Confidence::Verified}}};
 inline constexpr Item AddChatMessage{"CChat::AddChatMessage", Kind::Function, "void __thiscall(CChat* this, const char* pNick, D3DCOLOR dwNickColor, const char* pText)", {{0x64450u, Confidence::Verified}, {0x64520u, Confidence::Verified}, {0x678A0u, Confidence::Verified}, {0x678A0u, Confidence::Verified}, {0x67FE0u, Confidence::Verified}, {0x68020u, Confidence::Verified}, {0x67A90u, Confidence::Verified}}};
@@ -16,7 +155,7 @@ inline constexpr Item AddMessage{"CChat::AddMessage", Kind::Function, "void __th
 inline constexpr Item Constructor{"CChat::CChat", Kind::Function, "void __thiscall(CChat* this, IDirect3DDevice9* pDevice, CFonts* pFontRenderer, const char* pChatLogPath)", {{0x647B0u, Confidence::Verified}, {0x64880u, Confidence::Verified}, {0x67C00u, Confidence::Verified}, {0x67C00u, Confidence::Verified}, {0x68340u, Confidence::Verified}, {0x68380u, Confidence::Verified}, {0x67DF0u, Confidence::Verified}}};
 inline constexpr Item Draw{"CChat::Draw", Kind::Function, "void __thiscall(CChat* this)", {{0x64230u, Confidence::Verified}, {0x64300u, Confidence::Verified}, {0x67680u, Confidence::Verified}, {0x67680u, Confidence::Verified}, {0x67DC0u, Confidence::Verified}, {0x67E00u, Confidence::Verified}, {0x67870u, Confidence::Verified}}};
 inline constexpr Item FilterOutInvalidChars{"CChat::FilterOutInvalidChars", Kind::Function, "void __thiscall(CChat* this, char* szText)", {{0x63850u, Confidence::Verified}, {0x63920u, Confidence::Verified}, {0x66CA0u, Confidence::Verified}, {0x66CA0u, Confidence::Verified}, {0x673E0u, Confidence::Verified}, {0x67420u, Confidence::Verified}, {0x66E90u, Confidence::Verified}}};
-inline constexpr Item GetMode{"CChat::GetMode", Kind::Function, "int __thiscall(CChat* this)", {{0x5D7A0u, Confidence::Verified}, {0x5D870u, Confidence::Verified}, {0x60B40u, Confidence::Verified}, {0x60B40u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x612B0u, Confidence::Verified}, {0x60D30u, Confidence::Verified}}};
+inline constexpr Item GetMode{"CChat::GetMode", Kind::Function, "int __thiscall(CChat* this)", {{0x5D7A0u, Confidence::Verified}, {0x5D870u, Confidence::Likely}, {0x60B40u, Confidence::Verified}, {0x60B40u, Confidence::Verified}, {0x61270u, Confidence::Likely}, {0x612B0u, Confidence::Verified}, {0x60D30u, Confidence::Verified}}};
 inline constexpr Item Instance{"CChat::Instance", Kind::Global, "CChat*", {{0x21A0E4u, Confidence::Verified}, {0x21A0ECu, Confidence::Verified}, {0x26E8C8u, Confidence::Verified}, {0x26E8C8u, Confidence::Verified}, {0x26E9F8u, Confidence::Verified}, {0x26EB80u, Confidence::Verified}, {0x2ACA10u, Confidence::Verified}}};
 inline constexpr Item Log{"CChat::Log", Kind::Function, "void __thiscall(CChat* this, int nType, const char* szText, const char* szPrefix)", {{0x63C00u, Confidence::Verified}, {0x63CD0u, Confidence::Verified}, {0x67050u, Confidence::Verified}, {0x67050u, Confidence::Verified}, {0x67790u, Confidence::Verified}, {0x677D0u, Confidence::Verified}, {0x67240u, Confidence::Verified}}};
 inline constexpr Item OnLostDevice{"CChat::OnLostDevice", Kind::Function, "void __thiscall(CChat* this)", {{0x635D0u, Confidence::Verified}, {0x636A0u, Confidence::Verified}, {0x66A20u, Confidence::Verified}, {0x66A20u, Confidence::Verified}, {0x67160u, Confidence::Verified}, {0x671A0u, Confidence::Verified}, {0x66C10u, Confidence::Verified}}};
@@ -76,6 +215,128 @@ inline constexpr Item m_timestamp{"CChat.ChatEntry::m_timestamp", Kind::Member, 
 inline constexpr Item unused{"CChat.ChatEntry::unused", Kind::Member, "char[64]", {{0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}}};
 }  // namespace CChat_ChatEntry
 
+namespace CChatBubble {
+inline constexpr Item Size{"CChatBubble::sizeof", Kind::Size, "", {{0x44A20u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x44A20u, Confidence::Verified}, {0x44A20u, Confidence::Verified}, {0x44A20u, Confidence::Verified}, {0x44A20u, Confidence::Verified}, {0x44A20u, Confidence::Verified}}};
+inline constexpr Item Add{"CChatBubble::Add", Kind::Function, "void __thiscall(CChatBubble* this, ID nPlayer, const char* szText, D3DCOLOR color, float fDrawDistance, int lifeSpan)", {{0x63250u, Confidence::Verified}, {0x63320u, Confidence::Verified}, {0x666A0u, Confidence::Verified}, {0x666A0u, Confidence::Verified}, {0x66DD0u, Confidence::Verified}, {0x66E10u, Confidence::Verified}, {0x66890u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CChatBubble::CChatBubble", Kind::Function, "void __thiscall(CChatBubble* this)", {{0x63220u, Confidence::Verified}, {0x632F0u, Confidence::Verified}, {0x66670u, Confidence::Verified}, {0x66670u, Confidence::Verified}, {0x66DA0u, Confidence::Verified}, {0x66DE0u, Confidence::Verified}, {0x66860u, Confidence::Verified}}};
+inline constexpr Item Draw{"CChatBubble::Draw", Kind::Function, "void __thiscall(CChatBubble* this)", {{0x63310u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x66760u, Confidence::Likely}, {0x66760u, Confidence::Unverified}, {0x66E90u, Confidence::Verified}, {0x66ED0u, Confidence::Likely}, {0x66950u, Confidence::Likely}}};
+inline constexpr Item Instance{"CChatBubble::Instance", Kind::Global, "CChatBubble*", {{0x21A0DCu, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x26E8C0u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x26EB78u, Confidence::Likely}, {0x2ACA08u, Confidence::Likely}}};
+inline constexpr Item m_player{"CChatBubble::m_player", Kind::Member, "Player[1004]", {{0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}}};
+}  // namespace CChatBubble
+
+namespace CChatBubble_Player {
+inline constexpr Item Size{"CChatBubble.Player::sizeof", Kind::Size, "", {{0x118u, Confidence::Unverified}, {0x118u, Confidence::Unverified}, {0x118u, Confidence::Unverified}, {0x118u, Confidence::Unverified}, {0x118u, Confidence::Unverified}, {0x118u, Confidence::Unverified}, {0x118u, Confidence::Unverified}}};
+inline constexpr Item m_bExists{"CChatBubble.Player::m_bExists", Kind::Member, "BOOL", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_color{"CChatBubble.Player::m_color", Kind::Member, "D3DCOLOR", {{0x10Cu, Confidence::Unverified}, {0x10Cu, Confidence::Unverified}, {0x10Cu, Confidence::Unverified}, {0x10Cu, Confidence::Unverified}, {0x10Cu, Confidence::Unverified}, {0x10Cu, Confidence::Unverified}, {0x10Cu, Confidence::Unverified}}};
+inline constexpr Item m_creationTick{"CChatBubble.Player::m_creationTick", Kind::Member, "int", {{0x104u, Confidence::Unverified}, {0x104u, Confidence::Unverified}, {0x104u, Confidence::Likely}, {0x104u, Confidence::Likely}, {0x104u, Confidence::Unverified}, {0x104u, Confidence::Unverified}, {0x104u, Confidence::Unverified}}};
+inline constexpr Item m_fDrawDistance{"CChatBubble.Player::m_fDrawDistance", Kind::Member, "float", {{0x110u, Confidence::Unverified}, {0x110u, Confidence::Unverified}, {0x110u, Confidence::Unverified}, {0x110u, Confidence::Unverified}, {0x110u, Confidence::Unverified}, {0x110u, Confidence::Unverified}, {0x110u, Confidence::Unverified}}};
+inline constexpr Item m_lifeSpan{"CChatBubble.Player::m_lifeSpan", Kind::Member, "int", {{0x108u, Confidence::Unverified}, {0x108u, Confidence::Unverified}, {0x108u, Confidence::Unverified}, {0x108u, Confidence::Unverified}, {0x108u, Confidence::Unverified}, {0x108u, Confidence::Unverified}, {0x108u, Confidence::Unverified}}};
+inline constexpr Item m_nMaxLineLength{"CChatBubble.Player::m_nMaxLineLength", Kind::Member, "int", {{0x114u, Confidence::Unverified}, {0x114u, Confidence::Unverified}, {0x114u, Confidence::Unverified}, {0x114u, Confidence::Unverified}, {0x114u, Confidence::Unverified}, {0x114u, Confidence::Unverified}, {0x114u, Confidence::Unverified}}};
+inline constexpr Item m_szText{"CChatBubble.Player::m_szText", Kind::Member, "char[256]", {{0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}}};
+}  // namespace CChatBubble_Player
+
+namespace CConfig {
+inline constexpr Item Size{"CConfig::sizeof", Kind::Size, "", {{0x8309u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x8309u, Confidence::Verified}, {0x8309u, Confidence::Verified}, {0x8309u, Confidence::Verified}, {0x8309u, Confidence::Verified}, {0x8309u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CConfig::CConfig", Kind::Function, "void __thiscall(CConfig* this, const char* szFile)", {{0x62820u, Confidence::Verified}, {0x628F0u, Confidence::Verified}, {0x65C70u, Confidence::Verified}, {0x65C70u, Confidence::Verified}, {0x663A0u, Confidence::Verified}, {0x663E0u, Confidence::Verified}, {0x65E60u, Confidence::Verified}}};
+inline constexpr Item CreateEntry{"CConfig::CreateEntry", Kind::Function, "int __thiscall(CConfig* this, const char* szName)", {{0x62190u, Confidence::Verified}, {0x62260u, Confidence::Verified}, {0x655E0u, Confidence::Verified}, {0x655E0u, Confidence::Verified}, {0x65D10u, Confidence::Verified}, {0x65D50u, Confidence::Verified}, {0x657D0u, Confidence::Verified}}};
+inline constexpr Item DoesExist{"CConfig::DoesExist", Kind::Function, "BOOL __thiscall(CConfig* this, const char* szEntry)", {{0x62170u, Confidence::Verified}, {0x62240u, Confidence::Verified}, {0x655C0u, Confidence::Verified}, {0x655C0u, Confidence::Verified}, {0x65CF0u, Confidence::Verified}, {0x65D30u, Confidence::Verified}, {0x657B0u, Confidence::Verified}}};
+inline constexpr Item FindFirstFree{"CConfig::FindFirstFree", Kind::Function, "void __thiscall(CConfig* this)", {{0x62080u, Confidence::Verified}, {0x62150u, Confidence::Verified}, {0x654D0u, Confidence::Verified}, {0x654D0u, Confidence::Verified}, {0x65C00u, Confidence::Verified}, {0x65C40u, Confidence::Verified}, {0x656C0u, Confidence::Verified}}};
+inline constexpr Item Free{"CConfig::Free", Kind::Function, "BOOL __thiscall(CConfig* this, const char* szEntry)", {{0x622E0u, Confidence::Verified}, {0x623B0u, Confidence::Verified}, {0x65730u, Confidence::Verified}, {0x65730u, Confidence::Verified}, {0x65E60u, Confidence::Verified}, {0x65EA0u, Confidence::Verified}, {0x65920u, Confidence::Verified}}};
+inline constexpr Item GetEntry{"CConfig::GetEntry", Kind::Function, "ConfigEntry* __thiscall(CConfig* this, int nIndex)", {{0x62370u, Confidence::Verified}, {0x62440u, Confidence::Verified}, {0x657C0u, Confidence::Verified}, {0x657C0u, Confidence::Verified}, {0x65EF0u, Confidence::Verified}, {0x65F30u, Confidence::Verified}, {0x659B0u, Confidence::Verified}}};
+inline constexpr Item GetFloatValue{"CConfig::GetFloatValue", Kind::Function, "float __thiscall(CConfig* this, const char* szEntry)", {{0x622B0u, Confidence::Verified}, {0x62380u, Confidence::Verified}, {0x65700u, Confidence::Verified}, {0x65700u, Confidence::Verified}, {0x65E30u, Confidence::Verified}, {0x65E70u, Confidence::Verified}, {0x658F0u, Confidence::Verified}}};
+inline constexpr Item GetIndex{"CConfig::GetIndex", Kind::Function, "int __thiscall(CConfig* this, const char* szEntry)", {{0x620D0u, Confidence::Verified}, {0x621A0u, Confidence::Verified}, {0x65520u, Confidence::Verified}, {0x65520u, Confidence::Verified}, {0x65C50u, Confidence::Verified}, {0x65C90u, Confidence::Verified}, {0x65710u, Confidence::Verified}}};
+inline constexpr Item GetIntValue{"CConfig::GetIntValue", Kind::Function, "int __thiscall(CConfig* this, const char* szEntry)", {{0x62250u, Confidence::Verified}, {0x62320u, Confidence::Verified}, {0x656A0u, Confidence::Verified}, {0x656A0u, Confidence::Verified}, {0x65DD0u, Confidence::Verified}, {0x65E10u, Confidence::Verified}, {0x65890u, Confidence::Verified}}};
+inline constexpr Item GetStringValue{"CConfig::GetStringValue", Kind::Function, "const char* __thiscall(CConfig* this, const char* szEntry)", {{0x62280u, Confidence::Verified}, {0x62350u, Confidence::Verified}, {0x656D0u, Confidence::Verified}, {0x656D0u, Confidence::Verified}, {0x65E00u, Confidence::Verified}, {0x65E40u, Confidence::Verified}, {0x658C0u, Confidence::Verified}}};
+inline constexpr Item GetType{"CConfig::GetType", Kind::Function, "int __thiscall(CConfig* this, const char* szString)", {{0x623A0u, Confidence::Verified}, {0x62470u, Confidence::Verified}, {0x657F0u, Confidence::Verified}, {0x657F0u, Confidence::Verified}, {0x65F20u, Confidence::Verified}, {0x65F60u, Confidence::Verified}, {0x659E0u, Confidence::Verified}}};
+inline constexpr Item GetValueType{"CConfig::GetValueType", Kind::Function, "int __thiscall(CConfig* this, const char* szEntry)", {{0x62340u, Confidence::Verified}, {0x62410u, Confidence::Verified}, {0x65790u, Confidence::Verified}, {0x65790u, Confidence::Verified}, {0x65EC0u, Confidence::Verified}, {0x65F00u, Confidence::Verified}, {0x65980u, Confidence::Verified}}};
+inline constexpr Item Instance{"CConfig::Instance", Kind::Global, "CConfig*", {{0x21A0E0u, Confidence::Verified}, {0x21A0E8u, Confidence::Verified}, {0x26E8C4u, Confidence::Verified}, {0x26E8C4u, Confidence::Verified}, {0x26E9F4u, Confidence::Verified}, {0x26EB7Cu, Confidence::Verified}, {0x2ACA0Cu, Confidence::Verified}}};
+inline constexpr Item Load{"CConfig::Load", Kind::Function, "BOOL __thiscall(CConfig* this)", {{0x626B0u, Confidence::Verified}, {0x62780u, Confidence::Verified}, {0x65B00u, Confidence::Verified}, {0x65B00u, Confidence::Verified}, {0x66230u, Confidence::Verified}, {0x66270u, Confidence::Verified}, {0x65CF0u, Confidence::Verified}}};
+inline constexpr Item Save{"CConfig::Save", Kind::Function, "BOOL __thiscall(CConfig* this)", {{0x62410u, Confidence::Verified}, {0x624E0u, Confidence::Verified}, {0x65860u, Confidence::Verified}, {0x65860u, Confidence::Verified}, {0x65F90u, Confidence::Verified}, {0x65FD0u, Confidence::Verified}, {0x65A50u, Confidence::Verified}}};
+inline constexpr Item Write{"CConfig::Write", Kind::Function, "void __thiscall(CConfig* this, const char* szEntry, const char* szBuffer)", {{0x62620u, Confidence::Verified}, {0x626F0u, Confidence::Verified}, {0x65A70u, Confidence::Verified}, {0x65A70u, Confidence::Verified}, {0x661A0u, Confidence::Verified}, {0x661E0u, Confidence::Verified}, {0x65C60u, Confidence::Verified}}};
+inline constexpr Item WriteFloatValue{"CConfig::WriteFloatValue", Kind::Function, "BOOL __thiscall(CConfig* this, const char* szEntry, float fValue, BOOL bReadOnly)", {{0x625C0u, Confidence::Verified}, {0x62690u, Confidence::Verified}, {0x65A10u, Confidence::Verified}, {0x65A10u, Confidence::Verified}, {0x66140u, Confidence::Verified}, {0x66180u, Confidence::Verified}, {0x65C00u, Confidence::Verified}}};
+inline constexpr Item WriteIntValue{"CConfig::WriteIntValue", Kind::Function, "BOOL __thiscall(CConfig* this, const char* szEntry, int nValue, BOOL bReadOnly)", {{0x624C0u, Confidence::Verified}, {0x62590u, Confidence::Verified}, {0x65910u, Confidence::Verified}, {0x65910u, Confidence::Verified}, {0x66040u, Confidence::Verified}, {0x66080u, Confidence::Verified}, {0x65B00u, Confidence::Verified}}};
+inline constexpr Item WriteStringValue{"CConfig::WriteStringValue", Kind::Function, "BOOL __thiscall(CConfig* this, const char* szEntry, const char* szValue, BOOL bReadOnly)", {{0x62520u, Confidence::Verified}, {0x625F0u, Confidence::Verified}, {0x65970u, Confidence::Verified}, {0x65970u, Confidence::Verified}, {0x660A0u, Confidence::Verified}, {0x660E0u, Confidence::Verified}, {0x65B60u, Confidence::Verified}}};
+inline constexpr Item m_bNotEmpty{"CConfig::m_bNotEmpty", Kind::Member, "BOOL[512]", {{0x7A00u, Confidence::Likely}, {0x7A00u, Confidence::Likely}, {0x7A00u, Confidence::Likely}, {0x7A00u, Confidence::Likely}, {0x7A00u, Confidence::Likely}, {0x7A00u, Confidence::Likely}, {0x7A00u, Confidence::Likely}}};
+inline constexpr Item m_entry{"CConfig::m_entry", Kind::Member, "ConfigEntry[512]", {{0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}}};
+inline constexpr Item m_nFirstFree{"CConfig::m_nFirstFree", Kind::Member, "int", {{0x8305u, Confidence::Verified}, {0x8305u, Confidence::Verified}, {0x8305u, Confidence::Verified}, {0x8305u, Confidence::Verified}, {0x8305u, Confidence::Verified}, {0x8305u, Confidence::Verified}, {0x8305u, Confidence::Verified}}};
+inline constexpr Item m_szFilename{"CConfig::m_szFilename", Kind::Member, "char[261]", {{0x8200u, Confidence::Verified}, {0x8200u, Confidence::Verified}, {0x8200u, Confidence::Verified}, {0x8200u, Confidence::Verified}, {0x8200u, Confidence::Verified}, {0x8200u, Confidence::Verified}, {0x8200u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CConfig::~CConfig", Kind::Function, "void __thiscall(CConfig* this)", {{0x62040u, Confidence::Verified}, {0x62110u, Confidence::Verified}, {0x65490u, Confidence::Verified}, {0x65490u, Confidence::Verified}, {0x65BC0u, Confidence::Verified}, {0x65C00u, Confidence::Verified}, {0x65680u, Confidence::Verified}}};
+}  // namespace CConfig
+
+namespace CConfig_ConfigEntry {
+inline constexpr Item Size{"CConfig.ConfigEntry::sizeof", Kind::Size, "", {{0x3Du, Confidence::Likely}, {0x3Du, Confidence::Likely}, {0x3Du, Confidence::Likely}, {0x3Du, Confidence::Likely}, {0x3Du, Confidence::Likely}, {0x3Du, Confidence::Likely}, {0x3Du, Confidence::Likely}}};
+inline constexpr Item m_bReadOnly{"CConfig.ConfigEntry::m_bReadOnly", Kind::Member, "BOOL", {{0x29u, Confidence::Unverified}, {0x29u, Confidence::Unverified}, {0x29u, Confidence::Unverified}, {0x29u, Confidence::Unverified}, {0x29u, Confidence::Unverified}, {0x29u, Confidence::Unverified}, {0x29u, Confidence::Unverified}}};
+inline constexpr Item m_fValue{"CConfig.ConfigEntry::m_fValue", Kind::Member, "float", {{0x35u, Confidence::Unverified}, {0x35u, Confidence::Unverified}, {0x35u, Confidence::Unverified}, {0x35u, Confidence::Unverified}, {0x35u, Confidence::Unverified}, {0x35u, Confidence::Unverified}, {0x35u, Confidence::Unverified}}};
+inline constexpr Item m_nType{"CConfig.ConfigEntry::m_nType", Kind::Member, "int", {{0x2Du, Confidence::Unverified}, {0x2Du, Confidence::Unverified}, {0x2Du, Confidence::Unverified}, {0x2Du, Confidence::Unverified}, {0x2Du, Confidence::Unverified}, {0x2Du, Confidence::Unverified}, {0x2Du, Confidence::Unverified}}};
+inline constexpr Item m_nValue{"CConfig.ConfigEntry::m_nValue", Kind::Member, "int", {{0x31u, Confidence::Unverified}, {0x31u, Confidence::Unverified}, {0x31u, Confidence::Unverified}, {0x31u, Confidence::Unverified}, {0x31u, Confidence::Unverified}, {0x31u, Confidence::Unverified}, {0x31u, Confidence::Unverified}}};
+inline constexpr Item m_szName{"CConfig.ConfigEntry::m_szName", Kind::Member, "char[41]", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_szValue{"CConfig.ConfigEntry::m_szValue", Kind::Member, "char*", {{0x39u, Confidence::Likely}, {0x39u, Confidence::Likely}, {0x39u, Confidence::Likely}, {0x39u, Confidence::Likely}, {0x39u, Confidence::Likely}, {0x39u, Confidence::Likely}, {0x39u, Confidence::Likely}}};
+}  // namespace CConfig_ConfigEntry
+
+namespace CCustomModels {
+inline constexpr Item Size{"CCustomModels::sizeof", Kind::Size, "", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x206Du, Confidence::Verified}}};
+inline constexpr Item Constructor{"CCustomModels::CCustomModels", Kind::Function, "void __thiscall(CCustomModels* this, IDirect3DDevice9* pDevice)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xD890u, Confidence::Unverified}}};
+inline constexpr Item DeleteDff{"CCustomModels::DeleteDff", Kind::Function, "bool __thiscall(CCustomModels* this, unsigned int nDffIndex)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xC100u, Confidence::Likely}}};
+inline constexpr Item DeleteTempFile{"CCustomModels::DeleteTempFile", Kind::Function, "bool __thiscall(CCustomModels* this, const char* szFileName)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xC180u, Confidence::Likely}}};
+inline constexpr Item DeleteTxd{"CCustomModels::DeleteTxd", Kind::Function, "bool __thiscall(CCustomModels* this, unsigned int nTxdIndex)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xC140u, Confidence::Likely}}};
+inline constexpr Item DoesDffExist{"CCustomModels::DoesDffExist", Kind::Function, "bool __thiscall(CCustomModels* this, unsigned int nDffIndex)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xBB10u, Confidence::Likely}}};
+inline constexpr Item DoesExist{"CCustomModels::DoesExist", Kind::Function, "bool __thiscall(CCustomModels* this, unsigned int nId)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xCE30u, Confidence::Likely}}};
+inline constexpr Item DoesTxdExist{"CCustomModels::DoesTxdExist", Kind::Function, "bool __thiscall(CCustomModels* this, unsigned int nTxdIndex)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xBBA0u, Confidence::Likely}}};
+inline constexpr Item GetCount{"CCustomModels::GetCount", Kind::Function, "int __thiscall(CCustomModels* this)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xC430u, Confidence::Unverified}}};
+inline constexpr Item GetModelInfo{"CCustomModels::GetModelInfo", Kind::Function, "CCustomModelInfo* __thiscall(CCustomModels* this, unsigned int nId)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xC410u, Confidence::Likely}}};
+inline constexpr Item Instance{"CCustomModels::Instance", Kind::Global, "CCustomModels*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x2ACA28u, Confidence::Likely}}};
+inline constexpr Item LoadModel{"CCustomModels::LoadModel", Kind::Function, "bool __thiscall(CCustomModels* this, unsigned int nStandartModelId, unsigned int nCustomModelId, unsigned int nDffIndex, unsigned int nTxdIndex)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xC1C0u, Confidence::Likely}}};
+inline constexpr Item PushBack{"CCustomModels::PushBack", Kind::Function, "void __thiscall(CCustomModels* this, unsigned int nId, CCustomModelInfo* pModelInfo)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xCFF0u, Confidence::Likely}}};
+inline constexpr Item ResizePool{"CCustomModels::ResizePool", Kind::Function, "bool __thiscall(CCustomModels* this, unsigned int nId)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xC4E0u, Confidence::Likely}}};
+inline constexpr Item SetModelInfo{"CCustomModels::SetModelInfo", Kind::Function, "void __thiscall(CCustomModels* this, unsigned int nId, CCustomModelInfo* pModelInfo)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xD550u, Confidence::Likely}}};
+inline constexpr Item field_112{"CCustomModels::field_112", Kind::Member, "char[8027]", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x112u, Confidence::Likely}}};
+inline constexpr Item field_D{"CCustomModels::field_D", Kind::Member, "char[257]", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xDu, Confidence::Unverified}}};
+inline constexpr Item m_bIsPathInit{"CCustomModels::m_bIsPathInit", Kind::Member, "bool", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Likely}}};
+inline constexpr Item m_nModelsCount{"CCustomModels::m_nModelsCount", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x4u, Confidence::Likely}}};
+inline constexpr Item m_pModelsPool{"CCustomModels::m_pModelsPool", Kind::Member, "CCustomModelsPool*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Likely}}};
+inline constexpr Item m_szLocalPath{"CCustomModels::m_szLocalPath", Kind::Member, "char*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x10Eu, Confidence::Likely}}};
+inline constexpr Item m_szPathName{"CCustomModels::m_szPathName", Kind::Member, "char*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x9u, Confidence::Likely}}};
+inline constexpr Item Destructor{"CCustomModels::~CCustomModels", Kind::Function, "bool __thiscall(CCustomModels* this)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xBA40u, Confidence::Unverified}}};
+}  // namespace CCustomModels
+
+namespace CDXUTEditBox {
+inline constexpr Item GetText{"CDXUTEditBox::GetText", Kind::Function, "const char* __thiscall(CDXUTEditBox* this)", {{0x81030u, Confidence::Likely}, {0x810D0u, Confidence::Likely}, {0x84F40u, Confidence::Likely}, {0x84F40u, Confidence::Likely}, {0x85680u, Confidence::Likely}, {0x85650u, Confidence::Likely}, {0x850D0u, Confidence::Likely}}};
+inline constexpr Item SetText{"CDXUTEditBox::SetText", Kind::Function, "void __thiscall(CDXUTEditBox* this, const char* szText, bool bSelected)", {{0x80F60u, Confidence::Likely}, {0x81000u, Confidence::Likely}, {0x84E70u, Confidence::Likely}, {0x84E70u, Confidence::Likely}, {0x855B0u, Confidence::Likely}, {0x85580u, Confidence::Likely}, {0x85000u, Confidence::Likely}}};
+}  // namespace CDXUTEditBox
+
+namespace CDXUTListBox {
+inline constexpr Item GetSelectedIndex{"CDXUTListBox::GetSelectedIndex", Kind::Function, "int __thiscall(CDXUTListBox* this, int nPreviousSelected)", {{0x84850u, Confidence::Likely}, {0x848F0u, Confidence::Likely}, {0x88760u, Confidence::Likely}, {0x88760u, Confidence::Likely}, {0x88EA0u, Confidence::Likely}, {0x88E70u, Confidence::Likely}, {0x888F0u, Confidence::Likely}}};
+inline constexpr Item SelectItem{"CDXUTListBox::SelectItem", Kind::Function, "void __thiscall(CDXUTListBox* this, int nNewIndex)", {{0x863C0u, Confidence::Likely}, {0x86460u, Confidence::Likely}, {0x8A2E0u, Confidence::Likely}, {0x8A2E0u, Confidence::Likely}, {0x8AA20u, Confidence::Likely}, {0x8A9F0u, Confidence::Likely}, {0x8A470u, Confidence::Likely}}};
+}  // namespace CDXUTListBox
+
+namespace CDeathWindow {
+inline constexpr Item Size{"CDeathWindow::sizeof", Kind::Size, "", {{0x157u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x157u, Confidence::Verified}, {0x157u, Confidence::Verified}, {0x157u, Confidence::Verified}, {0x157u, Confidence::Verified}, {0x157u, Confidence::Verified}}};
+inline constexpr Item AddEntry{"CDeathWindow::AddEntry", Kind::Function, "void __thiscall(CDeathWindow* this, const char* szKiller, const char* szVictim, D3DCOLOR killerColor, D3DCOLOR victimColor, char nWeapon)", {{0x66930u, Confidence::Verified}, {0x66A00u, Confidence::Verified}, {0x69E60u, Confidence::Verified}, {0x69E60u, Confidence::Verified}, {0x6A590u, Confidence::Verified}, {0x6A5D0u, Confidence::Verified}, {0x6A010u, Confidence::Verified}}};
+inline constexpr Item AddMessage{"CDeathWindow::AddMessage", Kind::Function, "void __thiscall(CDeathWindow* this, const char* szKiller, const char* szVictim, D3DCOLOR killerColor, D3DCOLOR victimColor, char nWeapon)", {{0x66A10u, Confidence::Likely}, {0x66AE0u, Confidence::Likely}, {0x69F40u, Confidence::Likely}, {0x69F40u, Confidence::Likely}, {0x6A670u, Confidence::Likely}, {0x6A6B0u, Confidence::Likely}, {0x6A0F0u, Confidence::Likely}}};
+inline constexpr Item Constructor{"CDeathWindow::CDeathWindow", Kind::Function, "void __thiscall(CDeathWindow* this, IDirect3DDevice9* pDevice pDevice)", {{0x669B0u, Confidence::Verified}, {0x66A80u, Confidence::Verified}, {0x69EE0u, Confidence::Verified}, {0x69EE0u, Confidence::Verified}, {0x6A610u, Confidence::Verified}, {0x6A650u, Confidence::Verified}, {0x6A090u, Confidence::Verified}}};
+inline constexpr Item Draw{"CDeathWindow::Draw", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x66640u, Confidence::Verified}, {0x66710u, Confidence::Verified}, {0x69B70u, Confidence::Verified}, {0x69B70u, Confidence::Verified}, {0x6A2A0u, Confidence::Verified}, {0x6A2E0u, Confidence::Verified}, {0x69D20u, Confidence::Verified}}};
+inline constexpr Item DrawText{"CDeathWindow::DrawText", Kind::Function, "void __thiscall(CDeathWindow* this, const char* szText, CRect rect, D3DCOLOR color, int nFormat)", {{0x65FA0u, Confidence::Verified}, {0x66070u, Confidence::Verified}, {0x694D0u, Confidence::Verified}, {0x694D0u, Confidence::Verified}, {0x69C00u, Confidence::Verified}, {0x69C40u, Confidence::Verified}, {0x69680u, Confidence::Verified}}};
+inline constexpr Item DrawWeaponSprite{"CDeathWindow::DrawWeaponSprite", Kind::Function, "void __thiscall(CDeathWindow* this, const char* szSpriteId, CRect rect, D3DCOLOR color)", {{0x660A0u, Confidence::Verified}, {0x66170u, Confidence::Verified}, {0x695D0u, Confidence::Verified}, {0x695D0u, Confidence::Verified}, {0x69D00u, Confidence::Verified}, {0x69D40u, Confidence::Verified}, {0x69780u, Confidence::Verified}}};
+inline constexpr Item GetWeaponSpriteId{"CDeathWindow::GetWeaponSpriteId", Kind::Function, "const char* __thiscall(CDeathWindow* this, char nWeapon)", {{0x661B0u, Confidence::Verified}, {0x66280u, Confidence::Verified}, {0x696E0u, Confidence::Verified}, {0x696E0u, Confidence::Verified}, {0x69E10u, Confidence::Verified}, {0x69E50u, Confidence::Verified}, {0x69890u, Confidence::Verified}}};
+inline constexpr Item GetWeaponSpriteRectSize{"CDeathWindow::GetWeaponSpriteRectSize", Kind::Function, "void __thiscall(CDeathWindow* this, void* pPoint)", {{0x66130u, Confidence::Verified}, {0x66200u, Confidence::Verified}, {0x69660u, Confidence::Verified}, {0x69660u, Confidence::Verified}, {0x69D90u, Confidence::Verified}, {0x69DD0u, Confidence::Verified}, {0x69810u, Confidence::Verified}}};
+inline constexpr Item InitializeAuxFonts{"CDeathWindow::InitializeAuxFonts", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x65F10u, Confidence::Verified}, {0x65FE0u, Confidence::Verified}, {0x69440u, Confidence::Verified}, {0x69440u, Confidence::Verified}, {0x69B70u, Confidence::Verified}, {0x69BB0u, Confidence::Verified}, {0x695F0u, Confidence::Verified}}};
+inline constexpr Item Instance{"CDeathWindow::Instance", Kind::Global, "CDeathWindow*", {{0x21A0ECu, Confidence::Verified}, {0x21A0F4u, Confidence::Verified}, {0x26E8D0u, Confidence::Verified}, {0x26E8D0u, Confidence::Verified}, {0x26EA00u, Confidence::Verified}, {0x26EB88u, Confidence::Verified}, {0x2ACA18u, Confidence::Verified}}};
+inline constexpr Item PushBack{"CDeathWindow::PushBack", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x65F80u, Confidence::Verified}, {0x66050u, Confidence::Verified}, {0x694B0u, Confidence::Verified}, {0x694B0u, Confidence::Verified}, {0x69BE0u, Confidence::Verified}, {0x69C20u, Confidence::Verified}, {0x69660u, Confidence::Verified}}};
+inline constexpr Item ResetFonts{"CDeathWindow::ResetFonts", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x664B0u, Confidence::Verified}, {0x66580u, Confidence::Verified}, {0x699E0u, Confidence::Verified}, {0x699E0u, Confidence::Verified}, {0x6A110u, Confidence::Verified}, {0x6A150u, Confidence::Verified}, {0x69B90u, Confidence::Verified}}};
+inline constexpr Item m_bAuxFontInited{"CDeathWindow::m_bAuxFontInited", Kind::Member, "BOOL", {{0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}}};
+inline constexpr Item m_bEnabled{"CDeathWindow::m_bEnabled", Kind::Member, "BOOL", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_nLongestNickWidth{"CDeathWindow::m_nLongestNickWidth", Kind::Member, "int", {{0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}}};
+inline constexpr Item m_pAuxFont1{"CDeathWindow::m_pAuxFont1", Kind::Member, "ID3DXFont*", {{0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}}};
+inline constexpr Item m_pAuxFont2{"CDeathWindow::m_pAuxFont2", Kind::Member, "ID3DXFont*", {{0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CDeathWindow::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}}};
+inline constexpr Item m_pFont{"CDeathWindow::m_pFont", Kind::Member, "ID3DXFont*", {{0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}}};
+inline constexpr Item m_pSprite{"CDeathWindow::m_pSprite", Kind::Member, "ID3DXSprite*", {{0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}}};
+inline constexpr Item m_pWeaponFont1{"CDeathWindow::m_pWeaponFont1", Kind::Member, "ID3DXFont*", {{0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}}};
+inline constexpr Item m_pWeaponFont2{"CDeathWindow::m_pWeaponFont2", Kind::Member, "ID3DXFont*", {{0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}}};
+inline constexpr Item m_position{"CDeathWindow::m_position", Kind::Member, "int[2]", {{0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}}};
+inline constexpr Item Destructor{"CDeathWindow::~CDeathWindow", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x65EA0u, Confidence::Verified}, {0x65F70u, Confidence::Verified}, {0x693D0u, Confidence::Verified}, {0x693D0u, Confidence::Verified}, {0x69B00u, Confidence::Verified}, {0x69B40u, Confidence::Verified}, {0x69580u, Confidence::Verified}}};
+}  // namespace CDeathWindow
+
 namespace CDialog {
 inline constexpr Item Size{"CDialog::sizeof", Kind::Size, "", {{0x29Du, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x29Du, Confidence::Verified}, {0x29Du, Confidence::Verified}, {0x29Du, Confidence::Verified}, {0x29Du, Confidence::Verified}, {0x29Du, Confidence::Verified}}};
 inline constexpr Item Constructor{"CDialog::CDialog", Kind::Function, "void __thiscall(CDialog* this, IDirect3DDevice9* pDevice)", {{0x6AE30u, Confidence::Verified}, {0x6AEE0u, Confidence::Verified}, {0x6ED30u, Confidence::Verified}, {0x6ED30u, Confidence::Verified}, {0x6F450u, Confidence::Verified}, {0x6F480u, Confidence::Verified}, {0x6EEC0u, Confidence::Verified}}};
@@ -87,7 +348,7 @@ inline constexpr Item Hide{"CDialog::Hide", Kind::Function, "void __thiscall(CDi
 inline constexpr Item Instance{"CDialog::Instance", Kind::Global, "CDialog*", {{0x21A0B8u, Confidence::Verified}, {0x21A0C0u, Confidence::Verified}, {0x26E898u, Confidence::Verified}, {0x26E898u, Confidence::Verified}, {0x26E9C8u, Confidence::Verified}, {0x26EB50u, Confidence::Verified}, {0x2AC9E0u, Confidence::Verified}}};
 inline constexpr Item ResetDialogControls{"CDialog::ResetDialogControls", Kind::Function, "void __thiscall(CDialog* this, CDXUTDialog* pDialog)", {{0x6B3D0u, Confidence::Verified}, {0x6B480u, Confidence::Verified}, {0x6F2D0u, Confidence::Verified}, {0x6F2D0u, Confidence::Verified}, {0x6F9F0u, Confidence::Verified}, {0x6FA20u, Confidence::Verified}, {0x6F460u, Confidence::Verified}}};
 inline constexpr Item Show{"CDialog::Show", Kind::Function, "void __thiscall(CDialog* this, int nId, int nType, const char* szCaption, const char* szText, const char* szLeftButton, const char* szRightButton, BOOL bServerside)", {{0x6B9C0u, Confidence::Verified}, {0x6BA70u, Confidence::Verified}, {0x6F8C0u, Confidence::Verified}, {0x6F8C0u, Confidence::Verified}, {0x6FFE0u, Confidence::Verified}, {0x6FFB0u, Confidence::Verified}, {0x6FA50u, Confidence::Verified}}};
-inline constexpr Item UpdateRects{"CDialog::UpdateRects", Kind::Function, "void __thiscall(CDialog* this)", {{0x6AEB0u, Confidence::Verified}, {0x6AF60u, Confidence::Verified}, {0x6EDB0u, Confidence::Verified}, {0x6EDB0u, Confidence::Verified}, {0x6F4D0u, Confidence::Verified}, {0x6F500u, Confidence::Verified}, {0x6EF40u, Confidence::Verified}}};
+inline constexpr Item UpdateRects{"CDialog::UpdateRects", Kind::Function, "void __thiscall(CDialog* this)", {{0x6AEB0u, Confidence::Likely}, {0x6AF60u, Confidence::Likely}, {0x6EDB0u, Confidence::Likely}, {0x6EDB0u, Confidence::Likely}, {0x6F4D0u, Confidence::Likely}, {0x6F500u, Confidence::Likely}, {0x6EF40u, Confidence::Likely}}};
 inline constexpr Item m_bIsActive{"CDialog::m_bIsActive", Kind::Member, "BOOL", {{0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}}};
 inline constexpr Item m_bServerside{"CDialog::m_bServerside", Kind::Member, "BOOL", {{0x81u, Confidence::Verified}, {0x81u, Confidence::Verified}, {0x81u, Confidence::Verified}, {0x81u, Confidence::Verified}, {0x81u, Confidence::Verified}, {0x81u, Confidence::Verified}, {0x81u, Confidence::Verified}}};
 inline constexpr Item m_buttonOffset{"CDialog::m_buttonOffset", Kind::Member, "unsigned long[2]", {{0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}}};
@@ -104,6 +365,120 @@ inline constexpr Item m_szText{"CDialog::m_szText", Kind::Member, "char*", {{0x3
 inline constexpr Item m_textSize{"CDialog::m_textSize", Kind::Member, "int[2]", {{0x38u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x38u, Confidence::Unverified}, {0x38u, Confidence::Unverified}, {0x38u, Confidence::Unverified}, {0x38u, Confidence::Unverified}, {0x38u, Confidence::Unverified}}};
 inline constexpr Item pad{"CDialog::pad", Kind::Member, "char[536]", {{0x85u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x85u, Confidence::Likely}, {0x85u, Confidence::Likely}, {0x85u, Confidence::Likely}, {0x85u, Confidence::Likely}, {0x85u, Confidence::Likely}}};
 }  // namespace CDialog
+
+namespace CDownloadWindow {
+inline constexpr Item Size{"CDownloadWindow::sizeof", Kind::Size, "", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x260u, Confidence::Verified}}};
+inline constexpr Item AddEntry{"CDownloadWindow::AddEntry", Kind::Function, "void __thiscall(CDownloadWindow* this, char nFileType, int nFileId, char nFileState, int nFileDownloaded, int nFileRemainDownload, int a7)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A720u, Confidence::Unverified}}};
+inline constexpr Item Constructor{"CDownloadWindow::CDownloadWindow", Kind::Function, "void __thiscall(CDownloadWindow* this, IDirect3DDevice9* pDevice)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6AA10u, Confidence::Likely}}};
+inline constexpr Item DeleteFile{"CDownloadWindow::DeleteFile", Kind::Function, "void __thiscall(CDownloadWindow* this, unsigned int nId)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A6B0u, Confidence::Likely}}};
+inline constexpr Item DoesExist{"CDownloadWindow::DoesExist", Kind::Function, "void __thiscall(CDownloadWindow* this, int nFileId)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A610u, Confidence::Likely}}};
+inline constexpr Item Draw{"CDownloadWindow::Draw", Kind::Function, "void __thiscall(CDownloadWindow* this)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A350u, Confidence::Unverified}}};
+inline constexpr Item GetFileInfo{"CDownloadWindow::GetFileInfo", Kind::Function, "DownloadedFileInfo* __thiscall(CDownloadWindow* this, unsigned int nId)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A420u, Confidence::Likely}}};
+inline constexpr Item GetFilesCount{"CDownloadWindow::GetFilesCount", Kind::Function, "int __thiscall(CDownloadWindow* this)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A440u, Confidence::Unverified}}};
+inline constexpr Item GetScreenRect{"CDownloadWindow::GetScreenRect", Kind::Function, "void __thiscall(CDownloadWindow* this, CRect* pRect)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A280u, Confidence::Likely}}};
+inline constexpr Item Instance{"CDownloadWindow::Instance", Kind::Global, "CDownloadWindow*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x2AC9E8u, Confidence::Likely}}};
+inline constexpr Item PushBack{"CDownloadWindow::PushBack", Kind::Function, "void __thiscall(CDownloadWindow* this, DownloadedFileInfo* pInfo)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A650u, Confidence::Likely}}};
+inline constexpr Item ResizePool{"CDownloadWindow::ResizePool", Kind::Function, "void __thiscall(CDownloadWindow* this, unsigned int nId)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A450u, Confidence::Likely}}};
+inline constexpr Item Show{"CDownloadWindow::Show", Kind::Function, "void __thiscall(CDownloadWindow* this)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A2B0u, Confidence::Unverified}}};
+inline constexpr Item field_1C{"CDownloadWindow::field_1C", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1Cu, Confidence::Likely}}};
+inline constexpr Item field_20{"CDownloadWindow::field_20", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x20u, Confidence::Likely}}};
+inline constexpr Item field_24{"CDownloadWindow::field_24", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x24u, Confidence::Unverified}}};
+inline constexpr Item field_244{"CDownloadWindow::field_244", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x244u, Confidence::Unverified}}};
+inline constexpr Item field_248{"CDownloadWindow::field_248", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x248u, Confidence::Unverified}}};
+inline constexpr Item field_254{"CDownloadWindow::field_254", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x254u, Confidence::Likely}}};
+inline constexpr Item field_258{"CDownloadWindow::field_258", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x258u, Confidence::Likely}}};
+inline constexpr Item m_bIsWindowActive{"CDownloadWindow::m_bIsWindowActive", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x30u, Confidence::Likely}}};
+inline constexpr Item m_fDownloadSpeed{"CDownloadWindow::m_fDownloadSpeed", Kind::Member, "float", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x25Cu, Confidence::Likely}}};
+inline constexpr Item m_nDownloadedFilesCount{"CDownloadWindow::m_nDownloadedFilesCount", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x4u, Confidence::Likely}}};
+inline constexpr Item m_nDownloadedFilesCount_1{"CDownloadWindow::m_nDownloadedFilesCount_1", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x24Cu, Confidence::Likely}}};
+inline constexpr Item m_nFilesSum{"CDownloadWindow::m_nFilesSum", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x250u, Confidence::Likely}}};
+inline constexpr Item m_nRowCount{"CDownloadWindow::m_nRowCount", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x34u, Confidence::Likely}}};
+inline constexpr Item m_nSpaceSizeForIdText{"CDownloadWindow::m_nSpaceSizeForIdText", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x23Cu, Confidence::Likely}}};
+inline constexpr Item m_nSpaceSizeForProgressText{"CDownloadWindow::m_nSpaceSizeForProgressText", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x240u, Confidence::Likely}}};
+inline constexpr Item m_nWindowHeight{"CDownloadWindow::m_nWindowHeight", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x18u, Confidence::Likely}}};
+inline constexpr Item m_nWindowWidth{"CDownloadWindow::m_nWindowWidth", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x14u, Confidence::Likely}}};
+inline constexpr Item m_pDevice{"CDownloadWindow::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Likely}}};
+inline constexpr Item m_pDialog{"CDownloadWindow::m_pDialog", Kind::Member, "CDXUTDialog*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x28u, Confidence::Likely}}};
+inline constexpr Item m_pFilesPool{"CDownloadWindow::m_pFilesPool", Kind::Member, "CDownloadedFilesPool*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Likely}}};
+inline constexpr Item m_pListbox{"CDownloadWindow::m_pListbox", Kind::Member, "CDXUTListBox*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x2Cu, Confidence::Likely}}};
+inline constexpr Item m_position{"CDownloadWindow::m_position", Kind::Member, "unsigned int[2]", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xCu, Confidence::Likely}}};
+inline constexpr Item m_szId{"CDownloadWindow::m_szId", Kind::Member, "char[129]", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xB9u, Confidence::Likely}}};
+inline constexpr Item m_szProcess{"CDownloadWindow::m_szProcess", Kind::Member, "char[129]", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x13Au, Confidence::Likely}}};
+inline constexpr Item m_szType{"CDownloadWindow::m_szType", Kind::Member, "char[129]", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x38u, Confidence::Likely}}};
+inline constexpr Item m_szUnused{"CDownloadWindow::m_szUnused", Kind::Member, "char[129]", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1BBu, Confidence::Unverified}}};
+inline constexpr Item Destructor{"CDownloadWindow::~CDownloadWindow", Kind::Function, "void __thiscall(CDownloadWindow* this)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x6A6E0u, Confidence::Unverified}}};
+}  // namespace CDownloadWindow
+
+namespace CEntity {
+inline constexpr Item Size{"CEntity::sizeof", Kind::Size, "", {{0x48u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x48u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x48u, Confidence::Unverified}, {0x48u, Confidence::Unverified}}};
+inline constexpr Item ApplyTurnForce{"CEntity::ApplyTurnForce", Kind::Function, "void __thiscall(CEntity* this, CVector direction, CVector velocity)", {{0x9B010u, Confidence::Likely}, {0x9B0B0u, Confidence::Likely}, {0x9F2C0u, Confidence::Likely}, {0x9F2C0u, Confidence::Likely}, {0x9FA00u, Confidence::Likely}, {0x9F9D0u, Confidence::Likely}, {0x9F810u, Confidence::Likely}}};
+inline constexpr Item ApplyTurnSpeed{"CEntity::ApplyTurnSpeed", Kind::Function, "void __thiscall(CEntity* this)", {{0x9A4D0u, Confidence::Verified}, {0x9A570u, Confidence::Verified}, {0x9E780u, Confidence::Verified}, {0x9E780u, Confidence::Verified}, {0x9EEC0u, Confidence::Verified}, {0x9EE90u, Confidence::Verified}, {0x9ECD0u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CEntity::CEntity", Kind::Function, "void __thiscall(CEntity* this)", {{0x97C10u, Confidence::Verified}, {0x97CB0u, Confidence::Verified}, {0x9BB50u, Confidence::Verified}, {0x9BB50u, Confidence::Verified}, {0x9C290u, Confidence::Verified}, {0x9C260u, Confidence::Verified}, {0x9BCE0u, Confidence::Verified}}};
+inline constexpr Item DeleteRwObject{"CEntity::DeleteRwObject", Kind::Function, "void __thiscall(CEntity* this)", {{0x9B1F0u, Confidence::Verified}, {0x9B290u, Confidence::Verified}, {0x9F4A0u, Confidence::Verified}, {0x9F4A0u, Confidence::Verified}, {0x9FBE0u, Confidence::Verified}, {0x9FBB0u, Confidence::Verified}, {0x9F9F0u, Confidence::Verified}}};
+inline constexpr Item DoesExist{"CEntity::DoesExist", Kind::Function, "int __thiscall(CEntity* this)", {{0x9AA10u, Confidence::Verified}, {0x9AAB0u, Confidence::Verified}, {0x9ECC0u, Confidence::Verified}, {0x9ECC0u, Confidence::Verified}, {0x9F400u, Confidence::Verified}, {0x9F3D0u, Confidence::Verified}, {0x9F210u, Confidence::Verified}}};
+inline constexpr Item EnforceWorldBoundries{"CEntity::EnforceWorldBoundries", Kind::Function, "int __thiscall(CEntity* this, float fPX, float fZX, float fPY, float fNY)", {{0x9AA60u, Confidence::Verified}, {0x9AB00u, Confidence::Verified}, {0x9ED10u, Confidence::Verified}, {0x9ED10u, Confidence::Verified}, {0x9F450u, Confidence::Verified}, {0x9F420u, Confidence::Verified}, {0x9F260u, Confidence::Verified}}};
+inline constexpr Item GetBoundCentre{"CEntity::GetBoundCentre", Kind::Function, "void __thiscall(CEntity* this, CVector* pCentre)", {{0x9A530u, Confidence::Likely}, {0x9A5D0u, Confidence::Likely}, {0x9E7E0u, Confidence::Likely}, {0x9E7E0u, Confidence::Likely}, {0x9EF20u, Confidence::Likely}, {0x9EEF0u, Confidence::Likely}, {0x9ED30u, Confidence::Likely}}};
+inline constexpr Item GetCollisionFlag{"CEntity::GetCollisionFlag", Kind::Function, "BOOL __thiscall(CEntity* this)", {{0x9ACA0u, Confidence::Verified}, {0x9AD40u, Confidence::Verified}, {0x9EF50u, Confidence::Verified}, {0x9EF50u, Confidence::Verified}, {0x9F690u, Confidence::Verified}, {0x9F660u, Confidence::Verified}, {0x9F4A0u, Confidence::Verified}}};
+inline constexpr Item GetDistanceFromCentreOfMassToBaseOfModel{"CEntity::GetDistanceFromCentreOfMassToBaseOfModel", Kind::Function, "float __thiscall(CEntity* this)", {{0x9A4F0u, Confidence::Verified}, {0x9A590u, Confidence::Verified}, {0x9E7A0u, Confidence::Verified}, {0x9E7A0u, Confidence::Verified}, {0x9EEE0u, Confidence::Verified}, {0x9EEB0u, Confidence::Verified}, {0x9ECF0u, Confidence::Verified}}};
+inline constexpr Item GetDistanceToCamera{"CEntity::GetDistanceToCamera", Kind::Function, "float __thiscall(CEntity* this)", {{0x9A7D0u, Confidence::Verified}, {0x9A870u, Confidence::Verified}, {0x9EA80u, Confidence::Verified}, {0x9EA80u, Confidence::Verified}, {0x9F1C0u, Confidence::Verified}, {0x9F190u, Confidence::Verified}, {0x9EFD0u, Confidence::Verified}}};
+inline constexpr Item GetDistanceToLocalPlayer{"CEntity::GetDistanceToLocalPlayer", Kind::Function, "float __thiscall(CEntity* this)", {{0x9A700u, Confidence::Verified}, {0x9A7A0u, Confidence::Verified}, {0x9E9B0u, Confidence::Verified}, {0x9E9B0u, Confidence::Verified}, {0x9F0F0u, Confidence::Verified}, {0x9F0C0u, Confidence::Verified}, {0x9EF00u, Confidence::Verified}}};
+inline constexpr Item GetDistanceToLocalPlayerNoHeight{"CEntity::GetDistanceToLocalPlayerNoHeight", Kind::Function, "float __thiscall(CEntity* this)", {{0x9A830u, Confidence::Verified}, {0x9A8D0u, Confidence::Verified}, {0x9EAE0u, Confidence::Verified}, {0x9EAE0u, Confidence::Verified}, {0x9F220u, Confidence::Verified}, {0x9F1F0u, Confidence::Verified}, {0x9F030u, Confidence::Verified}}};
+inline constexpr Item GetDistanceToPoint{"CEntity::GetDistanceToPoint", Kind::Function, "float __thiscall(CEntity* this, CVector position)", {{0x9A8F0u, Confidence::Verified}, {0x9A990u, Confidence::Verified}, {0x9EBA0u, Confidence::Verified}, {0x9EBA0u, Confidence::Verified}, {0x9F2E0u, Confidence::Verified}, {0x9F2B0u, Confidence::Verified}, {0x9F0F0u, Confidence::Verified}}};
+inline constexpr Item GetEulerInverted{"CEntity::GetEulerInverted", Kind::Function, "void __thiscall(CEntity* this, float* pX, float* pY, float* pZ)", {{0x9AF30u, Confidence::Verified}, {0x9AFD0u, Confidence::Verified}, {0x9F1E0u, Confidence::Verified}, {0x9F1E0u, Confidence::Verified}, {0x9F920u, Confidence::Verified}, {0x9F8F0u, Confidence::Verified}, {0x9F730u, Confidence::Verified}}};
+inline constexpr Item GetMatrix{"CEntity::GetMatrix", Kind::Function, "void __thiscall(CEntity* this, CMatrix* pMatrix)", {{0x9A150u, Confidence::Verified}, {0x9A1F0u, Confidence::Verified}, {0x9E400u, Confidence::Verified}, {0x9E400u, Confidence::Verified}, {0x9EB40u, Confidence::Verified}, {0x9EB10u, Confidence::Verified}, {0x9E950u, Confidence::Verified}}};
+inline constexpr Item GetModelIndex{"CEntity::GetModelIndex", Kind::Function, "int __thiscall(CEntity* this)", {{0x9A670u, Confidence::Verified}, {0x9A710u, Confidence::Verified}, {0x9E920u, Confidence::Verified}, {0x9E920u, Confidence::Verified}, {0x9F060u, Confidence::Verified}, {0x9F030u, Confidence::Verified}, {0x9EE70u, Confidence::Unverified}}};
+inline constexpr Item GetRwObject{"CEntity::GetRwObject", Kind::Function, "RwObject* __thiscall(CEntity* this)", {{0x9B0A0u, Confidence::Verified}, {0x9B140u, Confidence::Verified}, {0x9F350u, Confidence::Verified}, {0x9F350u, Confidence::Verified}, {0x9FA90u, Confidence::Verified}, {0x9FA60u, Confidence::Verified}, {0x9F8A0u, Confidence::Verified}}};
+inline constexpr Item GetSpeed{"CEntity::GetSpeed", Kind::Function, "void __thiscall(CEntity* this, CVector* pVec)", {{0x9A320u, Confidence::Likely}, {0x9A3C0u, Confidence::Likely}, {0x9E5D0u, Confidence::Likely}, {0x9E5D0u, Confidence::Likely}, {0x9ED10u, Confidence::Likely}, {0x9ECE0u, Confidence::Likely}, {0x9EB20u, Confidence::Likely}}};
+inline constexpr Item GetTurnSpeed{"CEntity::GetTurnSpeed", Kind::Function, "void __thiscall(CEntity* this, CVector* pSpeed)", {{0x9A470u, Confidence::Likely}, {0x9A510u, Confidence::Likely}, {0x9E720u, Confidence::Likely}, {0x9E720u, Confidence::Likely}, {0x9EE60u, Confidence::Likely}, {0x9EE30u, Confidence::Likely}, {0x9EC70u, Confidence::Likely}}};
+inline constexpr Item HasExceededWorldBoundries{"CEntity::HasExceededWorldBoundries", Kind::Function, "int __thiscall(CEntity* this, float fPX, float fZX, float fPY, float fNY)", {{0x9AC00u, Confidence::Verified}, {0x9ACA0u, Confidence::Verified}, {0x9EEB0u, Confidence::Verified}, {0x9EEB0u, Confidence::Verified}, {0x9F5F0u, Confidence::Verified}, {0x9F5C0u, Confidence::Verified}, {0x9F400u, Confidence::Verified}}};
+inline constexpr Item IsIgnored{"CEntity::IsIgnored", Kind::Function, "BOOL __thiscall(CEntity* this)", {{0x9B320u, Confidence::Verified}, {0x9B3C0u, Confidence::Verified}, {0x9F5D0u, Confidence::Verified}, {0x9F5D0u, Confidence::Verified}, {0x9FD10u, Confidence::Verified}, {0x9FCE0u, Confidence::Verified}, {0x9FB20u, Confidence::Verified}}};
+inline constexpr Item IsStationary{"CEntity::IsStationary", Kind::Function, "BOOL __thiscall(CEntity* this)", {{0x9B420u, Confidence::Verified}, {0x9B4C0u, Confidence::Verified}, {0x9F6D0u, Confidence::Verified}, {0x9F6D0u, Confidence::Verified}, {0x9FE10u, Confidence::Verified}, {0x9FDE0u, Confidence::Verified}, {0x9FC20u, Confidence::Verified}}};
+inline constexpr Item SetClumpAlpha{"CEntity::SetClumpAlpha", Kind::Function, "void __thiscall(CEntity* this, int nValue)", {{0x9ADD0u, Confidence::Likely}, {0x9AE70u, Confidence::Likely}, {0x9F080u, Confidence::Likely}, {0x9F080u, Confidence::Likely}, {0x9F7C0u, Confidence::Likely}, {0x9F790u, Confidence::Likely}, {0x9F5D0u, Confidence::Likely}}};
+inline constexpr Item SetCollisionFlag{"CEntity::SetCollisionFlag", Kind::Function, "void __thiscall(CEntity* this, BOOL bEnable)", {{0x9AC70u, Confidence::Verified}, {0x9AD10u, Confidence::Verified}, {0x9EF20u, Confidence::Verified}, {0x9EF20u, Confidence::Verified}, {0x9F660u, Confidence::Verified}, {0x9F630u, Confidence::Verified}, {0x9F470u, Confidence::Verified}}};
+inline constexpr Item SetCollisionProcessed{"CEntity::SetCollisionProcessed", Kind::Function, "void __thiscall(CEntity* this, BOOL bProcessed)", {{0x9ACC0u, Confidence::Verified}, {0x9AD60u, Confidence::Verified}, {0x9EF70u, Confidence::Verified}, {0x9EF70u, Confidence::Verified}, {0x9F6B0u, Confidence::Verified}, {0x9F680u, Confidence::Verified}, {0x9F4C0u, Confidence::Verified}}};
+inline constexpr Item SetFromEuler{"CEntity::SetFromEuler", Kind::Function, "void __thiscall(CEntity* this, CVector angles)", {{0x9AE30u, Confidence::Likely}, {0x9AED0u, Confidence::Likely}, {0x9F0E0u, Confidence::Likely}, {0x9F0E0u, Confidence::Likely}, {0x9F820u, Confidence::Likely}, {0x9F7F0u, Confidence::Likely}, {0x9F630u, Confidence::Likely}}};
+inline constexpr Item SetMatrix{"CEntity::SetMatrix", Kind::Function, "void __thiscall(CEntity* this, CMatrix matrix)", {{0x9A200u, Confidence::Verified}, {0x9A2A0u, Confidence::Verified}, {0x9E4B0u, Confidence::Verified}, {0x9E4B0u, Confidence::Verified}, {0x9EBF0u, Confidence::Verified}, {0x9EBC0u, Confidence::Verified}, {0x9EA00u, Confidence::Verified}}};
+inline constexpr Item SetModelIndex{"CEntity::SetModelIndex", Kind::Function, "void __thiscall(CEntity* this, int nModel)", {{0x9A590u, Confidence::Verified}, {0x9A630u, Confidence::Verified}, {0x9E840u, Confidence::Verified}, {0x9E840u, Confidence::Verified}, {0x9EF80u, Confidence::Verified}, {0x9EF50u, Confidence::Verified}, {0x9ED90u, Confidence::Verified}}};
+inline constexpr Item SetSpeed{"CEntity::SetSpeed", Kind::Function, "void __thiscall(CEntity* this, CVector vec)", {{0x9A350u, Confidence::Likely}, {0x9A3F0u, Confidence::Likely}, {0x9E600u, Confidence::Likely}, {0x9E600u, Confidence::Likely}, {0x9ED40u, Confidence::Likely}, {0x9ED10u, Confidence::Likely}, {0x9EB50u, Confidence::Likely}}};
+inline constexpr Item SetTurnSpeed{"CEntity::SetTurnSpeed", Kind::Function, "void __thiscall(CEntity* this, CVector speed)", {{0x9A4A0u, Confidence::Likely}, {0x9A540u, Confidence::Likely}, {0x9E750u, Confidence::Likely}, {0x9E750u, Confidence::Likely}, {0x9EE90u, Confidence::Likely}, {0x9EE60u, Confidence::Likely}, {0x9ECA0u, Confidence::Likely}}};
+inline constexpr Item Teleport{"CEntity::Teleport", Kind::Function, "void __thiscall(CEntity* this, CVector position)", {{0x9A680u, Confidence::Verified}, {0x9A720u, Confidence::Verified}, {0x9E930u, Confidence::Verified}, {0x9E930u, Confidence::Verified}, {0x9F070u, Confidence::Verified}, {0x9F040u, Confidence::Verified}, {0x9EE80u, Confidence::Verified}}};
+inline constexpr Item UpdateRwFrame{"CEntity::UpdateRwFrame", Kind::Function, "void __thiscall(CEntity* this)", {{0x9A2C0u, Confidence::Verified}, {0x9A360u, Confidence::Verified}, {0x9E570u, Confidence::Verified}, {0x9E570u, Confidence::Verified}, {0x9ECB0u, Confidence::Verified}, {0x9EC80u, Confidence::Verified}, {0x9EAC0u, Confidence::Verified}}};
+inline constexpr Item m_handle{"CEntity::m_handle", Kind::Member, "GTAREF", {{0x44u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x44u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x44u, Confidence::Unverified}, {0x44u, Confidence::Unverified}}};
+inline constexpr Item m_pGameEntity{"CEntity::m_pGameEntity", Kind::Member, "::CEntity*", {{0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}}};
+inline constexpr Item pad_4{"CEntity::pad_4", Kind::Member, "char[60]", {{0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}}};
+}  // namespace CEntity
+
+namespace CFont {
+inline constexpr Item Size{"CFont::sizeof", Kind::Size, "", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}}};
+inline constexpr Item Constructor{"CFont::CFont", Kind::Function, "void __thiscall(CFont* this)", {{0x671F0u, Confidence::Verified}, {0x672C0u, Confidence::Verified}, {0x6B160u, Confidence::Verified}, {0x6B160u, Confidence::Verified}, {0x6B890u, Confidence::Verified}, {0x6B8D0u, Confidence::Likely}, {0x6B310u, Confidence::Verified}}};
+inline constexpr Item m_lpVtbl{"CFont::m_lpVtbl", Kind::Member, "void**", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pFont{"CFont::m_pFont", Kind::Member, "ID3DXFont*", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x4u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}}};
+}  // namespace CFont
+
+namespace CFonts {
+inline constexpr Item Size{"CFonts::sizeof", Kind::Size, "", {{0x20u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CFonts::CFonts", Kind::Function, "void __thiscall(CFonts* this, IDirect3DDevice9* pDevice)", {{0x67410u, Confidence::Verified}, {0x674E0u, Confidence::Verified}, {0x6B380u, Confidence::Verified}, {0x6B380u, Confidence::Verified}, {0x6BAB0u, Confidence::Verified}, {0x6BAF0u, Confidence::Verified}, {0x6B530u, Confidence::Verified}}};
+inline constexpr Item DrawLicensePlateText{"CFonts::DrawLicensePlateText", Kind::Function, "void __thiscall(CFonts* this, const char* szText, CRect rect, D3DCOLOR color)", {{0x66F70u, Confidence::Verified}, {0x67040u, Confidence::Verified}, {0x6AEE0u, Confidence::Verified}, {0x6AEE0u, Confidence::Verified}, {0x6B610u, Confidence::Verified}, {0x6B650u, Confidence::Verified}, {0x6B090u, Confidence::Verified}}};
+inline constexpr Item DrawLittleText{"CFonts::DrawLittleText", Kind::Function, "void __thiscall(CFonts* this, ID3DXSprite* pSprite, const char* szText, CRect rect, int nFormat, D3DCOLOR color, BOOL bShadow)", {{0x66E00u, Confidence::Verified}, {0x66ED0u, Confidence::Verified}, {0x6AD70u, Confidence::Verified}, {0x6AD70u, Confidence::Verified}, {0x6B4A0u, Confidence::Verified}, {0x6B4E0u, Confidence::Verified}, {0x6AF20u, Confidence::Verified}}};
+inline constexpr Item DrawText{"CFonts::DrawText", Kind::Function, "void __thiscall(CFonts* this, ID3DXSprite* pSprite, const char* szText, CRect rect, D3DCOLOR color, BOOL bShadow)", {{0x66C80u, Confidence::Verified}, {0x66D50u, Confidence::Verified}, {0x6ABF0u, Confidence::Verified}, {0x6ABF0u, Confidence::Verified}, {0x6B320u, Confidence::Verified}, {0x6B360u, Confidence::Verified}, {0x6ADA0u, Confidence::Verified}}};
+inline constexpr Item GetLittleTextScreenSize{"CFonts::GetLittleTextScreenSize", Kind::Function, "void __thiscall(CFonts* this, void* pPoint, const char* pText, unsigned long nFormat)", {{0x66BD0u, Confidence::Likely}, {0x66CA0u, Confidence::Likely}, {0x6AB40u, Confidence::Likely}, {0x6AB40u, Confidence::Likely}, {0x6B270u, Confidence::Likely}, {0x6B2B0u, Confidence::Likely}, {0x6ACF0u, Confidence::Likely}}};
+inline constexpr Item GetTextScreenSize{"CFonts::GetTextScreenSize", Kind::Function, "void __thiscall(CFonts* this, void* pPoint, const char* pText, unsigned long nFormat)", {{0x66B20u, Confidence::Likely}, {0x66BF0u, Confidence::Likely}, {0x6AA90u, Confidence::Likely}, {0x6AA90u, Confidence::Likely}, {0x6B1C0u, Confidence::Likely}, {0x6B200u, Confidence::Likely}, {0x6AC40u, Confidence::Likely}}};
+inline constexpr Item Instance{"CFonts::Instance", Kind::Global, "CFonts*", {{0x21A0FCu, Confidence::Verified}, {0x21A104u, Confidence::Verified}, {0x26E8E4u, Confidence::Verified}, {0x26E8E4u, Confidence::Verified}, {0x26EA14u, Confidence::Verified}, {0x26EB9Cu, Confidence::Verified}, {0x2ACA2Cu, Confidence::Verified}}};
+inline constexpr Item OnLostDevice{"CFonts::OnLostDevice", Kind::Function, "void __thiscall(CFonts* this)", {{0x66AA0u, Confidence::Likely}, {0x66B70u, Confidence::Likely}, {0x6AA10u, Confidence::Likely}, {0x6AA10u, Confidence::Likely}, {0x6B140u, Confidence::Likely}, {0x6B180u, Confidence::Likely}, {0x6ABC0u, Confidence::Likely}}};
+inline constexpr Item OnResetDevice{"CFonts::OnResetDevice", Kind::Function, "void __thiscall(CFonts* this)", {{0x66AE0u, Confidence::Likely}, {0x66BB0u, Confidence::Likely}, {0x6AA50u, Confidence::Likely}, {0x6AA50u, Confidence::Likely}, {0x6B180u, Confidence::Likely}, {0x6B1C0u, Confidence::Likely}, {0x6AC00u, Confidence::Likely}}};
+inline constexpr Item Reset{"CFonts::Reset", Kind::Function, "void __thiscall(CFonts* this)", {{0x67200u, Confidence::Verified}, {0x672D0u, Confidence::Verified}, {0x6B170u, Confidence::Verified}, {0x6B170u, Confidence::Verified}, {0x6B8A0u, Confidence::Verified}, {0x6B8E0u, Confidence::Verified}, {0x6B320u, Confidence::Verified}}};
+inline constexpr Item m_nCharHeight{"CFonts::m_nCharHeight", Kind::Member, "int", {{0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}}};
+inline constexpr Item m_nLittleCharHeight{"CFonts::m_nLittleCharHeight", Kind::Member, "int", {{0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}}};
+inline constexpr Item m_pDefaultSprite{"CFonts::m_pDefaultSprite", Kind::Member, "ID3DXSprite*", {{0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CFonts::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}}};
+inline constexpr Item m_pFont{"CFonts::m_pFont", Kind::Member, "CFont*", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pLicensePlateFont{"CFonts::m_pLicensePlateFont", Kind::Member, "CFont*", {{0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}}};
+inline constexpr Item m_pLittleFont{"CFonts::m_pLittleFont", Kind::Member, "CFont*", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_pLittleShadow{"CFonts::m_pLittleShadow", Kind::Member, "CFont*", {{0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+inline constexpr Item m_pShadow{"CFonts::m_pShadow", Kind::Member, "CFont*", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_szTempBuffer{"CFonts::m_szTempBuffer", Kind::Member, "char*", {{0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}}};
+inline constexpr Item Destructor{"CFonts::~CFonts", Kind::Function, "void __thiscall(CFonts* this)", {{0x66A20u, Confidence::Verified}, {0x66AF0u, Confidence::Verified}, {0x6A990u, Confidence::Verified}, {0x6A990u, Confidence::Verified}, {0x6B0C0u, Confidence::Verified}, {0x6B100u, Confidence::Verified}, {0x6AB40u, Confidence::Verified}}};
+}  // namespace CFonts
 
 namespace CGame {
 inline constexpr Item Size{"CGame::sizeof", Kind::Size, "", {{0x142u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x142u, Confidence::Verified}, {0x142u, Confidence::Verified}, {0x142u, Confidence::Verified}, {0x142u, Confidence::Verified}, {0x142u, Confidence::Verified}}};
@@ -131,7 +506,7 @@ inline constexpr Item EnableZoneDisplaying{"CGame::EnableZoneDisplaying", Kind::
 inline constexpr Item FindGroundZ{"CGame::FindGroundZ", Kind::Function, "float __thiscall(CGame* this, CVector point)", {{0x9BA40u, Confidence::Verified}, {0x9BAE0u, Confidence::Verified}, {0x9FCF0u, Confidence::Verified}, {0x9FCF0u, Confidence::Verified}, {0xA0430u, Confidence::Verified}, {0xA0400u, Confidence::Verified}, {0xA0240u, Confidence::Verified}}};
 inline constexpr Item GameTextMessage{"CGame::GameTextMessage", Kind::Global, "char*", {{0x13BEFCu, Confidence::Verified}, {0x13BEFCu, Confidence::Verified}, {0x150084u, Confidence::Verified}, {0x150084u, Confidence::Verified}, {0x1501ACu, Confidence::Verified}, {0x150334u, Confidence::Verified}, {0x18E1CCu, Confidence::Verified}}};
 inline constexpr Item GetAudio{"CGame::GetAudio", Kind::Function, "CAudio* __thiscall(CGame* this)", {{0x2D10u, Confidence::Likely}, {0x2D10u, Confidence::Likely}, {0x2D00u, Confidence::Likely}, {0x2D00u, Confidence::Likely}, {0x2D20u, Confidence::Likely}, {0x2D20u, Confidence::Likely}, {0x2D50u, Confidence::Likely}}};
-inline constexpr Item GetCamera{"CGame::GetCamera", Kind::Function, "CCamera* __thiscall(CGame* this)", {{0x2D20u, Confidence::Verified}, {0x2D20u, Confidence::Verified}, {0x2D10u, Confidence::Verified}, {0x2D10u, Confidence::Verified}, {0x2D30u, Confidence::Likely}, {0x2D30u, Confidence::Verified}, {0x2D60u, Confidence::Verified}}};
+inline constexpr Item GetCamera{"CGame::GetCamera", Kind::Function, "CCamera* __thiscall(CGame* this)", {{0x2D20u, Confidence::Verified}, {0x2D20u, Confidence::Verified}, {0x2D10u, Confidence::Verified}, {0x2D10u, Confidence::Verified}, {0x2D30u, Confidence::Likely}, {0x2D30u, Confidence::Verified}, {0x2D60u, Confidence::Likely}}};
 inline constexpr Item GetCurrentInterior{"CGame::GetCurrentInterior", Kind::Function, "char __thiscall(CGame* this)", {{0x9C490u, Confidence::Verified}, {0x9C540u, Confidence::Verified}, {0xA07B0u, Confidence::Verified}, {0xA07B0u, Confidence::Verified}, {0xA0EF0u, Confidence::Verified}, {0xA0EE0u, Confidence::Verified}, {0xA0D00u, Confidence::Verified}}};
 inline constexpr Item GetDevice{"CGame::GetDevice", Kind::Function, "IDirect3DDevice9* __thiscall(CGame* this)", {{0x9C910u, Confidence::Verified}, {0x9C9C0u, Confidence::Verified}, {0xA0C40u, Confidence::Verified}, {0xA0C40u, Confidence::Verified}, {0xA1380u, Confidence::Verified}, {0xA1370u, Confidence::Verified}, {0xA1190u, Confidence::Verified}}};
 inline constexpr Item GetPlayerMoney{"CGame::GetPlayerMoney", Kind::Function, "int __thiscall(CGame* this)", {{0x9C540u, Confidence::Verified}, {0x9C5F0u, Confidence::Verified}, {0xA0860u, Confidence::Verified}, {0xA0860u, Confidence::Verified}, {0xA0FA0u, Confidence::Verified}, {0xA0F90u, Confidence::Verified}, {0xA0DB0u, Confidence::Verified}}};
@@ -206,6 +581,66 @@ inline constexpr Item m_racingCheckpoint_m_nType{"CGame::m_racingCheckpoint.m_nT
 inline constexpr Item m_racingCheckpoint_m_nextPosition{"CGame::m_racingCheckpoint.m_nextPosition", Kind::Member, "CVector", {{0x38u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}}};
 }  // namespace CGame
 
+namespace CGangZonePool {
+inline constexpr Item Size{"CGangZonePool::sizeof", Kind::Size, "", {{0x2000u, Confidence::Verified}, {0x2000u, Confidence::Verified}, {0x2000u, Confidence::Verified}, {0x2000u, Confidence::Verified}, {0x2000u, Confidence::Verified}, {0x2000u, Confidence::Verified}, {0x2000u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CGangZonePool::CGangZonePool", Kind::Function, "void __thiscall(CGangZonePool* this)", {{0x2110u, Confidence::Verified}, {0x2110u, Confidence::Verified}, {0x2100u, Confidence::Verified}, {0x2100u, Confidence::Verified}, {0x2120u, Confidence::Verified}, {0x2120u, Confidence::Verified}, {0x2150u, Confidence::Verified}}};
+inline constexpr Item Create{"CGangZonePool::Create", Kind::Function, "void __thiscall(CGangZonePool* this, ID nId, float left, float top, float right, float bottom, D3DCOLOR color)", {{0x2170u, Confidence::Verified}, {0x2170u, Confidence::Verified}, {0x2160u, Confidence::Verified}, {0x2160u, Confidence::Verified}, {0x2180u, Confidence::Verified}, {0x2180u, Confidence::Verified}, {0x21B0u, Confidence::Verified}}};
+inline constexpr Item Delete{"CGangZonePool::Delete", Kind::Function, "void __thiscall(CGangZonePool* this, ID nId)", {{0x2230u, Confidence::Verified}, {0x2230u, Confidence::Verified}, {0x2220u, Confidence::Verified}, {0x2220u, Confidence::Verified}, {0x2240u, Confidence::Verified}, {0x2240u, Confidence::Verified}, {0x2270u, Confidence::Verified}}};
+inline constexpr Item Draw{"CGangZonePool::Draw", Kind::Function, "void __thiscall(CGangZonePool* this)", {{0x2260u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x2250u, Confidence::Verified}, {0x2250u, Confidence::Verified}, {0x2270u, Confidence::Verified}, {0x2270u, Confidence::Verified}, {0x22A0u, Confidence::Verified}}};
+inline constexpr Item StartFlashing{"CGangZonePool::StartFlashing", Kind::Function, "void __thiscall(CGangZonePool* this, ID nId, D3DCOLOR color)", {{0x21F0u, Confidence::Verified}, {0x21F0u, Confidence::Verified}, {0x21E0u, Confidence::Verified}, {0x21E0u, Confidence::Verified}, {0x2200u, Confidence::Verified}, {0x2200u, Confidence::Verified}, {0x2230u, Confidence::Verified}}};
+inline constexpr Item StopFlashing{"CGangZonePool::StopFlashing", Kind::Function, "void __thiscall(CGangZonePool* this, ID nId)", {{0x2210u, Confidence::Verified}, {0x2210u, Confidence::Verified}, {0x2200u, Confidence::Verified}, {0x2200u, Confidence::Verified}, {0x2220u, Confidence::Verified}, {0x2220u, Confidence::Verified}, {0x2250u, Confidence::Verified}}};
+inline constexpr Item m_bNotEmpty{"CGangZonePool::m_bNotEmpty", Kind::Member, "BOOL[1024]", {{0x1000u, Confidence::Verified}, {0x1000u, Confidence::Verified}, {0x1000u, Confidence::Verified}, {0x1000u, Confidence::Verified}, {0x1000u, Confidence::Verified}, {0x1000u, Confidence::Verified}, {0x1000u, Confidence::Verified}}};
+inline constexpr Item m_pObject{"CGangZonePool::m_pObject", Kind::Member, "GangZone*[1024]", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CGangZonePool::~CGangZonePool", Kind::Function, "void __thiscall(CGangZonePool* this)", {{0x2140u, Confidence::Verified}, {0x2140u, Confidence::Verified}, {0x2130u, Confidence::Verified}, {0x2130u, Confidence::Verified}, {0x2150u, Confidence::Verified}, {0x2150u, Confidence::Verified}, {0x2180u, Confidence::Verified}}};
+}  // namespace CGangZonePool
+
+namespace CHelpDialog {
+inline constexpr Item Size{"CHelpDialog::sizeof", Kind::Size, "", {{0x4u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CHelpDialog::CHelpDialog", Kind::Function, "void __thiscall(CHelpDialog* this, IDirect3DDevice9* pDevice)", {{0x67440u, Confidence::Verified}, {0x67510u, Confidence::Verified}, {0x6B3B0u, Confidence::Verified}, {0x6B3B0u, Confidence::Likely}, {0x6BAE0u, Confidence::Verified}, {0x6BB20u, Confidence::Verified}, {0x6B560u, Confidence::Verified}}};
+inline constexpr Item Instance{"CHelpDialog::Instance", Kind::Global, "CHelpDialog*", {{0x21A0D8u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x26E8BCu, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x26EB74u, Confidence::Verified}, {0x2ACA04u, Confidence::Verified}}};
+inline constexpr Item Show{"CHelpDialog::Show", Kind::Function, "void __thiscall(CHelpDialog* this)", {{0x67450u, Confidence::Verified}, {0x67520u, Confidence::Verified}, {0x6B3C0u, Confidence::Verified}, {0x6B3C0u, Confidence::Verified}, {0x6BAF0u, Confidence::Verified}, {0x6BB30u, Confidence::Verified}, {0x6B570u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CHelpDialog::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+}  // namespace CHelpDialog
+
+namespace CHttpClient {
+inline constexpr Item Size{"CHttpClient::sizeof", Kind::Size, "", {{0x36u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x36u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x36u, Confidence::Unverified}, {0x36u, Confidence::Unverified}}};
+inline constexpr Item Constructor{"CHttpClient::CHttpClient", Kind::Function, "void __thiscall(CHttpClient* this)", {{0x22D0u, Confidence::Verified}, {0x22D0u, Confidence::Verified}, {0x22C0u, Confidence::Verified}, {0x22C0u, Confidence::Verified}, {0x22E0u, Confidence::Verified}, {0x22E0u, Confidence::Verified}, {0x2310u, Confidence::Verified}}};
+inline constexpr Item Connect{"CHttpClient::Connect", Kind::Function, "bool __thiscall(CHttpClient* this, const char* szHost, int nPort)", {{0x2990u, Confidence::Verified}, {0x2990u, Confidence::Verified}, {0x2980u, Confidence::Verified}, {0x2980u, Confidence::Verified}, {0x29A0u, Confidence::Verified}, {0x29A0u, Confidence::Verified}, {0x29D0u, Confidence::Verified}}};
+inline constexpr Item Disconnect{"CHttpClient::Disconnect", Kind::Function, "void __thiscall(CHttpClient* this)", {{0x2430u, Confidence::Verified}, {0x2430u, Confidence::Verified}, {0x2420u, Confidence::Verified}, {0x2420u, Confidence::Verified}, {0x2440u, Confidence::Verified}, {0x2440u, Confidence::Verified}, {0x2470u, Confidence::Verified}}};
+inline constexpr Item GetHeaderValue{"CHttpClient::GetHeaderValue", Kind::Function, "bool __thiscall(CHttpClient* this, const char* szHeaderName, char* szBuffer, int nBufferLen)", {{0x23A0u, Confidence::Verified}, {0x23A0u, Confidence::Verified}, {0x2390u, Confidence::Verified}, {0x2390u, Confidence::Verified}, {0x23B0u, Confidence::Verified}, {0x23B0u, Confidence::Verified}, {0x23E0u, Confidence::Verified}}};
+inline constexpr Item HandleEntity{"CHttpClient::HandleEntity", Kind::Function, "void __thiscall(CHttpClient* this)", {{0x2670u, Confidence::Verified}, {0x2670u, Confidence::Verified}, {0x2660u, Confidence::Verified}, {0x2660u, Confidence::Verified}, {0x2680u, Confidence::Verified}, {0x2680u, Confidence::Verified}, {0x26B0u, Confidence::Verified}}};
+inline constexpr Item InitializeRequest{"CHttpClient::InitializeRequest", Kind::Function, "void __thiscall(CHttpClient* this, int nType, const char* szUrl, const char* szPostData, const char* szReferer)", {{0x24A0u, Confidence::Verified}, {0x24A0u, Confidence::Verified}, {0x2490u, Confidence::Verified}, {0x2490u, Confidence::Verified}, {0x24B0u, Confidence::Verified}, {0x24B0u, Confidence::Verified}, {0x24E0u, Confidence::Verified}}};
+inline constexpr Item Process{"CHttpClient::Process", Kind::Function, "void __thiscall(CHttpClient* this)", {{0x2A50u, Confidence::Verified}, {0x2A50u, Confidence::Verified}, {0x2A40u, Confidence::Verified}, {0x2A40u, Confidence::Verified}, {0x2A60u, Confidence::Verified}, {0x2A60u, Confidence::Verified}, {0x2A90u, Confidence::Verified}}};
+inline constexpr Item ProcessUrl{"CHttpClient::ProcessUrl", Kind::Function, "ErrorCode __thiscall(CHttpClient* this, int nType, const char* szUrl, const char* szPostData, const char* szReferer)", {{0x2C30u, Confidence::Verified}, {0x2C30u, Confidence::Verified}, {0x2C20u, Confidence::Verified}, {0x2C20u, Confidence::Verified}, {0x2C40u, Confidence::Verified}, {0x2C40u, Confidence::Verified}, {0x2C70u, Confidence::Verified}}};
+inline constexpr Item Receive{"CHttpClient::Receive", Kind::Function, "int __thiscall(CHttpClient* this, char* szBuffer, int nBufferLen)", {{0x2480u, Confidence::Verified}, {0x2480u, Confidence::Verified}, {0x2470u, Confidence::Verified}, {0x2470u, Confidence::Verified}, {0x2490u, Confidence::Verified}, {0x2490u, Confidence::Verified}, {0x24C0u, Confidence::Verified}}};
+inline constexpr Item Send{"CHttpClient::Send", Kind::Function, "bool __thiscall(CHttpClient* this, const char* szBuffer)", {{0x2440u, Confidence::Verified}, {0x2440u, Confidence::Verified}, {0x2430u, Confidence::Verified}, {0x2430u, Confidence::Verified}, {0x2450u, Confidence::Verified}, {0x2450u, Confidence::Verified}, {0x2480u, Confidence::Verified}}};
+inline constexpr Item m_error{"CHttpClient::m_error", Kind::Member, "ErrorCode", {{0x32u, Confidence::Likely}, {0x32u, Confidence::Likely}, {0x32u, Confidence::Likely}, {0x32u, Confidence::Likely}, {0x32u, Confidence::Likely}, {0x32u, Confidence::Likely}, {0x32u, Confidence::Likely}}};
+inline constexpr Item m_nSocket{"CHttpClient::m_nSocket", Kind::Member, "int", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_request{"CHttpClient::m_request", Kind::Member, "CHttpClient::Request", {{0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}}};
+inline constexpr Item m_response{"CHttpClient::m_response", Kind::Member, "CHttpClient::Response", {{0x1Au, Confidence::Likely}, {0x1Au, Confidence::Likely}, {0x1Au, Confidence::Likely}, {0x1Au, Confidence::Likely}, {0x1Au, Confidence::Likely}, {0x1Au, Confidence::Likely}, {0x1Au, Confidence::Likely}}};
+inline constexpr Item Destructor{"CHttpClient::~CHttpClient", Kind::Function, "void __thiscall(CHttpClient* this)", {{0x2330u, Confidence::Verified}, {0x2330u, Confidence::Verified}, {0x2320u, Confidence::Verified}, {0x2320u, Confidence::Verified}, {0x2340u, Confidence::Verified}, {0x2340u, Confidence::Verified}, {0x2370u, Confidence::Verified}}};
+}  // namespace CHttpClient
+
+namespace CHttpClient_Request {
+inline constexpr Item Size{"CHttpClient.Request::sizeof", Kind::Size, "", {{0x16u, Confidence::Likely}, {0x16u, Confidence::Likely}, {0x16u, Confidence::Likely}, {0x16u, Confidence::Likely}, {0x16u, Confidence::Likely}, {0x16u, Confidence::Likely}, {0x16u, Confidence::Likely}}};
+inline constexpr Item m_nPort{"CHttpClient.Request::m_nPort", Kind::Member, "unsigned short", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_nType{"CHttpClient.Request::m_nType", Kind::Member, "int", {{0x2u, Confidence::Verified}, {0x2u, Confidence::Verified}, {0x2u, Confidence::Verified}, {0x2u, Confidence::Verified}, {0x2u, Confidence::Verified}, {0x2u, Confidence::Verified}, {0x2u, Confidence::Verified}}};
+inline constexpr Item m_szData{"CHttpClient.Request::m_szData", Kind::Member, "char*", {{0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}}};
+inline constexpr Item m_szFile{"CHttpClient.Request::m_szFile", Kind::Member, "char*", {{0xAu, Confidence::Verified}, {0xAu, Confidence::Verified}, {0xAu, Confidence::Verified}, {0xAu, Confidence::Verified}, {0xAu, Confidence::Verified}, {0xAu, Confidence::Verified}, {0xAu, Confidence::Verified}}};
+inline constexpr Item m_szHost{"CHttpClient.Request::m_szHost", Kind::Member, "char*", {{0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}}};
+inline constexpr Item m_szReferer{"CHttpClient.Request::m_szReferer", Kind::Member, "char*", {{0x12u, Confidence::Verified}, {0x12u, Confidence::Verified}, {0x12u, Confidence::Verified}, {0x12u, Confidence::Verified}, {0x12u, Confidence::Verified}, {0x12u, Confidence::Verified}, {0x12u, Confidence::Verified}}};
+}  // namespace CHttpClient_Request
+
+namespace CHttpClient_Response {
+inline constexpr Item Size{"CHttpClient.Response::sizeof", Kind::Size, "", {{0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}}};
+inline constexpr Item m_nContentType{"CHttpClient.Response::m_nContentType", Kind::Member, "unsigned int", {{0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}}};
+inline constexpr Item m_nHeaderLen{"CHttpClient.Response::m_nHeaderLen", Kind::Member, "unsigned int", {{0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}}};
+inline constexpr Item m_nResponseCode{"CHttpClient.Response::m_nResponseCode", Kind::Member, "unsigned int", {{0x10u, Confidence::Unverified}, {0x10u, Confidence::Unverified}, {0x10u, Confidence::Unverified}, {0x10u, Confidence::Unverified}, {0x10u, Confidence::Unverified}, {0x10u, Confidence::Unverified}, {0x10u, Confidence::Unverified}}};
+inline constexpr Item m_nResponseLen{"CHttpClient.Response::m_nResponseLen", Kind::Member, "unsigned int", {{0xCu, Confidence::Unverified}, {0xCu, Confidence::Unverified}, {0xCu, Confidence::Unverified}, {0xCu, Confidence::Unverified}, {0xCu, Confidence::Unverified}, {0xCu, Confidence::Unverified}, {0xCu, Confidence::Unverified}}};
+inline constexpr Item m_szHeader{"CHttpClient.Response::m_szHeader", Kind::Member, "char*", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_szResponse{"CHttpClient.Response::m_szResponse", Kind::Member, "char*", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+}  // namespace CHttpClient_Response
+
 namespace CInput {
 inline constexpr Item Size{"CInput::sizeof", Kind::Size, "", {{0x1AFCu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1AFCu, Confidence::Verified}, {0x1AFCu, Confidence::Verified}, {0x1AFCu, Confidence::Verified}, {0x1AFCu, Confidence::Verified}, {0x1AFCu, Confidence::Verified}}};
 inline constexpr Item AddCommand{"CInput::AddCommand", Kind::Function, "void __thiscall(CInput* this, const char* pName, CMDPROC pProc)", {{0x65AD0u, Confidence::Verified}, {0x65BA0u, Confidence::Verified}, {0x69000u, Confidence::Verified}, {0x69000u, Confidence::Verified}, {0x69730u, Confidence::Verified}, {0x69770u, Confidence::Verified}, {0x691B0u, Confidence::Verified}}};
@@ -239,6 +674,48 @@ inline constexpr Item m_szInput{"CInput::m_szInput", Kind::Member, "char[129]", 
 inline constexpr Item m_szRecallBufffer{"CInput::m_szRecallBufffer", Kind::Member, "char[10][129]", {{0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}}};
 }  // namespace CInput
 
+namespace CLabel {
+inline constexpr Item Size{"CLabel::sizeof", Kind::Size, "", {{0x8u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item Begin{"CLabel::Begin", Kind::Function, "void __thiscall(CLabel* this)", {{0x67590u, Confidence::Verified}, {0x67660u, Confidence::Verified}, {0x6B500u, Confidence::Verified}, {0x6B500u, Confidence::Verified}, {0x6BC30u, Confidence::Verified}, {0x6BC70u, Confidence::Verified}, {0x6B6B0u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CLabel::CLabel", Kind::Function, "void __thiscall(CLabel* this, IDirect3DDevice9* pDevice)", {{0x674D0u, Confidence::Verified}, {0x675A0u, Confidence::Verified}, {0x6B440u, Confidence::Verified}, {0x6B440u, Confidence::Verified}, {0x6BB70u, Confidence::Verified}, {0x6BBB0u, Confidence::Verified}, {0x6B5F0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CLabel::Draw", Kind::Function, "void __thiscall(CLabel* this, CVector* pPosition, const char* szText, D3DCOLOR color, bool bShadow, bool bNoObstacles)", {{0x675B0u, Confidence::Verified}, {0x67680u, Confidence::Verified}, {0x6B520u, Confidence::Verified}, {0x6B520u, Confidence::Verified}, {0x6BC50u, Confidence::Verified}, {0x6BC90u, Confidence::Verified}, {0x6B6D0u, Confidence::Verified}}};
+inline constexpr Item End{"CLabel::End", Kind::Function, "void __thiscall(CLabel* this)", {{0x675A0u, Confidence::Likely}, {0x67670u, Confidence::Likely}, {0x6B510u, Confidence::Likely}, {0x6B510u, Confidence::Likely}, {0x6BC40u, Confidence::Likely}, {0x6BC80u, Confidence::Likely}, {0x6B6C0u, Confidence::Likely}}};
+inline constexpr Item HasNoObstacles{"CLabel::HasNoObstacles", Kind::Function, "BOOL __thiscall(CLabel* this, CVector position)", {{0x67530u, Confidence::Verified}, {0x67600u, Confidence::Verified}, {0x6B4A0u, Confidence::Verified}, {0x6B4A0u, Confidence::Verified}, {0x6BBD0u, Confidence::Verified}, {0x6BC10u, Confidence::Verified}, {0x6B650u, Confidence::Verified}}};
+inline constexpr Item Instance{"CLabel::Instance", Kind::Global, "CLabel*", {{0x21A0C0u, Confidence::Verified}, {0x21A0C8u, Confidence::Verified}, {0x26E8A4u, Confidence::Verified}, {0x26E8A4u, Confidence::Verified}, {0x26E9D4u, Confidence::Verified}, {0x26EB5Cu, Confidence::Verified}, {0x2AC9ECu, Confidence::Verified}}};
+inline constexpr Item OnLostDevice{"CLabel::OnLostDevice", Kind::Function, "void __thiscall(CLabel* this)", {{0x67510u, Confidence::Likely}, {0x675E0u, Confidence::Likely}, {0x6B480u, Confidence::Likely}, {0x6B480u, Confidence::Likely}, {0x6BBB0u, Confidence::Likely}, {0x6BBF0u, Confidence::Likely}, {0x6B630u, Confidence::Likely}}};
+inline constexpr Item OnResetDevice{"CLabel::OnResetDevice", Kind::Function, "void __thiscall(CLabel* this)", {{0x67520u, Confidence::Likely}, {0x675F0u, Confidence::Likely}, {0x6B490u, Confidence::Likely}, {0x6B490u, Confidence::Likely}, {0x6BBC0u, Confidence::Likely}, {0x6BC00u, Confidence::Likely}, {0x6B640u, Confidence::Likely}}};
+inline constexpr Item m_pDevice{"CLabel::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pSprite{"CLabel::m_pSprite", Kind::Member, "ID3DXSprite*", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CLabel::~CLabel", Kind::Function, "void __thiscall(CLabel* this)", {{0x674F0u, Confidence::Verified}, {0x675C0u, Confidence::Verified}, {0x6B460u, Confidence::Verified}, {0x6B460u, Confidence::Verified}, {0x6BB90u, Confidence::Verified}, {0x6BBD0u, Confidence::Verified}, {0x6B610u, Confidence::Verified}}};
+}  // namespace CLabel
+
+namespace CLabelPool {
+inline constexpr Item Size{"CLabelPool::sizeof", Kind::Size, "", {{0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CLabelPool::CLabelPool", Kind::Function, "void __thiscall(CLabelPool* this)", {{0x1180u, Confidence::Verified}, {0x1190u, Confidence::Verified}, {0x1180u, Confidence::Verified}, {0x1180u, Confidence::Verified}, {0x1190u, Confidence::Verified}, {0x1190u, Confidence::Verified}, {0x1190u, Confidence::Verified}}};
+inline constexpr Item Create{"CLabelPool::Create", Kind::Function, "void __thiscall(CLabelPool* this, ID nId, const char* szText, D3DCOLOR color, CVector position, float fDrawDistance, bool bBehindWalls, ID nAttachedToPlayer, ID nAttachedToVehicle)", {{0x11C0u, Confidence::Verified}, {0x11D0u, Confidence::Verified}, {0x11C0u, Confidence::Verified}, {0x11C0u, Confidence::Verified}, {0x11D0u, Confidence::Verified}, {0x11D0u, Confidence::Verified}, {0x11D0u, Confidence::Verified}}};
+inline constexpr Item Delete{"CLabelPool::Delete", Kind::Function, "BOOL __thiscall(CLabelPool* this, ID nId)", {{0x12D0u, Confidence::Verified}, {0x12E0u, Confidence::Verified}, {0x12D0u, Confidence::Verified}, {0x12D0u, Confidence::Verified}, {0x12E0u, Confidence::Verified}, {0x12E0u, Confidence::Verified}, {0x12E0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CLabelPool::Draw", Kind::Function, "void __thiscall(CLabelPool* this)", {{0x1340u, Confidence::Verified}, {0x1350u, Confidence::Verified}, {0x1340u, Confidence::Verified}, {0x1340u, Confidence::Verified}, {0x1350u, Confidence::Verified}, {0x1350u, Confidence::Verified}, {0x1350u, Confidence::Verified}}};
+inline constexpr Item m_bNotEmpty{"CLabelPool::m_bNotEmpty", Kind::Member, "BOOL[2048]", {{0xE800u, Confidence::Verified}, {0xE800u, Confidence::Verified}, {0xE800u, Confidence::Verified}, {0xE800u, Confidence::Verified}, {0xE800u, Confidence::Verified}, {0xE800u, Confidence::Verified}, {0xE800u, Confidence::Verified}}};
+inline constexpr Item m_object{"CLabelPool::m_object", Kind::Member, "TextLabel[2048]", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CLabelPool::~CLabelPool", Kind::Function, "void __thiscall(CLabelPool* this)", {{0x15D0u, Confidence::Verified}, {0x15E0u, Confidence::Verified}, {0x15D0u, Confidence::Verified}, {0x15D0u, Confidence::Verified}, {0x15E0u, Confidence::Verified}, {0x15E0u, Confidence::Verified}, {0x15E0u, Confidence::Verified}}};
+}  // namespace CLabelPool
+
+namespace CLicensePlate {
+inline constexpr Item Size{"CLicensePlate::sizeof", Kind::Size, "", {{0x24u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CLicensePlate::CLicensePlate", Kind::Function, "void __thiscall(CLicensePlate* this, IDirect3DDevice9* pDevice)", {{0x692D0u, Confidence::Verified}, {0x693A0u, Confidence::Verified}, {0x6D240u, Confidence::Verified}, {0x6D240u, Confidence::Verified}, {0x6D970u, Confidence::Verified}, {0x6D9B0u, Confidence::Verified}, {0x6D3F0u, Confidence::Verified}}};
+inline constexpr Item Create{"CLicensePlate::Create", Kind::Function, "IDirect3DTexture9* __thiscall(CLicensePlate* this, const char* szText)", {{0x691A0u, Confidence::Verified}, {0x69270u, Confidence::Verified}, {0x6D110u, Confidence::Verified}, {0x6D110u, Confidence::Verified}, {0x6D840u, Confidence::Verified}, {0x6D880u, Confidence::Verified}, {0x6D2C0u, Confidence::Verified}}};
+inline constexpr Item Instance{"CLicensePlate::Instance", Kind::Global, "CLicensePlate*", {{0x21A100u, Confidence::Verified}, {0x21A108u, Confidence::Verified}, {0x26E8E8u, Confidence::Verified}, {0x26E8E8u, Confidence::Verified}, {0x26EA18u, Confidence::Verified}, {0x26EBA0u, Confidence::Verified}, {0x2ACA30u, Confidence::Verified}}};
+inline constexpr Item OnLostDevice{"CLicensePlate::OnLostDevice", Kind::Function, "void __thiscall(CLicensePlate* this)", {{0x690D0u, Confidence::Verified}, {0x691A0u, Confidence::Verified}, {0x6D040u, Confidence::Verified}, {0x6D040u, Confidence::Verified}, {0x6D770u, Confidence::Verified}, {0x6D7B0u, Confidence::Verified}, {0x6D1F0u, Confidence::Verified}}};
+inline constexpr Item OnResetDevice{"CLicensePlate::OnResetDevice", Kind::Function, "void __thiscall(CLicensePlate* this)", {{0x69120u, Confidence::Verified}, {0x691F0u, Confidence::Verified}, {0x6D090u, Confidence::Verified}, {0x6D090u, Confidence::Verified}, {0x6D7C0u, Confidence::Verified}, {0x6D800u, Confidence::Verified}, {0x6D240u, Confidence::Verified}}};
+inline constexpr Item m_displayMode{"CLicensePlate::m_displayMode", Kind::Member, "unsigned int[4]", {{0x10u, Confidence::Likely}, {0x10u, Confidence::Likely}, {0x10u, Confidence::Likely}, {0x10u, Confidence::Likely}, {0x10u, Confidence::Likely}, {0x10u, Confidence::Likely}, {0x10u, Confidence::Likely}}};
+inline constexpr Item m_pDefaultPlate{"CLicensePlate::m_pDefaultPlate", Kind::Member, "IDirect3DTexture9*", {{0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CLicensePlate::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pRenderer{"CLicensePlate::m_pRenderer", Kind::Member, "ID3DXRenderToSurface*", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_pSurface{"CLicensePlate::m_pSurface", Kind::Member, "IDirect3DSurface9*", {{0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+inline constexpr Item m_pTexture{"CLicensePlate::m_pTexture", Kind::Member, "IDirect3DTexture9*", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CLicensePlate::~CLicensePlate", Kind::Function, "void __thiscall(CLicensePlate* this)", {{0x69300u, Confidence::Likely}, {0x693D0u, Confidence::Likely}, {0x6D270u, Confidence::Likely}, {0x6D270u, Confidence::Likely}, {0x6D9A0u, Confidence::Likely}, {0x6D9E0u, Confidence::Likely}, {0x6D420u, Confidence::Likely}}};
+}  // namespace CLicensePlate
+
 namespace CLocalPlayer {
 inline constexpr Item Size{"CLocalPlayer::sizeof", Kind::Size, "", {{0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x328u, Confidence::Verified}}};
 inline constexpr Item Constructor{"CLocalPlayer::CLocalPlayer", Kind::Function, "void __thiscall(CLocalPlayer* this)", {{0x4A50u, Confidence::Verified}, {0x4A70u, Confidence::Verified}, {0x4A80u, Confidence::Verified}, {0x4A80u, Confidence::Verified}, {0x4C30u, Confidence::Verified}, {0x4C50u, Confidence::Verified}, {0x4AF0u, Confidence::Verified}}};
@@ -248,7 +725,7 @@ inline constexpr Item DefineCameraTarget{"CLocalPlayer::DefineCameraTarget", Kin
 inline constexpr Item DrawCameraTargetLabel{"CLocalPlayer::DrawCameraTargetLabel", Kind::Function, "void __thiscall(CLocalPlayer* this)", {{0x4670u, Confidence::Verified}, {0x4690u, Confidence::Verified}, {0x46A0u, Confidence::Verified}, {0x46A0u, Confidence::Verified}, {0x4830u, Confidence::Verified}, {0x4850u, Confidence::Verified}, {0x4710u, Confidence::Verified}}};
 inline constexpr Item DrawCameraTargetLabelVar{"CLocalPlayer::DrawCameraTargetLabelVar", Kind::Global, "bool", {{0x104908u, Confidence::Verified}, {0x104908u, Confidence::Verified}, {0x118988u, Confidence::Verified}, {0x118988u, Confidence::Verified}, {0x1189A8u, Confidence::Verified}, {0x1189A8u, Confidence::Verified}, {0x156AC8u, Confidence::Verified}}};
 inline constexpr Item EnableSpectating{"CLocalPlayer::EnableSpectating", Kind::Function, "void __thiscall(CLocalPlayer* this, BOOL bEnable)", {{0x4000u, Confidence::Verified}, {0x4000u, Confidence::Verified}, {0x4010u, Confidence::Verified}, {0x4010u, Confidence::Verified}, {0x41A0u, Confidence::Verified}, {0x41C0u, Confidence::Verified}, {0x4080u, Confidence::Verified}}};
-inline constexpr Item EndSurfing{"CLocalPlayer::EndSurfing", Kind::Function, "void __thiscall(CLocalPlayer* this)", {{0xB630u, Confidence::Verified}, {0xB610u, Confidence::Verified}, {0xE0E0u, Confidence::Verified}, {0xE0E0u, Confidence::Verified}, {0xE410u, Confidence::Verified}, {0xE420u, Confidence::Verified}, {0xE2B0u, Confidence::Verified}}};
+inline constexpr Item EndSurfing{"CLocalPlayer::EndSurfing", Kind::Function, "void __thiscall(CLocalPlayer* this)", {{0xB630u, Confidence::Likely}, {0xB610u, Confidence::Likely}, {0xE0E0u, Confidence::Likely}, {0xE0E0u, Confidence::Likely}, {0xE410u, Confidence::Likely}, {0xE420u, Confidence::Likely}, {0xE2B0u, Confidence::Likely}}};
 inline constexpr Item EnterVehicle{"CLocalPlayer::EnterVehicle", Kind::Function, "void __thiscall(CLocalPlayer* this, int nVehicle, BOOL bPassenger)", {{0x58C0u, Confidence::Verified}, {0x58A0u, Confidence::Verified}, {0x58E0u, Confidence::Verified}, {0x58E0u, Confidence::Verified}, {0x5AC0u, Confidence::Verified}, {0x5AD0u, Confidence::Verified}, {0x5920u, Confidence::Verified}}};
 inline constexpr Item EnterVehicleAsPassenger{"CLocalPlayer::EnterVehicleAsPassenger", Kind::Function, "void __thiscall(CLocalPlayer* this)", {{0x6D90u, Confidence::Verified}, {0x6D60u, Confidence::Verified}, {0x6DA0u, Confidence::Verified}, {0x6DA0u, Confidence::Verified}, {0x6FD0u, Confidence::Verified}, {0x6FE0u, Confidence::Verified}, {0x6DE0u, Confidence::Verified}}};
 inline constexpr Item ExitVehicle{"CLocalPlayer::ExitVehicle", Kind::Function, "void __thiscall(CLocalPlayer* this, int nVehicle)", {{0x59E0u, Confidence::Verified}, {0x59C0u, Confidence::Verified}, {0x5A00u, Confidence::Verified}, {0x5A00u, Confidence::Verified}, {0x5BE0u, Confidence::Verified}, {0x5BF0u, Confidence::Verified}, {0x5A40u, Confidence::Verified}}};
@@ -286,7 +763,7 @@ inline constexpr Item SendIncarData{"CLocalPlayer::SendIncarData", Kind::Functio
 inline constexpr Item SendMultiplier{"CLocalPlayer::SendMultiplier", Kind::Global, "int", {{0xEC0B4u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xFE0B4u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xFE0B4u, Confidence::Unverified}, {0x13C0B4u, Confidence::Unverified}}};
 inline constexpr Item SendOnfootData{"CLocalPlayer::SendOnfootData", Kind::Function, "void __thiscall(CLocalPlayer* this)", {{0x4D10u, Confidence::Verified}, {0x4D30u, Confidence::Verified}, {0x4D40u, Confidence::Verified}, {0x4D40u, Confidence::Verified}, {0x4EF0u, Confidence::Verified}, {0x4F00u, Confidence::Verified}, {0x4DB0u, Confidence::Verified}}};
 inline constexpr Item SendPassengerData{"CLocalPlayer::SendPassengerData", Kind::Function, "void __thiscall(CLocalPlayer* this)", {{0x5380u, Confidence::Verified}, {0x5380u, Confidence::Verified}, {0x53B0u, Confidence::Verified}, {0x53B0u, Confidence::Verified}, {0x5580u, Confidence::Verified}, {0x5590u, Confidence::Verified}, {0x5400u, Confidence::Verified}}};
-inline constexpr Item SendSpawnRequest{"CLocalPlayer::SendSpawnRequest", Kind::Function, "void __cdecl()", {{0x3A20u, Confidence::Verified}, {0x3A30u, Confidence::Verified}, {0x3A20u, Confidence::Verified}, {0x3A20u, Confidence::Verified}, {0x3B60u, Confidence::Verified}, {0x3B60u, Confidence::Verified}, {0x3A70u, Confidence::Verified}}};
+inline constexpr Item SendSpawnRequest{"CLocalPlayer::SendSpawnRequest", Kind::Function, "void __cdecl()", {{0x3A20u, Confidence::Likely}, {0x3A30u, Confidence::Likely}, {0x3A20u, Confidence::Likely}, {0x3A20u, Confidence::Likely}, {0x3B60u, Confidence::Likely}, {0x3B60u, Confidence::Likely}, {0x3A70u, Confidence::Likely}}};
 inline constexpr Item SendStats{"CLocalPlayer::SendStats", Kind::Function, "void __thiscall(CLocalPlayer* this)", {{0x5AF0u, Confidence::Verified}, {0x5AD0u, Confidence::Verified}, {0x5B10u, Confidence::Verified}, {0x5B10u, Confidence::Verified}, {0x5CF0u, Confidence::Verified}, {0x5D00u, Confidence::Verified}, {0x5B50u, Confidence::Verified}}};
 inline constexpr Item SendTakeDamage{"CLocalPlayer::SendTakeDamage", Kind::Function, "void __thiscall(CLocalPlayer* this, int nId, float fDamage, int nWeapon, int nBodyPart)", {{0x6660u, Confidence::Likely}, {0x6630u, Confidence::Likely}, {0x6670u, Confidence::Likely}, {0x6670u, Confidence::Likely}, {0x6890u, Confidence::Likely}, {0x68A0u, Confidence::Likely}, {0x66B0u, Confidence::Likely}}};
 inline constexpr Item SendTrailerData{"CLocalPlayer::SendTrailerData", Kind::Function, "void __thiscall(CLocalPlayer* this, ID nTrailer)", {{0x51B0u, Confidence::Verified}, {0x51C0u, Confidence::Verified}, {0x51F0u, Confidence::Verified}, {0x51F0u, Confidence::Verified}, {0x53C0u, Confidence::Verified}, {0x53D0u, Confidence::Verified}, {0x5240u, Confidence::Verified}}};
@@ -392,6 +869,55 @@ inline constexpr Item m_nTeam{"CLocalPlayer.SpawnInfo::m_nTeam", Kind::Member, "
 inline constexpr Item m_position{"CLocalPlayer.SpawnInfo::m_position", Kind::Member, "CVector", {{0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0xAu, Confidence::Verified}}};
 }  // namespace CLocalPlayer_SpawnInfo
 
+namespace CMenu {
+inline constexpr Item Size{"CMenu::sizeof", Kind::Size, "", {{0x3B8u, Confidence::Verified}, {0x3B8u, Confidence::Verified}, {0x3B8u, Confidence::Verified}, {0x3B8u, Confidence::Verified}, {0x3D3u, Confidence::Verified}, {0x3D3u, Confidence::Verified}, {0x3B8u, Confidence::Verified}}};
+inline constexpr Item AddItem{"CMenu::AddItem", Kind::Function, "void __thiscall(CMenu* this, NUMBER nColumn, NUMBER nRow, const char* szText)", {{0xA2460u, Confidence::Verified}, {0xA2630u, Confidence::Verified}, {0xA6D40u, Confidence::Verified}, {0xA6D80u, Confidence::Verified}, {0xA7590u, Confidence::Likely}, {0xA7580u, Confidence::Likely}, {0xA7200u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CMenu::CMenu", Kind::Function, "void __thiscall(CMenu* this, const char* szTitle, float fX, float fY, float fFirstColumnWidth, float fSecondColumnWidth, const Interaction* pInteraction)", {{0xA23C0u, Confidence::Unverified}, {0xA2590u, Confidence::Unverified}, {0xA6CA0u, Confidence::Verified}, {0xA6CE0u, Confidence::Verified}, {0xA7430u, Confidence::Likely}, {0xA7420u, Confidence::Likely}, {0xA7160u, Confidence::Unverified}}};
+inline constexpr Item GetActiveRow{"CMenu::GetActiveRow", Kind::Function, "char __thiscall(CMenu* this)", {{0xA2560u, Confidence::Verified}, {0xA2730u, Confidence::Verified}, {0xA6E40u, Confidence::Verified}, {0xA6E80u, Confidence::Verified}, {0xA7720u, Confidence::Verified}, {0xA7710u, Confidence::Verified}, {0xA7300u, Confidence::Verified}}};
+inline constexpr Item GetItem{"CMenu::GetItem", Kind::Function, "char* __thiscall(CMenu* this, NUMBER nColumn, NUMBER nRow)", {{0xA24E0u, Confidence::Verified}, {0xA26B0u, Confidence::Verified}, {0xA6DC0u, Confidence::Verified}, {0xA6E00u, Confidence::Verified}, {0xA76A0u, Confidence::Verified}, {0xA7690u, Confidence::Verified}, {0xA7280u, Confidence::Verified}}};
+inline constexpr Item GetTitle{"CMenu::GetTitle", Kind::Function, "char* __thiscall(CMenu* this)", {{0xA2500u, Confidence::Verified}, {0xA26D0u, Confidence::Verified}, {0xA6DE0u, Confidence::Verified}, {0xA6E20u, Confidence::Verified}, {0xA76C0u, Confidence::Verified}, {0xA76B0u, Confidence::Verified}, {0xA72A0u, Confidence::Verified}}};
+inline constexpr Item Hide{"CMenu::Hide", Kind::Function, "void __thiscall(CMenu* this)", {{0xA24C0u, Confidence::Verified}, {0xA2690u, Confidence::Verified}, {0xA6DA0u, Confidence::Verified}, {0xA6DE0u, Confidence::Verified}, {0xA7680u, Confidence::Verified}, {0xA7670u, Confidence::Verified}, {0xA7260u, Confidence::Verified}}};
+inline constexpr Item MS{"CMenu::MS", Kind::Function, "char* __thiscall(CMenu* this, NUMBER nColumn, NUMBER nRow)", {{0xA2530u, Confidence::Verified}, {0xA2700u, Confidence::Verified}, {0xA6E10u, Confidence::Verified}, {0xA6E50u, Confidence::Verified}, {0xA76F0u, Confidence::Verified}, {0xA76E0u, Confidence::Verified}, {0xA72D0u, Confidence::Verified}}};
+inline constexpr Item SetColumnTitle{"CMenu::SetColumnTitle", Kind::Function, "void __thiscall(CMenu* this, NUMBER nColumn, const char* szText)", {{0xA2490u, Confidence::Verified}, {0xA2660u, Confidence::Verified}, {0xA6D70u, Confidence::Verified}, {0xA6DB0u, Confidence::Verified}, {0xA7610u, Confidence::Likely}, {0xA7600u, Confidence::Likely}, {0xA7230u, Confidence::Verified}}};
+inline constexpr Item SetTitle{"CMenu::SetTitle", Kind::Function, "void __thiscall(CMenu* this, const char* szText)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xA7540u, Confidence::Likely}, {0xA7530u, Confidence::Likely}, {0x0u, Confidence::Unknown}}};
+inline constexpr Item Show{"CMenu::Show", Kind::Function, "void __thiscall(CMenu* this)", {{0xA2590u, Confidence::Verified}, {0xA2760u, Confidence::Verified}, {0xA6E70u, Confidence::Verified}, {0xA6EB0u, Confidence::Verified}, {0xA7750u, Confidence::Verified}, {0xA7740u, Confidence::Verified}, {0xA7330u, Confidence::Verified}}};
+inline constexpr Item m_fFirstColumnWidth{"CMenu::m_fFirstColumnWidth", Kind::Member, "float", {{0x369u, Confidence::Verified}, {0x369u, Confidence::Verified}, {0x369u, Confidence::Verified}, {0x369u, Confidence::Verified}, {0x384u, Confidence::Verified}, {0x384u, Confidence::Verified}, {0x369u, Confidence::Verified}}};
+inline constexpr Item m_fPosX{"CMenu::m_fPosX", Kind::Member, "float", {{0x361u, Confidence::Verified}, {0x361u, Confidence::Verified}, {0x361u, Confidence::Verified}, {0x361u, Confidence::Verified}, {0x37Cu, Confidence::Verified}, {0x37Cu, Confidence::Verified}, {0x361u, Confidence::Verified}}};
+inline constexpr Item m_fPosY{"CMenu::m_fPosY", Kind::Member, "float", {{0x365u, Confidence::Verified}, {0x365u, Confidence::Verified}, {0x365u, Confidence::Verified}, {0x365u, Confidence::Verified}, {0x380u, Confidence::Verified}, {0x380u, Confidence::Verified}, {0x365u, Confidence::Verified}}};
+inline constexpr Item m_fSecondColumnWidth{"CMenu::m_fSecondColumnWidth", Kind::Member, "float", {{0x36Du, Confidence::Verified}, {0x36Du, Confidence::Verified}, {0x36Du, Confidence::Verified}, {0x36Du, Confidence::Verified}, {0x388u, Confidence::Verified}, {0x388u, Confidence::Verified}, {0x36Du, Confidence::Verified}}};
+inline constexpr Item m_interaction{"CMenu::m_interaction", Kind::Member, "CMenu::Interaction", {{0x372u, Confidence::Likely}, {0x372u, Confidence::Likely}, {0x372u, Confidence::Likely}, {0x372u, Confidence::Likely}, {0x38Du, Confidence::Likely}, {0x38Du, Confidence::Likely}, {0x372u, Confidence::Likely}}};
+inline constexpr Item m_nColumnCount{"CMenu::m_nColumnCount", Kind::Member, "unsigned char[2]", {{0x3B2u, Confidence::Unverified}, {0x3B2u, Confidence::Unverified}, {0x3B2u, Confidence::Unverified}, {0x3B2u, Confidence::Unverified}, {0x3CDu, Confidence::Unverified}, {0x3CDu, Confidence::Unverified}, {0x3B2u, Confidence::Unverified}}};
+inline constexpr Item m_nColumns{"CMenu::m_nColumns", Kind::Member, "unsigned char", {{0x371u, Confidence::Verified}, {0x371u, Confidence::Verified}, {0x371u, Confidence::Verified}, {0x371u, Confidence::Verified}, {0x38Cu, Confidence::Verified}, {0x38Cu, Confidence::Verified}, {0x371u, Confidence::Verified}}};
+inline constexpr Item m_nId{"CMenu::m_nId", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_panel{"CMenu::m_panel", Kind::Member, "GTAREF", {{0x3B4u, Confidence::Verified}, {0x3B4u, Confidence::Verified}, {0x3B4u, Confidence::Verified}, {0x3B4u, Confidence::Verified}, {0x3CFu, Confidence::Verified}, {0x3CFu, Confidence::Verified}, {0x3B4u, Confidence::Verified}}};
+inline constexpr Item m_szHeader{"CMenu::m_szHeader", Kind::Member, "char[2][32]", {{0x321u, Confidence::Verified}, {0x321u, Confidence::Verified}, {0x321u, Confidence::Verified}, {0x321u, Confidence::Verified}, {0x33Au, Confidence::Verified}, {0x33Au, Confidence::Verified}, {0x321u, Confidence::Verified}}};
+inline constexpr Item m_szItems{"CMenu::m_szItems", Kind::Member, "char[12][2][32]", {{0x21u, Confidence::Unverified}, {0x21u, Confidence::Unverified}, {0x21u, Confidence::Unverified}, {0x21u, Confidence::Unverified}, {0x22u, Confidence::Unverified}, {0x22u, Confidence::Unverified}, {0x21u, Confidence::Unverified}}};
+inline constexpr Item m_szTitle{"CMenu::m_szTitle", Kind::Member, "char[32]", {{0x1u, Confidence::Verified}, {0x1u, Confidence::Verified}, {0x1u, Confidence::Verified}, {0x1u, Confidence::Verified}, {0x1u, Confidence::Verified}, {0x1u, Confidence::Verified}, {0x1u, Confidence::Verified}}};
+}  // namespace CMenu
+
+namespace CMenu_Interaction {
+inline constexpr Item Size{"CMenu.Interaction::sizeof", Kind::Size, "", {{0x40u, Confidence::Unverified}, {0x40u, Confidence::Unverified}, {0x40u, Confidence::Unverified}, {0x40u, Confidence::Unverified}, {0x40u, Confidence::Unverified}, {0x40u, Confidence::Unverified}, {0x40u, Confidence::Unverified}}};
+inline constexpr Item m_bMenu{"CMenu.Interaction::m_bMenu", Kind::Member, "BOOL", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_bPadding{"CMenu.Interaction::m_bPadding", Kind::Member, "BOOL[3]", {{0x34u, Confidence::Unverified}, {0x34u, Confidence::Unverified}, {0x34u, Confidence::Unverified}, {0x34u, Confidence::Unverified}, {0x34u, Confidence::Unverified}, {0x34u, Confidence::Unverified}, {0x34u, Confidence::Unverified}}};
+inline constexpr Item m_bRow{"CMenu.Interaction::m_bRow", Kind::Member, "BOOL[12]", {{0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}}};
+}  // namespace CMenu_Interaction
+
+namespace CMenuPool {
+inline constexpr Item Size{"CMenuPool::sizeof", Kind::Size, "", {{0x402u, Confidence::Verified}, {0x402u, Confidence::Verified}, {0x402u, Confidence::Verified}, {0x402u, Confidence::Verified}, {0x402u, Confidence::Verified}, {0x402u, Confidence::Verified}, {0x402u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CMenuPool::CMenuPool", Kind::Function, "void __thiscall(CMenuPool* this)", {{0x7AB0u, Confidence::Verified}, {0x7AC0u, Confidence::Verified}, {0x7AE0u, Confidence::Verified}, {0x7AE0u, Confidence::Verified}, {0x7E50u, Confidence::Verified}, {0x7E60u, Confidence::Verified}, {0x7B40u, Confidence::Verified}}};
+inline constexpr Item Create{"CMenuPool::Create", Kind::Function, "CMenu* __thiscall(CMenuPool* this, NUMBER nId, const char* szTitle, float fX, float fY, char nColumns, float fFirstColumnWidth, float fSecondColumnWidth, const CMenu::Interaction* pInteraction)", {{0x7B00u, Confidence::Verified}, {0x7B10u, Confidence::Verified}, {0x7B30u, Confidence::Verified}, {0x7B30u, Confidence::Verified}, {0x7EA0u, Confidence::Verified}, {0x7EB0u, Confidence::Verified}, {0x7B90u, Confidence::Unverified}}};
+inline constexpr Item Delete{"CMenuPool::Delete", Kind::Function, "BOOL __thiscall(CMenuPool* this, NUMBER nId)", {{0x7BD0u, Confidence::Verified}, {0x7BE0u, Confidence::Verified}, {0x7C00u, Confidence::Verified}, {0x7C00u, Confidence::Verified}, {0x7F60u, Confidence::Verified}, {0x7F70u, Confidence::Verified}, {0x7C60u, Confidence::Verified}}};
+inline constexpr Item GetTextPointer{"CMenuPool::GetTextPointer", Kind::Function, "char* __thiscall(CMenuPool* this, const char* szName)", {{0x7CC0u, Confidence::Verified}, {0x7CD0u, Confidence::Verified}, {0x7CF0u, Confidence::Verified}, {0x7CF0u, Confidence::Verified}, {0x8050u, Confidence::Verified}, {0x8060u, Confidence::Verified}, {0x7D50u, Confidence::Verified}}};
+inline constexpr Item Hide{"CMenuPool::Hide", Kind::Function, "void __thiscall(CMenuPool* this, NUMBER nId)", {{0x7C80u, Confidence::Verified}, {0x7C90u, Confidence::Verified}, {0x7CB0u, Confidence::Verified}, {0x7CB0u, Confidence::Verified}, {0x8010u, Confidence::Verified}, {0x8020u, Confidence::Verified}, {0x7D10u, Confidence::Verified}}};
+inline constexpr Item Process{"CMenuPool::Process", Kind::Function, "void __thiscall(CMenuPool* this)", {{0x7E60u, Confidence::Verified}, {0x7E70u, Confidence::Verified}, {0x7E90u, Confidence::Verified}, {0x7E90u, Confidence::Verified}, {0x81F0u, Confidence::Verified}, {0x8200u, Confidence::Verified}, {0x7EF0u, Confidence::Verified}}};
+inline constexpr Item Show{"CMenuPool::Show", Kind::Function, "void __thiscall(CMenuPool* this, NUMBER nId)", {{0x7C20u, Confidence::Verified}, {0x7C30u, Confidence::Verified}, {0x7C50u, Confidence::Verified}, {0x7C50u, Confidence::Verified}, {0x7FB0u, Confidence::Verified}, {0x7FC0u, Confidence::Verified}, {0x7CB0u, Confidence::Verified}}};
+inline constexpr Item m_bCanceled{"CMenuPool::m_bCanceled", Kind::Member, "bool", {{0x401u, Confidence::Verified}, {0x401u, Confidence::Verified}, {0x401u, Confidence::Verified}, {0x401u, Confidence::Verified}, {0x401u, Confidence::Verified}, {0x401u, Confidence::Verified}, {0x401u, Confidence::Verified}}};
+inline constexpr Item m_bNotEmpty{"CMenuPool::m_bNotEmpty", Kind::Member, "BOOL[128]", {{0x200u, Confidence::Verified}, {0x200u, Confidence::Verified}, {0x200u, Confidence::Verified}, {0x200u, Confidence::Verified}, {0x200u, Confidence::Verified}, {0x200u, Confidence::Verified}, {0x200u, Confidence::Verified}}};
+inline constexpr Item m_nCurrent{"CMenuPool::m_nCurrent", Kind::Member, "unsigned char", {{0x400u, Confidence::Verified}, {0x400u, Confidence::Verified}, {0x400u, Confidence::Verified}, {0x400u, Confidence::Verified}, {0x400u, Confidence::Verified}, {0x400u, Confidence::Verified}, {0x400u, Confidence::Verified}}};
+inline constexpr Item m_pObject{"CMenuPool::m_pObject", Kind::Member, "CMenu*[128]", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CMenuPool::~CMenuPool", Kind::Function, "void __thiscall(CMenuPool* this)", {{0x7E20u, Confidence::Verified}, {0x7E30u, Confidence::Verified}, {0x7E50u, Confidence::Verified}, {0x7E50u, Confidence::Verified}, {0x81B0u, Confidence::Verified}, {0x81C0u, Confidence::Verified}, {0x7EB0u, Confidence::Verified}}};
+}  // namespace CMenuPool
+
 namespace CNetGame {
 inline constexpr Item Size{"CNetGame::sizeof", Kind::Size, "", {{0x3D1u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x3E2u, Confidence::Verified}, {0x3E2u, Confidence::Verified}, {0x3E2u, Confidence::Verified}, {0x3E2u, Confidence::Verified}, {0x3E2u, Confidence::Verified}}};
 inline constexpr Item Constructor{"CNetGame::CNetGame", Kind::Function, "void __thiscall(CNetGame* this, const char* szHostAddress, int nPort, const char* szNick, const char* szPass)", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xB5F0u, Confidence::Verified}, {0xB5F0u, Confidence::Verified}, {0xB920u, Confidence::Verified}, {0xB930u, Confidence::Verified}, {0xB610u, Confidence::Verified}}};
@@ -462,7 +988,7 @@ inline constexpr Item m_nPort{"CNetGame::m_nPort", Kind::Member, "int", {{0x225u
 inline constexpr Item m_pPools{"CNetGame::m_pPools", Kind::Member, "Pools*", {{0x3CDu, Confidence::Verified}, {0x3C5u, Confidence::Verified}, {0x3DEu, Confidence::Verified}, {0x3DEu, Confidence::Verified}, {0x3DEu, Confidence::Verified}, {0x3DEu, Confidence::Verified}, {0x3DEu, Confidence::Verified}}};
 inline constexpr Item m_pRakClient{"CNetGame::m_pRakClient", Kind::Member, "RakClientInterface*", {{0x3C9u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x2Cu, Confidence::Verified}}};
 inline constexpr Item m_pSettings{"CNetGame::m_pSettings", Kind::Member, "Settings*", {{0x3C5u, Confidence::Verified}, {0x3C1u, Confidence::Verified}, {0x3D5u, Confidence::Verified}, {0x3D5u, Confidence::Verified}, {0x3D5u, Confidence::Verified}, {0x3D5u, Confidence::Verified}, {0x3D5u, Confidence::Verified}}};
-inline constexpr Item m_szHostAddress{"CNetGame::m_szHostAddress", Kind::Member, "char[257]", {{0x20u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}}};
+inline constexpr Item m_szHostAddress{"CNetGame::m_szHostAddress", Kind::Member, "char[257]", {{0x20u, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}}};
 inline constexpr Item m_szHostname{"CNetGame::m_szHostname", Kind::Member, "char[257]", {{0x121u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x131u, Confidence::Verified}, {0x131u, Confidence::Verified}, {0x131u, Confidence::Verified}, {0x131u, Confidence::Verified}, {0x131u, Confidence::Verified}}};
 inline constexpr Item pad_0{"CNetGame::pad_0", Kind::Member, "char[32]", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
 inline constexpr Item pad_2{"CNetGame::pad_2", Kind::Member, "char[5]", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x3D9u, Confidence::Verified}, {0x3D9u, Confidence::Verified}, {0x3D9u, Confidence::Verified}, {0x3D9u, Confidence::Verified}, {0x3D9u, Confidence::Verified}}};
@@ -508,6 +1034,370 @@ inline constexpr Item m_nWorldTimeHour{"CNetGame.Settings::m_nWorldTimeHour", Ki
 inline constexpr Item m_nWorldTimeMinute{"CNetGame.Settings::m_nWorldTimeMinute", Kind::Member, "unsigned char", {{0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}}};
 }  // namespace CNetGame_Settings
 
+namespace CNetStats {
+inline constexpr Item Size{"CNetStats::sizeof", Kind::Size, "", {{0x18u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CNetStats::CNetStats", Kind::Function, "void __thiscall(CNetStats* this, IDirect3DDevice9* pDevice)", {{0x5D220u, Confidence::Likely}, {0x5D300u, Confidence::Verified}, {0x605C0u, Confidence::Verified}, {0x605C0u, Confidence::Verified}, {0x60CF0u, Confidence::Verified}, {0x60D40u, Confidence::Verified}, {0x607C0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CNetStats::Draw", Kind::Function, "void __thiscall(CNetStats* this)", {{0x5D250u, Confidence::Verified}, {0x5D330u, Confidence::Verified}, {0x605F0u, Confidence::Verified}, {0x605F0u, Confidence::Verified}, {0x60D20u, Confidence::Verified}, {0x60D70u, Confidence::Verified}, {0x607F0u, Confidence::Verified}}};
+inline constexpr Item Instance{"CNetStats::Instance", Kind::Global, "CNetStats*", {{0x21A0D0u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x26E8B4u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x26EB6Cu, Confidence::Verified}, {0x2AC9FCu, Confidence::Verified}}};
+inline constexpr Item m_dwBPSDownload{"CNetStats::m_dwBPSDownload", Kind::Member, "unsigned long", {{0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}}};
+inline constexpr Item m_dwBPSUpload{"CNetStats::m_dwBPSUpload", Kind::Member, "unsigned long", {{0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+inline constexpr Item m_dwLastTotalBytesRecv{"CNetStats::m_dwLastTotalBytesRecv", Kind::Member, "unsigned long", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_dwLastTotalBytesSent{"CNetStats::m_dwLastTotalBytesSent", Kind::Member, "unsigned long", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_dwLastUpdateTick{"CNetStats::m_dwLastUpdateTick", Kind::Member, "unsigned long", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CNetStats::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}}};
+}  // namespace CNetStats
+
+namespace CObject {
+inline constexpr Item Size{"CObject::sizeof", Kind::Size, "", {{0x1199u, Confidence::Verified}, {0x1199u, Confidence::Verified}, {0x119Cu, Confidence::Verified}, {0x119Cu, Confidence::Verified}, {0x119Cu, Confidence::Verified}, {0x119Cu, Confidence::Verified}, {0x119Cu, Confidence::Verified}}};
+inline constexpr Item AttachToObject{"CObject::AttachToObject", Kind::Function, "void __thiscall(CObject* this, CObject* pObject)", {{0xA2C60u, Confidence::Likely}, {0xA2E30u, Confidence::Likely}, {0xA79F0u, Confidence::Likely}, {0xA7A30u, Confidence::Likely}, {0xA82D0u, Confidence::Likely}, {0xA82C0u, Confidence::Likely}, {0xA7EB0u, Confidence::Likely}}};
+inline constexpr Item AttachToVehicle{"CObject::AttachToVehicle", Kind::Function, "void __thiscall(CObject* this, CVehicle* pVehicle pVehicle)", {{0xA2BE0u, Confidence::Likely}, {0xA2DB0u, Confidence::Likely}, {0xA7970u, Confidence::Likely}, {0xA79B0u, Confidence::Likely}, {0xA8250u, Confidence::Likely}, {0xA8240u, Confidence::Likely}, {0xA7E30u, Confidence::Likely}}};
+inline constexpr Item AttachedToMovingEntity{"CObject::AttachedToMovingEntity", Kind::Function, "BOOL __thiscall(CObject* this)", {{0xA2E60u, Confidence::Verified}, {0xA3030u, Confidence::Verified}, {0xA7BF0u, Confidence::Verified}, {0xA7C30u, Confidence::Verified}, {0xA84D0u, Confidence::Verified}, {0xA84C0u, Confidence::Verified}, {0xA80B0u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CObject::CObject", Kind::Function, "void __thiscall(CObject* this, int nModel, CVector position, CVector rotation, float fDrawDistance, int arg5)", {{0xA3AB0u, Confidence::Verified}, {0xA3C80u, Confidence::Verified}, {0xA8840u, Confidence::Verified}, {0xA8880u, Confidence::Verified}, {0xA9120u, Confidence::Verified}, {0xA9110u, Confidence::Verified}, {0xA8D00u, Confidence::Verified}}};
+inline constexpr Item ConstructMaterialText{"CObject::ConstructMaterialText", Kind::Function, "void __thiscall(CObject* this)", {{0xA47F0u, Confidence::Verified}, {0xA49C0u, Confidence::Verified}, {0xA9610u, Confidence::Verified}, {0xA9650u, Confidence::Verified}, {0xA9EF0u, Confidence::Verified}, {0xA9EE0u, Confidence::Verified}, {0xA9AD0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CObject::Draw", Kind::Function, "void __thiscall(CObject* this)", {{0xA48A0u, Confidence::Verified}, {0xA4A70u, Confidence::Verified}, {0xA96C0u, Confidence::Verified}, {0xA9700u, Confidence::Verified}, {0xA9FA0u, Confidence::Verified}, {0xA9F90u, Confidence::Verified}, {0xA9B80u, Confidence::Verified}}};
+inline constexpr Item GetDistance{"CObject::GetDistance", Kind::Function, "float __thiscall(CObject* this, const CMatrix* pMatrix)", {{0xA2960u, Confidence::Verified}, {0xA2B30u, Confidence::Verified}, {0xA76F0u, Confidence::Verified}, {0xA7730u, Confidence::Verified}, {0xA7FD0u, Confidence::Verified}, {0xA7FC0u, Confidence::Verified}, {0xA7BB0u, Confidence::Verified}}};
+inline constexpr Item GetMaterialSize{"CObject::GetMaterialSize", Kind::Function, "bool __thiscall(CObject* this, int nSize, int* x, int* y)", {{0xA3620u, Confidence::Verified}, {0xA37F0u, Confidence::Verified}, {0xA83B0u, Confidence::Verified}, {0xA83F0u, Confidence::Verified}, {0xA8C90u, Confidence::Verified}, {0xA8C80u, Confidence::Verified}, {0xA8870u, Confidence::Verified}}};
+inline constexpr Item Process{"CObject::Process", Kind::Function, "void __thiscall(CObject* this, float fTimeElapsed)", {{0xA3F70u, Confidence::Verified}, {0xA4140u, Confidence::Verified}, {0xA8D80u, Confidence::Verified}, {0xA8DC0u, Confidence::Verified}, {0xA9660u, Confidence::Verified}, {0xA9650u, Confidence::Verified}, {0xA9240u, Confidence::Verified}}};
+inline constexpr Item Render{"CObject::Render", Kind::Function, "void __thiscall(CObject* this)", {{0xA3900u, Confidence::Verified}, {0xA3AD0u, Confidence::Verified}, {0xA8690u, Confidence::Verified}, {0xA86D0u, Confidence::Verified}, {0xA8F70u, Confidence::Verified}, {0xA8F60u, Confidence::Verified}, {0xA8B50u, Confidence::Verified}}};
+inline constexpr Item Rotate{"CObject::Rotate", Kind::Function, "void __thiscall(CObject* this, CVector vRotation)", {{0xA2D60u, Confidence::Verified}, {0xA2F30u, Confidence::Verified}, {0xA7AF0u, Confidence::Verified}, {0xA7B30u, Confidence::Verified}, {0xA83D0u, Confidence::Verified}, {0xA83C0u, Confidence::Verified}, {0xA7FB0u, Confidence::Verified}}};
+inline constexpr Item SetAttachedToObject{"CObject::SetAttachedToObject", Kind::Function, "void __thiscall(CObject* this, ID nId, const CVector* pOffset, const CVector* pRotation, char a5)", {{0xA2B40u, Confidence::Verified}, {0xA2D10u, Confidence::Verified}, {0xA78D0u, Confidence::Verified}, {0xA7910u, Confidence::Verified}, {0xA81B0u, Confidence::Verified}, {0xA81A0u, Confidence::Verified}, {0xA7D90u, Confidence::Verified}}};
+inline constexpr Item SetAttachedToVehicle{"CObject::SetAttachedToVehicle", Kind::Function, "void __thiscall(CObject* this, ID nId, const CVector* pOffset, const CVector* pRotation)", {{0xA2AB0u, Confidence::Verified}, {0xA2C80u, Confidence::Verified}, {0xA7840u, Confidence::Verified}, {0xA7880u, Confidence::Verified}, {0xA8120u, Confidence::Verified}, {0xA8110u, Confidence::Verified}, {0xA7D00u, Confidence::Verified}}};
+inline constexpr Item SetMaterial{"CObject::SetMaterial", Kind::Function, "void __thiscall(CObject* this, int nModel, int nIndex, const char* szTxd, const char* szTexture, D3DCOLOR color)", {{0xA2ED0u, Confidence::Verified}, {0xA30A0u, Confidence::Verified}, {0xA7C60u, Confidence::Verified}, {0xA7CA0u, Confidence::Verified}, {0xA8540u, Confidence::Verified}, {0xA8530u, Confidence::Verified}, {0xA8120u, Confidence::Verified}}};
+inline constexpr Item SetMaterialText{"CObject::SetMaterialText", Kind::Function, "void __thiscall(CObject* this, int nIndex, const char* szText, char nMaterialSize, const char* szFont, char nFontSize, bool bBold, D3DCOLOR fontColor, D3DCOLOR backgroundColor, char align)", {{0xA3050u, Confidence::Verified}, {0xA3220u, Confidence::Verified}, {0xA7DE0u, Confidence::Verified}, {0xA7E20u, Confidence::Verified}, {0xA86C0u, Confidence::Verified}, {0xA86B0u, Confidence::Verified}, {0xA82A0u, Confidence::Verified}}};
+inline constexpr Item SetRotation{"CObject::SetRotation", Kind::Function, "void __thiscall(CObject* this, const CVector* pRotation)", {{0xA2A40u, Confidence::Verified}, {0xA2C10u, Confidence::Verified}, {0xA77D0u, Confidence::Verified}, {0xA7810u, Confidence::Verified}, {0xA80B0u, Confidence::Verified}, {0xA80A0u, Confidence::Verified}, {0xA7C90u, Confidence::Verified}}};
+inline constexpr Item ShutdownMaterialText{"CObject::ShutdownMaterialText", Kind::Function, "void __thiscall(CObject* this)", {{0xA3870u, Confidence::Verified}, {0xA3A40u, Confidence::Verified}, {0xA8600u, Confidence::Verified}, {0xA8640u, Confidence::Verified}, {0xA8EE0u, Confidence::Verified}, {0xA8ED0u, Confidence::Verified}, {0xA8AC0u, Confidence::Verified}}};
+inline constexpr Item Stop{"CObject::Stop", Kind::Function, "void __thiscall(CObject* this)", {{0xA29D0u, Confidence::Verified}, {0xA2BA0u, Confidence::Verified}, {0xA7760u, Confidence::Verified}, {0xA77A0u, Confidence::Verified}, {0xA8040u, Confidence::Verified}, {0xA8030u, Confidence::Verified}, {0xA7C20u, Confidence::Verified}}};
+inline constexpr Item field_58{"CObject::field_58", Kind::Member, "float", {{0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}}};
+inline constexpr Item m_attachOffset{"CObject::m_attachOffset", Kind::Member, "CVector", {{0xC2u, Confidence::Likely}, {0xC2u, Confidence::Likely}, {0xC2u, Confidence::Likely}, {0xC2u, Confidence::Likely}, {0xC2u, Confidence::Likely}, {0xC2u, Confidence::Likely}, {0xC2u, Confidence::Likely}}};
+inline constexpr Item m_attachRotation{"CObject::m_attachRotation", Kind::Member, "CVector", {{0xCEu, Confidence::Likely}, {0xCEu, Confidence::Likely}, {0xCEu, Confidence::Likely}, {0xCEu, Confidence::Likely}, {0xCEu, Confidence::Likely}, {0xCEu, Confidence::Likely}, {0xCEu, Confidence::Likely}}};
+inline constexpr Item m_bDontCollideWithCamera{"CObject::m_bDontCollideWithCamera", Kind::Member, "bool", {{0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}}};
+inline constexpr Item m_bDrawLast{"CObject::m_bDrawLast", Kind::Member, "bool", {{0x6Cu, Confidence::Verified}, {0x6Cu, Confidence::Verified}, {0x6Cu, Confidence::Verified}, {0x6Cu, Confidence::Verified}, {0x6Cu, Confidence::Verified}, {0x6Cu, Confidence::Verified}, {0x6Cu, Confidence::Verified}}};
+inline constexpr Item m_bHasCustomMaterial{"CObject::m_bHasCustomMaterial", Kind::Member, "BOOL", {{0x118Bu, Confidence::Verified}, {0x118Bu, Confidence::Verified}, {0x118Bu, Confidence::Verified}, {0x118Bu, Confidence::Verified}, {0x118Bu, Confidence::Verified}, {0x118Bu, Confidence::Verified}, {0x118Bu, Confidence::Verified}}};
+inline constexpr Item m_bMoving{"CObject::m_bMoving", Kind::Member, "char", {{0x1AFu, Confidence::Verified}, {0x1AFu, Confidence::Verified}, {0x1AFu, Confidence::Verified}, {0x1AFu, Confidence::Verified}, {0x1AFu, Confidence::Verified}, {0x1AFu, Confidence::Verified}, {0x1AFu, Confidence::Verified}}};
+inline constexpr Item m_bSyncRotation{"CObject::m_bSyncRotation", Kind::Member, "bool", {{0xDAu, Confidence::Verified}, {0xDAu, Confidence::Verified}, {0xDAu, Confidence::Verified}, {0xDAu, Confidence::Verified}, {0xDAu, Confidence::Verified}, {0xDAu, Confidence::Verified}, {0xDAu, Confidence::Verified}}};
+inline constexpr Item m_fDistanceToCamera{"CObject::m_fDistanceToCamera", Kind::Member, "float", {{0x68u, Confidence::Verified}, {0x68u, Confidence::Verified}, {0x68u, Confidence::Verified}, {0x68u, Confidence::Verified}, {0x68u, Confidence::Verified}, {0x68u, Confidence::Verified}, {0x68u, Confidence::Verified}}};
+inline constexpr Item m_fDrawDistance{"CObject::m_fDrawDistance", Kind::Member, "float", {{0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}}};
+inline constexpr Item m_fSpeed{"CObject::m_fSpeed", Kind::Member, "float", {{0x1B0u, Confidence::Verified}, {0x1B0u, Confidence::Verified}, {0x1B0u, Confidence::Verified}, {0x1B0u, Confidence::Verified}, {0x1B0u, Confidence::Verified}, {0x1B0u, Confidence::Verified}, {0x1B0u, Confidence::Verified}}};
+inline constexpr Item m_material{"CObject::m_material", Kind::Member, "CObject::ObjectMaterial", {{0x217u, Confidence::Likely}, {0x217u, Confidence::Likely}, {0x217u, Confidence::Likely}, {0x217u, Confidence::Likely}, {0x217u, Confidence::Likely}, {0x217u, Confidence::Likely}, {0x217u, Confidence::Likely}}};
+inline constexpr Item m_nAttachedToObject{"CObject::m_nAttachedToObject", Kind::Member, "ID", {{0xC0u, Confidence::Verified}, {0xC0u, Confidence::Verified}, {0xC0u, Confidence::Verified}, {0xC0u, Confidence::Verified}, {0xC0u, Confidence::Verified}, {0xC0u, Confidence::Verified}, {0xC0u, Confidence::Verified}}};
+inline constexpr Item m_nAttachedToVehicle{"CObject::m_nAttachedToVehicle", Kind::Member, "ID", {{0xBEu, Confidence::Verified}, {0xBEu, Confidence::Verified}, {0xBEu, Confidence::Verified}, {0xBEu, Confidence::Verified}, {0xBEu, Confidence::Verified}, {0xBEu, Confidence::Verified}, {0xBEu, Confidence::Verified}}};
+inline constexpr Item m_nModel{"CObject::m_nModel", Kind::Member, "int", {{0x4Eu, Confidence::Verified}, {0x4Eu, Confidence::Verified}, {0x4Eu, Confidence::Verified}, {0x4Eu, Confidence::Verified}, {0x4Eu, Confidence::Verified}, {0x4Eu, Confidence::Verified}, {0x4Eu, Confidence::Verified}}};
+inline constexpr Item m_position{"CObject::m_position", Kind::Member, "CVector", {{0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}}};
+inline constexpr Item m_rotation{"CObject::m_rotation", Kind::Member, "CVector", {{0xADu, Confidence::Verified}, {0xADu, Confidence::Verified}, {0xADu, Confidence::Verified}, {0xADu, Confidence::Verified}, {0xADu, Confidence::Verified}, {0xADu, Confidence::Verified}, {0xADu, Confidence::Verified}}};
+inline constexpr Item m_targetMatrix{"CObject::m_targetMatrix", Kind::Member, "CMatrix", {{0xDBu, Confidence::Likely}, {0xDBu, Confidence::Likely}, {0xDBu, Confidence::Likely}, {0xDBu, Confidence::Likely}, {0xDBu, Confidence::Likely}, {0xDBu, Confidence::Likely}, {0xDBu, Confidence::Likely}}};
+inline constexpr Item pad_0{"CObject::pad_0", Kind::Member, "char[6]", {{0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}}};
+inline constexpr Item pad_1{"CObject::pad_1", Kind::Member, "char", {{0x52u, Confidence::Verified}, {0x52u, Confidence::Verified}, {0x52u, Confidence::Verified}, {0x52u, Confidence::Verified}, {0x52u, Confidence::Verified}, {0x52u, Confidence::Verified}, {0x52u, Confidence::Verified}}};
+inline constexpr Item pad_2{"CObject::pad_2", Kind::Member, "char[64]", {{0x6Du, Confidence::Unverified}, {0x6Du, Confidence::Unverified}, {0x6Du, Confidence::Unverified}, {0x6Du, Confidence::Unverified}, {0x6Du, Confidence::Unverified}, {0x6Du, Confidence::Unverified}, {0x6Du, Confidence::Unverified}}};
+inline constexpr Item pad_3{"CObject::pad_3", Kind::Member, "char[5]", {{0xB9u, Confidence::Verified}, {0xB9u, Confidence::Verified}, {0xB9u, Confidence::Verified}, {0xB9u, Confidence::Verified}, {0xB9u, Confidence::Verified}, {0xB9u, Confidence::Verified}, {0xB9u, Confidence::Verified}}};
+inline constexpr Item pad_4{"CObject::pad_4", Kind::Member, "char[148]", {{0x11Bu, Confidence::Likely}, {0x11Bu, Confidence::Likely}, {0x11Bu, Confidence::Likely}, {0x11Bu, Confidence::Likely}, {0x11Bu, Confidence::Likely}, {0x11Bu, Confidence::Likely}, {0x11Bu, Confidence::Likely}}};
+inline constexpr Item pad_5{"CObject::pad_5", Kind::Member, "char[99]", {{0x1B4u, Confidence::Verified}, {0x1B4u, Confidence::Verified}, {0x1B4u, Confidence::Verified}, {0x1B4u, Confidence::Verified}, {0x1B4u, Confidence::Verified}, {0x1B4u, Confidence::Verified}, {0x1B4u, Confidence::Verified}}};
+inline constexpr Item pad_9{"CObject::pad_9", Kind::Member, "char[10]", {{0x118Fu, Confidence::Likely}, {0x118Fu, Confidence::Likely}, {0x118Fu, Confidence::Likely}, {0x118Fu, Confidence::Likely}, {0x118Fu, Confidence::Likely}, {0x118Fu, Confidence::Likely}, {0x118Fu, Confidence::Likely}}};
+}  // namespace CObject
+
+namespace CObject_ObjectMaterial {
+inline constexpr Item Size{"CObject.ObjectMaterial::sizeof", Kind::Size, "", {{0xF74u, Confidence::Likely}, {0xF74u, Confidence::Likely}, {0xF74u, Confidence::Likely}, {0xF74u, Confidence::Likely}, {0xF74u, Confidence::Likely}, {0xF74u, Confidence::Likely}, {0xF74u, Confidence::Likely}}};
+inline constexpr Item m_bTextureWasCreated{"CObject.ObjectMaterial::m_bTextureWasCreated", Kind::Member, "BOOL[16]", {{0x104u, Confidence::Likely}, {0x104u, Confidence::Likely}, {0x104u, Confidence::Likely}, {0x104u, Confidence::Likely}, {0x104u, Confidence::Likely}, {0x104u, Confidence::Likely}, {0x104u, Confidence::Likely}}};
+inline constexpr Item m_color{"CObject.ObjectMaterial::m_color", Kind::Member, "D3DCOLOR[16]", {{0x40u, Confidence::Likely}, {0x40u, Confidence::Likely}, {0x40u, Confidence::Likely}, {0x40u, Confidence::Likely}, {0x40u, Confidence::Likely}, {0x40u, Confidence::Likely}, {0x40u, Confidence::Likely}}};
+inline constexpr Item m_nType{"CObject.ObjectMaterial::m_nType", Kind::Member, "int[16]", {{0xC4u, Confidence::Likely}, {0xC4u, Confidence::Likely}, {0xC4u, Confidence::Likely}, {0xC4u, Confidence::Likely}, {0xC4u, Confidence::Likely}, {0xC4u, Confidence::Likely}, {0xC4u, Confidence::Likely}}};
+inline constexpr Item m_pBackgroundTexture{"CObject.ObjectMaterial::m_pBackgroundTexture", Kind::Member, "IDirect3DTexture9*[16]", {{0xEF4u, Confidence::Likely}, {0xEF4u, Confidence::Likely}, {0xEF4u, Confidence::Likely}, {0xEF4u, Confidence::Likely}, {0xEF4u, Confidence::Likely}, {0xEF4u, Confidence::Likely}, {0xEF4u, Confidence::Likely}}};
+inline constexpr Item m_pSprite{"CObject.ObjectMaterial::m_pSprite", Kind::Member, "::CSprite2d*[16]", {{0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}}};
+inline constexpr Item m_pTextBackground{"CObject.ObjectMaterial::m_pTextBackground", Kind::Member, "::RwTexture*[16]", {{0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}}};
+inline constexpr Item m_pTexture{"CObject.ObjectMaterial::m_pTexture", Kind::Member, "IDirect3DTexture9*[16]", {{0xF34u, Confidence::Likely}, {0xF34u, Confidence::Likely}, {0xF34u, Confidence::Likely}, {0xF34u, Confidence::Likely}, {0xF34u, Confidence::Likely}, {0xF34u, Confidence::Likely}, {0xF34u, Confidence::Likely}}};
+inline constexpr Item m_szText{"CObject.ObjectMaterial::m_szText", Kind::Member, "char*[16]", {{0xEB4u, Confidence::Likely}, {0xEB4u, Confidence::Likely}, {0xEB4u, Confidence::Likely}, {0xEB4u, Confidence::Likely}, {0xEB4u, Confidence::Likely}, {0xEB4u, Confidence::Likely}, {0xEB4u, Confidence::Likely}}};
+inline constexpr Item m_textInfo{"CObject.ObjectMaterial::m_textInfo", Kind::Member, "MaterialText[16]", {{0x144u, Confidence::Likely}, {0x144u, Confidence::Likely}, {0x144u, Confidence::Likely}, {0x144u, Confidence::Likely}, {0x144u, Confidence::Likely}, {0x144u, Confidence::Likely}, {0x144u, Confidence::Likely}}};
+inline constexpr Item pad_6{"CObject.ObjectMaterial::pad_6", Kind::Member, "char[68]", {{0x80u, Confidence::Likely}, {0x80u, Confidence::Likely}, {0x80u, Confidence::Likely}, {0x80u, Confidence::Likely}, {0x80u, Confidence::Likely}, {0x80u, Confidence::Likely}, {0x80u, Confidence::Likely}}};
+}  // namespace CObject_ObjectMaterial
+
+namespace CObject_ObjectMaterial_MaterialText {
+inline constexpr Item Size{"CObject.ObjectMaterial.MaterialText::sizeof", Kind::Size, "", {{0xD7u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xD7u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xD7u, Confidence::Unverified}, {0xD7u, Confidence::Unverified}}};
+inline constexpr Item m_align{"CObject.ObjectMaterial.MaterialText::m_align", Kind::Member, "char", {{0xD6u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xD6u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xD6u, Confidence::Unverified}, {0xD6u, Confidence::Unverified}}};
+inline constexpr Item m_bBold{"CObject.ObjectMaterial.MaterialText::m_bBold", Kind::Member, "bool", {{0xCDu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xCDu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xCDu, Confidence::Unverified}, {0xCDu, Confidence::Unverified}}};
+inline constexpr Item m_backgroundColor{"CObject.ObjectMaterial.MaterialText::m_backgroundColor", Kind::Member, "D3DCOLOR", {{0xD2u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xD2u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xD2u, Confidence::Unverified}, {0xD2u, Confidence::Unverified}}};
+inline constexpr Item m_fontColor{"CObject.ObjectMaterial.MaterialText::m_fontColor", Kind::Member, "D3DCOLOR", {{0xCEu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xCEu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xCEu, Confidence::Unverified}, {0xCEu, Confidence::Unverified}}};
+inline constexpr Item m_nFontSize{"CObject.ObjectMaterial.MaterialText::m_nFontSize", Kind::Member, "char", {{0xCCu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xCCu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xCCu, Confidence::Unverified}, {0xCCu, Confidence::Unverified}}};
+inline constexpr Item m_nMaterialIndex{"CObject.ObjectMaterial.MaterialText::m_nMaterialIndex", Kind::Member, "char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_nMaterialSize{"CObject.ObjectMaterial.MaterialText::m_nMaterialSize", Kind::Member, "char", {{0x8Au, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x8Au, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x8Au, Confidence::Unverified}, {0x8Au, Confidence::Unverified}}};
+inline constexpr Item m_szFont{"CObject.ObjectMaterial.MaterialText::m_szFont", Kind::Member, "char[65]", {{0x8Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x8Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x8Bu, Confidence::Unverified}, {0x8Bu, Confidence::Unverified}}};
+inline constexpr Item pad_0{"CObject.ObjectMaterial.MaterialText::pad_0", Kind::Member, "char[137]", {{0x1u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1u, Confidence::Unverified}, {0x1u, Confidence::Unverified}}};
+}  // namespace CObject_ObjectMaterial_MaterialText
+
+namespace CObjectEdit {
+inline constexpr Item Size{"CObjectEdit::sizeof", Kind::Size, "", {{0x117u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x117u, Confidence::Verified}, {0x117u, Confidence::Verified}, {0x117u, Confidence::Verified}, {0x117u, Confidence::Verified}, {0x117u, Confidence::Verified}}};
+inline constexpr Item ApplyChanges{"CObjectEdit::ApplyChanges", Kind::Function, "void __thiscall(CObjectEdit* this, ObjectEditProcessType type, float diff)", {{0x6EE80u, Confidence::Verified}, {0x6EF20u, Confidence::Verified}, {0x72D70u, Confidence::Verified}, {0x72D70u, Confidence::Verified}, {0x73490u, Confidence::Verified}, {0x73460u, Confidence::Verified}, {0x72F00u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CObjectEdit::CObjectEdit", Kind::Function, "void __thiscall(CObjectEdit* this, IDirect3DDevice9* RefDevice)", {{0x6D580u, Confidence::Verified}, {0x6D620u, Confidence::Verified}, {0x71470u, Confidence::Verified}, {0x71470u, Confidence::Verified}, {0x71B90u, Confidence::Verified}, {0x71B60u, Confidence::Verified}, {0x71600u, Confidence::Verified}}};
+inline constexpr Item Disable{"CObjectEdit::Disable", Kind::Function, "void __thiscall(CObjectEdit* this, BOOL result)", {{0x6E5E0u, Confidence::Verified}, {0x6E680u, Confidence::Verified}, {0x724D0u, Confidence::Verified}, {0x724D0u, Confidence::Verified}, {0x72BF0u, Confidence::Verified}, {0x72BC0u, Confidence::Verified}, {0x72660u, Confidence::Verified}}};
+inline constexpr Item EnterEditObject{"CObjectEdit::EnterEditObject", Kind::Function, "void __thiscall(CObjectEdit* this, ID object_id, BOOL player_object)", {{0x6DE40u, Confidence::Verified}, {0x6DEE0u, Confidence::Verified}, {0x71D30u, Confidence::Verified}, {0x71D30u, Confidence::Verified}, {0x72450u, Confidence::Verified}, {0x72420u, Confidence::Verified}, {0x71EC0u, Confidence::Verified}}};
+inline constexpr Item GetMaxSizeChar{"CObjectEdit::GetMaxSizeChar", Kind::Function, "const char* __cdecl()", {{0x6D9B0u, Confidence::Likely}, {0x6DA50u, Confidence::Likely}, {0x718A0u, Confidence::Likely}, {0x718A0u, Confidence::Likely}, {0x71FC0u, Confidence::Likely}, {0x71F90u, Confidence::Likely}, {0x71A30u, Confidence::Likely}}};
+inline constexpr Item GetRenderChar{"CObjectEdit::GetRenderChar", Kind::Function, "const char* __thiscall(CObjectEdit* this, BOOL for_big_font)", {{0x6D9C0u, Confidence::Verified}, {0x6DA60u, Confidence::Verified}, {0x718B0u, Confidence::Verified}, {0x718B0u, Confidence::Verified}, {0x71FD0u, Confidence::Verified}, {0x71FA0u, Confidence::Verified}, {0x71A40u, Confidence::Verified}}};
+inline constexpr Item Instance{"CObjectEdit::Instance", Kind::Global, "CObjectEdit*", {{0x21A0C4u, Confidence::Verified}, {0x21A0CCu, Confidence::Verified}, {0x26E8A8u, Confidence::Verified}, {0x26E8A8u, Confidence::Verified}, {0x26E9D8u, Confidence::Verified}, {0x26EB60u, Confidence::Verified}, {0x2AC9F0u, Confidence::Verified}}};
+inline constexpr Item MsgProc{"CObjectEdit::MsgProc", Kind::Function, "BOOL __thiscall(CObjectEdit* this, int uMsg, int wParam, int lParam)", {{0x6EF70u, Confidence::Verified}, {0x6F010u, Confidence::Verified}, {0x72E60u, Confidence::Verified}, {0x72E60u, Confidence::Verified}, {0x73580u, Confidence::Verified}, {0x73550u, Confidence::Verified}, {0x72FF0u, Confidence::Verified}}};
+inline constexpr Item ProcessMouseMove{"CObjectEdit::ProcessMouseMove", Kind::Function, "float __thiscall(CObjectEdit* this)", {{0x6EEA0u, Confidence::Verified}, {0x6EF40u, Confidence::Verified}, {0x72D90u, Confidence::Verified}, {0x72D90u, Confidence::Verified}, {0x734B0u, Confidence::Verified}, {0x73480u, Confidence::Verified}, {0x72F20u, Confidence::Verified}}};
+inline constexpr Item Render{"CObjectEdit::Render", Kind::Function, "void __thiscall(CObjectEdit* this)", {{0x6F1A0u, Confidence::Verified}, {0x6F240u, Confidence::Verified}, {0x73090u, Confidence::Verified}, {0x73090u, Confidence::Verified}, {0x737B0u, Confidence::Verified}, {0x73780u, Confidence::Verified}, {0x73220u, Confidence::Verified}}};
+inline constexpr Item RenderAxes{"CObjectEdit::RenderAxes", Kind::Function, "int __thiscall(CObjectEdit* this, CMatrix* a2, float linesize)", {{0x6D740u, Confidence::Verified}, {0x6D7E0u, Confidence::Verified}, {0x71630u, Confidence::Verified}, {0x71630u, Confidence::Verified}, {0x71D50u, Confidence::Verified}, {0x71D20u, Confidence::Verified}, {0x717C0u, Confidence::Verified}}};
+inline constexpr Item RenderControlsForObject{"CObjectEdit::RenderControlsForObject", Kind::Function, "BOOL __thiscall(CObjectEdit* this, CMatrix* object_matrix, float linesize)", {{0x6E650u, Confidence::Verified}, {0x6E6F0u, Confidence::Verified}, {0x72540u, Confidence::Verified}, {0x72540u, Confidence::Verified}, {0x72C60u, Confidence::Verified}, {0x72C30u, Confidence::Verified}, {0x726D0u, Confidence::Verified}}};
+inline constexpr Item ResetMousePos{"CObjectEdit::ResetMousePos", Kind::Function, "void __thiscall(CObjectEdit* this)", {{0x6DDE0u, Confidence::Verified}, {0x6DE80u, Confidence::Verified}, {0x71CD0u, Confidence::Verified}, {0x71CD0u, Confidence::Verified}, {0x723F0u, Confidence::Verified}, {0x723C0u, Confidence::Verified}, {0x71E60u, Confidence::Verified}}};
+inline constexpr Item SendAttachedEditEndNotification{"CObjectEdit::SendAttachedEditEndNotification", Kind::Function, "void __thiscall(CObjectEdit* this, int response)", {{0x6E4E0u, Confidence::Verified}, {0x6E580u, Confidence::Verified}, {0x723D0u, Confidence::Verified}, {0x723D0u, Confidence::Verified}, {0x72AF0u, Confidence::Verified}, {0x72AC0u, Confidence::Verified}, {0x72560u, Confidence::Verified}}};
+inline constexpr Item SendEditEndNotification{"CObjectEdit::SendEditEndNotification", Kind::Function, "void __thiscall(CObjectEdit* this, int response)", {{0x6E2D0u, Confidence::Verified}, {0x6E370u, Confidence::Verified}, {0x721C0u, Confidence::Verified}, {0x721C0u, Confidence::Verified}, {0x728E0u, Confidence::Verified}, {0x728B0u, Confidence::Verified}, {0x72350u, Confidence::Verified}}};
+inline constexpr Item SetEditMode{"CObjectEdit::SetEditMode", Kind::Function, "void __thiscall(CObjectEdit* this, ObjectEditMode mode)", {{0x6DC10u, Confidence::Verified}, {0x6DCB0u, Confidence::Verified}, {0x71B00u, Confidence::Verified}, {0x71B00u, Confidence::Verified}, {0x72220u, Confidence::Verified}, {0x721F0u, Confidence::Verified}, {0x71C90u, Confidence::Verified}}};
+inline constexpr Item TryChangeProcessType{"CObjectEdit::TryChangeProcessType", Kind::Function, "void __thiscall(CObjectEdit* this)", {{0x6DAC0u, Confidence::Verified}, {0x6DBA0u, Confidence::Verified}, {0x719B0u, Confidence::Verified}, {0x719B0u, Confidence::Verified}, {0x720D0u, Confidence::Verified}, {0x720A0u, Confidence::Verified}, {0x71B40u, Confidence::Verified}}};
+inline constexpr Item WorldToScreen{"CObjectEdit::WorldToScreen", Kind::Function, "float __thiscall(CObjectEdit* this, CVector* in, float* out)", {{0x6D640u, Confidence::Verified}, {0x6D6E0u, Confidence::Verified}, {0x71530u, Confidence::Verified}, {0x71530u, Confidence::Verified}, {0x71C50u, Confidence::Verified}, {0x71C20u, Confidence::Verified}, {0x716C0u, Confidence::Verified}}};
+inline constexpr Item m_CharMaxSize{"CObjectEdit::m_CharMaxSize", Kind::Member, "CPoint", {{0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}}};
+inline constexpr Item m_CursorPosInGame{"CObjectEdit::m_CursorPosInGame", Kind::Member, "CPoint", {{0xAFu, Confidence::Likely}, {0xAFu, Confidence::Likely}, {0xAFu, Confidence::Likely}, {0xAFu, Confidence::Likely}, {0xAFu, Confidence::Likely}, {0xAFu, Confidence::Likely}, {0xAFu, Confidence::Likely}}};
+inline constexpr Item m_EditStartPos{"CObjectEdit::m_EditStartPos", Kind::Member, "CPoint", {{0xA7u, Confidence::Likely}, {0xA7u, Confidence::Likely}, {0xA7u, Confidence::Likely}, {0xA7u, Confidence::Likely}, {0xA7u, Confidence::Likely}, {0xA7u, Confidence::Likely}, {0xA7u, Confidence::Likely}}};
+inline constexpr Item m_PositionButtonRect{"CObjectEdit::m_PositionButtonRect", Kind::Member, "CRect", {{0x38u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x38u, Confidence::Unverified}, {0x38u, Confidence::Unverified}, {0x38u, Confidence::Unverified}, {0x38u, Confidence::Unverified}, {0x38u, Confidence::Unverified}}};
+inline constexpr Item m_RotationButtonRect{"CObjectEdit::m_RotationButtonRect", Kind::Member, "CRect", {{0x48u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x48u, Confidence::Unverified}, {0x48u, Confidence::Unverified}, {0x48u, Confidence::Unverified}, {0x48u, Confidence::Unverified}, {0x48u, Confidence::Unverified}}};
+inline constexpr Item m_SaveButtonRect{"CObjectEdit::m_SaveButtonRect", Kind::Member, "CRect", {{0x68u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x68u, Confidence::Unverified}, {0x68u, Confidence::Unverified}, {0x68u, Confidence::Unverified}, {0x68u, Confidence::Unverified}, {0x68u, Confidence::Unverified}}};
+inline constexpr Item m_ScaleButtonRect{"CObjectEdit::m_ScaleButtonRect", Kind::Member, "CRect", {{0x58u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x58u, Confidence::Unverified}, {0x58u, Confidence::Unverified}, {0x58u, Confidence::Unverified}, {0x58u, Confidence::Unverified}, {0x58u, Confidence::Unverified}}};
+inline constexpr Item m_bEditingRightNow{"CObjectEdit::m_bEditingRightNow", Kind::Member, "bool", {{0xA3u, Confidence::Verified}, {0xA3u, Confidence::Verified}, {0xA3u, Confidence::Verified}, {0xA3u, Confidence::Verified}, {0xA3u, Confidence::Verified}, {0xA3u, Confidence::Verified}, {0xA3u, Confidence::Verified}}};
+inline constexpr Item m_bEnabled{"CObjectEdit::m_bEnabled", Kind::Member, "BOOL", {{0x80u, Confidence::Verified}, {0x80u, Confidence::Verified}, {0x80u, Confidence::Verified}, {0x80u, Confidence::Verified}, {0x80u, Confidence::Verified}, {0x80u, Confidence::Verified}, {0x80u, Confidence::Verified}}};
+inline constexpr Item m_bIsPlayerObject{"CObjectEdit::m_bIsPlayerObject", Kind::Member, "BOOL", {{0x8Eu, Confidence::Verified}, {0x8Eu, Confidence::Verified}, {0x8Eu, Confidence::Verified}, {0x8Eu, Confidence::Verified}, {0x8Eu, Confidence::Verified}, {0x8Eu, Confidence::Verified}, {0x8Eu, Confidence::Verified}}};
+inline constexpr Item m_bObjectXSizeYCoordDiffMoreThanX{"CObjectEdit::m_bObjectXSizeYCoordDiffMoreThanX", Kind::Member, "BOOL", {{0xB7u, Confidence::Verified}, {0xB7u, Confidence::Verified}, {0xB7u, Confidence::Verified}, {0xB7u, Confidence::Verified}, {0xB7u, Confidence::Verified}, {0xB7u, Confidence::Verified}, {0xB7u, Confidence::Verified}}};
+inline constexpr Item m_bObjectYSizeYCoordDiffMoreThanX{"CObjectEdit::m_bObjectYSizeYCoordDiffMoreThanX", Kind::Member, "BOOL", {{0xBBu, Confidence::Verified}, {0xBBu, Confidence::Verified}, {0xBBu, Confidence::Verified}, {0xBBu, Confidence::Verified}, {0xBBu, Confidence::Verified}, {0xBBu, Confidence::Verified}, {0xBBu, Confidence::Verified}}};
+inline constexpr Item m_bObjectZSizeYCoordDiffMoreThanX{"CObjectEdit::m_bObjectZSizeYCoordDiffMoreThanX", Kind::Member, "BOOL", {{0xBFu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xBFu, Confidence::Verified}, {0xBFu, Confidence::Verified}, {0xBFu, Confidence::Verified}, {0xBFu, Confidence::Verified}, {0xBFu, Confidence::Verified}}};
+inline constexpr Item m_bRenderScaleButton{"CObjectEdit::m_bRenderScaleButton", Kind::Member, "bool", {{0xA2u, Confidence::Verified}, {0xA2u, Confidence::Verified}, {0xA2u, Confidence::Verified}, {0xA2u, Confidence::Verified}, {0xA2u, Confidence::Verified}, {0xA2u, Confidence::Verified}, {0xA2u, Confidence::Verified}}};
+inline constexpr Item m_bRenderedThisFrame{"CObjectEdit::m_bRenderedThisFrame", Kind::Member, "BOOL", {{0x84u, Confidence::Verified}, {0x84u, Confidence::Verified}, {0x84u, Confidence::Verified}, {0x84u, Confidence::Verified}, {0x84u, Confidence::Verified}, {0x84u, Confidence::Verified}, {0x84u, Confidence::Verified}}};
+inline constexpr Item m_bTopXOfObjectIsOnLeftOfScreen{"CObjectEdit::m_bTopXOfObjectIsOnLeftOfScreen", Kind::Member, "bool", {{0xA4u, Confidence::Verified}, {0xA4u, Confidence::Verified}, {0xA4u, Confidence::Verified}, {0xA4u, Confidence::Verified}, {0xA4u, Confidence::Verified}, {0xA4u, Confidence::Verified}, {0xA4u, Confidence::Verified}}};
+inline constexpr Item m_bTopYOfObjectIsOnLeftOfScreen{"CObjectEdit::m_bTopYOfObjectIsOnLeftOfScreen", Kind::Member, "bool", {{0xA5u, Confidence::Verified}, {0xA5u, Confidence::Verified}, {0xA5u, Confidence::Verified}, {0xA5u, Confidence::Verified}, {0xA5u, Confidence::Verified}, {0xA5u, Confidence::Verified}, {0xA5u, Confidence::Verified}}};
+inline constexpr Item m_bTopZOfObjectIsOnLeftOfScreen{"CObjectEdit::m_bTopZOfObjectIsOnLeftOfScreen", Kind::Member, "bool", {{0xA6u, Confidence::Verified}, {0xA6u, Confidence::Verified}, {0xA6u, Confidence::Verified}, {0xA6u, Confidence::Verified}, {0xA6u, Confidence::Verified}, {0xA6u, Confidence::Verified}, {0xA6u, Confidence::Verified}}};
+inline constexpr Item m_entityMatrix{"CObjectEdit::m_entityMatrix", Kind::Member, "CMatrix", {{0xC3u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xC3u, Confidence::Unverified}, {0xC3u, Confidence::Unverified}, {0xC3u, Confidence::Unverified}, {0xC3u, Confidence::Unverified}, {0xC3u, Confidence::Unverified}}};
+inline constexpr Item m_nAttachedObjectIndex{"CObjectEdit::m_nAttachedObjectIndex", Kind::Member, "unsigned int", {{0x8Au, Confidence::Verified}, {0x8Au, Confidence::Verified}, {0x8Au, Confidence::Verified}, {0x8Au, Confidence::Verified}, {0x8Au, Confidence::Verified}, {0x8Au, Confidence::Verified}, {0x8Au, Confidence::Verified}}};
+inline constexpr Item m_nEditMode{"CObjectEdit::m_nEditMode", Kind::Member, "int", {{0x7Cu, Confidence::Verified}, {0x7Cu, Confidence::Verified}, {0x7Cu, Confidence::Verified}, {0x7Cu, Confidence::Verified}, {0x7Cu, Confidence::Verified}, {0x7Cu, Confidence::Verified}, {0x7Cu, Confidence::Verified}}};
+inline constexpr Item m_nEditObjectId{"CObjectEdit::m_nEditObjectId", Kind::Member, "ID", {{0x88u, Confidence::Verified}, {0x88u, Confidence::Verified}, {0x88u, Confidence::Verified}, {0x88u, Confidence::Verified}, {0x88u, Confidence::Verified}, {0x88u, Confidence::Verified}, {0x88u, Confidence::Verified}}};
+inline constexpr Item m_nEditType{"CObjectEdit::m_nEditType", Kind::Member, "int", {{0x78u, Confidence::Verified}, {0x78u, Confidence::Verified}, {0x78u, Confidence::Verified}, {0x78u, Confidence::Verified}, {0x78u, Confidence::Verified}, {0x78u, Confidence::Verified}, {0x78u, Confidence::Verified}}};
+inline constexpr Item m_nLastSentNotificationTick{"CObjectEdit::m_nLastSentNotificationTick", Kind::Member, "unsigned int", {{0x9Eu, Confidence::Unverified}, {0x9Eu, Confidence::Verified}, {0x9Eu, Confidence::Verified}, {0x9Eu, Confidence::Verified}, {0x9Eu, Confidence::Verified}, {0x9Eu, Confidence::Verified}, {0x9Eu, Confidence::Verified}}};
+inline constexpr Item m_nProcessType{"CObjectEdit::m_nProcessType", Kind::Member, "int", {{0x113u, Confidence::Verified}, {0x113u, Confidence::Verified}, {0x113u, Confidence::Verified}, {0x113u, Confidence::Verified}, {0x113u, Confidence::Verified}, {0x113u, Confidence::Verified}, {0x113u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CObjectEdit::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x103u, Confidence::Verified}, {0x103u, Confidence::Verified}, {0x103u, Confidence::Verified}, {0x103u, Confidence::Verified}, {0x103u, Confidence::Verified}, {0x103u, Confidence::Verified}, {0x103u, Confidence::Verified}}};
+inline constexpr Item m_pIconFontBig{"CObjectEdit::m_pIconFontBig", Kind::Member, "ID3DXFont*", {{0x10Fu, Confidence::Verified}, {0x10Fu, Confidence::Verified}, {0x10Fu, Confidence::Verified}, {0x10Fu, Confidence::Verified}, {0x10Fu, Confidence::Verified}, {0x10Fu, Confidence::Verified}, {0x10Fu, Confidence::Verified}}};
+inline constexpr Item m_pIconFontSmall{"CObjectEdit::m_pIconFontSmall", Kind::Member, "ID3DXFont*", {{0x10Bu, Confidence::Likely}, {0x10Bu, Confidence::Likely}, {0x10Bu, Confidence::Likely}, {0x10Bu, Confidence::Likely}, {0x10Bu, Confidence::Likely}, {0x10Bu, Confidence::Likely}, {0x10Bu, Confidence::Likely}}};
+inline constexpr Item m_pLine{"CObjectEdit::m_pLine", Kind::Member, "ID3DXLine*", {{0x107u, Confidence::Verified}, {0x107u, Confidence::Verified}, {0x107u, Confidence::Verified}, {0x107u, Confidence::Verified}, {0x107u, Confidence::Verified}, {0x107u, Confidence::Verified}, {0x107u, Confidence::Verified}}};
+inline constexpr Item m_vRotation{"CObjectEdit::m_vRotation", Kind::Member, "CVector", {{0x92u, Confidence::Likely}, {0x92u, Confidence::Likely}, {0x92u, Confidence::Likely}, {0x92u, Confidence::Likely}, {0x92u, Confidence::Likely}, {0x92u, Confidence::Likely}, {0x92u, Confidence::Likely}}};
+inline constexpr Item m_xAxisButtonRect{"CObjectEdit::m_xAxisButtonRect", Kind::Member, "CRect", {{0x8u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}}};
+inline constexpr Item m_yAxisButtonRect{"CObjectEdit::m_yAxisButtonRect", Kind::Member, "CRect", {{0x18u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x18u, Confidence::Unverified}, {0x18u, Confidence::Unverified}, {0x18u, Confidence::Unverified}, {0x18u, Confidence::Unverified}, {0x18u, Confidence::Unverified}}};
+inline constexpr Item m_zAxisButtonRect{"CObjectEdit::m_zAxisButtonRect", Kind::Member, "CRect", {{0x28u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x28u, Confidence::Unverified}, {0x28u, Confidence::Unverified}, {0x28u, Confidence::Unverified}, {0x28u, Confidence::Unverified}, {0x28u, Confidence::Unverified}}};
+}  // namespace CObjectEdit
+
+namespace CObjectMaterialText {
+inline constexpr Item Size{"CObjectMaterialText::sizeof", Kind::Size, "", {{0xCu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+inline constexpr Item Constructor{"CObjectMaterialText::CObjectMaterialText", Kind::Function, "void __thiscall(CObjectMaterialText* this, IDirect3DDevice9* pDevice)", {{0x6C2A0u, Confidence::Verified}, {0x6C340u, Confidence::Verified}, {0x70190u, Confidence::Verified}, {0x70190u, Confidence::Verified}, {0x708B0u, Confidence::Verified}, {0x70880u, Confidence::Verified}, {0x70320u, Confidence::Verified}}};
+inline constexpr Item Create{"CObjectMaterialText::Create", Kind::Function, "IDirect3DTexture9* __thiscall(CObjectMaterialText* this, const char* szText, const char* szFont, char nFontSize, int nBgSizeX, int nBgSizeY, D3DCOLOR fontColor, D3DCOLOR bgColor, bool bBold, char align)", {{0x6C2D0u, Confidence::Verified}, {0x6C370u, Confidence::Verified}, {0x701C0u, Confidence::Verified}, {0x701C0u, Confidence::Verified}, {0x708E0u, Confidence::Verified}, {0x708B0u, Confidence::Verified}, {0x70350u, Confidence::Verified}}};
+inline constexpr Item Instance{"CObjectMaterialText::Instance", Kind::Global, "CObjectMaterialText*", {{0x21A104u, Confidence::Verified}, {0x21A10Cu, Confidence::Verified}, {0x26E8ECu, Confidence::Verified}, {0x26E8ECu, Confidence::Verified}, {0x26EA1Cu, Confidence::Verified}, {0x26EBA4u, Confidence::Verified}, {0x2ACA34u, Confidence::Verified}}};
+inline constexpr Item OnLostDevice{"CObjectMaterialText::OnLostDevice", Kind::Function, "void __thiscall(CObjectMaterialText* this)", {{0x6C250u, Confidence::Verified}, {0x6C2F0u, Confidence::Verified}, {0x70140u, Confidence::Verified}, {0x70140u, Confidence::Verified}, {0x70860u, Confidence::Verified}, {0x70830u, Confidence::Verified}, {0x702D0u, Confidence::Verified}}};
+inline constexpr Item OnResetDevice{"CObjectMaterialText::OnResetDevice", Kind::Function, "void __thiscall(CObjectMaterialText* this)", {{0x6C280u, Confidence::Verified}, {0x6C320u, Confidence::Verified}, {0x70170u, Confidence::Verified}, {0x70170u, Confidence::Verified}, {0x70890u, Confidence::Verified}, {0x70860u, Confidence::Verified}, {0x70300u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CObjectMaterialText::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pSprite{"CObjectMaterialText::m_pSprite", Kind::Member, "ID3DXSprite*", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_pSprite_0{"CObjectMaterialText::m_pSprite_0", Kind::Member, "ID3DXSprite*", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CObjectMaterialText::~CObjectMaterialText", Kind::Function, "void __thiscall(CObjectMaterialText* this)", {{0x6C2C0u, Confidence::Likely}, {0x6C360u, Confidence::Likely}, {0x701B0u, Confidence::Likely}, {0x701B0u, Confidence::Likely}, {0x708D0u, Confidence::Likely}, {0x708A0u, Confidence::Likely}, {0x70340u, Confidence::Likely}}};
+}  // namespace CObjectMaterialText
+
+namespace CObjectPool {
+inline constexpr Item Size{"CObjectPool::sizeof", Kind::Size, "", {{0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x1F44u, Confidence::Verified}, {0x41A4u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CObjectPool::CObjectPool", Kind::Function, "void __thiscall(CObjectPool* this)", {{0xF3A0u, Confidence::Verified}, {0xF450u, Confidence::Verified}, {0x124B0u, Confidence::Verified}, {0x124B0u, Confidence::Verified}, {0x127D0u, Confidence::Verified}, {0x12800u, Confidence::Verified}, {0x12700u, Confidence::Verified}}};
+inline constexpr Item ConstructMaterials{"CObjectPool::ConstructMaterials", Kind::Function, "void __thiscall(CObjectPool* this)", {{0xF660u, Confidence::Likely}, {0xF710u, Confidence::Likely}, {0x127C0u, Confidence::Likely}, {0x127C0u, Confidence::Likely}, {0x12AE0u, Confidence::Likely}, {0x12B10u, Confidence::Likely}, {0x12A10u, Confidence::Likely}}};
+inline constexpr Item Create{"CObjectPool::Create", Kind::Function, "BOOL __thiscall(CObjectPool* this, ID nId, int nModel, CVector position, CVector rotation, float fDrawDistance)", {{0xF470u, Confidence::Likely}, {0xF520u, Confidence::Likely}, {0x12580u, Confidence::Verified}, {0x12580u, Confidence::Verified}, {0x128A0u, Confidence::Verified}, {0x128D0u, Confidence::Verified}, {0x127D0u, Confidence::Verified}}};
+inline constexpr Item Delete{"CObjectPool::Delete", Kind::Function, "BOOL __thiscall(CObjectPool* this, ID nId)", {{0xF3F0u, Confidence::Verified}, {0xF4A0u, Confidence::Verified}, {0x12500u, Confidence::Verified}, {0x12500u, Confidence::Verified}, {0x12820u, Confidence::Verified}, {0x12850u, Confidence::Verified}, {0x12750u, Confidence::Verified}}};
+inline constexpr Item Draw{"CObjectPool::Draw", Kind::Function, "void __thiscall(CObjectPool* this)", {{0xF6E0u, Confidence::Verified}, {0xF790u, Confidence::Verified}, {0x12840u, Confidence::Verified}, {0x12840u, Confidence::Verified}, {0x12B60u, Confidence::Verified}, {0x12B90u, Confidence::Verified}, {0x12A90u, Confidence::Verified}}};
+inline constexpr Item DrawLast{"CObjectPool::DrawLast", Kind::Function, "void __thiscall(CObjectPool* this)", {{0xF720u, Confidence::Verified}, {0xF7D0u, Confidence::Verified}, {0x12880u, Confidence::Verified}, {0x12880u, Confidence::Verified}, {0x12BA0u, Confidence::Verified}, {0x12BD0u, Confidence::Verified}, {0x12AD0u, Confidence::Verified}}};
+inline constexpr Item Find{"CObjectPool::Find", Kind::Function, "CObject* __thiscall(CObjectPool* this, ::CObject* pGameObject)", {{0xF520u, Confidence::Verified}, {0xF5D0u, Confidence::Verified}, {0x12680u, Confidence::Verified}, {0x12680u, Confidence::Verified}, {0x129A0u, Confidence::Verified}, {0x129D0u, Confidence::Verified}, {0x128D0u, Confidence::Verified}}};
+inline constexpr Item Get{"CObjectPool::Get", Kind::Function, "CObject* __thiscall(CObjectPool* this, ID nId)", {{0x2DD0u, Confidence::Verified}, {0x2DD0u, Confidence::Verified}, {0x2DC0u, Confidence::Verified}, {0x2DC0u, Confidence::Verified}, {0x2DE0u, Confidence::Verified}, {0x2DE0u, Confidence::Verified}, {0x2E10u, Confidence::Verified}}};
+inline constexpr Item GetCount{"CObjectPool::GetCount", Kind::Function, "int __thiscall(CObjectPool* this)", {{0xF3D0u, Confidence::Verified}, {0xF480u, Confidence::Verified}, {0x124E0u, Confidence::Verified}, {0x124E0u, Confidence::Verified}, {0x12800u, Confidence::Verified}, {0x12830u, Confidence::Verified}, {0x12730u, Confidence::Verified}}};
+inline constexpr Item GetId{"CObjectPool::GetId", Kind::Function, "int __thiscall(CObjectPool* this, ::CObject* pObject)", {{0xF560u, Confidence::Verified}, {0xF610u, Confidence::Verified}, {0x126C0u, Confidence::Verified}, {0x126C0u, Confidence::Verified}, {0x129E0u, Confidence::Verified}, {0x12A10u, Confidence::Verified}, {0x12910u, Confidence::Verified}}};
+inline constexpr Item LastProcess{"CObjectPool::LastProcess", Kind::Global, "TICK", {{0x1049B0u, Confidence::Verified}, {0x1049B0u, Confidence::Verified}, {0x118A34u, Confidence::Verified}, {0x118A34u, Confidence::Verified}, {0x118A54u, Confidence::Verified}, {0x118A54u, Confidence::Verified}, {0x156B74u, Confidence::Verified}}};
+inline constexpr Item Process{"CObjectPool::Process", Kind::Function, "void __thiscall(CObjectPool* this)", {{0xF5A0u, Confidence::Verified}, {0xF650u, Confidence::Verified}, {0x12700u, Confidence::Verified}, {0x12700u, Confidence::Verified}, {0x12A20u, Confidence::Verified}, {0x12A50u, Confidence::Verified}, {0x12950u, Confidence::Verified}}};
+inline constexpr Item ShutdownMaterials{"CObjectPool::ShutdownMaterials", Kind::Function, "void __thiscall(CObjectPool* this)", {{0xF6A0u, Confidence::Likely}, {0xF750u, Confidence::Likely}, {0x12800u, Confidence::Likely}, {0x12800u, Confidence::Likely}, {0x12B20u, Confidence::Likely}, {0x12B50u, Confidence::Likely}, {0x12A50u, Confidence::Likely}}};
+inline constexpr Item UpdateLargestId{"CObjectPool::UpdateLargestId", Kind::Function, "void __thiscall(CObjectPool* this)", {{0xF340u, Confidence::Verified}, {0xF3F0u, Confidence::Verified}, {0x12450u, Confidence::Verified}, {0x12450u, Confidence::Verified}, {0x12770u, Confidence::Verified}, {0x127A0u, Confidence::Verified}, {0x126A0u, Confidence::Likely}}};
+inline constexpr Item m_bNotEmpty{"CObjectPool::m_bNotEmpty", Kind::Member, "BOOL[1000]", {{0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}}};
+inline constexpr Item m_nLargestId{"CObjectPool::m_nLargestId", Kind::Member, "int", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pObject{"CObjectPool::m_pObject", Kind::Member, "CObject*[1000]", {{0xFA4u, Confidence::Verified}, {0xFA4u, Confidence::Verified}, {0xFA4u, Confidence::Verified}, {0xFA4u, Confidence::Verified}, {0xFA4u, Confidence::Verified}, {0xFA4u, Confidence::Verified}, {0x20D4u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CObjectPool::~CObjectPool", Kind::Function, "void __thiscall(CObjectPool* this)", {{0xFCB0u, Confidence::Verified}, {0xFD60u, Confidence::Verified}, {0x12E10u, Confidence::Verified}, {0x12E10u, Confidence::Verified}, {0x13130u, Confidence::Verified}, {0x13160u, Confidence::Verified}, {0x13060u, Confidence::Verified}}};
+}  // namespace CObjectPool
+
+namespace CObjectSelection {
+inline constexpr Item Size{"CObjectSelection::sizeof", Kind::Size, "", {{0x6u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}, {0x6u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CObjectSelection::CObjectSelection", Kind::Function, "void __thiscall(CObjectSelection* this)", {{0x69320u, Confidence::Verified}, {0x693F0u, Confidence::Verified}, {0x6D290u, Confidence::Verified}, {0x6D290u, Confidence::Verified}, {0x6D9C0u, Confidence::Verified}, {0x6DA00u, Confidence::Verified}, {0x6D440u, Confidence::Verified}}};
+inline constexpr Item DefineObject{"CObjectSelection::DefineObject", Kind::Function, "ID __thiscall(CObjectSelection* this)", {{0x69330u, Confidence::Verified}, {0x69400u, Confidence::Verified}, {0x6D2A0u, Confidence::Verified}, {0x6D2A0u, Confidence::Verified}, {0x6D9D0u, Confidence::Verified}, {0x6DA10u, Confidence::Verified}, {0x6D450u, Confidence::Verified}}};
+inline constexpr Item Draw{"CObjectSelection::Draw", Kind::Function, "void __thiscall(CObjectSelection* this)", {{0x69520u, Confidence::Verified}, {0x695F0u, Confidence::Verified}, {0x6D490u, Confidence::Verified}, {0x6D490u, Confidence::Verified}, {0x6DBC0u, Confidence::Verified}, {0x6DC00u, Confidence::Verified}, {0x6D640u, Confidence::Verified}}};
+inline constexpr Item DrawLabels{"CObjectSelection::DrawLabels", Kind::Function, "void __thiscall(CObjectSelection* this)", {{0x69380u, Confidence::Verified}, {0x69450u, Confidence::Verified}, {0x6D2F0u, Confidence::Verified}, {0x6D2F0u, Confidence::Verified}, {0x6DA20u, Confidence::Verified}, {0x6DA60u, Confidence::Verified}, {0x6D4A0u, Confidence::Verified}}};
+inline constexpr Item Enable{"CObjectSelection::Enable", Kind::Function, "void __thiscall(CObjectSelection* this, BOOL bEnable)", {{0x694A0u, Confidence::Verified}, {0x69570u, Confidence::Verified}, {0x6D410u, Confidence::Verified}, {0x6D410u, Confidence::Verified}, {0x6DB40u, Confidence::Verified}, {0x6DB80u, Confidence::Verified}, {0x6D5C0u, Confidence::Verified}}};
+inline constexpr Item Instance{"CObjectSelection::Instance", Kind::Global, "CObjectSelection*", {{0x21A0C8u, Confidence::Verified}, {0x21A0D0u, Confidence::Verified}, {0x26E8ACu, Confidence::Verified}, {0x26E8ACu, Confidence::Verified}, {0x26E9DCu, Confidence::Verified}, {0x26EB64u, Confidence::Verified}, {0x2AC9F4u, Confidence::Verified}}};
+inline constexpr Item MsgProc{"CObjectSelection::MsgProc", Kind::Function, "BOOL __thiscall(CObjectSelection* this, int uMsg, int wParam, int lParam)", {{0x69760u, Confidence::Verified}, {0x69830u, Confidence::Verified}, {0x6D6D0u, Confidence::Verified}, {0x6D6D0u, Confidence::Verified}, {0x6DE00u, Confidence::Verified}, {0x6DE40u, Confidence::Verified}, {0x6D880u, Confidence::Verified}}};
+inline constexpr Item SendNotification{"CObjectSelection::SendNotification", Kind::Function, "void __thiscall(CObjectSelection* this)", {{0x695F0u, Confidence::Verified}, {0x696C0u, Confidence::Verified}, {0x6D560u, Confidence::Verified}, {0x6D560u, Confidence::Verified}, {0x6DC90u, Confidence::Verified}, {0x6DCD0u, Confidence::Verified}, {0x6D710u, Confidence::Verified}}};
+inline constexpr Item m_bIsActive{"CObjectSelection::m_bIsActive", Kind::Member, "BOOL", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_nHoveredObject{"CObjectSelection::m_nHoveredObject", Kind::Member, "ID", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+}  // namespace CObjectSelection
+
+namespace CPed {
+inline constexpr Item Size{"CPed::sizeof", Kind::Size, "", {{0x32Du, Confidence::Verified}, {0x32Du, Confidence::Verified}, {0x32Du, Confidence::Verified}, {0x32Du, Confidence::Verified}, {0x32Du, Confidence::Verified}, {0x32Du, Confidence::Verified}, {0x32Du, Confidence::Verified}}};
+inline constexpr Item AddAccessory{"CPed::AddAccessory", Kind::Function, "void __thiscall(CPed* this, int nSlot, const Accessory* pInfo)", {{0xAB3E0u, Confidence::Likely}, {0xAB5B0u, Confidence::Likely}, {0xB0240u, Confidence::Verified}, {0xB0280u, Confidence::Verified}, {0xB0B20u, Confidence::Verified}, {0xB0B10u, Confidence::Verified}, {0xB0710u, Confidence::Verified}}};
+inline constexpr Item ApplyCommandTask{"CPed::ApplyCommandTask", Kind::Function, "void __thiscall(CPed* this, const char* szName, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11)", {{0xA8870u, Confidence::Verified}, {0xA8A40u, Confidence::Verified}, {0xAD700u, Confidence::Verified}, {0xAD740u, Confidence::Verified}, {0xADFE0u, Confidence::Verified}, {0xADFD0u, Confidence::Verified}, {0xADBD0u, Confidence::Verified}}};
+inline constexpr Item ApplyStuff{"CPed::ApplyStuff", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA8540u, Confidence::Verified}, {0xA8710u, Confidence::Verified}, {0xAD3D0u, Confidence::Verified}, {0xAD410u, Confidence::Verified}, {0xADCB0u, Confidence::Verified}, {0xADCA0u, Confidence::Verified}, {0xAD8A0u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CPed::CPed", Kind::Function, "void __thiscall(CPed* this)", {{0xA6330u, Confidence::Verified}, {0xA6500u, Confidence::Verified}, {0xAB1A0u, Confidence::Verified}, {0xAB1E0u, Confidence::Verified}, {0xABA80u, Confidence::Verified}, {0xABA70u, Confidence::Verified}, {0xAB690u, Confidence::Verified}}};
+inline constexpr Item CPed_unsigned_char{"CPed::CPed_unsigned_char", Kind::Function, "void __thiscall(CPed* this, unsigned char nPlayerNumber, int nModel, CVector position, float fRotation)", {{0xAB580u, Confidence::Verified}, {0xAB750u, Confidence::Verified}, {0xB0410u, Confidence::Verified}, {0xB0450u, Confidence::Verified}, {0xB0CF0u, Confidence::Verified}, {0xB0CE0u, Confidence::Verified}, {0xB08E0u, Confidence::Verified}}};
+inline constexpr Item ClearWeapons{"CPed::ClearWeapons", Kind::Function, "void __thiscall(CPed* this)", {{0xA68D0u, Confidence::Verified}, {0xA6AA0u, Confidence::Verified}, {0xAB740u, Confidence::Verified}, {0xAB780u, Confidence::Verified}, {0xAC020u, Confidence::Verified}, {0xAC010u, Confidence::Verified}, {0xABC30u, Confidence::Verified}}};
+inline constexpr Item CreateArrow{"CPed::CreateArrow", Kind::Function, "void __thiscall(CPed* this, int nColor)", {{0xAA000u, Confidence::Verified}, {0xAA1D0u, Confidence::Verified}, {0xAEE60u, Confidence::Verified}, {0xAEEA0u, Confidence::Verified}, {0xAF740u, Confidence::Verified}, {0xAF730u, Confidence::Verified}, {0xAF330u, Confidence::Verified}}};
+inline constexpr Item CurrentWeaponHasAmmo{"CPed::CurrentWeaponHasAmmo", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA6A20u, Confidence::Verified}, {0xA6BF0u, Confidence::Verified}, {0xAB890u, Confidence::Verified}, {0xAB8D0u, Confidence::Verified}, {0xAC170u, Confidence::Verified}, {0xAC160u, Confidence::Verified}, {0xABD80u, Confidence::Verified}}};
+inline constexpr Item DeleteAccessory{"CPed::DeleteAccessory", Kind::Function, "void __thiscall(CPed* this, int nSlot)", {{0xA96F0u, Confidence::Verified}, {0xA98C0u, Confidence::Verified}, {0xAE580u, Confidence::Verified}, {0xAE5C0u, Confidence::Verified}, {0xAEE60u, Confidence::Verified}, {0xAEE50u, Confidence::Verified}, {0xAEA50u, Confidence::Verified}}};
+inline constexpr Item DeleteAllAccessories{"CPed::DeleteAllAccessories", Kind::Function, "void __thiscall(CPed* this)", {{0xAB380u, Confidence::Verified}, {0xAB550u, Confidence::Verified}, {0xB01E0u, Confidence::Verified}, {0xB0220u, Confidence::Verified}, {0xB0AC0u, Confidence::Verified}, {0xB0AB0u, Confidence::Verified}, {0xB06B0u, Confidence::Verified}}};
+inline constexpr Item DeleteArrow{"CPed::DeleteArrow", Kind::Function, "void __thiscall(CPed* this)", {{0xA6570u, Confidence::Verified}, {0xA6740u, Confidence::Verified}, {0xAB3E0u, Confidence::Verified}, {0xAB420u, Confidence::Verified}, {0xABCC0u, Confidence::Verified}, {0xABCB0u, Confidence::Verified}, {0xAB8D0u, Confidence::Verified}}};
+inline constexpr Item Destroy{"CPed::Destroy", Kind::Function, "void __thiscall(CPed* this)", {{0xAB840u, Confidence::Verified}, {0xABA10u, Confidence::Verified}, {0xB06D0u, Confidence::Verified}, {0xB0710u, Confidence::Verified}, {0xB0FB0u, Confidence::Verified}, {0xB0FA0u, Confidence::Verified}, {0xB0BA0u, Confidence::Verified}}};
+inline constexpr Item DestroyCommandTask{"CPed::DestroyCommandTask", Kind::Function, "void __thiscall(CPed* this)", {{0xA88C0u, Confidence::Verified}, {0xA8A90u, Confidence::Verified}, {0xAD750u, Confidence::Verified}, {0xAD790u, Confidence::Verified}, {0xAE030u, Confidence::Verified}, {0xAE020u, Confidence::Verified}, {0xADC20u, Confidence::Verified}}};
+inline constexpr Item DestroyParachute{"CPed::DestroyParachute", Kind::Function, "void __thiscall(CPed* this)", {{0xA7CA0u, Confidence::Verified}, {0xA7E70u, Confidence::Verified}, {0xACB10u, Confidence::Verified}, {0xACB50u, Confidence::Verified}, {0xAD3F0u, Confidence::Verified}, {0xAD3E0u, Confidence::Verified}, {0xAD000u, Confidence::Verified}}};
+inline constexpr Item DisableJetpack{"CPed::DisableJetpack", Kind::Function, "void __thiscall(CPed* this)", {{0xA7620u, Confidence::Verified}, {0xA77F0u, Confidence::Verified}, {0xAC490u, Confidence::Verified}, {0xAC4D0u, Confidence::Verified}, {0xACD70u, Confidence::Verified}, {0xACD60u, Confidence::Verified}, {0xAC980u, Confidence::Verified}}};
+inline constexpr Item DoesDancing{"CPed::DoesDancing", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA8400u, Confidence::Verified}, {0xA85D0u, Confidence::Verified}, {0xAD290u, Confidence::Verified}, {0xAD2D0u, Confidence::Verified}, {0xADB70u, Confidence::Verified}, {0xADB60u, Confidence::Verified}, {0xAD760u, Confidence::Verified}}};
+inline constexpr Item DoesHandsUp{"CPed::DoesHandsUp", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA7420u, Confidence::Verified}, {0xA75F0u, Confidence::Verified}, {0xAC290u, Confidence::Verified}, {0xAC2D0u, Confidence::Verified}, {0xACB70u, Confidence::Verified}, {0xACB60u, Confidence::Verified}, {0xAC780u, Confidence::Verified}}};
+inline constexpr Item DoesUrinating{"CPed::DoesUrinating", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA8B00u, Confidence::Verified}, {0xA8CD0u, Confidence::Verified}, {0xAD990u, Confidence::Verified}, {0xAD9D0u, Confidence::Verified}, {0xAE270u, Confidence::Verified}, {0xAE260u, Confidence::Verified}, {0xADE60u, Confidence::Verified}}};
+inline constexpr Item DropStuff{"CPed::DropStuff", Kind::Function, "void __thiscall(CPed* this)", {{0xA84A0u, Confidence::Verified}, {0xA8670u, Confidence::Verified}, {0xAD330u, Confidence::Verified}, {0xAD370u, Confidence::Verified}, {0xADC10u, Confidence::Verified}, {0xADC00u, Confidence::Verified}, {0xAD800u, Confidence::Verified}}};
+inline constexpr Item EnableCellphone{"CPed::EnableCellphone", Kind::Function, "void __thiscall(CPed* this, BOOL bEnable)", {{0xA8910u, Confidence::Verified}, {0xA8AE0u, Confidence::Verified}, {0xAD7A0u, Confidence::Verified}, {0xAD7E0u, Confidence::Verified}, {0xAE080u, Confidence::Verified}, {0xAE070u, Confidence::Verified}, {0xADC70u, Confidence::Verified}}};
+inline constexpr Item EnableJetpack{"CPed::EnableJetpack", Kind::Function, "void __thiscall(CPed* this)", {{0xA75D0u, Confidence::Verified}, {0xA77A0u, Confidence::Verified}, {0xAC440u, Confidence::Verified}, {0xAC480u, Confidence::Verified}, {0xACD20u, Confidence::Verified}, {0xACD10u, Confidence::Verified}, {0xAC930u, Confidence::Verified}}};
+inline constexpr Item EnablePassengerDrivebyMode{"CPed::EnablePassengerDrivebyMode", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA7850u, Confidence::Verified}, {0xA7A20u, Confidence::Verified}, {0xAC6C0u, Confidence::Verified}, {0xAC700u, Confidence::Verified}, {0xACFA0u, Confidence::Verified}, {0xACF90u, Confidence::Verified}, {0xACBB0u, Confidence::Verified}}};
+inline constexpr Item EnterVehicle{"CPed::EnterVehicle", Kind::Function, "void __thiscall(CPed* this, unsigned long vehicle, bool bAsPassenger)", {{0xA6CD0u, Confidence::Verified}, {0xA6EA0u, Confidence::Verified}, {0xABB40u, Confidence::Verified}, {0xABB80u, Confidence::Verified}, {0xAC420u, Confidence::Verified}, {0xAC410u, Confidence::Verified}, {0xAC030u, Confidence::Verified}}};
+inline constexpr Item ExitVehicle{"CPed::ExitVehicle", Kind::Function, "void __thiscall(CPed* this)", {{0xA6DA0u, Confidence::Verified}, {0xA6F70u, Confidence::Verified}, {0xABC10u, Confidence::Verified}, {0xABC50u, Confidence::Verified}, {0xAC4F0u, Confidence::Verified}, {0xAC4E0u, Confidence::Verified}, {0xAC100u, Confidence::Verified}}};
+inline constexpr Item Extinguish{"CPed::Extinguish", Kind::Function, "void __thiscall(CPed* this)", {{0xA79B0u, Confidence::Verified}, {0xA7B80u, Confidence::Verified}, {0xAC820u, Confidence::Verified}, {0xAC860u, Confidence::Verified}, {0xAD100u, Confidence::Verified}, {0xAD0F0u, Confidence::Verified}, {0xACD10u, Confidence::Verified}}};
+inline constexpr Item ForceRotation{"CPed::ForceRotation", Kind::Function, "void __thiscall(CPed* this, float fValue)", {{0xA67D0u, Confidence::Verified}, {0xA69A0u, Confidence::Verified}, {0xAB640u, Confidence::Verified}, {0xAB680u, Confidence::Verified}, {0xABF20u, Confidence::Verified}, {0xABF10u, Confidence::Verified}, {0xABB30u, Confidence::Verified}}};
+inline constexpr Item GetAccessory{"CPed::GetAccessory", Kind::Function, "CObject* __thiscall(CPed* this, int nSlot)", {{0x101E0u, Confidence::Verified}, {0x10280u, Confidence::Verified}, {0x13330u, Confidence::Verified}, {0x13330u, Confidence::Verified}, {0x13650u, Confidence::Verified}, {0x13680u, Confidence::Verified}, {0x13580u, Confidence::Verified}}};
+inline constexpr Item GetAccessoryState{"CPed::GetAccessoryState", Kind::Function, "BOOL __thiscall(CPed* this, int nSlot)", {{0xA9750u, Confidence::Verified}, {0xA9920u, Confidence::Verified}, {0xAE5E0u, Confidence::Verified}, {0xAE620u, Confidence::Verified}, {0xAEEC0u, Confidence::Verified}, {0xAEEB0u, Confidence::Verified}, {0xAEAB0u, Confidence::Verified}}};
+inline constexpr Item GetAim{"CPed::GetAim", Kind::Function, "AimStuff::Aim* __thiscall(CPed* this)", {{0xA64E0u, Confidence::Likely}, {0xA66B0u, Confidence::Likely}, {0xAB350u, Confidence::Likely}, {0xAB390u, Confidence::Likely}, {0xABC30u, Confidence::Likely}, {0xABC20u, Confidence::Likely}, {0xAB840u, Confidence::Likely}}};
+inline constexpr Item GetAimZ{"CPed::GetAimZ", Kind::Function, "float __thiscall(CPed* this)", {{0xA81B0u, Confidence::Verified}, {0xA8380u, Confidence::Verified}, {0xAD020u, Confidence::Verified}, {0xAD060u, Confidence::Verified}, {0xAD900u, Confidence::Verified}, {0xAD8F0u, Confidence::Verified}, {0xAD510u, Confidence::Verified}}};
+inline constexpr Item GetAnimationForDance{"CPed::GetAnimationForDance", Kind::Function, "const char* __thiscall(CPed* this, int nMove)", {{0xA8410u, Confidence::Verified}, {0xA85E0u, Confidence::Verified}, {0xAD2A0u, Confidence::Verified}, {0xAD2E0u, Confidence::Verified}, {0xADB80u, Confidence::Verified}, {0xADB70u, Confidence::Verified}, {0xAD770u, Confidence::Verified}}};
+inline constexpr Item GetArmour{"CPed::GetArmour", Kind::Function, "float __thiscall(CPed* this)", {{0xA6650u, Confidence::Verified}, {0xA6820u, Confidence::Verified}, {0xAB4C0u, Confidence::Verified}, {0xAB500u, Confidence::Verified}, {0xABDA0u, Confidence::Verified}, {0xABD90u, Confidence::Verified}, {0xAB9B0u, Confidence::Verified}}};
+inline constexpr Item GetBonePosition{"CPed::GetBonePosition", Kind::Function, "void __thiscall(CPed* this, int nBone, CVector* pPosition)", {{0xA8D20u, Confidence::Likely}, {0xA8EF0u, Confidence::Likely}, {0xADBB0u, Confidence::Likely}, {0xADBF0u, Confidence::Likely}, {0xAE490u, Confidence::Likely}, {0xAE480u, Confidence::Likely}, {0xAE080u, Confidence::Likely}}};
+inline constexpr Item GetCameraMode{"CPed::GetCameraMode", Kind::Function, "char __thiscall(CPed* this)", {{0x2CC0u, Confidence::Verified}, {0x2CC0u, Confidence::Verified}, {0x2CB0u, Confidence::Verified}, {0x2CB0u, Confidence::Verified}, {0x2CD0u, Confidence::Verified}, {0x2CD0u, Confidence::Verified}, {0x2D00u, Confidence::Verified}}};
+inline constexpr Item GetContactVehicle{"CPed::GetContactVehicle", Kind::Function, "::CVehicle* __thiscall(CPed* this)", {{0xA8250u, Confidence::Likely}, {0xA8420u, Confidence::Likely}, {0xAD0E0u, Confidence::Likely}, {0xAD120u, Confidence::Likely}, {0xAD9C0u, Confidence::Likely}, {0xAD9B0u, Confidence::Likely}, {0xAD5B0u, Confidence::Likely}}};
+inline constexpr Item GetCurrentAnimation{"CPed::GetCurrentAnimation", Kind::Function, "unsigned int __thiscall(CPed* this)", {{0xA9030u, Confidence::Likely}, {0xA9200u, Confidence::Likely}, {0xADEC0u, Confidence::Likely}, {0xADF00u, Confidence::Likely}, {0xAE7A0u, Confidence::Likely}, {0xAE790u, Confidence::Likely}, {0xAE390u, Confidence::Likely}}};
+inline constexpr Item GetCurrentWeapon{"CPed::GetCurrentWeapon", Kind::Function, "char __thiscall(CPed* this)", {{0xA6510u, Confidence::Verified}, {0xA66E0u, Confidence::Verified}, {0xAB380u, Confidence::Verified}, {0xAB3C0u, Confidence::Verified}, {0xABC60u, Confidence::Verified}, {0xABC50u, Confidence::Verified}, {0xAB870u, Confidence::Verified}}};
+inline constexpr Item GetCurrentWeaponAmmo{"CPed::GetCurrentWeaponAmmo", Kind::Function, "unsigned short __thiscall(CPed* this)", {{0xA7A10u, Confidence::Verified}, {0xA7BE0u, Confidence::Verified}, {0xAC880u, Confidence::Verified}, {0xAC8C0u, Confidence::Verified}, {0xAD160u, Confidence::Verified}, {0xAD150u, Confidence::Verified}, {0xACD70u, Confidence::Verified}}};
+inline constexpr Item GetCurrentWeaponInfo{"CPed::GetCurrentWeaponInfo", Kind::Function, "::CWeaponInfo* __thiscall(CPed* this)", {{0xA7380u, Confidence::Likely}, {0xA7550u, Confidence::Likely}, {0xAC1F0u, Confidence::Likely}, {0xAC230u, Confidence::Likely}, {0xACAD0u, Confidence::Likely}, {0xACAC0u, Confidence::Likely}, {0xAC6E0u, Confidence::Likely}}};
+inline constexpr Item GetCurrentWeaponSlot{"CPed::GetCurrentWeaponSlot", Kind::Function, "CWeapon* __thiscall(CPed* this)", {{0xA6A00u, Confidence::Likely}, {0xA6BD0u, Confidence::Likely}, {0xAB870u, Confidence::Likely}, {0xAB8B0u, Confidence::Likely}, {0xAC150u, Confidence::Likely}, {0xAC140u, Confidence::Likely}, {0xABD60u, Confidence::Likely}}};
+inline constexpr Item GetDeathInfo{"CPed::GetDeathInfo", Kind::Function, "unsigned char __thiscall(CPed* this, ID* pKiller)", {{0xA7110u, Confidence::Verified}, {0xA72E0u, Confidence::Verified}, {0xABF80u, Confidence::Verified}, {0xABFC0u, Confidence::Verified}, {0xAC860u, Confidence::Verified}, {0xAC850u, Confidence::Verified}, {0xAC470u, Confidence::Verified}}};
+inline constexpr Item GetDistanceToEntity{"CPed::GetDistanceToEntity", Kind::Function, "float __thiscall(CPed* this, const CEntity* pEntity)", {{0xA6A60u, Confidence::Verified}, {0xA6C30u, Confidence::Verified}, {0xAB8D0u, Confidence::Verified}, {0xAB910u, Confidence::Verified}, {0xAC1B0u, Confidence::Verified}, {0xAC1A0u, Confidence::Verified}, {0xABDC0u, Confidence::Verified}}};
+inline constexpr Item GetDrunkLevel{"CPed::GetDrunkLevel", Kind::Function, "int __thiscall(CPed* this)", {{0xA8840u, Confidence::Verified}, {0xA8A10u, Confidence::Verified}, {0xAD6D0u, Confidence::Verified}, {0xAD710u, Confidence::Verified}, {0xADFB0u, Confidence::Verified}, {0xADFA0u, Confidence::Verified}, {0xADBA0u, Confidence::Verified}}};
+inline constexpr Item GetFlags{"CPed::GetFlags", Kind::Function, "int __thiscall(CPed* this)", {{0xA6690u, Confidence::Verified}, {0xA6860u, Confidence::Verified}, {0xAB500u, Confidence::Verified}, {0xAB540u, Confidence::Verified}, {0xABDE0u, Confidence::Verified}, {0xABDD0u, Confidence::Verified}, {0xAB9F0u, Confidence::Verified}}};
+inline constexpr Item GetHealth{"CPed::GetHealth", Kind::Function, "float __thiscall(CPed* this)", {{0xA6610u, Confidence::Verified}, {0xA67E0u, Confidence::Verified}, {0xAB480u, Confidence::Verified}, {0xAB4C0u, Confidence::Verified}, {0xABD60u, Confidence::Verified}, {0xABD50u, Confidence::Verified}, {0xAB970u, Confidence::Verified}}};
+inline constexpr Item GetKeys{"CPed::GetKeys", Kind::Function, "short __thiscall(CPed* this, short* pLeftStickX, short* pLeftStickY)", {{0xA9E70u, Confidence::Likely}, {0xAA040u, Confidence::Likely}, {0xAED00u, Confidence::Verified}, {0xAED40u, Confidence::Verified}, {0xAF5E0u, Confidence::Verified}, {0xAF5D0u, Confidence::Verified}, {0xAF1D0u, Confidence::Verified}}};
+inline constexpr Item GetLoadedShoppingDataSubsection{"CPed::GetLoadedShoppingDataSubsection", Kind::Function, "const char* __thiscall(CPed* this)", {{0xA8B80u, Confidence::Verified}, {0xA8D50u, Confidence::Verified}, {0xADA10u, Confidence::Verified}, {0xADA50u, Confidence::Verified}, {0xAE2F0u, Confidence::Verified}, {0xAE2E0u, Confidence::Verified}, {0xADEE0u, Confidence::Verified}}};
+inline constexpr Item GetRotation{"CPed::GetRotation", Kind::Function, "float __thiscall(CPed* this)", {{0xA6750u, Confidence::Verified}, {0xA6920u, Confidence::Verified}, {0xAB5C0u, Confidence::Verified}, {0xAB600u, Confidence::Verified}, {0xABEA0u, Confidence::Verified}, {0xABE90u, Confidence::Verified}, {0xABAB0u, Confidence::Verified}}};
+inline constexpr Item GetStat{"CPed::GetStat", Kind::Function, "int __thiscall(CPed* this)", {{0xA8260u, Confidence::Likely}, {0xA8430u, Confidence::Likely}, {0xAD110u, Confidence::Likely}, {0xAD150u, Confidence::Likely}, {0xAD9F0u, Confidence::Likely}, {0xAD9E0u, Confidence::Likely}, {0xAD5E0u, Confidence::Likely}}};
+inline constexpr Item GetState{"CPed::GetState", Kind::Function, "char __thiscall(CPed* this)", {{0xA6700u, Confidence::Verified}, {0xA68D0u, Confidence::Verified}, {0xAB570u, Confidence::Verified}, {0xAB5B0u, Confidence::Verified}, {0xABE50u, Confidence::Verified}, {0xABE40u, Confidence::Verified}, {0xABA60u, Confidence::Verified}}};
+inline constexpr Item GetStuff{"CPed::GetStuff", Kind::Function, "int __thiscall(CPed* this)", {{0xA8530u, Confidence::Verified}, {0xA8700u, Confidence::Verified}, {0xAD3C0u, Confidence::Verified}, {0xAD400u, Confidence::Verified}, {0xADCA0u, Confidence::Verified}, {0xADC90u, Confidence::Verified}, {0xAD890u, Confidence::Verified}}};
+inline constexpr Item GetVehicle{"CPed::GetVehicle", Kind::Function, "CVehicle* __thiscall(CPed* this)", {{0xA68C0u, Confidence::Likely}, {0xA6A90u, Confidence::Likely}, {0xAB730u, Confidence::Likely}, {0xAB770u, Confidence::Likely}, {0xAC010u, Confidence::Likely}, {0xAC000u, Confidence::Likely}, {0xABC20u, Confidence::Likely}}};
+inline constexpr Item GetVehicleRef{"CPed::GetVehicleRef", Kind::Function, "GTAREF __thiscall(CPed* this)", {{0xA6550u, Confidence::Verified}, {0xA6720u, Confidence::Verified}, {0xAB3C0u, Confidence::Verified}, {0xAB400u, Confidence::Verified}, {0xABCA0u, Confidence::Verified}, {0xABC90u, Confidence::Verified}, {0xAB8B0u, Confidence::Verified}}};
+inline constexpr Item GetVehicleSeatIndex{"CPed::GetVehicleSeatIndex", Kind::Function, "int __thiscall(CPed* this)", {{0xA6AC0u, Confidence::Verified}, {0xA6C90u, Confidence::Verified}, {0xAB930u, Confidence::Verified}, {0xAB970u, Confidence::Verified}, {0xAC210u, Confidence::Verified}, {0xAC200u, Confidence::Verified}, {0xABE20u, Confidence::Verified}}};
+inline constexpr Item GetWeaponSlot{"CPed::GetWeaponSlot", Kind::Function, "::CWeapon* __thiscall(CPed* this, int nWeapon)", {{0xA7A50u, Confidence::Verified}, {0xA7C20u, Confidence::Verified}, {0xAC8C0u, Confidence::Verified}, {0xAC900u, Confidence::Verified}, {0xAD1A0u, Confidence::Verified}, {0xAD190u, Confidence::Verified}, {0xACDB0u, Confidence::Verified}}};
+inline constexpr Item GiveStuff{"CPed::GiveStuff", Kind::Function, "void __thiscall(CPed* this, int nType)", {{0xAABA0u, Confidence::Verified}, {0xAAD70u, Confidence::Verified}, {0xAFA00u, Confidence::Verified}, {0xAFA40u, Confidence::Verified}, {0xB02E0u, Confidence::Verified}, {0xB02D0u, Confidence::Verified}, {0xAFED0u, Confidence::Verified}}};
+inline constexpr Item GiveWeapon{"CPed::GiveWeapon", Kind::Function, "void __thiscall(CPed* this, int nWeapon, int nAmmo)", {{0xAA060u, Confidence::Likely}, {0xAA230u, Confidence::Likely}, {0xAEEC0u, Confidence::Likely}, {0xAEF00u, Confidence::Likely}, {0xAF7A0u, Confidence::Likely}, {0xAF790u, Confidence::Likely}, {0xAF390u, Confidence::Likely}}};
+inline constexpr Item HandsUp{"CPed::HandsUp", Kind::Function, "void __thiscall(CPed* this)", {{0xA73D0u, Confidence::Verified}, {0xA75A0u, Confidence::Verified}, {0xAC240u, Confidence::Verified}, {0xAC280u, Confidence::Verified}, {0xACB20u, Confidence::Verified}, {0xACB10u, Confidence::Verified}, {0xAC730u, Confidence::Verified}}};
+inline constexpr Item HasAccessory{"CPed::HasAccessory", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA96D0u, Confidence::Verified}, {0xA98A0u, Confidence::Verified}, {0xAE560u, Confidence::Verified}, {0xAE5A0u, Confidence::Verified}, {0xAEE40u, Confidence::Verified}, {0xAEE30u, Confidence::Verified}, {0xAEA30u, Confidence::Verified}}};
+inline constexpr Item HasJetpack{"CPed::HasJetpack", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA7680u, Confidence::Verified}, {0xA7850u, Confidence::Verified}, {0xAC4F0u, Confidence::Verified}, {0xAC530u, Confidence::Verified}, {0xACDD0u, Confidence::Verified}, {0xACDC0u, Confidence::Verified}, {0xAC9E0u, Confidence::Verified}}};
+inline constexpr Item HoldObject{"CPed::HoldObject", Kind::Function, "void __thiscall(CPed* this, int nModel)", {{0xA7480u, Confidence::Verified}, {0xA7650u, Confidence::Verified}, {0xAC2F0u, Confidence::Verified}, {0xAC330u, Confidence::Verified}, {0xACBD0u, Confidence::Verified}, {0xACBC0u, Confidence::Verified}, {0xAC7E0u, Confidence::Verified}}};
+inline constexpr Item IsDead{"CPed::IsDead", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA66D0u, Confidence::Verified}, {0xA68A0u, Confidence::Verified}, {0xAB540u, Confidence::Verified}, {0xAB580u, Confidence::Verified}, {0xABE20u, Confidence::Verified}, {0xABE10u, Confidence::Verified}, {0xABA30u, Confidence::Verified}}};
+inline constexpr Item IsInVehicle{"CPed::IsInVehicle", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA6730u, Confidence::Likely}, {0xA6900u, Confidence::Likely}, {0xAB5A0u, Confidence::Likely}, {0xAB5E0u, Confidence::Likely}, {0xABE80u, Confidence::Likely}, {0xABE70u, Confidence::Likely}, {0xABA90u, Confidence::Likely}}};
+inline constexpr Item IsOnGround{"CPed::IsOnGround", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA8120u, Confidence::Verified}, {0xA82F0u, Confidence::Verified}, {0xACF90u, Confidence::Verified}, {0xACFD0u, Confidence::Verified}, {0xAD870u, Confidence::Verified}, {0xAD860u, Confidence::Verified}, {0xAD480u, Confidence::Verified}}};
+inline constexpr Item IsOnScreen{"CPed::IsOnScreen", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA65A0u, Confidence::Verified}, {0xA6770u, Confidence::Verified}, {0xAB410u, Confidence::Verified}, {0xAB450u, Confidence::Verified}, {0xABCF0u, Confidence::Verified}, {0xABCE0u, Confidence::Verified}, {0xAB900u, Confidence::Verified}}};
+inline constexpr Item IsPassenger{"CPed::IsPassenger", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA6880u, Confidence::Verified}, {0xA6A50u, Confidence::Verified}, {0xAB6F0u, Confidence::Verified}, {0xAB730u, Confidence::Verified}, {0xABFD0u, Confidence::Verified}, {0xABFC0u, Confidence::Verified}, {0xABBE0u, Confidence::Verified}}};
+inline constexpr Item Kill{"CPed::Kill", Kind::Function, "void __thiscall(CPed* this)", {{0xAA8A0u, Confidence::Verified}, {0xAAA70u, Confidence::Verified}, {0xAF700u, Confidence::Verified}, {0xAF740u, Confidence::Verified}, {0xAFFE0u, Confidence::Verified}, {0xAFFD0u, Confidence::Verified}, {0xAFBD0u, Confidence::Verified}}};
+inline constexpr Item LinkToInterior{"CPed::LinkToInterior", Kind::Function, "void __thiscall(CPed* this, char nId, BOOL bRefresh)", {{0xA7C00u, Confidence::Verified}, {0xA7DD0u, Confidence::Verified}, {0xACA70u, Confidence::Verified}, {0xACAB0u, Confidence::Verified}, {0xAD350u, Confidence::Verified}, {0xAD340u, Confidence::Verified}, {0xACF60u, Confidence::Verified}}};
+inline constexpr Item LoadShoppingDataSubsection{"CPed::LoadShoppingDataSubsection", Kind::Function, "void __thiscall(CPed* this, const char* szName)", {{0xA8BA0u, Confidence::Verified}, {0xA8D70u, Confidence::Verified}, {0xADA30u, Confidence::Verified}, {0xADA70u, Confidence::Verified}, {0xAE310u, Confidence::Verified}, {0xAE300u, Confidence::Verified}, {0xADF00u, Confidence::Verified}}};
+inline constexpr Item OpenParachute{"CPed::OpenParachute", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA7D90u, Confidence::Verified}, {0xA7F60u, Confidence::Verified}, {0xACC00u, Confidence::Verified}, {0xACC40u, Confidence::Verified}, {0xAD4E0u, Confidence::Verified}, {0xAD4D0u, Confidence::Verified}, {0xAD0F0u, Confidence::Verified}}};
+inline constexpr Item PerformAnimation{"CPed::PerformAnimation", Kind::Function, "void __thiscall(CPed* this, const char* szName, const char* szFile, float fFramedelta, int nLoopA, int nLockX, int nLockY, int nLockF, int nTime)", {{0xA7AF0u, Confidence::Likely}, {0xA7CC0u, Confidence::Likely}, {0xAC960u, Confidence::Likely}, {0xAC9A0u, Confidence::Likely}, {0xAD240u, Confidence::Likely}, {0xAD230u, Confidence::Likely}, {0xACE50u, Confidence::Likely}}};
+inline constexpr Item PerformingCustomAnimation{"CPed::PerformingCustomAnimation", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA82A0u, Confidence::Verified}, {0xA8470u, Confidence::Verified}, {0xAD130u, Confidence::Verified}, {0xAD170u, Confidence::Verified}, {0xADA10u, Confidence::Verified}, {0xADA00u, Confidence::Verified}, {0xAD600u, Confidence::Verified}}};
+inline constexpr Item ProcessDancing{"CPed::ProcessDancing", Kind::Function, "void __thiscall(CPed* this)", {{0xAA980u, Confidence::Verified}, {0xAAB50u, Confidence::Verified}, {0xAF7E0u, Confidence::Verified}, {0xAF820u, Confidence::Verified}, {0xB00C0u, Confidence::Verified}, {0xB00B0u, Confidence::Verified}, {0xAFCB0u, Confidence::Verified}}};
+inline constexpr Item ProcessDrunk{"CPed::ProcessDrunk", Kind::Function, "void __thiscall(CPed* this)", {{0xA8690u, Confidence::Verified}, {0xA8860u, Confidence::Verified}, {0xAD520u, Confidence::Verified}, {0xAD560u, Confidence::Verified}, {0xADE00u, Confidence::Verified}, {0xADDF0u, Confidence::Verified}, {0xAD9F0u, Confidence::Verified}}};
+inline constexpr Item ProcessParachuteEvent{"CPed::ProcessParachuteEvent", Kind::Function, "void __thiscall(CPed* this, const char* szName)", {{0xA7EE0u, Confidence::Verified}, {0xA80B0u, Confidence::Verified}, {0xACD50u, Confidence::Verified}, {0xACD90u, Confidence::Verified}, {0xAD630u, Confidence::Verified}, {0xAD620u, Confidence::Verified}, {0xAD240u, Confidence::Verified}}};
+inline constexpr Item PutIntoVehicle{"CPed::PutIntoVehicle", Kind::Function, "void __thiscall(CPed* this, unsigned long vehicle, int nSeat)", {{0xA6B50u, Confidence::Verified}, {0xA6D20u, Confidence::Verified}, {0xAB9C0u, Confidence::Verified}, {0xABA00u, Confidence::Verified}, {0xAC2A0u, Confidence::Verified}, {0xAC290u, Confidence::Verified}, {0xABEB0u, Confidence::Verified}}};
+inline constexpr Item RemoveWeaponModel{"CPed::RemoveWeaponModel", Kind::Function, "void __thiscall(CPed* this, int nModel)", {{0xA8170u, Confidence::Verified}, {0xA8340u, Confidence::Verified}, {0xACFE0u, Confidence::Verified}, {0xAD020u, Confidence::Verified}, {0xAD8C0u, Confidence::Verified}, {0xAD8B0u, Confidence::Verified}, {0xAD4D0u, Confidence::Verified}}};
+inline constexpr Item RemoveWeaponWhenEnteringVehicle{"CPed::RemoveWeaponWhenEnteringVehicle", Kind::Function, "void __thiscall(CPed* this)", {{0xA69D0u, Confidence::Verified}, {0xA6BA0u, Confidence::Verified}, {0xAB840u, Confidence::Verified}, {0xAB880u, Confidence::Verified}, {0xAC120u, Confidence::Verified}, {0xAC110u, Confidence::Verified}, {0xABD30u, Confidence::Verified}}};
+inline constexpr Item ResetDamageEntity{"CPed::ResetDamageEntity", Kind::Function, "void __thiscall(CPed* this)", {{0xA8140u, Confidence::Verified}, {0xA8310u, Confidence::Verified}, {0xACFB0u, Confidence::Verified}, {0xACFF0u, Confidence::Verified}, {0xAD890u, Confidence::Verified}, {0xAD880u, Confidence::Verified}, {0xAD4A0u, Confidence::Verified}}};
+inline constexpr Item ResetPointers{"CPed::ResetPointers", Kind::Function, "void __thiscall(CPed* this)", {{0xA6470u, Confidence::Verified}, {0xA6640u, Confidence::Verified}, {0xAB2E0u, Confidence::Verified}, {0xAB320u, Confidence::Verified}, {0xABBC0u, Confidence::Verified}, {0xABBB0u, Confidence::Verified}, {0xAB7D0u, Confidence::Verified}}};
+inline constexpr Item SetAim{"CPed::SetAim", Kind::Function, "void __thiscall(CPed* this, const AimStuff::Aim* pAim)", {{0xA64F0u, Confidence::Verified}, {0xA66C0u, Confidence::Verified}, {0xAB360u, Confidence::Verified}, {0xAB3A0u, Confidence::Verified}, {0xABC40u, Confidence::Verified}, {0xABC30u, Confidence::Verified}, {0xAB850u, Confidence::Verified}}};
+inline constexpr Item SetAimZ{"CPed::SetAimZ", Kind::Function, "void __thiscall(CPed* this, float fValue)", {{0xA81F0u, Confidence::Verified}, {0xA83C0u, Confidence::Verified}, {0xAD060u, Confidence::Verified}, {0xAD0A0u, Confidence::Verified}, {0xAD940u, Confidence::Verified}, {0xAD930u, Confidence::Verified}, {0xAD550u, Confidence::Verified}}};
+inline constexpr Item SetArmedWeapon{"CPed::SetArmedWeapon", Kind::Function, "void __thiscall(CPed* this, int nWeapon, bool bGameFunc)", {{0xA6920u, Confidence::Verified}, {0xA6AF0u, Confidence::Verified}, {0xAB790u, Confidence::Verified}, {0xAB7D0u, Confidence::Verified}, {0xAC070u, Confidence::Verified}, {0xAC060u, Confidence::Verified}, {0xABC80u, Confidence::Verified}}};
+inline constexpr Item SetArmour{"CPed::SetArmour", Kind::Function, "void __thiscall(CPed* this, float fValue)", {{0xA6670u, Confidence::Likely}, {0xA6840u, Confidence::Likely}, {0xAB4E0u, Confidence::Likely}, {0xAB520u, Confidence::Likely}, {0xABDC0u, Confidence::Likely}, {0xABDB0u, Confidence::Likely}, {0xAB9D0u, Confidence::Likely}}};
+inline constexpr Item SetCameraExtZoomAndAspectRatio{"CPed::SetCameraExtZoomAndAspectRatio", Kind::Function, "void __thiscall(CPed* this, float fExtZoom, float fAspectRatio)", {{0x10E60u, Confidence::Verified}, {0x10F00u, Confidence::Verified}, {0x13F90u, Confidence::Verified}, {0x13F90u, Confidence::Verified}, {0x14310u, Confidence::Verified}, {0x14360u, Confidence::Verified}, {0x14200u, Confidence::Verified}}};
+inline constexpr Item SetCameraMode{"CPed::SetCameraMode", Kind::Function, "void __thiscall(CPed* this, char nMode)", {{0x10E40u, Confidence::Verified}, {0x10EE0u, Confidence::Verified}, {0x13F70u, Confidence::Verified}, {0x13F70u, Confidence::Verified}, {0x142F0u, Confidence::Verified}, {0x14340u, Confidence::Verified}, {0x141E0u, Confidence::Verified}}};
+inline constexpr Item SetControllable{"CPed::SetControllable", Kind::Function, "void __thiscall(CPed* this, BOOL bEnable)", {{0xA7050u, Confidence::Verified}, {0xA7220u, Confidence::Verified}, {0xABEC0u, Confidence::Verified}, {0xABF00u, Confidence::Verified}, {0xAC7A0u, Confidence::Verified}, {0xAC790u, Confidence::Verified}, {0xAC3B0u, Confidence::Verified}}};
+inline constexpr Item SetDrunkLevel{"CPed::SetDrunkLevel", Kind::Function, "void __thiscall(CPed* this, int nLevel)", {{0xA8850u, Confidence::Verified}, {0xA8A20u, Confidence::Verified}, {0xAD6E0u, Confidence::Verified}, {0xAD720u, Confidence::Verified}, {0xADFC0u, Confidence::Verified}, {0xADFB0u, Confidence::Verified}, {0xADBB0u, Confidence::Verified}}};
+inline constexpr Item SetFightingStyle{"CPed::SetFightingStyle", Kind::Function, "void __thiscall(CPed* this, int nStyle)", {{0xA8970u, Confidence::Verified}, {0xA8B40u, Confidence::Verified}, {0xAD800u, Confidence::Verified}, {0xAD840u, Confidence::Verified}, {0xAE0E0u, Confidence::Verified}, {0xAE0D0u, Confidence::Verified}, {0xADCD0u, Confidence::Verified}}};
+inline constexpr Item SetFlags{"CPed::SetFlags", Kind::Function, "void __thiscall(CPed* this, int nValue)", {{0xA66B0u, Confidence::Likely}, {0xA6880u, Confidence::Likely}, {0xAB520u, Confidence::Likely}, {0xAB560u, Confidence::Likely}, {0xABE00u, Confidence::Likely}, {0xABDF0u, Confidence::Likely}, {0xABA10u, Confidence::Likely}}};
+inline constexpr Item SetHealth{"CPed::SetHealth", Kind::Function, "void __thiscall(CPed* this, float fValue)", {{0xA6630u, Confidence::Likely}, {0xA6800u, Confidence::Likely}, {0xAB4A0u, Confidence::Likely}, {0xAB4E0u, Confidence::Likely}, {0xABD80u, Confidence::Likely}, {0xABD70u, Confidence::Likely}, {0xAB990u, Confidence::Likely}}};
+inline constexpr Item SetImmunities{"CPed::SetImmunities", Kind::Function, "void __thiscall(CPed* this, int BP, int FP, int EP, int CP, int MP)", {{0xA65C0u, Confidence::Verified}, {0xA6790u, Confidence::Verified}, {0xAB430u, Confidence::Verified}, {0xAB470u, Confidence::Verified}, {0xABD10u, Confidence::Verified}, {0xABD00u, Confidence::Verified}, {0xAB920u, Confidence::Verified}}};
+inline constexpr Item SetInitialState{"CPed::SetInitialState", Kind::Function, "void __thiscall(CPed* this)", {{0xA6490u, Confidence::Verified}, {0xA6660u, Confidence::Verified}, {0xAB300u, Confidence::Verified}, {0xAB340u, Confidence::Verified}, {0xABBE0u, Confidence::Verified}, {0xABBD0u, Confidence::Verified}, {0xAB7F0u, Confidence::Verified}}};
+inline constexpr Item SetKeys{"CPed::SetKeys", Kind::Function, "void __thiscall(CPed* this, short controllerState, short sLeftStickX, short sLeftStickY)", {{0xA9BE0u, Confidence::Verified}, {0xA9DB0u, Confidence::Likely}, {0xAEA70u, Confidence::Verified}, {0xAEAB0u, Confidence::Verified}, {0xAF350u, Confidence::Verified}, {0xAF340u, Confidence::Verified}, {0xAEF40u, Confidence::Verified}}};
+inline constexpr Item SetModelIndex{"CPed::SetModelIndex", Kind::Function, "void __thiscall(CPed* this, int nModel)", {{0xAA820u, Confidence::Verified}, {0xAA9F0u, Confidence::Verified}, {0xAF680u, Confidence::Verified}, {0xAF6C0u, Confidence::Verified}, {0xAFF60u, Confidence::Verified}, {0xAFF50u, Confidence::Verified}, {0xAFB50u, Confidence::Verified}}};
+inline constexpr Item SetRotation{"CPed::SetRotation", Kind::Function, "void __thiscall(CPed* this, float fValue)", {{0xA6820u, Confidence::Verified}, {0xA69F0u, Confidence::Verified}, {0xAB690u, Confidence::Verified}, {0xAB6D0u, Confidence::Verified}, {0xABF70u, Confidence::Verified}, {0xABF60u, Confidence::Verified}, {0xABB80u, Confidence::Verified}}};
+inline constexpr Item SetSpawnInfo{"CPed::SetSpawnInfo", Kind::Function, "void __thiscall(CPed* this, const CVector* pPosition, float fRotation)", {{0xA7010u, Confidence::Verified}, {0xA71E0u, Confidence::Verified}, {0xABE80u, Confidence::Verified}, {0xABEC0u, Confidence::Verified}, {0xAC760u, Confidence::Verified}, {0xAC750u, Confidence::Likely}, {0xAC370u, Confidence::Verified}}};
+inline constexpr Item SetState{"CPed::SetState", Kind::Function, "void __thiscall(CPed* this, char nValue)", {{0xA6710u, Confidence::Verified}, {0xA68E0u, Confidence::Verified}, {0xAB580u, Confidence::Verified}, {0xAB5C0u, Confidence::Verified}, {0xABE60u, Confidence::Verified}, {0xABE50u, Confidence::Verified}, {0xABA70u, Confidence::Verified}}};
+inline constexpr Item SetWalkStyle{"CPed::SetWalkStyle", Kind::Function, "void __thiscall(CPed* this, const char* szName)", {{0xA7A90u, Confidence::Verified}, {0xA7C60u, Confidence::Verified}, {0xAC900u, Confidence::Verified}, {0xAC940u, Confidence::Verified}, {0xAD1E0u, Confidence::Verified}, {0xAD1D0u, Confidence::Verified}, {0xACDF0u, Confidence::Verified}}};
+inline constexpr Item SetWeaponAmmo{"CPed::SetWeaponAmmo", Kind::Function, "void __thiscall(CPed* this, unsigned char nWeapon, unsigned short nAmmo)", {{0xAA950u, Confidence::Verified}, {0xAAB20u, Confidence::Verified}, {0xAF7B0u, Confidence::Verified}, {0xAF7F0u, Confidence::Verified}, {0xB0090u, Confidence::Verified}, {0xB0080u, Confidence::Verified}, {0xAFC80u, Confidence::Verified}}};
+inline constexpr Item StartDancing{"CPed::StartDancing", Kind::Function, "void __thiscall(CPed* this, int nStyle)", {{0xA8370u, Confidence::Verified}, {0xA8540u, Confidence::Verified}, {0xAD200u, Confidence::Verified}, {0xAD240u, Confidence::Verified}, {0xADAE0u, Confidence::Verified}, {0xADAD0u, Confidence::Verified}, {0xAD6D0u, Confidence::Verified}}};
+inline constexpr Item StartUrinating{"CPed::StartUrinating", Kind::Function, "void __thiscall(CPed* this)", {{0xA89A0u, Confidence::Verified}, {0xA8B70u, Confidence::Verified}, {0xAD830u, Confidence::Verified}, {0xAD870u, Confidence::Verified}, {0xAE110u, Confidence::Verified}, {0xAE100u, Confidence::Verified}, {0xADD00u, Confidence::Verified}}};
+inline constexpr Item StopDancing{"CPed::StopDancing", Kind::Function, "void __thiscall(CPed* this)", {{0xA83C0u, Confidence::Verified}, {0xA8590u, Confidence::Verified}, {0xAD250u, Confidence::Verified}, {0xAD290u, Confidence::Verified}, {0xADB30u, Confidence::Verified}, {0xADB20u, Confidence::Verified}, {0xAD720u, Confidence::Verified}}};
+inline constexpr Item StopUrinating{"CPed::StopUrinating", Kind::Function, "void __thiscall(CPed* this)", {{0xA8A80u, Confidence::Verified}, {0xA8C50u, Confidence::Verified}, {0xAD910u, Confidence::Verified}, {0xAD950u, Confidence::Verified}, {0xAE1F0u, Confidence::Verified}, {0xAE1E0u, Confidence::Verified}, {0xADDE0u, Confidence::Verified}}};
+inline constexpr Item UsingCellphone{"CPed::UsingCellphone", Kind::Function, "BOOL __thiscall(CPed* this)", {{0xA8940u, Confidence::Verified}, {0xA8B10u, Confidence::Verified}, {0xAD7D0u, Confidence::Verified}, {0xAD810u, Confidence::Verified}, {0xAE0B0u, Confidence::Verified}, {0xAE0A0u, Confidence::Verified}, {0xADCA0u, Confidence::Verified}}};
+inline constexpr Item WarpFromVehicle{"CPed::WarpFromVehicle", Kind::Function, "void __thiscall(CPed* this, CVector putAt)", {{0xA6E30u, Confidence::Verified}, {0xA7000u, Confidence::Verified}, {0xABCA0u, Confidence::Verified}, {0xABCE0u, Confidence::Verified}, {0xAC580u, Confidence::Verified}, {0xAC570u, Confidence::Verified}, {0xAC190u, Confidence::Verified}}};
+inline constexpr Item field_2de{"CPed::field_2de", Kind::Member, "char", {{0x2D1u, Confidence::Unverified}, {0x2D1u, Confidence::Unverified}, {0x2D1u, Confidence::Unverified}, {0x2D1u, Confidence::Unverified}, {0x2D1u, Confidence::Unverified}, {0x2D1u, Confidence::Unverified}, {0x2D1u, Confidence::Unverified}}};
+inline constexpr Item m_accessories_m_bNotEmpty{"CPed::m_accessories.m_bNotEmpty", Kind::Member, "BOOL[10]", {{0x4Cu, Confidence::Likely}, {0x4Cu, Confidence::Likely}, {0x4Cu, Confidence::Likely}, {0x4Cu, Confidence::Likely}, {0x4Cu, Confidence::Likely}, {0x4Cu, Confidence::Likely}, {0x4Cu, Confidence::Likely}}};
+inline constexpr Item m_accessories_m_info{"CPed::m_accessories.m_info", Kind::Member, "Accessory[10]", {{0x74u, Confidence::Likely}, {0x74u, Confidence::Likely}, {0x74u, Confidence::Likely}, {0x74u, Confidence::Likely}, {0x74u, Confidence::Likely}, {0x74u, Confidence::Likely}, {0x74u, Confidence::Likely}}};
+inline constexpr Item m_accessories_m_pObject{"CPed::m_accessories.m_pObject", Kind::Member, "CObject*[10]", {{0x27Cu, Confidence::Likely}, {0x27Cu, Confidence::Likely}, {0x27Cu, Confidence::Likely}, {0x27Cu, Confidence::Likely}, {0x27Cu, Confidence::Likely}, {0x27Cu, Confidence::Likely}, {0x27Cu, Confidence::Likely}}};
+inline constexpr Item m_arrow{"CPed::m_arrow", Kind::Member, "GTAREF", {{0x2CDu, Confidence::Verified}, {0x2CDu, Confidence::Verified}, {0x2CDu, Confidence::Verified}, {0x2CDu, Confidence::Verified}, {0x2CDu, Confidence::Verified}, {0x2CDu, Confidence::Verified}, {0x2CDu, Confidence::Verified}}};
+inline constexpr Item m_bIsDancing{"CPed::m_bIsDancing", Kind::Member, "BOOL", {{0x2D2u, Confidence::Verified}, {0x2D2u, Confidence::Verified}, {0x2D2u, Confidence::Verified}, {0x2D2u, Confidence::Verified}, {0x2D2u, Confidence::Verified}, {0x2D2u, Confidence::Verified}, {0x2D2u, Confidence::Verified}}};
+inline constexpr Item m_bIsUrinating{"CPed::m_bIsUrinating", Kind::Member, "BOOL", {{0x2F2u, Confidence::Verified}, {0x2F2u, Confidence::Verified}, {0x2F2u, Confidence::Verified}, {0x2F2u, Confidence::Verified}, {0x2F2u, Confidence::Verified}, {0x2F2u, Confidence::Verified}, {0x2F2u, Confidence::Verified}}};
+inline constexpr Item m_bUsingCellphone{"CPed::m_bUsingCellphone", Kind::Member, "BOOL", {{0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}}};
+inline constexpr Item m_nDanceStyle{"CPed::m_nDanceStyle", Kind::Member, "int", {{0x2D6u, Confidence::Verified}, {0x2D6u, Confidence::Verified}, {0x2D6u, Confidence::Verified}, {0x2D6u, Confidence::Verified}, {0x2D6u, Confidence::Verified}, {0x2D6u, Confidence::Verified}, {0x2D6u, Confidence::Verified}}};
+inline constexpr Item m_nLastDanceMove{"CPed::m_nLastDanceMove", Kind::Member, "int", {{0x2DAu, Confidence::Verified}, {0x2DAu, Confidence::Verified}, {0x2DAu, Confidence::Verified}, {0x2DAu, Confidence::Verified}, {0x2DAu, Confidence::Verified}, {0x2DAu, Confidence::Verified}, {0x2DAu, Confidence::Verified}}};
+inline constexpr Item m_nPlayerNumber{"CPed::m_nPlayerNumber", Kind::Member, "NUMBER", {{0x2B0u, Confidence::Verified}, {0x2B0u, Confidence::Verified}, {0x2B0u, Confidence::Verified}, {0x2B0u, Confidence::Verified}, {0x2B0u, Confidence::Verified}, {0x2B0u, Confidence::Verified}, {0x2B0u, Confidence::Verified}}};
+inline constexpr Item m_pGamePed{"CPed::m_pGamePed", Kind::Member, "::CPed*", {{0x2A4u, Confidence::Verified}, {0x2A4u, Confidence::Verified}, {0x2A4u, Confidence::Verified}, {0x2A4u, Confidence::Verified}, {0x2A4u, Confidence::Verified}, {0x2A4u, Confidence::Verified}, {0x2A4u, Confidence::Verified}}};
+inline constexpr Item m_parachuteObject{"CPed::m_parachuteObject", Kind::Member, "GTAREF", {{0x2B9u, Confidence::Verified}, {0x2B9u, Confidence::Verified}, {0x2B9u, Confidence::Verified}, {0x2B9u, Confidence::Verified}, {0x2B9u, Confidence::Verified}, {0x2B9u, Confidence::Verified}, {0x2B9u, Confidence::Verified}}};
+inline constexpr Item m_stuff_m_nDrunkLevel{"CPed::m_stuff.m_nDrunkLevel", Kind::Member, "int", {{0x2C9u, Confidence::Verified}, {0x2C9u, Confidence::Verified}, {0x2C9u, Confidence::Verified}, {0x2C9u, Confidence::Verified}, {0x2C9u, Confidence::Verified}, {0x2C9u, Confidence::Verified}, {0x2C9u, Confidence::Verified}}};
+inline constexpr Item m_stuff_m_nType{"CPed::m_stuff.m_nType", Kind::Member, "int", {{0x2C1u, Confidence::Verified}, {0x2C1u, Confidence::Verified}, {0x2C1u, Confidence::Verified}, {0x2C1u, Confidence::Verified}, {0x2C1u, Confidence::Verified}, {0x2C1u, Confidence::Verified}, {0x2C1u, Confidence::Verified}}};
+inline constexpr Item m_stuff_m_object{"CPed::m_stuff.m_object", Kind::Member, "GTAREF", {{0x2C5u, Confidence::Verified}, {0x2C5u, Confidence::Verified}, {0x2C5u, Confidence::Verified}, {0x2C5u, Confidence::Verified}, {0x2C5u, Confidence::Verified}, {0x2C5u, Confidence::Verified}, {0x2C5u, Confidence::Verified}}};
+inline constexpr Item m_urinatingParticle{"CPed::m_urinatingParticle", Kind::Member, "GTAREF", {{0x2BDu, Confidence::Verified}, {0x2BDu, Confidence::Verified}, {0x2BDu, Confidence::Verified}, {0x2BDu, Confidence::Verified}, {0x2BDu, Confidence::Verified}, {0x2BDu, Confidence::Verified}, {0x2BDu, Confidence::Verified}}};
+inline constexpr Item pad{"CPed::pad", Kind::Member, "char[55]", {{0x2F6u, Confidence::Verified}, {0x2F6u, Confidence::Verified}, {0x2F6u, Confidence::Verified}, {0x2F6u, Confidence::Verified}, {0x2F6u, Confidence::Verified}, {0x2F6u, Confidence::Verified}, {0x2F6u, Confidence::Verified}}};
+inline constexpr Item pad_2a8{"CPed::pad_2a8", Kind::Member, "int[2]", {{0x2A8u, Confidence::Verified}, {0x2A8u, Confidence::Verified}, {0x2A8u, Confidence::Verified}, {0x2A8u, Confidence::Verified}, {0x2A8u, Confidence::Verified}, {0x2A8u, Confidence::Verified}, {0x2A8u, Confidence::Verified}}};
+inline constexpr Item pad_2b1{"CPed::pad_2b1", Kind::Member, "int[2]", {{0x2B1u, Confidence::Unverified}, {0x2B1u, Confidence::Unverified}, {0x2B1u, Confidence::Unverified}, {0x2B1u, Confidence::Unverified}, {0x2B1u, Confidence::Unverified}, {0x2B1u, Confidence::Unverified}, {0x2B1u, Confidence::Unverified}}};
+inline constexpr Item pad_2de{"CPed::pad_2de", Kind::Member, "char[20]", {{0x2DEu, Confidence::Likely}, {0x2DEu, Confidence::Likely}, {0x2DEu, Confidence::Likely}, {0x2DEu, Confidence::Likely}, {0x2DEu, Confidence::Likely}, {0x2DEu, Confidence::Likely}, {0x2DEu, Confidence::Likely}}};
+}  // namespace CPed
+
+namespace CPed_Accessory {
+inline constexpr Item Size{"CPed.Accessory::sizeof", Kind::Size, "", {{0x34u, Confidence::Likely}, {0x34u, Confidence::Likely}, {0x34u, Confidence::Likely}, {0x34u, Confidence::Likely}, {0x34u, Confidence::Likely}, {0x34u, Confidence::Likely}, {0x34u, Confidence::Likely}}};
+inline constexpr Item m_firstMaterialColor{"CPed.Accessory::m_firstMaterialColor", Kind::Member, "D3DCOLOR", {{0x2Cu, Confidence::Unverified}, {0x2Cu, Confidence::Unverified}, {0x2Cu, Confidence::Unverified}, {0x2Cu, Confidence::Unverified}, {0x2Cu, Confidence::Unverified}, {0x2Cu, Confidence::Unverified}, {0x2Cu, Confidence::Unverified}}};
+inline constexpr Item m_nBone{"CPed.Accessory::m_nBone", Kind::Member, "int", {{0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x4u, Confidence::Unverified}}};
+inline constexpr Item m_nModel{"CPed.Accessory::m_nModel", Kind::Member, "int", {{0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}}};
+inline constexpr Item m_offset{"CPed.Accessory::m_offset", Kind::Member, "CVector", {{0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}}};
+inline constexpr Item m_rotation{"CPed.Accessory::m_rotation", Kind::Member, "CVector", {{0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}, {0x14u, Confidence::Unverified}}};
+inline constexpr Item m_scale{"CPed.Accessory::m_scale", Kind::Member, "CVector", {{0x20u, Confidence::Unverified}, {0x20u, Confidence::Unverified}, {0x20u, Confidence::Unverified}, {0x20u, Confidence::Unverified}, {0x20u, Confidence::Unverified}, {0x20u, Confidence::Unverified}, {0x20u, Confidence::Unverified}}};
+inline constexpr Item m_secondMaterialColor{"CPed.Accessory::m_secondMaterialColor", Kind::Member, "D3DCOLOR", {{0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}}};
+}  // namespace CPed_Accessory
+
+namespace CPickupPool {
+inline constexpr Item Size{"CPickupPool::sizeof", Kind::Size, "", {{0x23004u, Confidence::Verified}, {0x23004u, Confidence::Verified}, {0x23004u, Confidence::Verified}, {0x23004u, Confidence::Verified}, {0x23004u, Confidence::Verified}, {0x23004u, Confidence::Verified}, {0x23004u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CPickupPool::CPickupPool", Kind::Function, "void __thiscall(CPickupPool* this)", {{0x80F0u, Confidence::Verified}, {0x8100u, Confidence::Verified}, {0x8130u, Confidence::Verified}, {0x8130u, Confidence::Verified}, {0x8490u, Confidence::Verified}, {0x84A0u, Confidence::Verified}, {0x8190u, Confidence::Verified}}};
+inline constexpr Item Create{"CPickupPool::Create", Kind::Function, "void __thiscall(CPickupPool* this, Pickup* pPickup, int nId)", {{0xFDC0u, Confidence::Verified}, {0xFE70u, Confidence::Verified}, {0x12F20u, Confidence::Verified}, {0x12F20u, Confidence::Verified}, {0x13240u, Confidence::Verified}, {0x13270u, Confidence::Verified}, {0x13170u, Confidence::Verified}}};
+inline constexpr Item CreateWeapon{"CPickupPool::CreateWeapon", Kind::Function, "void __thiscall(CPickupPool* this, int nModel, CVector position, int nAmmo, ID nExOwner)", {{0xFCD0u, Confidence::Verified}, {0xFD80u, Confidence::Verified}, {0x12E30u, Confidence::Verified}, {0x12E30u, Confidence::Verified}, {0x13150u, Confidence::Verified}, {0x13180u, Confidence::Verified}, {0x13080u, Confidence::Verified}}};
+inline constexpr Item Delete{"CPickupPool::Delete", Kind::Function, "void __thiscall(CPickupPool* this, int nId)", {{0xFE70u, Confidence::Verified}, {0xFF20u, Confidence::Verified}, {0x12FD0u, Confidence::Verified}, {0x12FD0u, Confidence::Verified}, {0x132F0u, Confidence::Verified}, {0x13320u, Confidence::Verified}, {0x13220u, Confidence::Verified}}};
+inline constexpr Item DeleteWeapon{"CPickupPool::DeleteWeapon", Kind::Function, "void __thiscall(CPickupPool* this, ID nExOwner)", {{0xFED0u, Confidence::Verified}, {0xFF80u, Confidence::Verified}, {0x13030u, Confidence::Verified}, {0x13030u, Confidence::Verified}, {0x13350u, Confidence::Verified}, {0x13380u, Confidence::Verified}, {0x13280u, Confidence::Verified}}};
+inline constexpr Item GetIndex{"CPickupPool::GetIndex", Kind::Function, "int __thiscall(CPickupPool* this, int nId)", {{0xFF30u, Confidence::Verified}, {0xFFE0u, Confidence::Verified}, {0x13090u, Confidence::Verified}, {0x13090u, Confidence::Verified}, {0x133B0u, Confidence::Verified}, {0x133E0u, Confidence::Verified}, {0x132E0u, Confidence::Verified}}};
+inline constexpr Item Process{"CPickupPool::Process", Kind::Function, "void __thiscall(CPickupPool* this)", {{0x10070u, Confidence::Verified}, {0x10120u, Confidence::Verified}, {0x131D0u, Confidence::Verified}, {0x131D0u, Confidence::Verified}, {0x134F0u, Confidence::Verified}, {0x13520u, Confidence::Verified}, {0x13420u, Confidence::Verified}}};
+inline constexpr Item SendNotification{"CPickupPool::SendNotification", Kind::Function, "void __thiscall(CPickupPool* this, int nId)", {{0xFF90u, Confidence::Verified}, {0x10040u, Confidence::Verified}, {0x130F0u, Confidence::Verified}, {0x130F0u, Confidence::Verified}, {0x13410u, Confidence::Verified}, {0x13440u, Confidence::Verified}, {0x13340u, Confidence::Verified}}};
+inline constexpr Item m_handle{"CPickupPool::m_handle", Kind::Member, "GTAREF[4096]", {{0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}}};
+inline constexpr Item m_nCount{"CPickupPool::m_nCount", Kind::Member, "int", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_nId{"CPickupPool::m_nId", Kind::Member, "int[4096]", {{0x4004u, Confidence::Likely}, {0x4004u, Confidence::Likely}, {0x4004u, Confidence::Likely}, {0x4004u, Confidence::Likely}, {0x4004u, Confidence::Likely}, {0x4004u, Confidence::Likely}, {0x4004u, Confidence::Likely}}};
+inline constexpr Item m_nTimer{"CPickupPool::m_nTimer", Kind::Member, "unsigned long[4096]", {{0x8004u, Confidence::Likely}, {0x8004u, Confidence::Likely}, {0x8004u, Confidence::Likely}, {0x8004u, Confidence::Likely}, {0x8004u, Confidence::Likely}, {0x8004u, Confidence::Likely}, {0x8004u, Confidence::Likely}}};
+inline constexpr Item m_object{"CPickupPool::m_object", Kind::Member, "Pickup[4096]", {{0xF004u, Confidence::Verified}, {0xF004u, Confidence::Verified}, {0xF004u, Confidence::Verified}, {0xF004u, Confidence::Verified}, {0xF004u, Confidence::Verified}, {0xF004u, Confidence::Verified}, {0xF004u, Confidence::Verified}}};
+inline constexpr Item m_weapon{"CPickupPool::m_weapon", Kind::Member, "WeaponPickup[4096]", {{0xC004u, Confidence::Likely}, {0xC004u, Confidence::Likely}, {0xC004u, Confidence::Likely}, {0xC004u, Confidence::Likely}, {0xC004u, Confidence::Likely}, {0xC004u, Confidence::Likely}, {0xC004u, Confidence::Likely}}};
+inline constexpr Item Destructor{"CPickupPool::~CPickupPool", Kind::Function, "void __thiscall(CPickupPool* this)", {{0xFF60u, Confidence::Verified}, {0x10010u, Confidence::Verified}, {0x130C0u, Confidence::Verified}, {0x130C0u, Confidence::Verified}, {0x133E0u, Confidence::Verified}, {0x13410u, Confidence::Verified}, {0x13310u, Confidence::Verified}}};
+}  // namespace CPickupPool
+
+namespace CPlayerInfo {
+inline constexpr Item Size{"CPlayerInfo::sizeof", Kind::Size, "", {{0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x2Cu, Confidence::Verified}}};
+inline constexpr Item Constructor{"CPlayerInfo::CPlayerInfo", Kind::Function, "void __thiscall(CPlayerInfo* this, const char* szName, BOOL bIsNPC)", {{0x10CB0u, Confidence::Verified}, {0x10D60u, Confidence::Verified}, {0x13DE0u, Confidence::Verified}, {0x13DE0u, Confidence::Verified}, {0x14160u, Confidence::Verified}, {0x141B0u, Confidence::Verified}, {0x14060u, Confidence::Verified}}};
+inline constexpr Item m_bIsNPC{"CPlayerInfo::m_bIsNPC", Kind::Member, "BOOL", {{0x4u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_nPing{"CPlayerInfo::m_nPing", Kind::Member, "unsigned int", {{0x28u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+inline constexpr Item m_nScore{"CPlayerInfo::m_nScore", Kind::Member, "int", {{0x24u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pPlayer{"CPlayerInfo::m_pPlayer", Kind::Member, "CRemotePlayer*", {{0x0u, Confidence::Verified}, {0xCu, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_szNick{"CPlayerInfo::m_szNick", Kind::Member, "std::string", {{0xCu, Confidence::Likely}, {0x14u, Confidence::Likely}, {0xCu, Confidence::Likely}, {0xCu, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x18u, Confidence::Likely}, {0x14u, Confidence::Likely}}};
+inline constexpr Item pad_0{"CPlayerInfo::pad_0", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}}};
+inline constexpr Item Destructor{"CPlayerInfo::~CPlayerInfo", Kind::Function, "void __thiscall(CPlayerInfo* this)", {{0x10A50u, Confidence::Verified}, {0x10B10u, Confidence::Verified}, {0x13B60u, Confidence::Verified}, {0x13B60u, Confidence::Verified}, {0x13F10u, Confidence::Verified}, {0x13F60u, Confidence::Verified}, {0x13E10u, Confidence::Verified}}};
+}  // namespace CPlayerInfo
+
 namespace CPlayerPool {
 inline constexpr Item Size{"CPlayerPool::sizeof", Kind::Size, "", {{0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}}};
 inline constexpr Item Constructor{"CPlayerPool::CPlayerPool", Kind::Function, "void __thiscall(CPlayerPool* this)", {{0x10AD0u, Confidence::Verified}, {0x10B80u, Confidence::Verified}, {0x13BE0u, Confidence::Verified}, {0x13BE0u, Confidence::Verified}, {0x13F80u, Confidence::Verified}, {0x13FD0u, Confidence::Verified}, {0x13E80u, Confidence::Verified}}};
@@ -534,7 +1424,7 @@ inline constexpr Item RestoreCollision{"CPlayerPool::RestoreCollision", Kind::Fu
 inline constexpr Item SetAt{"CPlayerPool::SetAt", Kind::Function, "void __thiscall(CPlayerPool* this, ID nIdx, CPlayerInfo* pPlayer)", {{0x10290u, Confidence::Verified}, {0x10330u, Confidence::Verified}, {0x133E0u, Confidence::Verified}, {0x133E0u, Confidence::Verified}, {0x13700u, Confidence::Verified}, {0x13730u, Confidence::Verified}, {0x13630u, Confidence::Verified}}};
 inline constexpr Item SetLocalPlayerName{"CPlayerPool::SetLocalPlayerName", Kind::Function, "void __thiscall(CPlayerPool* this, const char* szName)", {{0xB3E0u, Confidence::Likely}, {0xB3C0u, Confidence::Likely}, {0xB5C0u, Confidence::Likely}, {0xB5C0u, Confidence::Likely}, {0xB8F0u, Confidence::Likely}, {0xB900u, Confidence::Verified}, {0xB5E0u, Confidence::Verified}}};
 inline constexpr Item SetPing{"CPlayerPool::SetPing", Kind::Function, "void __thiscall(CPlayerPool* this, ID nId, int nValue)", {{0xB6F0u, Confidence::Verified}, {0xB6E0u, Confidence::Verified}, {0xE1B0u, Confidence::Verified}, {0xE1B0u, Confidence::Verified}, {0xE4D0u, Confidence::Verified}, {0xE4F0u, Confidence::Verified}, {0xE380u, Confidence::Verified}}};
-inline constexpr Item SetScore{"CPlayerPool::SetScore", Kind::Function, "void __thiscall(CPlayerPool* this, ID nId, int nValue)", {{0xB6C0u, Confidence::Verified}, {0xB6A0u, Confidence::Verified}, {0xE170u, Confidence::Verified}, {0xE170u, Confidence::Verified}, {0xE4A0u, Confidence::Verified}, {0xE4B0u, Confidence::Verified}, {0xE340u, Confidence::Verified}}};
+inline constexpr Item SetScore{"CPlayerPool::SetScore", Kind::Function, "void __thiscall(CPlayerPool* this, ID nId, int nValue)", {{0xB6C0u, Confidence::Likely}, {0xB6A0u, Confidence::Likely}, {0xE170u, Confidence::Likely}, {0xE170u, Confidence::Likely}, {0xE4A0u, Confidence::Likely}, {0xE4B0u, Confidence::Likely}, {0xE340u, Confidence::Likely}}};
 inline constexpr Item UpdateLargestId{"CPlayerPool::UpdateLargestId", Kind::Function, "void __thiscall(CPlayerPool* this)", {{0x102B0u, Confidence::Verified}, {0x10350u, Confidence::Verified}, {0x13400u, Confidence::Verified}, {0x13400u, Confidence::Verified}, {0x13720u, Confidence::Verified}, {0x13750u, Confidence::Verified}, {0x13650u, Confidence::Verified}}};
 inline constexpr Item align_{"CPlayerPool::__align", Kind::Member, "int", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x2u, Confidence::Unverified}}};
 inline constexpr Item m_bNotEmpty{"CPlayerPool::m_bNotEmpty", Kind::Member, "BOOL[1004]", {{0xFDEu, Confidence::Likely}, {0xFD6u, Confidence::Likely}, {0xFB4u, Confidence::Likely}, {0xFB4u, Confidence::Likely}, {0xFDEu, Confidence::Likely}, {0x2Au, Confidence::Likely}, {0xFD6u, Confidence::Likely}}};
@@ -550,9 +1440,27 @@ inline constexpr Item m_pObject{"CPlayerPool::m_pObject", Kind::Member, "CPlayer
 inline constexpr Item Destructor{"CPlayerPool::~CPlayerPool", Kind::Function, "void __thiscall(CPlayerPool* this)", {{0x10C20u, Confidence::Verified}, {0x10CD0u, Confidence::Verified}, {0x13D40u, Confidence::Verified}, {0x13D40u, Confidence::Verified}, {0x140D0u, Confidence::Verified}, {0x14120u, Confidence::Verified}, {0x13FD0u, Confidence::Verified}}};
 }  // namespace CPlayerPool
 
+namespace CPlayerTags {
+inline constexpr Item Size{"CPlayerTags::sizeof", Kind::Size, "", {{0xCu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+inline constexpr Item BeginHealthBar{"CPlayerTags::BeginHealthBar", Kind::Function, "void __thiscall(CPlayerTags* this)", {{0x68FD0u, Confidence::Verified}, {0x690A0u, Confidence::Verified}, {0x6CF40u, Confidence::Verified}, {0x6CF40u, Confidence::Verified}, {0x6D670u, Confidence::Verified}, {0x6D6B0u, Confidence::Verified}, {0x6D0F0u, Confidence::Verified}}};
+inline constexpr Item BeginLabel{"CPlayerTags::BeginLabel", Kind::Function, "void __thiscall(CPlayerTags* this)", {{0x686A0u, Confidence::Verified}, {0x68770u, Confidence::Verified}, {0x6C610u, Confidence::Verified}, {0x6C610u, Confidence::Verified}, {0x6CD40u, Confidence::Verified}, {0x6CD80u, Confidence::Verified}, {0x6C7C0u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CPlayerTags::CPlayerTags", Kind::Function, "void __thiscall(CPlayerTags* this, IDirect3DDevice9* pDevice)", {{0x68610u, Confidence::Verified}, {0x686E0u, Confidence::Verified}, {0x6C580u, Confidence::Verified}, {0x6C580u, Confidence::Verified}, {0x6CCB0u, Confidence::Verified}, {0x6CCF0u, Confidence::Verified}, {0x6C730u, Confidence::Verified}}};
+inline constexpr Item DrawHealthBar{"CPlayerTags::DrawHealthBar", Kind::Function, "void __thiscall(CPlayerTags* this, CVector* pPosition, float fHealth, float fArmour, float fDistanceToCamera)", {{0x689C0u, Confidence::Verified}, {0x68A90u, Confidence::Verified}, {0x6C930u, Confidence::Verified}, {0x6C930u, Confidence::Verified}, {0x6D060u, Confidence::Verified}, {0x6D0A0u, Confidence::Verified}, {0x6CAE0u, Confidence::Verified}}};
+inline constexpr Item DrawLabel{"CPlayerTags::DrawLabel", Kind::Function, "void __thiscall(CPlayerTags* this, CVector* pPosition, const char* szText, D3DCOLOR color, float fDistanceToCamera, bool bDrawStatus, int nStatus)", {{0x686C0u, Confidence::Verified}, {0x68790u, Confidence::Verified}, {0x6C630u, Confidence::Verified}, {0x6C630u, Confidence::Verified}, {0x6CD60u, Confidence::Verified}, {0x6CDA0u, Confidence::Verified}, {0x6C7E0u, Confidence::Verified}}};
+inline constexpr Item EndHealthBar{"CPlayerTags::EndHealthBar", Kind::Function, "void __thiscall(CPlayerTags* this)", {{0x68670u, Confidence::Verified}, {0x68740u, Confidence::Verified}, {0x6C5E0u, Confidence::Verified}, {0x6C5E0u, Confidence::Verified}, {0x6CD10u, Confidence::Verified}, {0x6CD50u, Confidence::Verified}, {0x6C790u, Confidence::Verified}}};
+inline constexpr Item EndLabel{"CPlayerTags::EndLabel", Kind::Function, "void __thiscall(CPlayerTags* this)", {{0x686B0u, Confidence::Verified}, {0x68780u, Confidence::Verified}, {0x6C620u, Confidence::Verified}, {0x6C620u, Confidence::Verified}, {0x6CD50u, Confidence::Verified}, {0x6CD90u, Confidence::Verified}, {0x6C7D0u, Confidence::Verified}}};
+inline constexpr Item Instance{"CPlayerTags::Instance", Kind::Global, "CPlayerTags*", {{0x21A0B0u, Confidence::Verified}, {0x21A0B8u, Confidence::Verified}, {0x26E890u, Confidence::Verified}, {0x26E890u, Confidence::Verified}, {0x26E9C0u, Confidence::Verified}, {0x26EB48u, Confidence::Verified}, {0x2AC9D8u, Confidence::Verified}}};
+inline constexpr Item OnLostDevice{"CPlayerTags::OnLostDevice", Kind::Function, "void __thiscall(CPlayerTags* this)", {{0x68F70u, Confidence::Verified}, {0x69040u, Confidence::Verified}, {0x6CEE0u, Confidence::Verified}, {0x6CEE0u, Confidence::Verified}, {0x6D610u, Confidence::Verified}, {0x6D650u, Confidence::Verified}, {0x6D090u, Confidence::Verified}}};
+inline constexpr Item OnResetDevice{"CPlayerTags::OnResetDevice", Kind::Function, "void __thiscall(CPlayerTags* this)", {{0x68FA0u, Confidence::Verified}, {0x69070u, Confidence::Verified}, {0x6CF10u, Confidence::Verified}, {0x6CF10u, Confidence::Verified}, {0x6D640u, Confidence::Verified}, {0x6D680u, Confidence::Verified}, {0x6D0C0u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CPlayerTags::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pSprite{"CPlayerTags::m_pSprite", Kind::Member, "ID3DXSprite*", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_pStates{"CPlayerTags::m_pStates", Kind::Member, "IDirect3DStateBlock9*", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CPlayerTags::~CPlayerTags", Kind::Function, "void __thiscall(CPlayerTags* this)", {{0x68640u, Confidence::Verified}, {0x68710u, Confidence::Verified}, {0x6C5B0u, Confidence::Verified}, {0x6C5B0u, Confidence::Verified}, {0x6CCE0u, Confidence::Verified}, {0x6CD20u, Confidence::Verified}, {0x6C760u, Confidence::Verified}}};
+}  // namespace CPlayerTags
+
 namespace CRemotePlayer {
-inline constexpr Item Size{"CRemotePlayer::sizeof", Kind::Size, "", {{0x1FDu, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}}};
-inline constexpr Item Constructor{"CRemotePlayer::CRemotePlayer", Kind::Function, "void __thiscall(CRemotePlayer* this)", {{0x12E20u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x16040u, Confidence::Verified}, {0x16040u, Confidence::Verified}, {0x16590u, Confidence::Verified}, {0x165E0u, Confidence::Verified}, {0x16250u, Confidence::Verified}}};
+inline constexpr Item Size{"CRemotePlayer::sizeof", Kind::Size, "", {{0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}, {0x1FDu, Confidence::Verified}}};
+inline constexpr Item Constructor{"CRemotePlayer::CRemotePlayer", Kind::Function, "void __thiscall(CRemotePlayer* this)", {{0x12E20u, Confidence::Verified}, {0x12F50u, Confidence::Verified}, {0x16040u, Confidence::Verified}, {0x16040u, Confidence::Verified}, {0x16590u, Confidence::Verified}, {0x165E0u, Confidence::Verified}, {0x16250u, Confidence::Verified}}};
 inline constexpr Item ChangeState{"CRemotePlayer::ChangeState", Kind::Function, "void __thiscall(CRemotePlayer* this, char nOldState, char nNewState)", {{0x12AE0u, Confidence::Verified}, {0x12C10u, Confidence::Verified}, {0x15CF0u, Confidence::Verified}, {0x15CF0u, Confidence::Verified}, {0x16220u, Confidence::Verified}, {0x16270u, Confidence::Verified}, {0x15F10u, Confidence::Verified}}};
 inline constexpr Item Chat{"CRemotePlayer::Chat", Kind::Function, "void __thiscall(CRemotePlayer* this, const char* szText)", {{0x13D30u, Confidence::Verified}, {0x13DF0u, Confidence::Verified}, {0x16F60u, Confidence::Likely}, {0x16F60u, Confidence::Likely}, {0x175C0u, Confidence::Verified}, {0x17610u, Confidence::Verified}, {0x17120u, Confidence::Verified}}};
 inline constexpr Item DoesExist{"CRemotePlayer::DoesExist", Kind::Function, "BOOL __thiscall(CRemotePlayer* this)", {{0x1080u, Confidence::Verified}, {0x1080u, Confidence::Verified}, {0x1080u, Confidence::Verified}, {0x1080u, Confidence::Verified}, {0x1080u, Confidence::Verified}, {0x1080u, Confidence::Verified}, {0x1080u, Confidence::Verified}}};
@@ -591,13 +1499,13 @@ inline constexpr Item Update_IncarData{"CRemotePlayer::Update_IncarData", Kind::
 inline constexpr Item Update_OnfootData{"CRemotePlayer::Update_OnfootData", Kind::Function, "void __thiscall(CRemotePlayer* this, Synchronization::OnfootData* pData, TICK timestamp)", {{0x139A0u, Confidence::Verified}, {0x13A70u, Confidence::Verified}, {0x16BB0u, Confidence::Verified}, {0x16BB0u, Confidence::Verified}, {0x17210u, Confidence::Verified}, {0x17260u, Confidence::Verified}, {0x16DA0u, Confidence::Verified}}};
 inline constexpr Item Update_PassengerData{"CRemotePlayer::Update_PassengerData", Kind::Function, "void __thiscall(CRemotePlayer* this, Synchronization::PassengerData* pData)", {{0x13B70u, Confidence::Verified}, {0x13C30u, Confidence::Verified}, {0x16D80u, Confidence::Verified}, {0x16D80u, Confidence::Verified}, {0x173F0u, Confidence::Verified}, {0x17440u, Confidence::Verified}, {0x16F60u, Confidence::Verified}}};
 inline constexpr Item Update_TrailerData{"CRemotePlayer::Update_TrailerData", Kind::Function, "void __thiscall(CRemotePlayer* this, Synchronization::TrailerData* pData)", {{0x12520u, Confidence::Verified}, {0x12650u, Confidence::Verified}, {0x15740u, Confidence::Verified}, {0x15740u, Confidence::Verified}, {0x15C40u, Confidence::Verified}, {0x15C90u, Confidence::Verified}, {0x15950u, Confidence::Verified}}};
-inline constexpr Item Update_UnoccupiedData{"CRemotePlayer::Update_UnoccupiedData", Kind::Function, "void __thiscall(CRemotePlayer* this, Synchronization::UnoccupiedData* pData)", {{0x121D0u, Confidence::Likely}, {0x12300u, Confidence::Verified}, {0x15380u, Confidence::Verified}, {0x15380u, Confidence::Verified}, {0x15880u, Confidence::Verified}, {0x158D0u, Confidence::Verified}, {0x15600u, Confidence::Verified}}};
-inline constexpr Item field_af{"CRemotePlayer::field_af", Kind::Member, "int", {{0xAFu, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+inline constexpr Item Update_UnoccupiedData{"CRemotePlayer::Update_UnoccupiedData", Kind::Function, "void __thiscall(CRemotePlayer* this, Synchronization::UnoccupiedData* pData)", {{0x121D0u, Confidence::Likely}, {0x12300u, Confidence::Verified}, {0x15380u, Confidence::Verified}, {0x15380u, Confidence::Likely}, {0x15880u, Confidence::Verified}, {0x158D0u, Confidence::Likely}, {0x15600u, Confidence::Likely}}};
+inline constexpr Item field_af{"CRemotePlayer::field_af", Kind::Member, "int", {{0xAFu, Confidence::Verified}, {0x4u, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0xCu, Confidence::Verified}}};
 inline constexpr Item field_b{"CRemotePlayer::field_b", Kind::Member, "int", {{0xBu, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x10Cu, Confidence::Verified}, {0x10Cu, Confidence::Verified}, {0x10Cu, Confidence::Verified}, {0x10Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}}};
 inline constexpr Item m_aimData{"CRemotePlayer::m_aimData", Kind::Member, "Synchronization::AimData", {{0x199u, Confidence::Likely}, {0xF5u, Confidence::Likely}, {0x8Eu, Confidence::Likely}, {0x8Eu, Confidence::Likely}, {0x8Eu, Confidence::Likely}, {0x8Eu, Confidence::Likely}, {0xF5u, Confidence::Likely}}};
 inline constexpr Item m_animation{"CRemotePlayer::m_animation", Kind::Member, "Animation", {{0x1C0u, Confidence::Likely}, {0x1C0u, Confidence::Likely}, {0x1C0u, Confidence::Likely}, {0x1C0u, Confidence::Likely}, {0x1B4u, Confidence::Likely}, {0x1B4u, Confidence::Likely}, {0x1C0u, Confidence::Likely}}};
 inline constexpr Item m_bDrawLabels{"CRemotePlayer::m_bDrawLabels", Kind::Member, "BOOL", {{0xB3u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x10u, Confidence::Verified}}};
-inline constexpr Item m_bHasJetPack{"CRemotePlayer::m_bHasJetPack", Kind::Member, "BOOL", {{0xB7u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x14u, Confidence::Verified}}};
+inline constexpr Item m_bHasJetPack{"CRemotePlayer::m_bHasJetPack", Kind::Member, "BOOL", {{0xB7u, Confidence::Verified}, {0xCu, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x14u, Confidence::Verified}}};
 inline constexpr Item m_bMarkerState{"CRemotePlayer::m_bMarkerState", Kind::Member, "BOOL", {{0x1E9u, Confidence::Verified}, {0x1D5u, Confidence::Verified}, {0x1E9u, Confidence::Verified}, {0x1E9u, Confidence::Verified}, {0x1E9u, Confidence::Verified}, {0x1E9u, Confidence::Verified}, {0x1E9u, Confidence::Verified}}};
 inline constexpr Item m_bPassengerDriveBy{"CRemotePlayer::m_bPassengerDriveBy", Kind::Member, "BOOL", {{0xFu, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x110u, Confidence::Verified}, {0x110u, Confidence::Verified}, {0x110u, Confidence::Verified}, {0x110u, Confidence::Verified}, {0x20u, Confidence::Verified}}};
 inline constexpr Item m_bPerformingCustomAnimation{"CRemotePlayer::m_bPerformingCustomAnimation", Kind::Member, "BOOL", {{0x1CDu, Confidence::Verified}, {0x1CDu, Confidence::Verified}, {0x1CDu, Confidence::Verified}, {0x1CDu, Confidence::Verified}, {0x1C1u, Confidence::Verified}, {0x1C1u, Confidence::Verified}, {0x1CDu, Confidence::Verified}}};
@@ -622,7 +1530,7 @@ inline constexpr Item m_nSeatId{"CRemotePlayer::m_nSeatId", Kind::Member, "NUMBE
 inline constexpr Item m_nSpecialAction{"CRemotePlayer::m_nSpecialAction", Kind::Member, "NUMBER", {{0xBBu, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0x18u, Confidence::Verified}}};
 inline constexpr Item m_nState{"CRemotePlayer::m_nState", Kind::Member, "NUMBER", {{0x9u, Confidence::Verified}, {0x12u, Confidence::Verified}, {0x10Au, Confidence::Verified}, {0x10Au, Confidence::Verified}, {0x10Au, Confidence::Verified}, {0x10Au, Confidence::Verified}, {0x1Au, Confidence::Verified}}};
 inline constexpr Item m_nStatus{"CRemotePlayer::m_nStatus", Kind::Member, "int", {{0x1D1u, Confidence::Verified}, {0x1D1u, Confidence::Verified}, {0x1D1u, Confidence::Verified}, {0x1D1u, Confidence::Verified}, {0x1C5u, Confidence::Verified}, {0x1C5u, Confidence::Verified}, {0x1D1u, Confidence::Verified}}};
-inline constexpr Item m_nTeam{"CRemotePlayer::m_nTeam", Kind::Member, "NUMBER", {{0x8u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x109u, Confidence::Verified}, {0x109u, Confidence::Verified}, {0x109u, Confidence::Verified}, {0x109u, Confidence::Verified}, {0x19u, Confidence::Verified}}};
+inline constexpr Item m_nTeam{"CRemotePlayer::m_nTeam", Kind::Member, "NUMBER", {{0x8u, Confidence::Verified}, {0x11u, Confidence::Verified}, {0x109u, Confidence::Verified}, {0x109u, Confidence::Verified}, {0x109u, Confidence::Verified}, {0x109u, Confidence::Verified}, {0x19u, Confidence::Verified}}};
 inline constexpr Item m_nUpdateType{"CRemotePlayer::m_nUpdateType", Kind::Member, "NUMBER", {{0x1C4u, Confidence::Verified}, {0x1C4u, Confidence::Verified}, {0x1C4u, Confidence::Verified}, {0x1C4u, Confidence::Verified}, {0x1B8u, Confidence::Verified}, {0x1B8u, Confidence::Verified}, {0x1C4u, Confidence::Verified}}};
 inline constexpr Item m_nVehicleId{"CRemotePlayer::m_nVehicleId", Kind::Member, "ID", {{0xADu, Confidence::Verified}, {0x2u, Confidence::Verified}, {0xAu, Confidence::Verified}, {0xAu, Confidence::Verified}, {0x1E7u, Confidence::Verified}, {0x1E7u, Confidence::Verified}, {0x2u, Confidence::Verified}}};
 inline constexpr Item m_onfootData{"CRemotePlayer::m_onfootData", Kind::Member, "Synchronization::OnfootData", {{0xC8u, Confidence::Likely}, {0x24u, Confidence::Likely}, {0xC5u, Confidence::Likely}, {0xC5u, Confidence::Likely}, {0xC5u, Confidence::Likely}, {0xC5u, Confidence::Likely}, {0x3Cu, Confidence::Likely}}};
@@ -643,6 +1551,253 @@ inline constexpr Item pad_6f{"CRemotePlayer::pad_6f", Kind::Member, "int[3]", {{
 inline constexpr Item pad_bc{"CRemotePlayer::pad_bc", Kind::Member, "int[3]", {{0xBCu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}}};
 inline constexpr Item Destructor{"CRemotePlayer::~CRemotePlayer", Kind::Function, "void __thiscall(CRemotePlayer* this)", {{0x12EA0u, Confidence::Verified}, {0x12FC0u, Confidence::Verified}, {0x160C0u, Confidence::Verified}, {0x160C0u, Confidence::Verified}, {0x16610u, Confidence::Verified}, {0x16660u, Confidence::Verified}, {0x162C0u, Confidence::Verified}}};
 }  // namespace CRemotePlayer
+
+namespace CScoreboard {
+inline constexpr Item Size{"CScoreboard::sizeof", Kind::Size, "", {{0x44u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CScoreboard::CScoreboard", Kind::Function, "void __thiscall(CScoreboard* this, IDirect3DDevice9* pDevice)", {{0x6A370u, Confidence::Verified}, {0x6A430u, Confidence::Verified}, {0x6E2C0u, Confidence::Verified}, {0x6E2C0u, Confidence::Verified}, {0x6E9F0u, Confidence::Verified}, {0x6EA30u, Confidence::Verified}, {0x6E460u, Confidence::Verified}}};
+inline constexpr Item Close{"CScoreboard::Close", Kind::Function, "void __thiscall(CScoreboard* this, bool bHideCursor)", {{0x6A320u, Confidence::Verified}, {0x6A3E0u, Confidence::Verified}, {0x6E270u, Confidence::Verified}, {0x6E270u, Confidence::Verified}, {0x6E9A0u, Confidence::Verified}, {0x6E9E0u, Confidence::Verified}, {0x6E410u, Confidence::Verified}}};
+inline constexpr Item Draw{"CScoreboard::Draw", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6AA10u, Confidence::Verified}, {0x6AAC0u, Confidence::Verified}, {0x6E960u, Confidence::Verified}, {0x6E960u, Confidence::Verified}, {0x6F080u, Confidence::Verified}, {0x6F0B0u, Confidence::Verified}, {0x6EAF0u, Confidence::Verified}}};
+inline constexpr Item Enable{"CScoreboard::Enable", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6AD30u, Confidence::Verified}, {0x6ADE0u, Confidence::Verified}, {0x6EC80u, Confidence::Verified}, {0x6EC80u, Confidence::Verified}, {0x6F3A0u, Confidence::Verified}, {0x6F3D0u, Confidence::Verified}, {0x6EE10u, Confidence::Verified}}};
+inline constexpr Item GetRect{"CScoreboard::GetRect", Kind::Function, "void __thiscall(CScoreboard* this, CRect* pRect)", {{0x6A2D0u, Confidence::Verified}, {0x6A390u, Confidence::Verified}, {0x6E220u, Confidence::Verified}, {0x6E220u, Confidence::Verified}, {0x6E950u, Confidence::Verified}, {0x6E990u, Confidence::Verified}, {0x6E3C0u, Confidence::Verified}}};
+inline constexpr Item Instance{"CScoreboard::Instance", Kind::Global, "CScoreboard*", {{0x21A0B4u, Confidence::Verified}, {0x21A0BCu, Confidence::Verified}, {0x26E894u, Confidence::Verified}, {0x26E894u, Confidence::Verified}, {0x26E9C4u, Confidence::Verified}, {0x26EB4Cu, Confidence::Verified}, {0x2AC9DCu, Confidence::Verified}}};
+inline constexpr Item Recalc{"CScoreboard::Recalc", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6A270u, Confidence::Verified}, {0x6A330u, Confidence::Verified}, {0x6E1C0u, Confidence::Verified}, {0x6E1C0u, Confidence::Verified}, {0x6E8F0u, Confidence::Verified}, {0x6E930u, Confidence::Verified}, {0x6E360u, Confidence::Verified}}};
+inline constexpr Item ResetDialogControls{"CScoreboard::ResetDialogControls", Kind::Function, "void __thiscall(CScoreboard* this, CDXUTDialog* pDialog)", {{0x6A3F0u, Confidence::Verified}, {0x6A4B0u, Confidence::Verified}, {0x6E340u, Confidence::Verified}, {0x6E340u, Confidence::Verified}, {0x6EA70u, Confidence::Verified}, {0x6EAB0u, Confidence::Verified}, {0x6E4E0u, Confidence::Verified}}};
+inline constexpr Item SendNotification{"CScoreboard::SendNotification", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6A550u, Confidence::Verified}, {0x6A610u, Confidence::Verified}, {0x6E4A0u, Confidence::Verified}, {0x6E4A0u, Confidence::Verified}, {0x6EBD0u, Confidence::Verified}, {0x6EC10u, Confidence::Verified}, {0x6E640u, Confidence::Verified}}};
+inline constexpr Item UpdateList{"CScoreboard::UpdateList", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6A680u, Confidence::Verified}, {0x6A730u, Confidence::Verified}, {0x6E5C0u, Confidence::Verified}, {0x6E5C0u, Confidence::Verified}, {0x6ECF0u, Confidence::Verified}, {0x6ED30u, Confidence::Verified}, {0x6E760u, Confidence::Verified}}};
+inline constexpr Item m_bIsEnabled{"CScoreboard::m_bIsEnabled", Kind::Member, "BOOL", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_bIsSorted{"CScoreboard::m_bIsSorted", Kind::Member, "BOOL", {{0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}}};
+inline constexpr Item m_fScalar{"CScoreboard::m_fScalar", Kind::Member, "float", {{0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}}};
+inline constexpr Item m_nCurrentOffset{"CScoreboard::m_nCurrentOffset", Kind::Member, "int", {{0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}}};
+inline constexpr Item m_nPlayerCount{"CScoreboard::m_nPlayerCount", Kind::Member, "int", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CScoreboard::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}}};
+inline constexpr Item m_pDialog{"CScoreboard::m_pDialog", Kind::Member, "CDXUTDialog*", {{0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}}};
+inline constexpr Item m_pListBox{"CScoreboard::m_pListBox", Kind::Member, "CDXUTListBox*", {{0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}}};
+inline constexpr Item m_position{"CScoreboard::m_position", Kind::Member, "float[2]", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_size{"CScoreboard::m_size", Kind::Member, "float[2]", {{0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}}};
+inline constexpr Item pad{"CScoreboard::pad", Kind::Member, "float[5]", {{0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}}};
+}  // namespace CScoreboard
+
+namespace CSpawnScreen {
+inline constexpr Item Size{"CSpawnScreen::sizeof", Kind::Size, "", {{0x20u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CSpawnScreen::CSpawnScreen", Kind::Function, "void __thiscall(CSpawnScreen* this, IDirect3DDevice9* pDevice)", {{0x6C910u, Confidence::Verified}, {0x6C9B0u, Confidence::Verified}, {0x70800u, Confidence::Verified}, {0x70800u, Confidence::Verified}, {0x70F20u, Confidence::Verified}, {0x70EF0u, Confidence::Verified}, {0x70990u, Confidence::Verified}}};
+inline constexpr Item Draw{"CSpawnScreen::Draw", Kind::Function, "void __thiscall(CSpawnScreen* this)", {{0x6C9B0u, Confidence::Verified}, {0x6CA50u, Confidence::Verified}, {0x708A0u, Confidence::Verified}, {0x708A0u, Confidence::Verified}, {0x70FC0u, Confidence::Verified}, {0x70F90u, Confidence::Verified}, {0x70A30u, Confidence::Verified}}};
+inline constexpr Item Instance{"CSpawnScreen::Instance", Kind::Global, "CSpawnScreen*", {{0x21A0F4u, Confidence::Verified}, {0x21A0FCu, Confidence::Verified}, {0x26E8D8u, Confidence::Verified}, {0x26E8D8u, Confidence::Verified}, {0x26EA08u, Confidence::Verified}, {0x26EB90u, Confidence::Verified}, {0x2ACA20u, Confidence::Verified}}};
+inline constexpr Item OnLostDevice{"CSpawnScreen::OnLostDevice", Kind::Function, "void __thiscall(CSpawnScreen* this)", {{0x6C8C0u, Confidence::Verified}, {0x6C960u, Confidence::Verified}, {0x707B0u, Confidence::Verified}, {0x707B0u, Confidence::Verified}, {0x70ED0u, Confidence::Verified}, {0x70EA0u, Confidence::Verified}, {0x70940u, Confidence::Verified}}};
+inline constexpr Item OnResetDevice{"CSpawnScreen::OnResetDevice", Kind::Function, "void __thiscall(CSpawnScreen* this)", {{0x6C610u, Confidence::Verified}, {0x6C6B0u, Confidence::Verified}, {0x70500u, Confidence::Verified}, {0x70500u, Confidence::Verified}, {0x70C20u, Confidence::Verified}, {0x70BF0u, Confidence::Verified}, {0x70690u, Confidence::Verified}}};
+inline constexpr Item SetText{"CSpawnScreen::SetText", Kind::Function, "void __thiscall(CSpawnScreen* this, const char* szText)", {{0x6C5B0u, Confidence::Verified}, {0x6C650u, Confidence::Verified}, {0x704A0u, Confidence::Verified}, {0x704A0u, Confidence::Verified}, {0x70BC0u, Confidence::Verified}, {0x70B90u, Confidence::Verified}, {0x70630u, Confidence::Verified}}};
+inline constexpr Item m_bEnabled{"CSpawnScreen::m_bEnabled", Kind::Member, "BOOL", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_pDevice{"CSpawnScreen::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+inline constexpr Item m_pFont{"CSpawnScreen::m_pFont", Kind::Member, "CFonts*", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_pSprite{"CSpawnScreen::m_pSprite", Kind::Member, "void*", {{0x1Cu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1Cu, Confidence::Unverified}, {0x1Cu, Confidence::Unverified}, {0x1Cu, Confidence::Unverified}, {0x1Cu, Confidence::Unverified}, {0x1Cu, Confidence::Unverified}}};
+inline constexpr Item m_pStateBlockDraw{"CSpawnScreen::m_pStateBlockDraw", Kind::Member, "IDirect3DStateBlock9*", {{0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}}};
+inline constexpr Item m_pStateBlockSaved{"CSpawnScreen::m_pStateBlockSaved", Kind::Member, "IDirect3DStateBlock9*", {{0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}}};
+inline constexpr Item m_pTexture{"CSpawnScreen::m_pTexture", Kind::Member, "IDirect3DTexture9*", {{0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}}};
+inline constexpr Item m_szSpawnText{"CSpawnScreen::m_szSpawnText", Kind::Member, "char*", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CSpawnScreen::~CSpawnScreen", Kind::Function, "void __thiscall(CSpawnScreen* this)", {{0x6C950u, Confidence::Verified}, {0x6C9F0u, Confidence::Verified}, {0x70840u, Confidence::Verified}, {0x70840u, Confidence::Verified}, {0x70F60u, Confidence::Verified}, {0x70F30u, Confidence::Verified}, {0x709D0u, Confidence::Verified}}};
+}  // namespace CSpawnScreen
+
+namespace CSrvNetStats {
+inline constexpr Item Size{"CSrvNetStats::sizeof", Kind::Size, "", {{0x18u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x18u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CSrvNetStats::CSrvNetStats", Kind::Function, "void __thiscall(CSrvNetStats* this, IDirect3DDevice9* pDevice)", {{0x6CC40u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x70B30u, Confidence::Verified}, {0x70B30u, Confidence::Verified}, {0x71250u, Confidence::Verified}, {0x71220u, Confidence::Verified}, {0x70CC0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CSrvNetStats::Draw", Kind::Function, "void __thiscall(CSrvNetStats* this)", {{0x6CC80u, Confidence::Verified}, {0x6CD20u, Confidence::Verified}, {0x70B70u, Confidence::Verified}, {0x70B70u, Confidence::Verified}, {0x71290u, Confidence::Verified}, {0x71260u, Confidence::Verified}, {0x70D00u, Confidence::Verified}}};
+inline constexpr Item Instance{"CSrvNetStats::Instance", Kind::Global, "CSrvNetStats*", {{0x21A0D4u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x26E8B8u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x26EB70u, Confidence::Likely}, {0x2ACA00u, Confidence::Likely}}};
+inline constexpr Item m_dwBPSDownload{"CSrvNetStats::m_dwBPSDownload", Kind::Member, "unsigned long", {{0x10u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}}};
+inline constexpr Item m_dwBPSUpload{"CSrvNetStats::m_dwBPSUpload", Kind::Member, "unsigned long", {{0xCu, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+inline constexpr Item m_dwLastTotalBytesRecv{"CSrvNetStats::m_dwLastTotalBytesRecv", Kind::Member, "unsigned long", {{0x4u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_dwLastTotalBytesSent{"CSrvNetStats::m_dwLastTotalBytesSent", Kind::Member, "unsigned long", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_dwLastUpdateTick{"CSrvNetStats::m_dwLastUpdateTick", Kind::Member, "unsigned long", {{0x8u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CSrvNetStats::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x14u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}}};
+}  // namespace CSrvNetStats
+
+namespace CTextDraw {
+inline constexpr Item Size{"CTextDraw::sizeof", Kind::Size, "", {{0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CTextDraw::CTextDraw", Kind::Function, "void __thiscall(CTextDraw* this, Transmit* pTransmit, const char* szText)", {{0xACF10u, Confidence::Verified}, {0xAD0E0u, Confidence::Verified}, {0xB2E10u, Confidence::Verified}, {0xB2E50u, Confidence::Verified}, {0xB36F0u, Confidence::Verified}, {0xB36E0u, Confidence::Verified}, {0xB32E0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CTextDraw::Draw", Kind::Function, "void __thiscall(CTextDraw* this)", {{0xACD90u, Confidence::Verified}, {0xACF60u, Confidence::Verified}, {0xB2BB0u, Confidence::Verified}, {0xB2BF0u, Confidence::Verified}, {0xB3490u, Confidence::Verified}, {0xB3480u, Confidence::Verified}, {0xB3080u, Confidence::Verified}}};
+inline constexpr Item SetText{"CTextDraw::SetText", Kind::Function, "void __thiscall(CTextDraw* this, const char* szText)", {{0xAC870u, Confidence::Verified}, {0xACA40u, Confidence::Verified}, {0xB2690u, Confidence::Verified}, {0xB26D0u, Confidence::Verified}, {0xB2F70u, Confidence::Verified}, {0xB2F60u, Confidence::Verified}, {0xB2B60u, Confidence::Verified}}};
+inline constexpr Item m_data{"CTextDraw::m_data", Kind::Member, "CTextDraw::Data", {{0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}}};
+inline constexpr Item m_szString{"CTextDraw::m_szString", Kind::Member, "char[1602]", {{0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}}};
+inline constexpr Item m_szText{"CTextDraw::m_szText", Kind::Member, "char[801]", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CTextDraw::~CTextDraw", Kind::Function, "void __thiscall(CTextDraw* this)", {{0xAC860u, Confidence::Verified}, {0xACA30u, Confidence::Verified}, {0xB2680u, Confidence::Verified}, {0xB26C0u, Confidence::Verified}, {0xB2F60u, Confidence::Verified}, {0xB2F50u, Confidence::Verified}, {0xB2B50u, Confidence::Verified}}};
+}  // namespace CTextDraw
+
+namespace CTextDraw_Data {
+inline constexpr Item Size{"CTextDraw.Data::sizeof", Kind::Size, "", {{0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}}};
+inline constexpr Item field_99B{"CTextDraw.Data::field_99B", Kind::Member, "unsigned long", {{0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}}};
+inline constexpr Item field_99F{"CTextDraw.Data::field_99F", Kind::Member, "unsigned long", {{0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}}};
+inline constexpr Item field_9A7{"CTextDraw.Data::field_9A7", Kind::Member, "unsigned char", {{0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}}};
+inline constexpr Item field_9BE{"CTextDraw.Data::field_9BE", Kind::Member, "unsigned char", {{0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}}};
+inline constexpr Item field_9BF{"CTextDraw.Data::field_9BF", Kind::Member, "unsigned char", {{0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}}};
+inline constexpr Item field_9C0{"CTextDraw.Data::field_9C0", Kind::Member, "unsigned char", {{0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}}};
+inline constexpr Item field_9C1{"CTextDraw.Data::field_9C1", Kind::Member, "unsigned long", {{0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}}};
+inline constexpr Item field_9C5{"CTextDraw.Data::field_9C5", Kind::Member, "unsigned long", {{0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}}};
+inline constexpr Item field_9C9{"CTextDraw.Data::field_9C9", Kind::Member, "unsigned long", {{0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}}};
+inline constexpr Item field_9CD{"CTextDraw.Data::field_9CD", Kind::Member, "unsigned long", {{0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}}};
+inline constexpr Item field_9D1{"CTextDraw.Data::field_9D1", Kind::Member, "unsigned char", {{0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}}};
+inline constexpr Item field_9D2{"CTextDraw.Data::field_9D2", Kind::Member, "unsigned long", {{0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}}};
+inline constexpr Item m_aColor{"CTextDraw.Data::m_aColor", Kind::Member, "unsigned short[2]", {{0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}}};
+inline constexpr Item m_bBox{"CTextDraw.Data::m_bBox", Kind::Member, "unsigned char", {{0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}}};
+inline constexpr Item m_bCenter{"CTextDraw.Data::m_bCenter", Kind::Member, "unsigned char", {{0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}}};
+inline constexpr Item m_bLeft{"CTextDraw.Data::m_bLeft", Kind::Member, "unsigned char", {{0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}}};
+inline constexpr Item m_bRight{"CTextDraw.Data::m_bRight", Kind::Member, "unsigned char", {{0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}}};
+inline constexpr Item m_backgroundColor{"CTextDraw.Data::m_backgroundColor", Kind::Member, "D3DCOLOR", {{0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}}};
+inline constexpr Item m_boxColor{"CTextDraw.Data::m_boxColor", Kind::Member, "D3DCOLOR", {{0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}}};
+inline constexpr Item m_fBoxSizeX{"CTextDraw.Data::m_fBoxSizeX", Kind::Member, "float", {{0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}}};
+inline constexpr Item m_fBoxSizeY{"CTextDraw.Data::m_fBoxSizeY", Kind::Member, "float", {{0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}}};
+inline constexpr Item m_fLetterHeight{"CTextDraw.Data::m_fLetterHeight", Kind::Member, "float", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_fLetterWidth{"CTextDraw.Data::m_fLetterWidth", Kind::Member, "float", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_fX{"CTextDraw.Data::m_fX", Kind::Member, "float", {{0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}}};
+inline constexpr Item m_fY{"CTextDraw.Data::m_fY", Kind::Member, "float", {{0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}}};
+inline constexpr Item m_fZoom{"CTextDraw.Data::m_fZoom", Kind::Member, "float", {{0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}}};
+inline constexpr Item m_letterColor{"CTextDraw.Data::m_letterColor", Kind::Member, "D3DCOLOR", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_nIndex{"CTextDraw.Data::m_nIndex", Kind::Member, "unsigned long", {{0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}}};
+inline constexpr Item m_nModel{"CTextDraw.Data::m_nModel", Kind::Member, "unsigned short", {{0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}}};
+inline constexpr Item m_nOutline{"CTextDraw.Data::m_nOutline", Kind::Member, "unsigned char", {{0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}}};
+inline constexpr Item m_nProportional{"CTextDraw.Data::m_nProportional", Kind::Member, "unsigned char", {{0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}}};
+inline constexpr Item m_nShadow{"CTextDraw.Data::m_nShadow", Kind::Member, "unsigned char", {{0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}}};
+inline constexpr Item m_nStyle{"CTextDraw.Data::m_nStyle", Kind::Member, "int", {{0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}}};
+inline constexpr Item m_rotation{"CTextDraw.Data::m_rotation", Kind::Member, "CVector", {{0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}}};
+inline constexpr Item pad_{"CTextDraw.Data::pad_", Kind::Member, "unsigned char[8]", {{0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}}};
+inline constexpr Item unknown{"CTextDraw.Data::unknown", Kind::Member, "unsigned char", {{0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+}  // namespace CTextDraw_Data
+
+namespace CTextDraw_Transmit {
+inline constexpr Item Size{"CTextDraw.Transmit::sizeof", Kind::Size, "", {{0x3Fu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x3Fu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x3Fu, Confidence::Unverified}, {0x3Fu, Confidence::Unverified}}};
+inline constexpr Item is_selectable{"CTextDraw.Transmit::is_selectable", Kind::Member, "unsigned char", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x20u, Confidence::Unverified}, {0x0u, Confidence::Unknown}}};
+inline constexpr Item m_aColor{"CTextDraw.Transmit::m_aColor", Kind::Member, "unsigned short[2]", {{0x3Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x3Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x3Bu, Confidence::Unverified}, {0x3Bu, Confidence::Unverified}}};
+inline constexpr Item m_bBox{"CTextDraw.Transmit::m_bBox", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_bCenter{"CTextDraw.Transmit::m_bCenter", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_bLeft{"CTextDraw.Transmit::m_bLeft", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_bOutline{"CTextDraw.Transmit::m_bOutline", Kind::Member, "bool", {{0x1Au, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1Au, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1Au, Confidence::Unverified}, {0x1Au, Confidence::Unverified}}};
+inline constexpr Item m_bProportional{"CTextDraw.Transmit::m_bProportional", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_bRight{"CTextDraw.Transmit::m_bRight", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_backgroundColor{"CTextDraw.Transmit::m_backgroundColor", Kind::Member, "D3DCOLOR", {{0x1Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1Bu, Confidence::Unverified}, {0x1Bu, Confidence::Unverified}}};
+inline constexpr Item m_boxColor{"CTextDraw.Transmit::m_boxColor", Kind::Member, "D3DCOLOR", {{0x15u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x15u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x15u, Confidence::Unverified}, {0x15u, Confidence::Unverified}}};
+inline constexpr Item m_fBoxHeight{"CTextDraw.Transmit::m_fBoxHeight", Kind::Member, "float", {{0x11u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x11u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x11u, Confidence::Unverified}, {0x11u, Confidence::Unverified}}};
+inline constexpr Item m_fBoxWidth{"CTextDraw.Transmit::m_fBoxWidth", Kind::Member, "float", {{0xDu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xDu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xDu, Confidence::Unverified}, {0xDu, Confidence::Unverified}}};
+inline constexpr Item m_fLetterHeight{"CTextDraw.Transmit::m_fLetterHeight", Kind::Member, "float", {{0x5u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x5u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x5u, Confidence::Unverified}, {0x5u, Confidence::Unverified}}};
+inline constexpr Item m_fLetterWidth{"CTextDraw.Transmit::m_fLetterWidth", Kind::Member, "float", {{0x1u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1u, Confidence::Unverified}, {0x1u, Confidence::Unverified}}};
+inline constexpr Item m_fX{"CTextDraw.Transmit::m_fX", Kind::Member, "float", {{0x21u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x21u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x21u, Confidence::Unverified}, {0x21u, Confidence::Unverified}}};
+inline constexpr Item m_fY{"CTextDraw.Transmit::m_fY", Kind::Member, "float", {{0x25u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x25u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x25u, Confidence::Unverified}, {0x25u, Confidence::Unverified}}};
+inline constexpr Item m_fZoom{"CTextDraw.Transmit::m_fZoom", Kind::Member, "float", {{0x37u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x37u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x37u, Confidence::Unverified}, {0x37u, Confidence::Unverified}}};
+inline constexpr Item m_letterColor{"CTextDraw.Transmit::m_letterColor", Kind::Member, "D3DCOLOR", {{0x9u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x9u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x9u, Confidence::Unverified}, {0x9u, Confidence::Unverified}}};
+inline constexpr Item m_nFlags{"CTextDraw.Transmit::m_nFlags", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_nModel{"CTextDraw.Transmit::m_nModel", Kind::Member, "unsigned short", {{0x29u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x29u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x29u, Confidence::Unverified}, {0x29u, Confidence::Unverified}}};
+inline constexpr Item m_nShadow{"CTextDraw.Transmit::m_nShadow", Kind::Member, "unsigned char", {{0x19u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x19u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x19u, Confidence::Unverified}, {0x19u, Confidence::Unverified}}};
+inline constexpr Item m_nStyle{"CTextDraw.Transmit::m_nStyle", Kind::Member, "unsigned char", {{0x1Fu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1Fu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1Fu, Confidence::Unverified}, {0x1Fu, Confidence::Unverified}}};
+inline constexpr Item m_rotation{"CTextDraw.Transmit::m_rotation", Kind::Member, "CVector", {{0x2Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x2Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x2Bu, Confidence::Unverified}, {0x2Bu, Confidence::Unverified}}};
+inline constexpr Item unknown{"CTextDraw.Transmit::unknown", Kind::Member, "unsigned char", {{0x20u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x20u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x20u, Confidence::Unverified}}};
+}  // namespace CTextDraw_Transmit
+
+namespace CTextDrawPool {
+inline constexpr Item Size{"CTextDrawPool::sizeof", Kind::Size, "", {{0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CTextDrawPool::CTextDrawPool", Kind::Function, "void __thiscall(CTextDrawPool* this)", {{0x1ACB0u, Confidence::Verified}, {0x1AD90u, Confidence::Verified}, {0x1E050u, Confidence::Verified}, {0x1E050u, Confidence::Verified}, {0x1E750u, Confidence::Verified}, {0x1E7A0u, Confidence::Verified}, {0x1E260u, Confidence::Verified}}};
+inline constexpr Item Create{"CTextDrawPool::Create", Kind::Function, "CTextDraw* __thiscall(CTextDrawPool* this, int nId, CTextDraw::Transmit* pTransmit, const char* szText)", {{0x1AE20u, Confidence::Verified}, {0x1AF00u, Confidence::Verified}, {0x1E1C0u, Confidence::Verified}, {0x1E1C0u, Confidence::Verified}, {0x1E8C0u, Confidence::Verified}, {0x1E910u, Confidence::Verified}, {0x1E3D0u, Confidence::Verified}}};
+inline constexpr Item Delete{"CTextDrawPool::Delete", Kind::Function, "void __thiscall(CTextDrawPool* this, ID nId)", {{0x1AD00u, Confidence::Verified}, {0x1ADE0u, Confidence::Verified}, {0x1E0A0u, Confidence::Verified}, {0x1E0A0u, Confidence::Verified}, {0x1E7A0u, Confidence::Verified}, {0x1E7F0u, Confidence::Verified}, {0x1E2B0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CTextDrawPool::Draw", Kind::Function, "void __thiscall(CTextDrawPool* this)", {{0x1AD40u, Confidence::Verified}, {0x1AE20u, Confidence::Verified}, {0x1E0E0u, Confidence::Verified}, {0x1E0E0u, Confidence::Verified}, {0x1E7E0u, Confidence::Verified}, {0x1E830u, Confidence::Verified}, {0x1E2F0u, Confidence::Verified}}};
+inline constexpr Item m_bNotEmpty{"CTextDrawPool::m_bNotEmpty", Kind::Member, "BOOL[2304]", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_pObject{"CTextDrawPool::m_pObject", Kind::Member, "CTextDraw*[2304]", {{0x2400u, Confidence::Verified}, {0x2400u, Confidence::Verified}, {0x2400u, Confidence::Verified}, {0x2400u, Confidence::Verified}, {0x2400u, Confidence::Verified}, {0x2400u, Confidence::Verified}, {0x2400u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CTextDrawPool::~CTextDrawPool", Kind::Function, "void __thiscall(CTextDrawPool* this)", {{0x1ADE0u, Confidence::Verified}, {0x1AEC0u, Confidence::Verified}, {0x1E180u, Confidence::Verified}, {0x1E180u, Confidence::Verified}, {0x1E880u, Confidence::Verified}, {0x1E8D0u, Confidence::Verified}, {0x1E390u, Confidence::Verified}}};
+}  // namespace CTextDrawPool
+
+namespace CTextDrawSelection {
+inline constexpr Item Size{"CTextDrawSelection::sizeof", Kind::Size, "", {{0xAu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xAu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xAu, Confidence::Unverified}, {0xAu, Confidence::Unverified}}};
+inline constexpr Item Disable{"CTextDrawSelection::Disable", Kind::Function, "void __thiscall(CTextDrawSelection* this)", {{0x6CF40u, Confidence::Verified}, {0x6CFE0u, Confidence::Verified}, {0x70E30u, Confidence::Verified}, {0x70E30u, Confidence::Verified}, {0x71550u, Confidence::Verified}, {0x71520u, Confidence::Verified}, {0x70FC0u, Confidence::Verified}}};
+inline constexpr Item Enable{"CTextDrawSelection::Enable", Kind::Function, "void __thiscall(CTextDrawSelection* this, D3DCOLOR hoveredColor)", {{0x6CE60u, Confidence::Verified}, {0x6CF00u, Confidence::Verified}, {0x70D50u, Confidence::Verified}, {0x70D50u, Confidence::Verified}, {0x71470u, Confidence::Verified}, {0x71440u, Confidence::Verified}, {0x70EE0u, Confidence::Verified}}};
+inline constexpr Item Instance{"CTextDrawSelection::Instance", Kind::Global, "CTextDrawSelection*", {{0x21A0CCu, Confidence::Verified}, {0x21A0D4u, Confidence::Verified}, {0x26E8B0u, Confidence::Verified}, {0x26E8B0u, Confidence::Verified}, {0x26E9E0u, Confidence::Verified}, {0x26EB68u, Confidence::Verified}, {0x2AC9F8u, Confidence::Verified}}};
+inline constexpr Item MsgProc{"CTextDrawSelection::MsgProc", Kind::Function, "BOOL __thiscall(CTextDrawSelection* this, int uMsg, int wParam, int lParam)", {{0x6CF90u, Confidence::Verified}, {0x6D030u, Confidence::Verified}, {0x70E80u, Confidence::Verified}, {0x70E80u, Confidence::Verified}, {0x715A0u, Confidence::Verified}, {0x71570u, Confidence::Verified}, {0x71010u, Confidence::Verified}}};
+inline constexpr Item Process{"CTextDrawSelection::Process", Kind::Function, "void __thiscall(CTextDrawSelection* this)", {{0x6CE30u, Confidence::Verified}, {0x6CED0u, Confidence::Verified}, {0x70D20u, Confidence::Verified}, {0x70D20u, Confidence::Verified}, {0x71440u, Confidence::Verified}, {0x71410u, Confidence::Verified}, {0x70EB0u, Confidence::Verified}}};
+inline constexpr Item RawProcess{"CTextDrawSelection::RawProcess", Kind::Function, "void __thiscall(CTextDrawSelection* this)", {{0x6CD30u, Confidence::Unverified}, {0x6CDD0u, Confidence::Verified}, {0x70C20u, Confidence::Verified}, {0x70C20u, Confidence::Verified}, {0x71340u, Confidence::Verified}, {0x71310u, Confidence::Verified}, {0x70DB0u, Confidence::Verified}}};
+inline constexpr Item ResetTextDraws{"CTextDrawSelection::ResetTextDraws", Kind::Function, "void __thiscall(CTextDrawSelection* this)", {{0x6CCD0u, Confidence::Verified}, {0x6CD70u, Confidence::Verified}, {0x70BC0u, Confidence::Verified}, {0x70BC0u, Confidence::Verified}, {0x712E0u, Confidence::Verified}, {0x712B0u, Confidence::Verified}, {0x70D50u, Confidence::Verified}}};
+inline constexpr Item SendNotification{"CTextDrawSelection::SendNotification", Kind::Function, "void __thiscall(CTextDrawSelection* this)", {{0x6CEA0u, Confidence::Verified}, {0x6CF40u, Confidence::Verified}, {0x70D90u, Confidence::Verified}, {0x70D90u, Confidence::Verified}, {0x714B0u, Confidence::Verified}, {0x71480u, Confidence::Verified}, {0x70F20u, Confidence::Verified}}};
+inline constexpr Item m_bIsActive{"CTextDrawSelection::m_bIsActive", Kind::Member, "BOOL", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_hoveredColor{"CTextDrawSelection::m_hoveredColor", Kind::Member, "D3DCOLOR", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_nHoveredId{"CTextDrawSelection::m_nHoveredId", Kind::Member, "ID", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+}  // namespace CTextDrawSelection
+
+namespace CVehicle {
+inline constexpr Item Size{"CVehicle::sizeof", Kind::Size, "", {{0xB8u, Confidence::Verified}, {0xB8u, Confidence::Verified}, {0xB8u, Confidence::Verified}, {0xB8u, Confidence::Verified}, {0xB8u, Confidence::Verified}, {0xB8u, Confidence::Verified}, {0xB8u, Confidence::Verified}}};
+inline constexpr Item AddComponent{"CVehicle::AddComponent", Kind::Function, "BOOL __thiscall(CVehicle* this, unsigned short nId)", {{0xB1A70u, Confidence::Verified}, {0xB1C40u, Confidence::Verified}, {0xB76F0u, Confidence::Verified}, {0xB7730u, Confidence::Verified}, {0xB7FD0u, Confidence::Verified}, {0xB7FC0u, Confidence::Verified}, {0xB7B00u, Confidence::Verified}}};
+inline constexpr Item AttachTrailer{"CVehicle::AttachTrailer", Kind::Function, "void __thiscall(CVehicle* this)", {{0xB16C0u, Confidence::Verified}, {0xB1890u, Confidence::Verified}, {0xB7340u, Confidence::Verified}, {0xB7380u, Confidence::Verified}, {0xB7C20u, Confidence::Verified}, {0xB7C10u, Confidence::Verified}, {0xB7750u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CVehicle::CVehicle", Kind::Function, "void __thiscall(CVehicle* this, int nModel, CVector position, float fRotation, BOOL bKeepModelLoaded, BOOL bHasSiren)", {{0xB1E70u, Confidence::Verified}, {0xB2040u, Confidence::Verified}, {0xB7AF0u, Confidence::Verified}, {0xB7B30u, Confidence::Verified}, {0xB83E0u, Confidence::Verified}, {0xB83D0u, Confidence::Verified}, {0xB7F00u, Confidence::Verified}}};
+inline constexpr Item ChangeInterior{"CVehicle::ChangeInterior", Kind::Function, "void __thiscall(CVehicle* this, int nInterior)", {{0xB0B40u, Confidence::Verified}, {0xB0D10u, Confidence::Verified}, {0xB67C0u, Confidence::Verified}, {0xB6800u, Confidence::Verified}, {0xB70A0u, Confidence::Verified}, {0xB7090u, Confidence::Verified}, {0xB6BD0u, Confidence::Verified}}};
+inline constexpr Item ClearWindowOpenFlag{"CVehicle::ClearWindowOpenFlag", Kind::Function, "void __thiscall(CVehicle* this, NUMBER nDoorId)", {{0xB1E40u, Confidence::Likely}, {0xB2010u, Confidence::Likely}, {0xB7AC0u, Confidence::Likely}, {0xB7B00u, Confidence::Likely}, {0xB83B0u, Confidence::Likely}, {0xB83A0u, Confidence::Likely}, {0xB7ED0u, Confidence::Likely}}};
+inline constexpr Item ConstructLicensePlate{"CVehicle::ConstructLicensePlate", Kind::Function, "void __thiscall(CVehicle* this)", {{0xB1C40u, Confidence::Verified}, {0xB1E10u, Confidence::Verified}, {0xB78C0u, Confidence::Verified}, {0xB7900u, Confidence::Verified}, {0xB81B0u, Confidence::Verified}, {0xB81A0u, Confidence::Verified}, {0xB7CD0u, Confidence::Verified}}};
+inline constexpr Item DetachTrailer{"CVehicle::DetachTrailer", Kind::Function, "void __thiscall(CVehicle* this)", {{0xB16E0u, Confidence::Verified}, {0xB18B0u, Confidence::Verified}, {0xB7360u, Confidence::Verified}, {0xB73A0u, Confidence::Verified}, {0xB7C40u, Confidence::Verified}, {0xB7C30u, Confidence::Verified}, {0xB7770u, Confidence::Verified}}};
+inline constexpr Item DoesExist{"CVehicle::DoesExist", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB1BE0u, Confidence::Verified}, {0xB1DB0u, Confidence::Verified}, {0xB7860u, Confidence::Verified}, {0xB78A0u, Confidence::Verified}, {0xB8150u, Confidence::Verified}, {0xB8140u, Confidence::Verified}, {0xB7C70u, Confidence::Verified}}};
+inline constexpr Item DriverIsPlayerPed{"CVehicle::DriverIsPlayerPed", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB0EA0u, Confidence::Verified}, {0xB1070u, Confidence::Verified}, {0xB6B20u, Confidence::Verified}, {0xB6B60u, Confidence::Verified}, {0xB7400u, Confidence::Verified}, {0xB73F0u, Confidence::Verified}, {0xB6F30u, Confidence::Verified}}};
+inline constexpr Item EnableEngine{"CVehicle::EnableEngine", Kind::Function, "void __thiscall(CVehicle* this, BOOL bEnable)", {{0xB2510u, Confidence::Verified}, {0xB26E0u, Confidence::Verified}, {0xB8190u, Confidence::Verified}, {0xB81D0u, Confidence::Verified}, {0xB8A80u, Confidence::Verified}, {0xB8A70u, Confidence::Verified}, {0xB85A0u, Confidence::Verified}}};
+inline constexpr Item EnableLights{"CVehicle::EnableLights", Kind::Function, "void __thiscall(CVehicle* this, bool bEnable)", {{0xB1900u, Confidence::Verified}, {0xB1AD0u, Confidence::Verified}, {0xB7580u, Confidence::Verified}, {0xB75C0u, Confidence::Verified}, {0xB7E60u, Confidence::Verified}, {0xB7E50u, Confidence::Verified}, {0xB7990u, Confidence::Verified}}};
+inline constexpr Item EnableSiren{"CVehicle::EnableSiren", Kind::Function, "void __thiscall(CVehicle* this, bool bEnable)", {{0xB0FF0u, Confidence::Verified}, {0xB11C0u, Confidence::Verified}, {0xB6C70u, Confidence::Verified}, {0xB6CB0u, Confidence::Verified}, {0xB7550u, Confidence::Verified}, {0xB7540u, Confidence::Verified}, {0xB7080u, Confidence::Verified}}};
+inline constexpr Item GetDoorsDamage{"CVehicle::GetDoorsDamage", Kind::Function, "int __thiscall(CVehicle* this)", {{0xB1660u, Confidence::Likely}, {0xB1830u, Confidence::Likely}, {0xB72E0u, Confidence::Likely}, {0xB7320u, Confidence::Likely}, {0xB7BC0u, Confidence::Likely}, {0xB7BB0u, Confidence::Likely}, {0xB76F0u, Confidence::Likely}}};
+inline constexpr Item GetHealth{"CVehicle::GetHealth", Kind::Function, "float __thiscall(CVehicle* this)", {{0xB0D50u, Confidence::Verified}, {0xB0F20u, Confidence::Verified}, {0xB69D0u, Confidence::Verified}, {0xB6A10u, Confidence::Verified}, {0xB72B0u, Confidence::Verified}, {0xB72A0u, Confidence::Verified}, {0xB6DE0u, Confidence::Verified}}};
+inline constexpr Item GetHydraThrusters{"CVehicle::GetHydraThrusters", Kind::Function, "int __thiscall(CVehicle* this)", {{0xB1170u, Confidence::Verified}, {0xB1340u, Confidence::Verified}, {0xB6DF0u, Confidence::Verified}, {0xB6E30u, Confidence::Verified}, {0xB76D0u, Confidence::Verified}, {0xB76C0u, Confidence::Verified}, {0xB7200u, Confidence::Verified}}};
+inline constexpr Item GetLandingGearState{"CVehicle::GetLandingGearState", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB10E0u, Confidence::Verified}, {0xB12B0u, Confidence::Verified}, {0xB6D60u, Confidence::Verified}, {0xB6DA0u, Confidence::Verified}, {0xB7640u, Confidence::Verified}, {0xB7630u, Confidence::Verified}, {0xB7170u, Confidence::Verified}}};
+inline constexpr Item GetLightsDamage{"CVehicle::GetLightsDamage", Kind::Function, "char __thiscall(CVehicle* this)", {{0xB1690u, Confidence::Verified}, {0xB1860u, Confidence::Verified}, {0xB7310u, Confidence::Verified}, {0xB7350u, Confidence::Verified}, {0xB7BF0u, Confidence::Verified}, {0xB7BE0u, Confidence::Verified}, {0xB7720u, Confidence::Verified}}};
+inline constexpr Item GetMaxPassengers{"CVehicle::GetMaxPassengers", Kind::Function, "char __thiscall(CVehicle* this)", {{0xB1DE0u, Confidence::Verified}, {0xB1FB0u, Confidence::Verified}, {0xB7A60u, Confidence::Verified}, {0xB7AA0u, Confidence::Verified}, {0xB8350u, Confidence::Verified}, {0xB8340u, Confidence::Verified}, {0xB7E70u, Confidence::Verified}}};
+inline constexpr Item GetPanelsDamage{"CVehicle::GetPanelsDamage", Kind::Function, "int __thiscall(CVehicle* this)", {{0xB1630u, Confidence::Likely}, {0xB1800u, Confidence::Likely}, {0xB72B0u, Confidence::Likely}, {0xB72F0u, Confidence::Likely}, {0xB7B90u, Confidence::Likely}, {0xB7B80u, Confidence::Likely}, {0xB76C0u, Confidence::Likely}}};
+inline constexpr Item GetSubtype{"CVehicle::GetSubtype", Kind::Function, "int __thiscall(CVehicle* this)", {{0xB0E40u, Confidence::Verified}, {0xB1010u, Confidence::Verified}, {0xB6AC0u, Confidence::Verified}, {0xB6B00u, Confidence::Verified}, {0xB73A0u, Confidence::Verified}, {0xB7390u, Confidence::Verified}, {0xB6ED0u, Confidence::Verified}}};
+inline constexpr Item GetTires{"CVehicle::GetTires", Kind::Function, "char __thiscall(CVehicle* this)", {{0xB14E0u, Confidence::Verified}, {0xB16B0u, Confidence::Verified}, {0xB7160u, Confidence::Verified}, {0xB71A0u, Confidence::Verified}, {0xB7A40u, Confidence::Verified}, {0xB7A30u, Confidence::Verified}, {0xB7570u, Confidence::Verified}}};
+inline constexpr Item GetTractor{"CVehicle::GetTractor", Kind::Function, "CVehicle* __thiscall(CVehicle* this)", {{0xB17A0u, Confidence::Verified}, {0xB1970u, Confidence::Verified}, {0xB7420u, Confidence::Verified}, {0xB7460u, Confidence::Verified}, {0xB7D00u, Confidence::Verified}, {0xB7CF0u, Confidence::Verified}, {0xB7830u, Confidence::Verified}}};
+inline constexpr Item GetTrailer{"CVehicle::GetTrailer", Kind::Function, "CVehicle* __thiscall(CVehicle* this)", {{0xB1740u, Confidence::Verified}, {0xB1910u, Confidence::Verified}, {0xB73C0u, Confidence::Verified}, {0xB7400u, Confidence::Verified}, {0xB7CA0u, Confidence::Verified}, {0xB7C90u, Confidence::Verified}, {0xB77D0u, Confidence::Verified}}};
+inline constexpr Item GetTrainSpeed{"CVehicle::GetTrainSpeed", Kind::Function, "float __thiscall(CVehicle* this)", {{0xB1390u, Confidence::Verified}, {0xB1560u, Confidence::Verified}, {0xB7010u, Confidence::Verified}, {0xB7050u, Confidence::Verified}, {0xB78F0u, Confidence::Verified}, {0xB78E0u, Confidence::Verified}, {0xB7420u, Confidence::Verified}}};
+inline constexpr Item HasDriver{"CVehicle::HasDriver", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB0B90u, Confidence::Verified}, {0xB0D60u, Confidence::Verified}, {0xB6810u, Confidence::Verified}, {0xB6850u, Confidence::Verified}, {0xB70F0u, Confidence::Verified}, {0xB70E0u, Confidence::Verified}, {0xB6C20u, Confidence::Verified}}};
+inline constexpr Item HasPlayerPed{"CVehicle::HasPlayerPed", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB0ED0u, Confidence::Verified}, {0xB10A0u, Confidence::Verified}, {0xB6B50u, Confidence::Verified}, {0xB6B90u, Confidence::Verified}, {0xB7430u, Confidence::Verified}, {0xB7420u, Confidence::Verified}, {0xB6F60u, Confidence::Verified}}};
+inline constexpr Item HasSiren{"CVehicle::HasSiren", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB1DD0u, Confidence::Verified}, {0xB1FA0u, Confidence::Verified}, {0xB7A50u, Confidence::Verified}, {0xB7A90u, Confidence::Verified}, {0xB8340u, Confidence::Verified}, {0xB8330u, Confidence::Verified}, {0xB7E60u, Confidence::Verified}}};
+inline constexpr Item HasTurret{"CVehicle::HasTurret", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB0F50u, Confidence::Verified}, {0xB1120u, Confidence::Verified}, {0xB6BD0u, Confidence::Verified}, {0xB6C10u, Confidence::Verified}, {0xB74B0u, Confidence::Verified}, {0xB74A0u, Confidence::Verified}, {0xB6FE0u, Confidence::Verified}}};
+inline constexpr Item IsOccupied{"CVehicle::IsOccupied", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB0BE0u, Confidence::Verified}, {0xB0DB0u, Confidence::Verified}, {0xB6860u, Confidence::Verified}, {0xB68A0u, Confidence::Verified}, {0xB7140u, Confidence::Verified}, {0xB7130u, Confidence::Verified}, {0xB6C70u, Confidence::Verified}}};
+inline constexpr Item IsRC{"CVehicle::IsRC", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB18B0u, Confidence::Verified}, {0xB1A80u, Confidence::Verified}, {0xB7530u, Confidence::Verified}, {0xB7570u, Confidence::Verified}, {0xB7E10u, Confidence::Verified}, {0xB7E00u, Confidence::Verified}, {0xB7940u, Confidence::Verified}}};
+inline constexpr Item IsSunk{"CVehicle::IsSunk", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB0E60u, Confidence::Likely}, {0xB1030u, Confidence::Likely}, {0xB6AE0u, Confidence::Likely}, {0xB6B20u, Confidence::Likely}, {0xB73C0u, Confidence::Likely}, {0xB73B0u, Confidence::Likely}, {0xB6EF0u, Confidence::Likely}}};
+inline constexpr Item IsTowtruck{"CVehicle::IsTowtruck", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB1880u, Confidence::Verified}, {0xB1A50u, Confidence::Verified}, {0xB7500u, Confidence::Verified}, {0xB7540u, Confidence::Verified}, {0xB7DE0u, Confidence::Verified}, {0xB7DD0u, Confidence::Verified}, {0xB7910u, Confidence::Verified}}};
+inline constexpr Item IsTrailer{"CVehicle::IsTrailer", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB1820u, Confidence::Verified}, {0xB19F0u, Confidence::Verified}, {0xB74A0u, Confidence::Verified}, {0xB74E0u, Confidence::Verified}, {0xB7D80u, Confidence::Verified}, {0xB7D70u, Confidence::Verified}, {0xB78B0u, Confidence::Verified}}};
+inline constexpr Item IsTrainPart{"CVehicle::IsTrainPart", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB0F10u, Confidence::Verified}, {0xB10E0u, Confidence::Verified}, {0xB6B90u, Confidence::Verified}, {0xB6BD0u, Confidence::Verified}, {0xB7470u, Confidence::Verified}, {0xB7460u, Confidence::Verified}, {0xB6FA0u, Confidence::Verified}}};
+inline constexpr Item IsWrecked{"CVehicle::IsWrecked", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB0E80u, Confidence::Likely}, {0xB1050u, Confidence::Likely}, {0xB6B00u, Confidence::Likely}, {0xB6B40u, Confidence::Likely}, {0xB73E0u, Confidence::Likely}, {0xB73D0u, Confidence::Likely}, {0xB6F10u, Confidence::Likely}}};
+inline constexpr Item Lock{"CVehicle::Lock", Kind::Function, "void __thiscall(CVehicle* this, BOOL bLock)", {{0xB12F0u, Confidence::Verified}, {0xB14C0u, Confidence::Verified}, {0xB6F70u, Confidence::Verified}, {0xB6FB0u, Confidence::Verified}, {0xB7850u, Confidence::Verified}, {0xB7840u, Confidence::Verified}, {0xB7380u, Confidence::Verified}}};
+inline constexpr Item ProcessMarkers{"CVehicle::ProcessMarkers", Kind::Function, "void __thiscall(CVehicle* this)", {{0xB1190u, Confidence::Verified}, {0xB1360u, Confidence::Verified}, {0xB6E10u, Confidence::Verified}, {0xB6E50u, Confidence::Verified}, {0xB76F0u, Confidence::Verified}, {0xB76E0u, Confidence::Verified}, {0xB7220u, Confidence::Verified}}};
+inline constexpr Item RemoveComponent{"CVehicle::RemoveComponent", Kind::Function, "BOOL __thiscall(CVehicle* this, unsigned short nId)", {{0xB1B50u, Confidence::Verified}, {0xB1D20u, Confidence::Verified}, {0xB77D0u, Confidence::Verified}, {0xB7810u, Confidence::Verified}, {0xB80C0u, Confidence::Verified}, {0xB80B0u, Confidence::Verified}, {0xB7BE0u, Confidence::Verified}}};
+inline constexpr Item RemovePassengers{"CVehicle::RemovePassengers", Kind::Function, "void __thiscall(CVehicle* this)", {{0xB1990u, Confidence::Verified}, {0xB1B60u, Confidence::Verified}, {0xB7610u, Confidence::Verified}, {0xB7650u, Confidence::Verified}, {0xB7EF0u, Confidence::Verified}, {0xB7EE0u, Confidence::Verified}, {0xB7A20u, Confidence::Verified}}};
+inline constexpr Item ResetPointers{"CVehicle::ResetPointers", Kind::Function, "void __thiscall(CVehicle* this)", {{0xB0B70u, Confidence::Verified}, {0xB0D40u, Confidence::Verified}, {0xB67F0u, Confidence::Verified}, {0xB6830u, Confidence::Verified}, {0xB70D0u, Confidence::Verified}, {0xB70C0u, Confidence::Verified}, {0xB6C00u, Confidence::Verified}}};
+inline constexpr Item SetColor{"CVehicle::SetColor", Kind::Function, "void __thiscall(CVehicle* this, NUMBER nPrimary, NUMBER nSecondary)", {{0xB0D90u, Confidence::Verified}, {0xB0F60u, Confidence::Verified}, {0xB6A10u, Confidence::Verified}, {0xB6A50u, Confidence::Verified}, {0xB72F0u, Confidence::Verified}, {0xB72E0u, Confidence::Verified}, {0xB6E20u, Confidence::Verified}}};
+inline constexpr Item SetHealth{"CVehicle::SetHealth", Kind::Function, "void __thiscall(CVehicle* this, float fValue)", {{0xB0D70u, Confidence::Likely}, {0xB0F40u, Confidence::Likely}, {0xB69F0u, Confidence::Likely}, {0xB6A30u, Confidence::Likely}, {0xB72D0u, Confidence::Likely}, {0xB72C0u, Confidence::Likely}, {0xB6E00u, Confidence::Likely}}};
+inline constexpr Item SetHydraThrusters{"CVehicle::SetHydraThrusters", Kind::Function, "void __thiscall(CVehicle* this, int nDirection)", {{0xB1150u, Confidence::Likely}, {0xB1320u, Confidence::Likely}, {0xB6DD0u, Confidence::Likely}, {0xB6E10u, Confidence::Likely}, {0xB76B0u, Confidence::Likely}, {0xB76A0u, Confidence::Likely}, {0xB71E0u, Confidence::Likely}}};
+inline constexpr Item SetInvulnerable{"CVehicle::SetInvulnerable", Kind::Function, "void __thiscall(CVehicle* this, BOOL bInv)", {{0xB0C40u, Confidence::Verified}, {0xB0E10u, Confidence::Verified}, {0xB68C0u, Confidence::Verified}, {0xB6900u, Confidence::Verified}, {0xB71A0u, Confidence::Verified}, {0xB7190u, Confidence::Verified}, {0xB6CD0u, Confidence::Verified}}};
+inline constexpr Item SetLandingGearState{"CVehicle::SetLandingGearState", Kind::Function, "void __thiscall(CVehicle* this, BOOL bHide)", {{0xB1050u, Confidence::Verified}, {0xB1220u, Confidence::Verified}, {0xB6CD0u, Confidence::Verified}, {0xB6D10u, Confidence::Verified}, {0xB75B0u, Confidence::Verified}, {0xB75A0u, Confidence::Verified}, {0xB70E0u, Confidence::Verified}}};
+inline constexpr Item SetLicensePlateText{"CVehicle::SetLicensePlateText", Kind::Function, "void __thiscall(CVehicle* this, const char* szText)", {{0xB1BF0u, Confidence::Verified}, {0xB1DC0u, Confidence::Verified}, {0xB7870u, Confidence::Verified}, {0xB78B0u, Confidence::Verified}, {0xB8160u, Confidence::Verified}, {0xB8150u, Confidence::Verified}, {0xB7C80u, Confidence::Verified}}};
+inline constexpr Item SetLocked{"CVehicle::SetLocked", Kind::Function, "void __thiscall(CVehicle* this, BOOL bLocked)", {{0xB0CE0u, Confidence::Verified}, {0xB0EB0u, Confidence::Verified}, {0xB6960u, Confidence::Verified}, {0xB69A0u, Confidence::Verified}, {0xB7240u, Confidence::Verified}, {0xB7230u, Confidence::Verified}, {0xB6D70u, Confidence::Verified}}};
+inline constexpr Item SetPaintjob{"CVehicle::SetPaintjob", Kind::Function, "void __thiscall(CVehicle* this, NUMBER nId)", {{0xB1B90u, Confidence::Verified}, {0xB1D60u, Confidence::Verified}, {0xB7810u, Confidence::Verified}, {0xB7850u, Confidence::Verified}, {0xB8100u, Confidence::Verified}, {0xB80F0u, Confidence::Verified}, {0xB7C20u, Confidence::Verified}}};
+inline constexpr Item SetRotation{"CVehicle::SetRotation", Kind::Function, "void __thiscall(CVehicle* this, float fValue)", {{0xB1C10u, Confidence::Verified}, {0xB1DE0u, Confidence::Verified}, {0xB7890u, Confidence::Verified}, {0xB78D0u, Confidence::Verified}, {0xB8180u, Confidence::Verified}, {0xB8170u, Confidence::Verified}, {0xB7CA0u, Confidence::Verified}}};
+inline constexpr Item SetTires{"CVehicle::SetTires", Kind::Function, "void __thiscall(CVehicle* this, char nState)", {{0xB13F0u, Confidence::Verified}, {0xB15C0u, Confidence::Verified}, {0xB7070u, Confidence::Verified}, {0xB70B0u, Confidence::Verified}, {0xB7950u, Confidence::Verified}, {0xB7940u, Confidence::Verified}, {0xB7480u, Confidence::Verified}}};
+inline constexpr Item SetTrailer{"CVehicle::SetTrailer", Kind::Function, "void __thiscall(CVehicle* this, CVehicle* pTrailer)", {{0xB1730u, Confidence::Verified}, {0xB1900u, Confidence::Verified}, {0xB73B0u, Confidence::Verified}, {0xB73F0u, Confidence::Verified}, {0xB7C90u, Confidence::Verified}, {0xB7C80u, Confidence::Verified}, {0xB77C0u, Confidence::Verified}}};
+inline constexpr Item SetTrainSpeed{"CVehicle::SetTrainSpeed", Kind::Function, "void __thiscall(CVehicle* this, float fValue)", {{0xB13B0u, Confidence::Verified}, {0xB1580u, Confidence::Verified}, {0xB7030u, Confidence::Verified}, {0xB7070u, Confidence::Verified}, {0xB7910u, Confidence::Verified}, {0xB7900u, Confidence::Verified}, {0xB7440u, Confidence::Verified}}};
+inline constexpr Item SetWindowOpenFlag{"CVehicle::SetWindowOpenFlag", Kind::Function, "void __thiscall(CVehicle* this, NUMBER nDoorId)", {{0xB1E10u, Confidence::Likely}, {0xB1FE0u, Confidence::Likely}, {0xB7A90u, Confidence::Likely}, {0xB7AD0u, Confidence::Likely}, {0xB8380u, Confidence::Likely}, {0xB8370u, Confidence::Likely}, {0xB7EA0u, Confidence::Likely}}};
+inline constexpr Item ShutdownLicensePlate{"CVehicle::ShutdownLicensePlate", Kind::Function, "void __thiscall(CVehicle* this)", {{0xB1C90u, Confidence::Verified}, {0xB1E60u, Confidence::Verified}, {0xB7910u, Confidence::Verified}, {0xB7950u, Confidence::Verified}, {0xB8200u, Confidence::Verified}, {0xB81F0u, Confidence::Verified}, {0xB7D20u, Confidence::Verified}}};
+inline constexpr Item SirenEnabled{"CVehicle::SirenEnabled", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB1010u, Confidence::Verified}, {0xB11E0u, Confidence::Verified}, {0xB6C90u, Confidence::Verified}, {0xB6CD0u, Confidence::Verified}, {0xB7570u, Confidence::Verified}, {0xB7560u, Confidence::Verified}, {0xB70A0u, Confidence::Verified}}};
+inline constexpr Item UpdateColor{"CVehicle::UpdateColor", Kind::Function, "void __thiscall(CVehicle* this)", {{0xB0DE0u, Confidence::Verified}, {0xB0FB0u, Confidence::Verified}, {0xB6A60u, Confidence::Verified}, {0xB6AA0u, Confidence::Verified}, {0xB7340u, Confidence::Verified}, {0xB7330u, Confidence::Verified}, {0xB6E70u, Confidence::Verified}}};
+inline constexpr Item UpdateDamage{"CVehicle::UpdateDamage", Kind::Function, "void __thiscall(CVehicle* this, int nPanels, int nDoors, char nLights)", {{0xB1570u, Confidence::Verified}, {0xB1740u, Confidence::Verified}, {0xB71F0u, Confidence::Verified}, {0xB7230u, Confidence::Verified}, {0xB7AD0u, Confidence::Verified}, {0xB7AC0u, Confidence::Verified}, {0xB7600u, Confidence::Verified}}};
+inline constexpr Item UpdateLastDrivenTime{"CVehicle::UpdateLastDrivenTime", Kind::Function, "BOOL __thiscall(CVehicle* this)", {{0xB1320u, Confidence::Verified}, {0xB14F0u, Confidence::Verified}, {0xB6FA0u, Confidence::Verified}, {0xB6FE0u, Confidence::Verified}, {0xB7880u, Confidence::Verified}, {0xB7870u, Confidence::Verified}, {0xB73B0u, Confidence::Verified}}};
+inline constexpr Item m_bEngineOn{"CVehicle::m_bEngineOn", Kind::Member, "BOOL", {{0x50u, Confidence::Verified}, {0x50u, Confidence::Verified}, {0x50u, Confidence::Verified}, {0x50u, Confidence::Verified}, {0x50u, Confidence::Verified}, {0x50u, Confidence::Verified}, {0x50u, Confidence::Verified}}};
+inline constexpr Item m_bEngineState{"CVehicle::m_bEngineState", Kind::Member, "BOOL", {{0x75u, Confidence::Verified}, {0x75u, Confidence::Verified}, {0x75u, Confidence::Verified}, {0x75u, Confidence::Verified}, {0x75u, Confidence::Verified}, {0x75u, Confidence::Verified}, {0x75u, Confidence::Verified}}};
+inline constexpr Item m_bHasBeenDriven{"CVehicle::m_bHasBeenDriven", Kind::Member, "BOOL", {{0x6Du, Confidence::Verified}, {0x6Du, Confidence::Verified}, {0x6Du, Confidence::Verified}, {0x6Du, Confidence::Verified}, {0x6Du, Confidence::Verified}, {0x6Du, Confidence::Verified}, {0x6Du, Confidence::Verified}}};
+inline constexpr Item m_bHasSiren{"CVehicle::m_bHasSiren", Kind::Member, "BOOL", {{0x8Bu, Confidence::Verified}, {0x8Bu, Confidence::Verified}, {0x8Bu, Confidence::Verified}, {0x8Bu, Confidence::Verified}, {0x8Bu, Confidence::Verified}, {0x8Bu, Confidence::Verified}, {0x8Bu, Confidence::Verified}}};
+inline constexpr Item m_bIsInvulnerable{"CVehicle::m_bIsInvulnerable", Kind::Member, "BOOL", {{0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}, {0x58u, Confidence::Verified}}};
+inline constexpr Item m_bIsLightsOn{"CVehicle::m_bIsLightsOn", Kind::Member, "BOOL", {{0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}, {0x54u, Confidence::Verified}}};
+inline constexpr Item m_bIsLocked{"CVehicle::m_bIsLocked", Kind::Member, "BOOL", {{0x60u, Confidence::Verified}, {0x60u, Confidence::Verified}, {0x60u, Confidence::Verified}, {0x60u, Confidence::Verified}, {0x60u, Confidence::Verified}, {0x60u, Confidence::Verified}, {0x60u, Confidence::Verified}}};
+inline constexpr Item m_bIsObjective{"CVehicle::m_bIsObjective", Kind::Member, "bool", {{0x64u, Confidence::Verified}, {0x64u, Confidence::Verified}, {0x64u, Confidence::Verified}, {0x64u, Confidence::Verified}, {0x64u, Confidence::Verified}, {0x64u, Confidence::Verified}, {0x64u, Confidence::Verified}}};
+inline constexpr Item m_bKeepModelLoaded{"CVehicle::m_bKeepModelLoaded", Kind::Member, "BOOL", {{0x87u, Confidence::Verified}, {0x87u, Confidence::Verified}, {0x87u, Confidence::Verified}, {0x87u, Confidence::Verified}, {0x87u, Confidence::Verified}, {0x87u, Confidence::Verified}, {0x87u, Confidence::Verified}}};
+inline constexpr Item m_bNeedsToUpdateColor{"CVehicle::m_bNeedsToUpdateColor", Kind::Member, "BOOL", {{0x7Bu, Confidence::Verified}, {0x7Bu, Confidence::Verified}, {0x7Bu, Confidence::Verified}, {0x7Bu, Confidence::Verified}, {0x7Bu, Confidence::Verified}, {0x7Bu, Confidence::Verified}, {0x7Bu, Confidence::Verified}}};
+inline constexpr Item m_bObjectiveBlipCreated{"CVehicle::m_bObjectiveBlipCreated", Kind::Member, "BOOL", {{0x65u, Confidence::Verified}, {0x65u, Confidence::Verified}, {0x65u, Confidence::Verified}, {0x65u, Confidence::Verified}, {0x65u, Confidence::Verified}, {0x65u, Confidence::Verified}, {0x65u, Confidence::Verified}}};
+inline constexpr Item m_bRemoteUnocSync{"CVehicle::m_bRemoteUnocSync", Kind::Member, "BOOL", {{0x83u, Confidence::Unverified}, {0x83u, Confidence::Unverified}, {0x83u, Confidence::Unverified}, {0x83u, Confidence::Unverified}, {0x83u, Confidence::Unverified}, {0x83u, Confidence::Unverified}, {0x83u, Confidence::Unverified}}};
+inline constexpr Item m_bUnoccupiedSync{"CVehicle::m_bUnoccupiedSync", Kind::Member, "BOOL", {{0x7Fu, Confidence::Unverified}, {0x7Fu, Confidence::Unverified}, {0x7Fu, Confidence::Unverified}, {0x7Fu, Confidence::Unverified}, {0x7Fu, Confidence::Unverified}, {0x7Fu, Confidence::Unverified}, {0x7Fu, Confidence::Unverified}}};
+inline constexpr Item m_marker{"CVehicle::m_marker", Kind::Member, "GTAREF", {{0xB4u, Confidence::Verified}, {0xB4u, Confidence::Verified}, {0xB4u, Confidence::Verified}, {0xB4u, Confidence::Verified}, {0xB4u, Confidence::Verified}, {0xB4u, Confidence::Verified}, {0xB4u, Confidence::Verified}}};
+inline constexpr Item m_nPrimaryColor{"CVehicle::m_nPrimaryColor", Kind::Member, "unsigned char", {{0x79u, Confidence::Verified}, {0x79u, Confidence::Verified}, {0x79u, Confidence::Verified}, {0x79u, Confidence::Verified}, {0x79u, Confidence::Verified}, {0x79u, Confidence::Verified}, {0x79u, Confidence::Verified}}};
+inline constexpr Item m_nSecondaryColor{"CVehicle::m_nSecondaryColor", Kind::Member, "unsigned char", {{0x7Au, Confidence::Verified}, {0x7Au, Confidence::Verified}, {0x7Au, Confidence::Verified}, {0x7Au, Confidence::Verified}, {0x7Au, Confidence::Verified}, {0x7Au, Confidence::Verified}, {0x7Au, Confidence::Verified}}};
+inline constexpr Item m_pGameVehicle{"CVehicle::m_pGameVehicle", Kind::Member, "::CVehicle*", {{0x4Cu, Confidence::Verified}, {0x4Cu, Confidence::Verified}, {0x4Cu, Confidence::Verified}, {0x4Cu, Confidence::Verified}, {0x4Cu, Confidence::Verified}, {0x4Cu, Confidence::Verified}, {0x4Cu, Confidence::Verified}}};
+inline constexpr Item m_pLicensePlate{"CVehicle::m_pLicensePlate", Kind::Member, "IDirect3DTexture9*", {{0x8Fu, Confidence::Verified}, {0x8Fu, Confidence::Verified}, {0x8Fu, Confidence::Verified}, {0x8Fu, Confidence::Verified}, {0x8Fu, Confidence::Verified}, {0x8Fu, Confidence::Verified}, {0x8Fu, Confidence::Verified}}};
+inline constexpr Item m_pTrailer{"CVehicle::m_pTrailer", Kind::Member, "CVehicle*", {{0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}, {0x48u, Confidence::Verified}}};
+inline constexpr Item m_szLicensePlateText{"CVehicle::m_szLicensePlateText", Kind::Member, "char[33]", {{0x93u, Confidence::Verified}, {0x93u, Confidence::Likely}, {0x93u, Confidence::Verified}, {0x93u, Confidence::Verified}, {0x93u, Confidence::Verified}, {0x93u, Confidence::Verified}, {0x93u, Confidence::Verified}}};
+inline constexpr Item m_timeSinceLastDriven{"CVehicle::m_timeSinceLastDriven", Kind::Member, "TICK", {{0x69u, Confidence::Verified}, {0x69u, Confidence::Verified}, {0x69u, Confidence::Verified}, {0x69u, Confidence::Verified}, {0x69u, Confidence::Verified}, {0x69u, Confidence::Verified}, {0x69u, Confidence::Verified}}};
+inline constexpr Item pad_5c{"CVehicle::pad_5c", Kind::Member, "int", {{0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}}};
+inline constexpr Item pad_71{"CVehicle::pad_71", Kind::Member, "int", {{0x71u, Confidence::Verified}, {0x71u, Confidence::Verified}, {0x71u, Confidence::Verified}, {0x71u, Confidence::Verified}, {0x71u, Confidence::Verified}, {0x71u, Confidence::Verified}, {0x71u, Confidence::Verified}}};
+}  // namespace CVehicle
 
 namespace CVehiclePool {
 inline constexpr Item Size{"CVehiclePool::sizeof", Kind::Size, "", {{0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}}};
@@ -698,10 +1853,263 @@ inline constexpr Item m_nSecondaryColor{"CVehiclePool.VehicleInfo::m_nSecondaryC
 inline constexpr Item m_nType{"CVehiclePool.VehicleInfo::m_nType", Kind::Member, "int", {{0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}}};
 inline constexpr Item m_position{"CVehiclePool.VehicleInfo::m_position", Kind::Member, "CVector", {{0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}}};
 }  // namespace CVehiclePool_VehicleInfo
+
+namespace Commands {
+inline constexpr Item Setup{"Commands::Setup", Kind::Function, "void __cdecl()", {{0x654A0u, Confidence::Verified}, {0x65570u, Confidence::Verified}, {0x689A0u, Confidence::Verified}, {0x689A0u, Confidence::Verified}, {0x690D0u, Confidence::Verified}, {0x69110u, Confidence::Verified}, {0x68B50u, Confidence::Verified}}};
+}  // namespace Commands
+
+namespace Debug {
+inline constexpr Item Disable{"Debug::Disable", Kind::Function, "void __cdecl()", {{0x99700u, Confidence::Likely}, {0x997A0u, Confidence::Likely}, {0x9D9B0u, Confidence::Likely}, {0x9D9B0u, Confidence::Likely}, {0x9E0F0u, Confidence::Likely}, {0x9E0C0u, Confidence::Likely}, {0x9DF00u, Confidence::Likely}}};
+inline constexpr Item FirstEntity{"Debug::FirstEntity", Kind::Global, "void*", {{0x13BB1Cu, Confidence::Verified}, {0x13BB1Cu, Confidence::Verified}, {0x14FCA4u, Confidence::Verified}, {0x14FCA4u, Confidence::Verified}, {0x14FDCCu, Confidence::Verified}, {0x14FF54u, Confidence::Verified}, {0x18DDECu, Confidence::Verified}}};
+inline constexpr Item Mode{"Debug::Mode", Kind::Global, "int", {{0x13BB18u, Confidence::Verified}, {0x13BB18u, Confidence::Verified}, {0x14FCA0u, Confidence::Verified}, {0x14FCA0u, Confidence::Verified}, {0x14FDC8u, Confidence::Verified}, {0x14FF50u, Confidence::Verified}, {0x18DDE8u, Confidence::Verified}}};
+inline constexpr Item SecondEntity{"Debug::SecondEntity", Kind::Global, "void*", {{0x13BB20u, Confidence::Verified}, {0x13BB20u, Confidence::Verified}, {0x14FCA8u, Confidence::Verified}, {0x14FCA8u, Confidence::Verified}, {0x14FDD0u, Confidence::Verified}, {0x14FF58u, Confidence::Verified}, {0x18DDF0u, Confidence::Verified}}};
+inline constexpr Item SetProperties{"Debug::SetProperties", Kind::Function, "void __cdecl(void* pFirstEntity, void* pSecondEntity, int nMode)", {{0x996E0u, Confidence::Likely}, {0x99780u, Confidence::Likely}, {0x9D990u, Confidence::Likely}, {0x9D990u, Confidence::Likely}, {0x9E0D0u, Confidence::Likely}, {0x9E0A0u, Confidence::Likely}, {0x9DEE0u, Confidence::Likely}}};
+}  // namespace Debug
+
+namespace DebugScript {
+inline constexpr Item CreateObject{"DebugScript::CreateObject", Kind::Function, "void __cdecl(const char* szParams)", {{0x99B40u, Confidence::Verified}, {0x99BE0u, Confidence::Verified}, {0x9DDF0u, Confidence::Verified}, {0x9DDF0u, Confidence::Verified}, {0x9E530u, Confidence::Verified}, {0x9E500u, Confidence::Verified}, {0x9E340u, Confidence::Verified}}};
+inline constexpr Item CreateVehicle{"DebugScript::CreateVehicle", Kind::Function, "void __cdecl(const char* szParams)", {{0x99C50u, Confidence::Verified}, {0x99CF0u, Confidence::Verified}, {0x9DF00u, Confidence::Verified}, {0x9DF00u, Confidence::Verified}, {0x9E640u, Confidence::Verified}, {0x9E610u, Confidence::Verified}, {0x9E450u, Confidence::Verified}}};
+inline constexpr Item GetCommandParams{"DebugScript::GetCommandParams", Kind::Function, "char* __cdecl(char* szLine)", {{0x99AF0u, Confidence::Verified}, {0x99B90u, Confidence::Verified}, {0x9DDA0u, Confidence::Verified}, {0x9DDA0u, Confidence::Verified}, {0x9E4E0u, Confidence::Verified}, {0x9E4B0u, Confidence::Verified}, {0x9E2F0u, Confidence::Verified}}};
+inline constexpr Item Initialize{"DebugScript::Initialize", Kind::Function, "void __cdecl(const char* szFile)", {{0x99FF0u, Confidence::Verified}, {0x9A090u, Confidence::Verified}, {0x9E2A0u, Confidence::Verified}, {0x9E2A0u, Confidence::Verified}, {0x9E9E0u, Confidence::Verified}, {0x9E9B0u, Confidence::Verified}, {0x9E7F0u, Confidence::Verified}}};
+inline constexpr Item NewCameraPos{"DebugScript::NewCameraPos", Kind::Global, "CVector", {{0x13BB68u, Confidence::Verified}, {0x13BB68u, Confidence::Verified}, {0x14FCF0u, Confidence::Verified}, {0x14FCF0u, Confidence::Verified}, {0x14FE18u, Confidence::Verified}, {0x14FFA0u, Confidence::Verified}, {0x18DE38u, Confidence::Verified}}};
+inline constexpr Item ObjectCount{"DebugScript::ObjectCount", Kind::Global, "unsigned short", {{0x13BB78u, Confidence::Verified}, {0x13BB78u, Confidence::Verified}, {0x14FD00u, Confidence::Verified}, {0x14FD00u, Confidence::Verified}, {0x14FE28u, Confidence::Verified}, {0x14FFB0u, Confidence::Verified}, {0x18DE48u, Confidence::Verified}}};
+inline constexpr Item PrivateObjectPool{"DebugScript::PrivateObjectPool", Kind::Global, "CObjectPool*", {{0x13BB74u, Confidence::Verified}, {0x13BB74u, Confidence::Verified}, {0x14FCFCu, Confidence::Verified}, {0x14FCFCu, Confidence::Verified}, {0x14FE24u, Confidence::Verified}, {0x14FFACu, Confidence::Verified}, {0x18DE44u, Confidence::Verified}}};
+inline constexpr Item ProcessLine{"DebugScript::ProcessLine", Kind::Function, "void __cdecl(const char* szLine)", {{0x99EE0u, Confidence::Verified}, {0x99F80u, Confidence::Verified}, {0x9E190u, Confidence::Verified}, {0x9E190u, Confidence::Verified}, {0x9E8D0u, Confidence::Verified}, {0x9E8A0u, Confidence::Verified}, {0x9E6E0u, Confidence::Verified}}};
+}  // namespace DebugScript
+
+namespace Exception {
+inline constexpr Item ArrayCrashDialogText{"Exception::ArrayCrashDialogText", Kind::Global, "char", {{0x10D8B0u, Confidence::Unverified}, {0x10D8B0u, Confidence::Unverified}, {0x121930u, Confidence::Unverified}, {0x121930u, Confidence::Unverified}, {0x121A58u, Confidence::Unverified}, {0x121A58u, Confidence::Unverified}, {0x15FA70u, Confidence::Unverified}}};
+inline constexpr Item ConstructCrashDialogText{"Exception::ConstructCrashDialogText", Kind::Function, "void __cdecl(BOOL bModules)", {{0x5CAD0u, Confidence::Verified}, {0x5CBB0u, Confidence::Verified}, {0x5FE70u, Confidence::Verified}, {0x5FE70u, Confidence::Verified}, {0x60560u, Confidence::Verified}, {0x605B0u, Confidence::Verified}, {0x60070u, Confidence::Verified}}};
+inline constexpr Item ContextRecord{"Exception::ContextRecord", Kind::Global, "void*", {{0x10D8A8u, Confidence::Verified}, {0x10D8A8u, Confidence::Verified}, {0x121928u, Confidence::Verified}, {0x121928u, Confidence::Verified}, {0x121A50u, Confidence::Verified}, {0x121A50u, Confidence::Verified}, {0x15FA68u, Confidence::Verified}}};
+inline constexpr Item Count{"Exception::Count", Kind::Global, "int", {{0x1118B0u, Confidence::Verified}, {0x1118B0u, Confidence::Verified}, {0x125930u, Confidence::Verified}, {0x125930u, Confidence::Verified}, {0x125A58u, Confidence::Verified}, {0x125A58u, Confidence::Verified}, {0x163A70u, Confidence::Verified}}};
+inline constexpr Item CrashDialogProc{"Exception::CrashDialogProc", Kind::Function, "BOOL __stdcall(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam)", {{0x5CD90u, Confidence::Verified}, {0x5CE70u, Confidence::Verified}, {0x60130u, Confidence::Verified}, {0x60130u, Confidence::Verified}, {0x60820u, Confidence::Verified}, {0x60870u, Confidence::Verified}, {0x60330u, Confidence::Verified}}};
+inline constexpr Item Handler{"Exception::Handler", Kind::Function, "long __stdcall(void* pExceptionPointers)", {{0x5CE90u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x60230u, Confidence::Verified}, {0x60230u, Confidence::Verified}, {0x60920u, Confidence::Verified}, {0x60970u, Confidence::Verified}, {0x60430u, Confidence::Verified}}};
+inline constexpr Item Print{"Exception::Print", Kind::Function, "BOOL __stdcall(int nCode, void* pExceptionPointers, const char* szWarning)", {{0x5CED0u, Confidence::Verified}, {0x5CFB0u, Confidence::Verified}, {0x60270u, Confidence::Verified}, {0x60270u, Confidence::Verified}, {0x60960u, Confidence::Verified}, {0x609B0u, Confidence::Verified}, {0x60470u, Confidence::Verified}}};
+inline constexpr Item SendCrashReport{"Exception::SendCrashReport", Kind::Function, "void __cdecl()", {{0x5CCC0u, Confidence::Verified}, {0x5CDA0u, Confidence::Verified}, {0x60060u, Confidence::Verified}, {0x60060u, Confidence::Verified}, {0x60750u, Confidence::Verified}, {0x607A0u, Confidence::Verified}, {0x60260u, Confidence::Verified}}};
+}  // namespace Exception
+
+namespace GUI {
+inline constexpr Item ClassSelection{"GUI::ClassSelection", Kind::Global, "CDXUTDialog*", {{0x21A18Cu, Confidence::Verified}, {0x21A194u, Confidence::Verified}, {0x26E974u, Confidence::Verified}, {0x26E974u, Confidence::Verified}, {0x26EAA4u, Confidence::Verified}, {0x26EC2Cu, Confidence::Verified}, {0x2ACABCu, Confidence::Verified}}};
+inline constexpr Item ClassSelectorEventHandler{"GUI::ClassSelectorEventHandler", Kind::Function, "void __stdcall(unsigned int nEvent, int nControlId, CDXUTControl* pControl, void* pUserContext)", {{0xB3F50u, Confidence::Verified}, {0xB4120u, Confidence::Verified}, {0xC5DF0u, Confidence::Verified}, {0xC5E30u, Confidence::Verified}, {0xC55C0u, Confidence::Verified}, {0xC55A0u, Confidence::Verified}, {0xC6C60u, Confidence::Verified}}};
+inline constexpr Item Cursor{"GUI::Cursor", Kind::Global, "IDirect3DSurface9*", {{0x21A198u, Confidence::Verified}, {0x21A1A0u, Confidence::Verified}, {0x26E984u, Confidence::Verified}, {0x26E984u, Confidence::Verified}, {0x26EAB4u, Confidence::Verified}, {0x26EC3Cu, Confidence::Verified}, {0x2ACACCu, Confidence::Verified}}};
+inline constexpr Item Device{"GUI::Device", Kind::Global, "IDirect3DDevice9*", {{0x21A0A8u, Confidence::Verified}, {0x21A0B0u, Confidence::Verified}, {0x26E888u, Confidence::Verified}, {0x26E888u, Confidence::Verified}, {0x26E9B8u, Confidence::Verified}, {0x26EB40u, Confidence::Verified}, {0x2AC9D0u, Confidence::Verified}}};
+inline constexpr Item Dialog{"GUI::Dialog", Kind::Global, "CDXUTDialog*", {{0x21A190u, Confidence::Likely}, {0x21A198u, Confidence::Verified}, {0x26E978u, Confidence::Verified}, {0x26E978u, Confidence::Verified}, {0x26EAA8u, Confidence::Verified}, {0x26EC30u, Confidence::Verified}, {0x2ACAC0u, Confidence::Verified}}};
+inline constexpr Item DialogEventHandler{"GUI::DialogEventHandler", Kind::Function, "void __stdcall(unsigned int nEvent, int nControlId, CDXUTControl* pControl, void* pUserContext)", {{0xB3E50u, Confidence::Verified}, {0xB4020u, Confidence::Verified}, {0xC5CF0u, Confidence::Verified}, {0xC5D30u, Confidence::Verified}, {0xC54C0u, Confidence::Verified}, {0xC54A0u, Confidence::Verified}, {0xC6B60u, Confidence::Verified}}};
+inline constexpr Item GameUIEventHandler{"GUI::GameUIEventHandler", Kind::Function, "void __stdcall(unsigned int nEvent, int nControlId, CDXUTControl* pControl, void* pUserContext)", {{0xB3EE0u, Confidence::Verified}, {0xB40B0u, Confidence::Verified}, {0xC5D80u, Confidence::Verified}, {0xC5DC0u, Confidence::Verified}, {0xC5550u, Confidence::Verified}, {0xC5530u, Confidence::Verified}, {0xC6BF0u, Confidence::Verified}}};
+inline constexpr Item GameUi{"GUI::GameUi", Kind::Global, "CDXUTDialog*", {{0x21A184u, Confidence::Verified}, {0x21A18Cu, Confidence::Verified}, {0x26E96Cu, Confidence::Verified}, {0x26E96Cu, Confidence::Verified}, {0x26EA9Cu, Confidence::Verified}, {0x26EC24u, Confidence::Verified}, {0x2ACAB4u, Confidence::Verified}}};
+inline constexpr Item Initialize{"GUI::Initialize", Kind::Function, "void __cdecl()", {{0xB3FC0u, Confidence::Verified}, {0xB4190u, Confidence::Verified}, {0xC5E70u, Confidence::Verified}, {0xC5EB0u, Confidence::Verified}, {0xC5640u, Confidence::Verified}, {0xC5620u, Confidence::Verified}, {0xC6CE0u, Confidence::Verified}}};
+inline constexpr Item OnLostDevice{"GUI::OnLostDevice", Kind::Function, "void __cdecl()", {{0xB2980u, Confidence::Verified}, {0xB2B50u, Confidence::Verified}, {0xC4790u, Confidence::Verified}, {0xC47D0u, Confidence::Verified}, {0xC3F60u, Confidence::Verified}, {0xC3F50u, Confidence::Verified}, {0xC5620u, Confidence::Verified}}};
+inline constexpr Item OnResetDevice{"GUI::OnResetDevice", Kind::Function, "void __cdecl()", {{0xB2BE0u, Confidence::Verified}, {0xB2DB0u, Confidence::Verified}, {0xC49F0u, Confidence::Verified}, {0xC4A30u, Confidence::Verified}, {0xC41C0u, Confidence::Verified}, {0xC41B0u, Confidence::Verified}, {0xC5880u, Confidence::Verified}}};
+inline constexpr Item ResourceMgr{"GUI::ResourceMgr", Kind::Global, "CDXUTDialogResourceManager*", {{0x21A180u, Confidence::Verified}, {0x21A188u, Confidence::Verified}, {0x26E968u, Confidence::Verified}, {0x26E968u, Confidence::Verified}, {0x26EA98u, Confidence::Verified}, {0x26EC20u, Confidence::Verified}, {0x2ACAB0u, Confidence::Verified}}};
+inline constexpr Item Scoreboard{"GUI::Scoreboard", Kind::Global, "CDXUTDialog*", {{0x21A188u, Confidence::Verified}, {0x21A190u, Confidence::Verified}, {0x26E970u, Confidence::Verified}, {0x26E970u, Confidence::Verified}, {0x26EAA0u, Confidence::Verified}, {0x26EC28u, Confidence::Verified}, {0x2ACAB8u, Confidence::Verified}}};
+inline constexpr Item ScoreboardEventHandler{"GUI::ScoreboardEventHandler", Kind::Function, "void __stdcall(unsigned int nEvent, int nControlId, CDXUTControl* pControl, void* pUserContext)", {{0xB3F20u, Confidence::Verified}, {0xB40F0u, Confidence::Verified}, {0xC5DC0u, Confidence::Verified}, {0xC5E00u, Confidence::Verified}, {0xC5590u, Confidence::Verified}, {0xC5570u, Confidence::Verified}, {0xC6C30u, Confidence::Verified}}};
+}  // namespace GUI
+
+namespace InputHandler {
+inline constexpr Item AntiCheatDetectCount{"InputHandler::AntiCheatDetectCount", Kind::Global, "unsigned int", {{0x21A130u, Confidence::Verified}, {0x21A138u, Confidence::Verified}, {0x26E918u, Confidence::Verified}, {0x26E918u, Confidence::Verified}, {0x26EA48u, Confidence::Verified}, {0x26EBD0u, Confidence::Verified}, {0x2ACA60u, Confidence::Verified}}};
+inline constexpr Item CharInputHandler{"InputHandler::CharInputHandler", Kind::Function, "BOOL __cdecl(unsigned int nChar)", {{0x5DA80u, Confidence::Verified}, {0x5DB50u, Confidence::Verified}, {0x60E20u, Confidence::Verified}, {0x60E20u, Confidence::Verified}, {0x61550u, Confidence::Verified}, {0x61590u, Confidence::Verified}, {0x61010u, Confidence::Verified}}};
+inline constexpr Item Initialize{"InputHandler::Initialize", Kind::Function, "BOOL __cdecl()", {{0x5E3B0u, Confidence::Verified}, {0x5E480u, Confidence::Verified}, {0x61750u, Confidence::Verified}, {0x61750u, Confidence::Verified}, {0x61E80u, Confidence::Verified}, {0x61EC0u, Confidence::Verified}, {0x61940u, Confidence::Verified}}};
+inline constexpr Item KeyPressHandler{"InputHandler::KeyPressHandler", Kind::Function, "BOOL __cdecl(unsigned int nKey)", {{0x5D850u, Confidence::Verified}, {0x5D920u, Confidence::Verified}, {0x60BF0u, Confidence::Verified}, {0x60BF0u, Confidence::Verified}, {0x61320u, Confidence::Verified}, {0x61360u, Confidence::Verified}, {0x60DE0u, Confidence::Verified}}};
+inline constexpr Item PrevWindowProc{"InputHandler::PrevWindowProc", Kind::Global, "void*", {{0x119CB8u, Confidence::Verified}, {0x119CB8u, Confidence::Verified}, {0x12DD38u, Confidence::Verified}, {0x12DD38u, Confidence::Verified}, {0x12DE60u, Confidence::Verified}, {0x12DE60u, Confidence::Verified}, {0x16BE78u, Confidence::Verified}}};
+inline constexpr Item SwitchWindowedMode{"InputHandler::SwitchWindowedMode", Kind::Function, "void __cdecl()", {{0x5D800u, Confidence::Verified}, {0x5D8D0u, Confidence::Verified}, {0x60BA0u, Confidence::Verified}, {0x60BA0u, Confidence::Verified}, {0x612D0u, Confidence::Verified}, {0x61310u, Confidence::Verified}, {0x60D90u, Confidence::Verified}}};
+inline constexpr Item WindowProc{"InputHandler::WindowProc", Kind::Function, "int __stdcall(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam)", {{0x5DB40u, Confidence::Verified}, {0x5DC10u, Confidence::Verified}, {0x60EE0u, Confidence::Verified}, {0x60EE0u, Confidence::Verified}, {0x61610u, Confidence::Verified}, {0x61650u, Confidence::Verified}, {0x610D0u, Confidence::Verified}}};
+}  // namespace InputHandler
+
+namespace KeyStuff {
+inline constexpr Item ApplyKeys{"KeyStuff::ApplyKeys", Kind::Function, "void __cdecl()", {{0xA22A0u, Confidence::Verified}, {0xA2470u, Confidence::Verified}, {0xA6B80u, Confidence::Verified}, {0xA6BC0u, Confidence::Verified}, {0xA7310u, Confidence::Verified}, {0xA7300u, Confidence::Verified}, {0xA7040u, Confidence::Verified}}};
+inline constexpr Item ApplyKeys_int{"KeyStuff::ApplyKeys_int", Kind::Function, "void __cdecl(int nPlayerNumber)", {{0xA2300u, Confidence::Verified}, {0xA24D0u, Confidence::Verified}, {0xA6BE0u, Confidence::Verified}, {0xA6C20u, Confidence::Verified}, {0xA7370u, Confidence::Verified}, {0xA7360u, Confidence::Verified}, {0xA70A0u, Confidence::Verified}}};
+inline constexpr Item ArrayPlayerKeys{"KeyStuff::ArrayPlayerKeys", Kind::Global, "CPad", {{0x13D3F8u, Confidence::Verified}, {0x13D400u, Confidence::Verified}, {0x152650u, Confidence::Verified}, {0x152650u, Confidence::Verified}, {0x152778u, Confidence::Verified}, {0x152900u, Confidence::Verified}, {0x190798u, Confidence::Verified}}};
+inline constexpr Item DriveByLeft{"KeyStuff::DriveByLeft", Kind::Global, "bool*", {{0x1016ECu, Confidence::Verified}, {0x1016ECu, Confidence::Verified}, {0x114AD4u, Confidence::Verified}, {0x114AD4u, Confidence::Verified}, {0x114AECu, Confidence::Verified}, {0x114AECu, Confidence::Verified}, {0x152AC4u, Confidence::Verified}}};
+inline constexpr Item DriveByRight{"KeyStuff::DriveByRight", Kind::Global, "bool*", {{0x1016F0u, Confidence::Verified}, {0x1016F0u, Confidence::Verified}, {0x114AD8u, Confidence::Verified}, {0x114AD8u, Confidence::Verified}, {0x114AF0u, Confidence::Verified}, {0x114AF0u, Confidence::Verified}, {0x152AC8u, Confidence::Verified}}};
+inline constexpr Item GetInternalKeys{"KeyStuff::GetInternalKeys", Kind::Function, "CPad* __cdecl()", {{0xA2350u, Confidence::Likely}, {0xA2520u, Confidence::Likely}, {0xA6C30u, Confidence::Likely}, {0xA6C70u, Confidence::Likely}, {0xA73C0u, Confidence::Likely}, {0xA73B0u, Confidence::Likely}, {0xA70F0u, Confidence::Likely}}};
+inline constexpr Item GetKeys{"KeyStuff::GetKeys", Kind::Function, "::CPad* __cdecl()", {{0xA2360u, Confidence::Likely}, {0xA2530u, Confidence::Likely}, {0xA6C40u, Confidence::Likely}, {0xA6C80u, Confidence::Likely}, {0xA73D0u, Confidence::Likely}, {0xA73C0u, Confidence::Likely}, {0xA7100u, Confidence::Likely}}};
+inline constexpr Item GetKeys_int{"KeyStuff::GetKeys_int", Kind::Function, "CPad* __cdecl(int nPlayerNumber)", {{0xA2370u, Confidence::Verified}, {0xA2540u, Confidence::Verified}, {0xA6C50u, Confidence::Verified}, {0xA6C90u, Confidence::Verified}, {0xA73E0u, Confidence::Verified}, {0xA73D0u, Confidence::Verified}, {0xA7110u, Confidence::Verified}}};
+inline constexpr Item Initialize{"KeyStuff::Initialize", Kind::Function, "void __cdecl()", {{0xA2240u, Confidence::Verified}, {0xA2410u, Confidence::Verified}, {0xA6B20u, Confidence::Verified}, {0xA6B60u, Confidence::Verified}, {0xA72B0u, Confidence::Verified}, {0xA72A0u, Confidence::Verified}, {0xA6FE0u, Confidence::Verified}}};
+inline constexpr Item InternalKeys{"KeyStuff::InternalKeys", Kind::Global, "CPad*", {{0x1016E8u, Confidence::Verified}, {0x1016E8u, Confidence::Verified}, {0x114AD0u, Confidence::Verified}, {0x114AD0u, Confidence::Verified}, {0x114AE8u, Confidence::Verified}, {0x114AE8u, Confidence::Verified}, {0x152AC0u, Confidence::Verified}}};
+inline constexpr Item LocalPlayerKeys{"KeyStuff::LocalPlayerKeys", Kind::Global, "CPad", {{0x13D2C0u, Confidence::Unverified}, {0x13D2C8u, Confidence::Unverified}, {0x152518u, Confidence::Unverified}, {0x152518u, Confidence::Unverified}, {0x152640u, Confidence::Unverified}, {0x1527C8u, Confidence::Unverified}, {0x190660u, Confidence::Unverified}}};
+inline constexpr Item ResetInternalKeys{"KeyStuff::ResetInternalKeys", Kind::Function, "void __cdecl()", {{0xA23A0u, Confidence::Verified}, {0xA2570u, Confidence::Verified}, {0xA6C80u, Confidence::Verified}, {0xA6CC0u, Confidence::Verified}, {0xA7410u, Confidence::Verified}, {0xA7400u, Confidence::Verified}, {0xA7140u, Confidence::Verified}}};
+inline constexpr Item ResetKeys{"KeyStuff::ResetKeys", Kind::Function, "void __cdecl(int nPlayerNumber)", {{0xA2380u, Confidence::Verified}, {0xA2550u, Confidence::Verified}, {0xA6C60u, Confidence::Verified}, {0xA6CA0u, Confidence::Verified}, {0xA73F0u, Confidence::Verified}, {0xA73E0u, Confidence::Verified}, {0xA7120u, Confidence::Verified}}};
+inline constexpr Item SavedDriveByLeft{"KeyStuff::SavedDriveByLeft", Kind::Global, "bool", {{0x14D0A0u, Confidence::Verified}, {0x14D0A8u, Confidence::Verified}, {0x1622F8u, Confidence::Verified}, {0x1622F8u, Confidence::Verified}, {0x162420u, Confidence::Verified}, {0x1625A8u, Confidence::Verified}, {0x1A0440u, Confidence::Verified}}};
+inline constexpr Item SavedDriveByRight{"KeyStuff::SavedDriveByRight", Kind::Global, "bool", {{0x14D0A1u, Confidence::Verified}, {0x14D0A9u, Confidence::Verified}, {0x1622F9u, Confidence::Verified}, {0x1622F9u, Confidence::Verified}, {0x162421u, Confidence::Verified}, {0x1625A9u, Confidence::Verified}, {0x1A0441u, Confidence::Verified}}};
+inline constexpr Item SetKeys{"KeyStuff::SetKeys", Kind::Function, "void __cdecl(int nPlayerNumber, const CPad* pPad)", {{0xA22E0u, Confidence::Verified}, {0xA24B0u, Confidence::Verified}, {0xA6BC0u, Confidence::Verified}, {0xA6C00u, Confidence::Verified}, {0xA7350u, Confidence::Verified}, {0xA7340u, Confidence::Verified}, {0xA7080u, Confidence::Verified}}};
+inline constexpr Item UpdateKeys{"KeyStuff::UpdateKeys", Kind::Function, "void __cdecl()", {{0xA2260u, Confidence::Verified}, {0xA2430u, Confidence::Verified}, {0xA6B40u, Confidence::Verified}, {0xA6B80u, Confidence::Verified}, {0xA72D0u, Confidence::Verified}, {0xA72C0u, Confidence::Verified}, {0xA7000u, Confidence::Verified}}};
+}  // namespace KeyStuff
+
+namespace PlayerColors {
+inline constexpr Item Get{"PlayerColors::Get", Kind::Function, "unsigned long __stdcall(unsigned int nId)", {{0xAD570u, Confidence::Likely}, {0xAD740u, Confidence::Likely}, {0xA6AB0u, Confidence::Likely}, {0xA6AF0u, Confidence::Likely}, {0xA7240u, Confidence::Likely}, {0xA7230u, Confidence::Likely}, {0xA6F70u, Confidence::Likely}}};
+}  // namespace PlayerColors
+
+namespace RakClient {
+inline constexpr Item Receive{"RakClient::Receive", Kind::Function, "Packet* __thiscall(RakClient* this)", {{0x3D4E0u, Confidence::Likely}, {0x3D5C0u, Confidence::Likely}, {0x40890u, Confidence::Likely}, {0x40890u, Confidence::Likely}, {0x40F80u, Confidence::Likely}, {0x40FD0u, Confidence::Likely}, {0x40A90u, Confidence::Likely}}};
+}  // namespace RakClient
+
+namespace RakPeer {
+inline constexpr Item HandleRPCPacket{"RakPeer::HandleRPCPacket", Kind::Function, "bool __thiscall(RakPeer* this, const char* pData, int nLength, PlayerID playerId)", {{0x372F0u, Confidence::Likely}, {0x373D0u, Confidence::Likely}, {0x3A6A0u, Confidence::Likely}, {0x3A6A0u, Confidence::Likely}, {0x3AD90u, Confidence::Likely}, {0x3ADE0u, Confidence::Likely}, {0x3A8A0u, Confidence::Likely}}};
+}  // namespace RakPeer
+
+namespace Scripting {
+inline constexpr Item ArrayBuffer{"Scripting::ArrayBuffer", Kind::Global, "unsigned char", {{0x215F48u, Confidence::Verified}, {0x215F50u, Confidence::Verified}, {0x26B1A8u, Confidence::Verified}, {0x26B1A8u, Confidence::Verified}, {0x26B2D0u, Confidence::Verified}, {0x26B458u, Confidence::Verified}, {0x2A92F0u, Confidence::Verified}}};
+inline constexpr Item ArrayThreadLocals{"Scripting::ArrayThreadLocals", Kind::Global, "unsigned long*", {{0x215F00u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x26B160u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x26B410u, Confidence::Likely}, {0x2A92A8u, Confidence::Likely}}};
+inline constexpr Item ExecBuffer{"Scripting::ExecBuffer", Kind::Function, "int __cdecl()", {{0xABC90u, Confidence::Verified}, {0xABE60u, Confidence::Verified}, {0xB1A00u, Confidence::Verified}, {0xB1A40u, Confidence::Verified}, {0xB22E0u, Confidence::Verified}, {0xB22D0u, Confidence::Verified}, {0xB1ED0u, Confidence::Verified}}};
+inline constexpr Item Initialize{"Scripting::Initialize", Kind::Function, "void __cdecl()", {{0xABF10u, Confidence::Verified}, {0xAC0E0u, Confidence::Verified}, {0xB1C80u, Confidence::Verified}, {0xB1CC0u, Confidence::Verified}, {0xB2560u, Confidence::Verified}, {0xB2550u, Confidence::Verified}, {0xB2150u, Confidence::Verified}}};
+inline constexpr Item LastUsedOpcode{"Scripting::LastUsedOpcode", Kind::Global, "unsigned long", {{0x21604Cu, Confidence::Likely}, {0x216054u, Confidence::Likely}, {0x26B2ACu, Confidence::Likely}, {0x26B2ACu, Confidence::Likely}, {0x26B3D4u, Confidence::Likely}, {0x26B55Cu, Confidence::Likely}, {0x2A93F4u, Confidence::Likely}}};
+inline constexpr Item LocalDebug{"Scripting::LocalDebug", Kind::Global, "BOOL", {{0x216050u, Confidence::Verified}, {0x216058u, Confidence::Verified}, {0x26B2B0u, Confidence::Verified}, {0x26B2B0u, Confidence::Verified}, {0x26B3D8u, Confidence::Verified}, {0x26B560u, Confidence::Verified}, {0x2A93F8u, Confidence::Verified}}};
+inline constexpr Item ProcessOneCommand{"Scripting::ProcessOneCommand", Kind::Global, "Scripting::ProcessOneCommandFn", {{0x1023C4u, Confidence::Verified}, {0x1023C4u, Confidence::Verified}, {0x1173A0u, Confidence::Verified}, {0x1173A0u, Confidence::Verified}, {0x1173B8u, Confidence::Verified}, {0x1173B8u, Confidence::Verified}, {0x155390u, Confidence::Verified}}};
+inline constexpr Item Thread{"Scripting::Thread", Kind::Global, "CRunningScript*", {{0x216048u, Confidence::Verified}, {0x216050u, Confidence::Verified}, {0x26B2A8u, Confidence::Verified}, {0x26B2A8u, Confidence::Verified}, {0x26B3D0u, Confidence::Verified}, {0x26B558u, Confidence::Verified}, {0x2A93F0u, Confidence::Verified}}};
+}  // namespace Scripting
+
+namespace Settings {
+inline constexpr Item Size{"Settings::sizeof", Kind::Size, "", {{0x511u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x511u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x511u, Confidence::Unverified}, {0x511u, Confidence::Unverified}}};
+inline constexpr Item GetFromCommandLine{"Settings::GetFromCommandLine", Kind::Function, "void __cdecl(const char* szLine, char* szString)", {{0xB28F0u, Confidence::Verified}, {0xB2AC0u, Confidence::Verified}, {0xC4700u, Confidence::Verified}, {0xC4740u, Confidence::Verified}, {0xC3ED0u, Confidence::Verified}, {0xC3EC0u, Confidence::Verified}, {0xC5590u, Confidence::Verified}}};
+inline constexpr Item GetFromQuotes{"Settings::GetFromQuotes", Kind::Function, "void __cdecl(const char* szLine, char* szString)", {{0xB2940u, Confidence::Verified}, {0xB2B10u, Confidence::Verified}, {0xC4750u, Confidence::Verified}, {0xC4790u, Confidence::Verified}, {0xC3F20u, Confidence::Verified}, {0xC3F10u, Confidence::Verified}, {0xC55E0u, Confidence::Verified}}};
+inline constexpr Item Initialize{"Settings::Initialize", Kind::Function, "void __cdecl()", {{0xB2FF0u, Confidence::Verified}, {0xB31C0u, Confidence::Verified}, {0xC4E00u, Confidence::Verified}, {0xC4E40u, Confidence::Verified}, {0xC45D0u, Confidence::Verified}, {0xC45B0u, Confidence::Verified}, {0xC5C90u, Confidence::Verified}}};
+inline constexpr Item Constructor{"Settings::Settings", Kind::Global, "Settings", {{0x219760u, Confidence::Verified}, {0x219768u, Confidence::Verified}, {0x26DD30u, Confidence::Verified}, {0x26DD30u, Confidence::Verified}, {0x26DE60u, Confidence::Verified}, {0x26DFE8u, Confidence::Verified}, {0x2ABE78u, Confidence::Verified}}};
+inline constexpr Item m_bDebugMode{"Settings::m_bDebugMode", Kind::Member, "BOOL", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_bOnlineGame{"Settings::m_bOnlineGame", Kind::Member, "BOOL", {{0x4u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x4u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x4u, Confidence::Likely}, {0x4u, Confidence::Likely}}};
+inline constexpr Item m_bWindowedMode{"Settings::m_bWindowedMode", Kind::Member, "BOOL", {{0x8u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x8u, Confidence::Unverified}, {0x8u, Confidence::Unverified}}};
+inline constexpr Item m_szDebugScript{"Settings::m_szDebugScript", Kind::Member, "char[257]", {{0x410u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x410u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x410u, Confidence::Unverified}, {0x410u, Confidence::Unverified}}};
+inline constexpr Item m_szHost{"Settings::m_szHost", Kind::Member, "char[257]", {{0x10Du, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x10Du, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x10Du, Confidence::Verified}, {0x10Du, Confidence::Verified}}};
+inline constexpr Item m_szNick{"Settings::m_szNick", Kind::Member, "char[257]", {{0x30Fu, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x30Fu, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x30Fu, Confidence::Verified}, {0x30Fu, Confidence::Verified}}};
+inline constexpr Item m_szPass{"Settings::m_szPass", Kind::Member, "char[257]", {{0xCu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xCu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xCu, Confidence::Unverified}, {0xCu, Confidence::Unverified}}};
+inline constexpr Item m_szPort{"Settings::m_szPort", Kind::Member, "char[257]", {{0x20Eu, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x20Eu, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x20Eu, Confidence::Verified}, {0x20Eu, Confidence::Verified}}};
+}  // namespace Settings
+
+namespace StringCompressor {
+inline constexpr Item AddReference{"StringCompressor::AddReference", Kind::Function, "void __cdecl()", {{0x50BA0u, Confidence::Likely}, {0x50C80u, Confidence::Likely}, {0x53F50u, Confidence::Likely}, {0x53F50u, Confidence::Likely}, {0x54640u, Confidence::Likely}, {0x54690u, Confidence::Likely}, {0x54150u, Confidence::Likely}}};
+inline constexpr Item DecodeString{"StringCompressor::DecodeString", Kind::Function, "bool __thiscall(StringCompressor* this, char* szOutput, int nMaxChars, BitStream* pInput, int nLanguageId)", {{0x507E0u, Confidence::Likely}, {0x508C0u, Confidence::Likely}, {0x53B90u, Confidence::Likely}, {0x53B90u, Confidence::Likely}, {0x54280u, Confidence::Likely}, {0x542D0u, Confidence::Likely}, {0x53D90u, Confidence::Likely}}};
+inline constexpr Item EncodeString{"StringCompressor::EncodeString", Kind::Function, "void __thiscall(StringCompressor* this, const char* szInput, int nMaxChars, BitStream* pOutput, int nLanguageId)", {{0x506B0u, Confidence::Likely}, {0x50790u, Confidence::Likely}, {0x53A60u, Confidence::Likely}, {0x53A60u, Confidence::Likely}, {0x54150u, Confidence::Likely}, {0x541A0u, Confidence::Likely}, {0x53C60u, Confidence::Likely}}};
+inline constexpr Item Instance{"StringCompressor::Instance", Kind::Global, "StringCompressor*", {{0x10D894u, Confidence::Likely}, {0x10D894u, Confidence::Likely}, {0x121914u, Confidence::Likely}, {0x121914u, Confidence::Likely}, {0x121A3Cu, Confidence::Likely}, {0x121A3Cu, Confidence::Likely}, {0x15FA54u, Confidence::Likely}}};
+inline constexpr Item RemoveReference{"StringCompressor::RemoveReference", Kind::Function, "void __cdecl()", {{0x50C30u, Confidence::Likely}, {0x50D10u, Confidence::Likely}, {0x53FE0u, Confidence::Likely}, {0x53FE0u, Confidence::Likely}, {0x546D0u, Confidence::Likely}, {0x54720u, Confidence::Likely}, {0x541E0u, Confidence::Likely}}};
+}  // namespace StringCompressor
+
+namespace VehicleSelection {
+inline constexpr Item Camera{"VehicleSelection::Camera", Kind::Global, "CCamera*", {{0x13BA7Cu, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}}};
+inline constexpr Item Controls{"VehicleSelection::Controls", Kind::Global, "CPad*", {{0x13BA78u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}}};
+inline constexpr Item Initialized{"VehicleSelection::Initialized", Kind::Global, "BOOL", {{0x13BB60u, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}}};
+inline constexpr Item Process{"VehicleSelection::Process", Kind::Function, "void __cdecl()", {{0x99AD0u, Confidence::Likely}, {0x99B70u, Confidence::Likely}, {0x9DD80u, Confidence::Likely}, {0x9DD80u, Confidence::Likely}, {0x9E4C0u, Confidence::Likely}, {0x9E490u, Confidence::Likely}, {0x9E2D0u, Confidence::Likely}}};
+inline constexpr Item ResetVehicle{"VehicleSelection::ResetVehicle", Kind::Function, "void __cdecl()", {{0x99710u, Confidence::Likely}, {0x997B0u, Confidence::Likely}, {0x9D9C0u, Confidence::Likely}, {0x9D9C0u, Confidence::Likely}, {0x9E100u, Confidence::Likely}, {0x9E0D0u, Confidence::Likely}, {0x9DF10u, Confidence::Likely}}};
+inline constexpr Item SelectedModel{"VehicleSelection::SelectedModel", Kind::Global, "int", {{0x1014B4u, Confidence::Verified}, {0x1014B4u, Confidence::Verified}, {0x1138D4u, Confidence::Verified}, {0x1138D4u, Confidence::Verified}, {0x1138ECu, Confidence::Verified}, {0x1138ECu, Confidence::Verified}, {0x1518D4u, Confidence::Verified}}};
+inline constexpr Item Vehicle{"VehicleSelection::Vehicle", Kind::Global, "CVehicle*", {{0x13BB64u, Confidence::Likely}, {0x13BB64u, Confidence::Likely}, {0x14FCECu, Confidence::Likely}, {0x14FCECu, Confidence::Likely}, {0x14FE14u, Confidence::Likely}, {0x14FF9Cu, Confidence::Likely}, {0x18DE34u, Confidence::Likely}}};
+}  // namespace VehicleSelection
 }  // namespace off
 
 /// Every item above, for iteration (tests, tools).
 inline constexpr const Item* kItems[] = {
+    &off::AimStuff::ApplyAim,
+    &off::AimStuff::ApplyAim_int,
+    &off::AimStuff::ApplyCameraExtZoomAndAspectRatio,
+    &off::AimStuff::ApplyCameraExtZoomAndAspectRatio_NUMBER,
+    &off::AimStuff::ArrayAspectRatio,
+    &off::AimStuff::ArrayCameraExtZoom,
+    &off::AimStuff::ArrayCameraMode,
+    &off::AimStuff::ArrayPlayerAim,
+    &off::AimStuff::GetAim,
+    &off::AimStuff::GetAim_int,
+    &off::AimStuff::GetAspectRatio,
+    &off::AimStuff::GetCameraExtZoom,
+    &off::AimStuff::GetCameraMode,
+    &off::AimStuff::GetCameraMode_NUMBER,
+    &off::AimStuff::Initialize,
+    &off::AimStuff::InternalAim,
+    &off::AimStuff::InternalAspectRatio,
+    &off::AimStuff::InternalCameraExtZoom,
+    &off::AimStuff::InternalCameraMode,
+    &off::AimStuff::LocalPlayerAim,
+    &off::AimStuff::LocalPlayerAspectRatio,
+    &off::AimStuff::LocalPlayerCameraExtZoom,
+    &off::AimStuff::SetAim,
+    &off::AimStuff::SetCameraExtZoomAndAspectRatio,
+    &off::AimStuff::SetCameraMode,
+    &off::AimStuff::UpdateAim,
+    &off::AimStuff::UpdateCameraExtZoomAndAspectRatio,
+    &off::Animation::GetEntry,
+    &off::BitStream::Constructor,
+    &off::BitStream::Destructor,
+    &off::CActor::Size,
+    &off::CActor::Constructor,
+    &off::CActor::Destroy,
+    &off::CActor::GetArmour,
+    &off::CActor::GetHealth,
+    &off::CActor::GetState,
+    &off::CActor::GetStatus,
+    &off::CActor::IsDead,
+    &off::CActor::PerformAnimation,
+    &off::CActor::SetArmour,
+    &off::CActor::SetHealth,
+    &off::CActor::SetInvulnerable,
+    &off::CActor::SetRotation,
+    &off::CActor::SetState,
+    &off::CActor::SetStatus,
+    &off::CActor::m_arrow,
+    &off::CActor::m_bInvulnerable,
+    &off::CActor::m_bNeedsToCreateMarker,
+    &off::CActor::m_marker,
+    &off::CActor::m_pGamePed,
+    &off::CActorPool::Size,
+    &off::CActorPool::Constructor,
+    &off::CActorPool::Create,
+    &off::CActorPool::Delete,
+    &off::CActorPool::DoesExist,
+    &off::CActorPool::Find,
+    &off::CActorPool::Get,
+    &off::CActorPool::UpdateLargestId,
+    &off::CActorPool::m_bNotEmpty,
+    &off::CActorPool::m_nLargestId,
+    &off::CActorPool::m_pGameObject,
+    &off::CActorPool::m_pObject,
+    &off::CActorPool::pad_2ee4,
+    &off::CActorPool::pad_3e84,
+    &off::CActorPool::Destructor,
+    &off::CAudio::Size,
+    &off::CAudio::GetRadioStation,
+    &off::CAudio::GetRadioVolume,
+    &off::CAudio::IsOutdoorAmbienceTrackDisabled,
+    &off::CAudio::Play,
+    &off::CAudio::SetOutdoorAmbienceTrack,
+    &off::CAudio::StartRadio,
+    &off::CAudio::StopOutdoorAmbienceTrack,
+    &off::CAudio::StopRadio,
+    &off::CAudio::m_bOutdoorAmbienceTrackDisabled,
+    &off::CAudio::m_bSoundLoaded,
+    &off::CAudioStream::Size,
+    &off::CAudioStream::ArrayIcyName,
+    &off::CAudioStream::ArrayIcyUrl,
+    &off::CAudioStream::ArrayInfo,
+    &off::CAudioStream::ArrayUrl,
+    &off::CAudioStream::ConstructInfo,
+    &off::CAudioStream::ControlGameRadio,
+    &off::CAudioStream::DrawInfo,
+    &off::CAudioStream::Instance,
+    &off::CAudioStream::Is3d,
+    &off::CAudioStream::IsPlaying,
+    &off::CAudioStream::NeedsToDestroy,
+    &off::CAudioStream::Play,
+    &off::CAudioStream::Position,
+    &off::CAudioStream::Process,
+    &off::CAudioStream::Radius,
+    &off::CAudioStream::Reset,
+    &off::CAudioStream::Stop,
+    &off::CAudioStream::Stream,
+    &off::CAudioStream::SyncProc,
+    &off::CAudioStream::m_bInitialized,
+    &off::CCamera::Size,
+    &off::CCamera::Attach,
+    &off::CCamera::Constructor,
+    &off::CCamera::Detach,
+    &off::CCamera::Fade,
+    &off::CCamera::GetDistanceToPoint,
+    &off::CCamera::GetMatrix,
+    &off::CCamera::PointAt,
+    &off::CCamera::Restore,
+    &off::CCamera::Set,
+    &off::CCamera::SetMatrix,
+    &off::CCamera::SetMoveVector,
+    &off::CCamera::SetToOwner,
+    &off::CCamera::SetTrackVector,
+    &off::CCamera::TakeControl,
+    &off::CCamera::m_pAttachedTo,
+    &off::CCamera::m_pMatrix,
+    &off::CCamera::Destructor,
     &off::CChat::Size,
     &off::CChat::AddChatMessage,
     &off::CChat::AddEntry,
@@ -764,6 +2172,104 @@ inline constexpr const Item* kItems[] = {
     &off::CChat_ChatEntry::m_textColor,
     &off::CChat_ChatEntry::m_timestamp,
     &off::CChat_ChatEntry::unused,
+    &off::CChatBubble::Size,
+    &off::CChatBubble::Add,
+    &off::CChatBubble::Constructor,
+    &off::CChatBubble::Draw,
+    &off::CChatBubble::Instance,
+    &off::CChatBubble::m_player,
+    &off::CChatBubble_Player::Size,
+    &off::CChatBubble_Player::m_bExists,
+    &off::CChatBubble_Player::m_color,
+    &off::CChatBubble_Player::m_creationTick,
+    &off::CChatBubble_Player::m_fDrawDistance,
+    &off::CChatBubble_Player::m_lifeSpan,
+    &off::CChatBubble_Player::m_nMaxLineLength,
+    &off::CChatBubble_Player::m_szText,
+    &off::CConfig::Size,
+    &off::CConfig::Constructor,
+    &off::CConfig::CreateEntry,
+    &off::CConfig::DoesExist,
+    &off::CConfig::FindFirstFree,
+    &off::CConfig::Free,
+    &off::CConfig::GetEntry,
+    &off::CConfig::GetFloatValue,
+    &off::CConfig::GetIndex,
+    &off::CConfig::GetIntValue,
+    &off::CConfig::GetStringValue,
+    &off::CConfig::GetType,
+    &off::CConfig::GetValueType,
+    &off::CConfig::Instance,
+    &off::CConfig::Load,
+    &off::CConfig::Save,
+    &off::CConfig::Write,
+    &off::CConfig::WriteFloatValue,
+    &off::CConfig::WriteIntValue,
+    &off::CConfig::WriteStringValue,
+    &off::CConfig::m_bNotEmpty,
+    &off::CConfig::m_entry,
+    &off::CConfig::m_nFirstFree,
+    &off::CConfig::m_szFilename,
+    &off::CConfig::Destructor,
+    &off::CConfig_ConfigEntry::Size,
+    &off::CConfig_ConfigEntry::m_bReadOnly,
+    &off::CConfig_ConfigEntry::m_fValue,
+    &off::CConfig_ConfigEntry::m_nType,
+    &off::CConfig_ConfigEntry::m_nValue,
+    &off::CConfig_ConfigEntry::m_szName,
+    &off::CConfig_ConfigEntry::m_szValue,
+    &off::CCustomModels::Size,
+    &off::CCustomModels::Constructor,
+    &off::CCustomModels::DeleteDff,
+    &off::CCustomModels::DeleteTempFile,
+    &off::CCustomModels::DeleteTxd,
+    &off::CCustomModels::DoesDffExist,
+    &off::CCustomModels::DoesExist,
+    &off::CCustomModels::DoesTxdExist,
+    &off::CCustomModels::GetCount,
+    &off::CCustomModels::GetModelInfo,
+    &off::CCustomModels::Instance,
+    &off::CCustomModels::LoadModel,
+    &off::CCustomModels::PushBack,
+    &off::CCustomModels::ResizePool,
+    &off::CCustomModels::SetModelInfo,
+    &off::CCustomModels::field_112,
+    &off::CCustomModels::field_D,
+    &off::CCustomModels::m_bIsPathInit,
+    &off::CCustomModels::m_nModelsCount,
+    &off::CCustomModels::m_pModelsPool,
+    &off::CCustomModels::m_szLocalPath,
+    &off::CCustomModels::m_szPathName,
+    &off::CCustomModels::Destructor,
+    &off::CDXUTEditBox::GetText,
+    &off::CDXUTEditBox::SetText,
+    &off::CDXUTListBox::GetSelectedIndex,
+    &off::CDXUTListBox::SelectItem,
+    &off::CDeathWindow::Size,
+    &off::CDeathWindow::AddEntry,
+    &off::CDeathWindow::AddMessage,
+    &off::CDeathWindow::Constructor,
+    &off::CDeathWindow::Draw,
+    &off::CDeathWindow::DrawText,
+    &off::CDeathWindow::DrawWeaponSprite,
+    &off::CDeathWindow::GetWeaponSpriteId,
+    &off::CDeathWindow::GetWeaponSpriteRectSize,
+    &off::CDeathWindow::InitializeAuxFonts,
+    &off::CDeathWindow::Instance,
+    &off::CDeathWindow::PushBack,
+    &off::CDeathWindow::ResetFonts,
+    &off::CDeathWindow::m_bAuxFontInited,
+    &off::CDeathWindow::m_bEnabled,
+    &off::CDeathWindow::m_nLongestNickWidth,
+    &off::CDeathWindow::m_pAuxFont1,
+    &off::CDeathWindow::m_pAuxFont2,
+    &off::CDeathWindow::m_pDevice,
+    &off::CDeathWindow::m_pFont,
+    &off::CDeathWindow::m_pSprite,
+    &off::CDeathWindow::m_pWeaponFont1,
+    &off::CDeathWindow::m_pWeaponFont2,
+    &off::CDeathWindow::m_position,
+    &off::CDeathWindow::Destructor,
     &off::CDialog::Size,
     &off::CDialog::Constructor,
     &off::CDialog::Close,
@@ -790,6 +2296,108 @@ inline constexpr const Item* kItems[] = {
     &off::CDialog::m_szText,
     &off::CDialog::m_textSize,
     &off::CDialog::pad,
+    &off::CDownloadWindow::Size,
+    &off::CDownloadWindow::AddEntry,
+    &off::CDownloadWindow::Constructor,
+    &off::CDownloadWindow::DeleteFile,
+    &off::CDownloadWindow::DoesExist,
+    &off::CDownloadWindow::Draw,
+    &off::CDownloadWindow::GetFileInfo,
+    &off::CDownloadWindow::GetFilesCount,
+    &off::CDownloadWindow::GetScreenRect,
+    &off::CDownloadWindow::Instance,
+    &off::CDownloadWindow::PushBack,
+    &off::CDownloadWindow::ResizePool,
+    &off::CDownloadWindow::Show,
+    &off::CDownloadWindow::field_1C,
+    &off::CDownloadWindow::field_20,
+    &off::CDownloadWindow::field_24,
+    &off::CDownloadWindow::field_244,
+    &off::CDownloadWindow::field_248,
+    &off::CDownloadWindow::field_254,
+    &off::CDownloadWindow::field_258,
+    &off::CDownloadWindow::m_bIsWindowActive,
+    &off::CDownloadWindow::m_fDownloadSpeed,
+    &off::CDownloadWindow::m_nDownloadedFilesCount,
+    &off::CDownloadWindow::m_nDownloadedFilesCount_1,
+    &off::CDownloadWindow::m_nFilesSum,
+    &off::CDownloadWindow::m_nRowCount,
+    &off::CDownloadWindow::m_nSpaceSizeForIdText,
+    &off::CDownloadWindow::m_nSpaceSizeForProgressText,
+    &off::CDownloadWindow::m_nWindowHeight,
+    &off::CDownloadWindow::m_nWindowWidth,
+    &off::CDownloadWindow::m_pDevice,
+    &off::CDownloadWindow::m_pDialog,
+    &off::CDownloadWindow::m_pFilesPool,
+    &off::CDownloadWindow::m_pListbox,
+    &off::CDownloadWindow::m_position,
+    &off::CDownloadWindow::m_szId,
+    &off::CDownloadWindow::m_szProcess,
+    &off::CDownloadWindow::m_szType,
+    &off::CDownloadWindow::m_szUnused,
+    &off::CDownloadWindow::Destructor,
+    &off::CEntity::Size,
+    &off::CEntity::ApplyTurnForce,
+    &off::CEntity::ApplyTurnSpeed,
+    &off::CEntity::Constructor,
+    &off::CEntity::DeleteRwObject,
+    &off::CEntity::DoesExist,
+    &off::CEntity::EnforceWorldBoundries,
+    &off::CEntity::GetBoundCentre,
+    &off::CEntity::GetCollisionFlag,
+    &off::CEntity::GetDistanceFromCentreOfMassToBaseOfModel,
+    &off::CEntity::GetDistanceToCamera,
+    &off::CEntity::GetDistanceToLocalPlayer,
+    &off::CEntity::GetDistanceToLocalPlayerNoHeight,
+    &off::CEntity::GetDistanceToPoint,
+    &off::CEntity::GetEulerInverted,
+    &off::CEntity::GetMatrix,
+    &off::CEntity::GetModelIndex,
+    &off::CEntity::GetRwObject,
+    &off::CEntity::GetSpeed,
+    &off::CEntity::GetTurnSpeed,
+    &off::CEntity::HasExceededWorldBoundries,
+    &off::CEntity::IsIgnored,
+    &off::CEntity::IsStationary,
+    &off::CEntity::SetClumpAlpha,
+    &off::CEntity::SetCollisionFlag,
+    &off::CEntity::SetCollisionProcessed,
+    &off::CEntity::SetFromEuler,
+    &off::CEntity::SetMatrix,
+    &off::CEntity::SetModelIndex,
+    &off::CEntity::SetSpeed,
+    &off::CEntity::SetTurnSpeed,
+    &off::CEntity::Teleport,
+    &off::CEntity::UpdateRwFrame,
+    &off::CEntity::m_handle,
+    &off::CEntity::m_pGameEntity,
+    &off::CEntity::pad_4,
+    &off::CFont::Size,
+    &off::CFont::Constructor,
+    &off::CFont::m_lpVtbl,
+    &off::CFont::m_pFont,
+    &off::CFonts::Size,
+    &off::CFonts::Constructor,
+    &off::CFonts::DrawLicensePlateText,
+    &off::CFonts::DrawLittleText,
+    &off::CFonts::DrawText,
+    &off::CFonts::GetLittleTextScreenSize,
+    &off::CFonts::GetTextScreenSize,
+    &off::CFonts::Instance,
+    &off::CFonts::OnLostDevice,
+    &off::CFonts::OnResetDevice,
+    &off::CFonts::Reset,
+    &off::CFonts::m_nCharHeight,
+    &off::CFonts::m_nLittleCharHeight,
+    &off::CFonts::m_pDefaultSprite,
+    &off::CFonts::m_pDevice,
+    &off::CFonts::m_pFont,
+    &off::CFonts::m_pLicensePlateFont,
+    &off::CFonts::m_pLittleFont,
+    &off::CFonts::m_pLittleShadow,
+    &off::CFonts::m_pShadow,
+    &off::CFonts::m_szTempBuffer,
+    &off::CFonts::Destructor,
     &off::CGame::Size,
     &off::CGame::ArrayUsedPlayerSlots,
     &off::CGame::Constructor,
@@ -888,6 +2496,51 @@ inline constexpr const Item* kItems[] = {
     &off::CGame::m_racingCheckpoint_m_marker,
     &off::CGame::m_racingCheckpoint_m_nType,
     &off::CGame::m_racingCheckpoint_m_nextPosition,
+    &off::CGangZonePool::Size,
+    &off::CGangZonePool::Constructor,
+    &off::CGangZonePool::Create,
+    &off::CGangZonePool::Delete,
+    &off::CGangZonePool::Draw,
+    &off::CGangZonePool::StartFlashing,
+    &off::CGangZonePool::StopFlashing,
+    &off::CGangZonePool::m_bNotEmpty,
+    &off::CGangZonePool::m_pObject,
+    &off::CGangZonePool::Destructor,
+    &off::CHelpDialog::Size,
+    &off::CHelpDialog::Constructor,
+    &off::CHelpDialog::Instance,
+    &off::CHelpDialog::Show,
+    &off::CHelpDialog::m_pDevice,
+    &off::CHttpClient::Size,
+    &off::CHttpClient::Constructor,
+    &off::CHttpClient::Connect,
+    &off::CHttpClient::Disconnect,
+    &off::CHttpClient::GetHeaderValue,
+    &off::CHttpClient::HandleEntity,
+    &off::CHttpClient::InitializeRequest,
+    &off::CHttpClient::Process,
+    &off::CHttpClient::ProcessUrl,
+    &off::CHttpClient::Receive,
+    &off::CHttpClient::Send,
+    &off::CHttpClient::m_error,
+    &off::CHttpClient::m_nSocket,
+    &off::CHttpClient::m_request,
+    &off::CHttpClient::m_response,
+    &off::CHttpClient::Destructor,
+    &off::CHttpClient_Request::Size,
+    &off::CHttpClient_Request::m_nPort,
+    &off::CHttpClient_Request::m_nType,
+    &off::CHttpClient_Request::m_szData,
+    &off::CHttpClient_Request::m_szFile,
+    &off::CHttpClient_Request::m_szHost,
+    &off::CHttpClient_Request::m_szReferer,
+    &off::CHttpClient_Response::Size,
+    &off::CHttpClient_Response::m_nContentType,
+    &off::CHttpClient_Response::m_nHeaderLen,
+    &off::CHttpClient_Response::m_nResponseCode,
+    &off::CHttpClient_Response::m_nResponseLen,
+    &off::CHttpClient_Response::m_szHeader,
+    &off::CHttpClient_Response::m_szResponse,
     &off::CInput::Size,
     &off::CInput::AddCommand,
     &off::CInput::AddRecall,
@@ -918,6 +2571,39 @@ inline constexpr const Item* kItems[] = {
     &off::CInput::m_szCurrentBuffer,
     &off::CInput::m_szInput,
     &off::CInput::m_szRecallBufffer,
+    &off::CLabel::Size,
+    &off::CLabel::Begin,
+    &off::CLabel::Constructor,
+    &off::CLabel::Draw,
+    &off::CLabel::End,
+    &off::CLabel::HasNoObstacles,
+    &off::CLabel::Instance,
+    &off::CLabel::OnLostDevice,
+    &off::CLabel::OnResetDevice,
+    &off::CLabel::m_pDevice,
+    &off::CLabel::m_pSprite,
+    &off::CLabel::Destructor,
+    &off::CLabelPool::Size,
+    &off::CLabelPool::Constructor,
+    &off::CLabelPool::Create,
+    &off::CLabelPool::Delete,
+    &off::CLabelPool::Draw,
+    &off::CLabelPool::m_bNotEmpty,
+    &off::CLabelPool::m_object,
+    &off::CLabelPool::Destructor,
+    &off::CLicensePlate::Size,
+    &off::CLicensePlate::Constructor,
+    &off::CLicensePlate::Create,
+    &off::CLicensePlate::Instance,
+    &off::CLicensePlate::OnLostDevice,
+    &off::CLicensePlate::OnResetDevice,
+    &off::CLicensePlate::m_displayMode,
+    &off::CLicensePlate::m_pDefaultPlate,
+    &off::CLicensePlate::m_pDevice,
+    &off::CLicensePlate::m_pRenderer,
+    &off::CLicensePlate::m_pSurface,
+    &off::CLicensePlate::m_pTexture,
+    &off::CLicensePlate::Destructor,
     &off::CLocalPlayer::Size,
     &off::CLocalPlayer::Constructor,
     &off::CLocalPlayer::ChangeInterior,
@@ -1062,6 +2748,46 @@ inline constexpr const Item* kItems[] = {
     &off::CLocalPlayer_SpawnInfo::m_nSkin,
     &off::CLocalPlayer_SpawnInfo::m_nTeam,
     &off::CLocalPlayer_SpawnInfo::m_position,
+    &off::CMenu::Size,
+    &off::CMenu::AddItem,
+    &off::CMenu::Constructor,
+    &off::CMenu::GetActiveRow,
+    &off::CMenu::GetItem,
+    &off::CMenu::GetTitle,
+    &off::CMenu::Hide,
+    &off::CMenu::MS,
+    &off::CMenu::SetColumnTitle,
+    &off::CMenu::SetTitle,
+    &off::CMenu::Show,
+    &off::CMenu::m_fFirstColumnWidth,
+    &off::CMenu::m_fPosX,
+    &off::CMenu::m_fPosY,
+    &off::CMenu::m_fSecondColumnWidth,
+    &off::CMenu::m_interaction,
+    &off::CMenu::m_nColumnCount,
+    &off::CMenu::m_nColumns,
+    &off::CMenu::m_nId,
+    &off::CMenu::m_panel,
+    &off::CMenu::m_szHeader,
+    &off::CMenu::m_szItems,
+    &off::CMenu::m_szTitle,
+    &off::CMenu_Interaction::Size,
+    &off::CMenu_Interaction::m_bMenu,
+    &off::CMenu_Interaction::m_bPadding,
+    &off::CMenu_Interaction::m_bRow,
+    &off::CMenuPool::Size,
+    &off::CMenuPool::Constructor,
+    &off::CMenuPool::Create,
+    &off::CMenuPool::Delete,
+    &off::CMenuPool::GetTextPointer,
+    &off::CMenuPool::Hide,
+    &off::CMenuPool::Process,
+    &off::CMenuPool::Show,
+    &off::CMenuPool::m_bCanceled,
+    &off::CMenuPool::m_bNotEmpty,
+    &off::CMenuPool::m_nCurrent,
+    &off::CMenuPool::m_pObject,
+    &off::CMenuPool::Destructor,
     &off::CNetGame::Size,
     &off::CNetGame::Constructor,
     &off::CNetGame::Connect,
@@ -1169,6 +2895,334 @@ inline constexpr const Item* kItems[] = {
     &off::CNetGame_Settings::m_nWeather,
     &off::CNetGame_Settings::m_nWorldTimeHour,
     &off::CNetGame_Settings::m_nWorldTimeMinute,
+    &off::CNetStats::Size,
+    &off::CNetStats::Constructor,
+    &off::CNetStats::Draw,
+    &off::CNetStats::Instance,
+    &off::CNetStats::m_dwBPSDownload,
+    &off::CNetStats::m_dwBPSUpload,
+    &off::CNetStats::m_dwLastTotalBytesRecv,
+    &off::CNetStats::m_dwLastTotalBytesSent,
+    &off::CNetStats::m_dwLastUpdateTick,
+    &off::CNetStats::m_pDevice,
+    &off::CObject::Size,
+    &off::CObject::AttachToObject,
+    &off::CObject::AttachToVehicle,
+    &off::CObject::AttachedToMovingEntity,
+    &off::CObject::Constructor,
+    &off::CObject::ConstructMaterialText,
+    &off::CObject::Draw,
+    &off::CObject::GetDistance,
+    &off::CObject::GetMaterialSize,
+    &off::CObject::Process,
+    &off::CObject::Render,
+    &off::CObject::Rotate,
+    &off::CObject::SetAttachedToObject,
+    &off::CObject::SetAttachedToVehicle,
+    &off::CObject::SetMaterial,
+    &off::CObject::SetMaterialText,
+    &off::CObject::SetRotation,
+    &off::CObject::ShutdownMaterialText,
+    &off::CObject::Stop,
+    &off::CObject::field_58,
+    &off::CObject::m_attachOffset,
+    &off::CObject::m_attachRotation,
+    &off::CObject::m_bDontCollideWithCamera,
+    &off::CObject::m_bDrawLast,
+    &off::CObject::m_bHasCustomMaterial,
+    &off::CObject::m_bMoving,
+    &off::CObject::m_bSyncRotation,
+    &off::CObject::m_fDistanceToCamera,
+    &off::CObject::m_fDrawDistance,
+    &off::CObject::m_fSpeed,
+    &off::CObject::m_material,
+    &off::CObject::m_nAttachedToObject,
+    &off::CObject::m_nAttachedToVehicle,
+    &off::CObject::m_nModel,
+    &off::CObject::m_position,
+    &off::CObject::m_rotation,
+    &off::CObject::m_targetMatrix,
+    &off::CObject::pad_0,
+    &off::CObject::pad_1,
+    &off::CObject::pad_2,
+    &off::CObject::pad_3,
+    &off::CObject::pad_4,
+    &off::CObject::pad_5,
+    &off::CObject::pad_9,
+    &off::CObject_ObjectMaterial::Size,
+    &off::CObject_ObjectMaterial::m_bTextureWasCreated,
+    &off::CObject_ObjectMaterial::m_color,
+    &off::CObject_ObjectMaterial::m_nType,
+    &off::CObject_ObjectMaterial::m_pBackgroundTexture,
+    &off::CObject_ObjectMaterial::m_pSprite,
+    &off::CObject_ObjectMaterial::m_pTextBackground,
+    &off::CObject_ObjectMaterial::m_pTexture,
+    &off::CObject_ObjectMaterial::m_szText,
+    &off::CObject_ObjectMaterial::m_textInfo,
+    &off::CObject_ObjectMaterial::pad_6,
+    &off::CObject_ObjectMaterial_MaterialText::Size,
+    &off::CObject_ObjectMaterial_MaterialText::m_align,
+    &off::CObject_ObjectMaterial_MaterialText::m_bBold,
+    &off::CObject_ObjectMaterial_MaterialText::m_backgroundColor,
+    &off::CObject_ObjectMaterial_MaterialText::m_fontColor,
+    &off::CObject_ObjectMaterial_MaterialText::m_nFontSize,
+    &off::CObject_ObjectMaterial_MaterialText::m_nMaterialIndex,
+    &off::CObject_ObjectMaterial_MaterialText::m_nMaterialSize,
+    &off::CObject_ObjectMaterial_MaterialText::m_szFont,
+    &off::CObject_ObjectMaterial_MaterialText::pad_0,
+    &off::CObjectEdit::Size,
+    &off::CObjectEdit::ApplyChanges,
+    &off::CObjectEdit::Constructor,
+    &off::CObjectEdit::Disable,
+    &off::CObjectEdit::EnterEditObject,
+    &off::CObjectEdit::GetMaxSizeChar,
+    &off::CObjectEdit::GetRenderChar,
+    &off::CObjectEdit::Instance,
+    &off::CObjectEdit::MsgProc,
+    &off::CObjectEdit::ProcessMouseMove,
+    &off::CObjectEdit::Render,
+    &off::CObjectEdit::RenderAxes,
+    &off::CObjectEdit::RenderControlsForObject,
+    &off::CObjectEdit::ResetMousePos,
+    &off::CObjectEdit::SendAttachedEditEndNotification,
+    &off::CObjectEdit::SendEditEndNotification,
+    &off::CObjectEdit::SetEditMode,
+    &off::CObjectEdit::TryChangeProcessType,
+    &off::CObjectEdit::WorldToScreen,
+    &off::CObjectEdit::m_CharMaxSize,
+    &off::CObjectEdit::m_CursorPosInGame,
+    &off::CObjectEdit::m_EditStartPos,
+    &off::CObjectEdit::m_PositionButtonRect,
+    &off::CObjectEdit::m_RotationButtonRect,
+    &off::CObjectEdit::m_SaveButtonRect,
+    &off::CObjectEdit::m_ScaleButtonRect,
+    &off::CObjectEdit::m_bEditingRightNow,
+    &off::CObjectEdit::m_bEnabled,
+    &off::CObjectEdit::m_bIsPlayerObject,
+    &off::CObjectEdit::m_bObjectXSizeYCoordDiffMoreThanX,
+    &off::CObjectEdit::m_bObjectYSizeYCoordDiffMoreThanX,
+    &off::CObjectEdit::m_bObjectZSizeYCoordDiffMoreThanX,
+    &off::CObjectEdit::m_bRenderScaleButton,
+    &off::CObjectEdit::m_bRenderedThisFrame,
+    &off::CObjectEdit::m_bTopXOfObjectIsOnLeftOfScreen,
+    &off::CObjectEdit::m_bTopYOfObjectIsOnLeftOfScreen,
+    &off::CObjectEdit::m_bTopZOfObjectIsOnLeftOfScreen,
+    &off::CObjectEdit::m_entityMatrix,
+    &off::CObjectEdit::m_nAttachedObjectIndex,
+    &off::CObjectEdit::m_nEditMode,
+    &off::CObjectEdit::m_nEditObjectId,
+    &off::CObjectEdit::m_nEditType,
+    &off::CObjectEdit::m_nLastSentNotificationTick,
+    &off::CObjectEdit::m_nProcessType,
+    &off::CObjectEdit::m_pDevice,
+    &off::CObjectEdit::m_pIconFontBig,
+    &off::CObjectEdit::m_pIconFontSmall,
+    &off::CObjectEdit::m_pLine,
+    &off::CObjectEdit::m_vRotation,
+    &off::CObjectEdit::m_xAxisButtonRect,
+    &off::CObjectEdit::m_yAxisButtonRect,
+    &off::CObjectEdit::m_zAxisButtonRect,
+    &off::CObjectMaterialText::Size,
+    &off::CObjectMaterialText::Constructor,
+    &off::CObjectMaterialText::Create,
+    &off::CObjectMaterialText::Instance,
+    &off::CObjectMaterialText::OnLostDevice,
+    &off::CObjectMaterialText::OnResetDevice,
+    &off::CObjectMaterialText::m_pDevice,
+    &off::CObjectMaterialText::m_pSprite,
+    &off::CObjectMaterialText::m_pSprite_0,
+    &off::CObjectMaterialText::Destructor,
+    &off::CObjectPool::Size,
+    &off::CObjectPool::Constructor,
+    &off::CObjectPool::ConstructMaterials,
+    &off::CObjectPool::Create,
+    &off::CObjectPool::Delete,
+    &off::CObjectPool::Draw,
+    &off::CObjectPool::DrawLast,
+    &off::CObjectPool::Find,
+    &off::CObjectPool::Get,
+    &off::CObjectPool::GetCount,
+    &off::CObjectPool::GetId,
+    &off::CObjectPool::LastProcess,
+    &off::CObjectPool::Process,
+    &off::CObjectPool::ShutdownMaterials,
+    &off::CObjectPool::UpdateLargestId,
+    &off::CObjectPool::m_bNotEmpty,
+    &off::CObjectPool::m_nLargestId,
+    &off::CObjectPool::m_pObject,
+    &off::CObjectPool::Destructor,
+    &off::CObjectSelection::Size,
+    &off::CObjectSelection::Constructor,
+    &off::CObjectSelection::DefineObject,
+    &off::CObjectSelection::Draw,
+    &off::CObjectSelection::DrawLabels,
+    &off::CObjectSelection::Enable,
+    &off::CObjectSelection::Instance,
+    &off::CObjectSelection::MsgProc,
+    &off::CObjectSelection::SendNotification,
+    &off::CObjectSelection::m_bIsActive,
+    &off::CObjectSelection::m_nHoveredObject,
+    &off::CPed::Size,
+    &off::CPed::AddAccessory,
+    &off::CPed::ApplyCommandTask,
+    &off::CPed::ApplyStuff,
+    &off::CPed::Constructor,
+    &off::CPed::CPed_unsigned_char,
+    &off::CPed::ClearWeapons,
+    &off::CPed::CreateArrow,
+    &off::CPed::CurrentWeaponHasAmmo,
+    &off::CPed::DeleteAccessory,
+    &off::CPed::DeleteAllAccessories,
+    &off::CPed::DeleteArrow,
+    &off::CPed::Destroy,
+    &off::CPed::DestroyCommandTask,
+    &off::CPed::DestroyParachute,
+    &off::CPed::DisableJetpack,
+    &off::CPed::DoesDancing,
+    &off::CPed::DoesHandsUp,
+    &off::CPed::DoesUrinating,
+    &off::CPed::DropStuff,
+    &off::CPed::EnableCellphone,
+    &off::CPed::EnableJetpack,
+    &off::CPed::EnablePassengerDrivebyMode,
+    &off::CPed::EnterVehicle,
+    &off::CPed::ExitVehicle,
+    &off::CPed::Extinguish,
+    &off::CPed::ForceRotation,
+    &off::CPed::GetAccessory,
+    &off::CPed::GetAccessoryState,
+    &off::CPed::GetAim,
+    &off::CPed::GetAimZ,
+    &off::CPed::GetAnimationForDance,
+    &off::CPed::GetArmour,
+    &off::CPed::GetBonePosition,
+    &off::CPed::GetCameraMode,
+    &off::CPed::GetContactVehicle,
+    &off::CPed::GetCurrentAnimation,
+    &off::CPed::GetCurrentWeapon,
+    &off::CPed::GetCurrentWeaponAmmo,
+    &off::CPed::GetCurrentWeaponInfo,
+    &off::CPed::GetCurrentWeaponSlot,
+    &off::CPed::GetDeathInfo,
+    &off::CPed::GetDistanceToEntity,
+    &off::CPed::GetDrunkLevel,
+    &off::CPed::GetFlags,
+    &off::CPed::GetHealth,
+    &off::CPed::GetKeys,
+    &off::CPed::GetLoadedShoppingDataSubsection,
+    &off::CPed::GetRotation,
+    &off::CPed::GetStat,
+    &off::CPed::GetState,
+    &off::CPed::GetStuff,
+    &off::CPed::GetVehicle,
+    &off::CPed::GetVehicleRef,
+    &off::CPed::GetVehicleSeatIndex,
+    &off::CPed::GetWeaponSlot,
+    &off::CPed::GiveStuff,
+    &off::CPed::GiveWeapon,
+    &off::CPed::HandsUp,
+    &off::CPed::HasAccessory,
+    &off::CPed::HasJetpack,
+    &off::CPed::HoldObject,
+    &off::CPed::IsDead,
+    &off::CPed::IsInVehicle,
+    &off::CPed::IsOnGround,
+    &off::CPed::IsOnScreen,
+    &off::CPed::IsPassenger,
+    &off::CPed::Kill,
+    &off::CPed::LinkToInterior,
+    &off::CPed::LoadShoppingDataSubsection,
+    &off::CPed::OpenParachute,
+    &off::CPed::PerformAnimation,
+    &off::CPed::PerformingCustomAnimation,
+    &off::CPed::ProcessDancing,
+    &off::CPed::ProcessDrunk,
+    &off::CPed::ProcessParachuteEvent,
+    &off::CPed::PutIntoVehicle,
+    &off::CPed::RemoveWeaponModel,
+    &off::CPed::RemoveWeaponWhenEnteringVehicle,
+    &off::CPed::ResetDamageEntity,
+    &off::CPed::ResetPointers,
+    &off::CPed::SetAim,
+    &off::CPed::SetAimZ,
+    &off::CPed::SetArmedWeapon,
+    &off::CPed::SetArmour,
+    &off::CPed::SetCameraExtZoomAndAspectRatio,
+    &off::CPed::SetCameraMode,
+    &off::CPed::SetControllable,
+    &off::CPed::SetDrunkLevel,
+    &off::CPed::SetFightingStyle,
+    &off::CPed::SetFlags,
+    &off::CPed::SetHealth,
+    &off::CPed::SetImmunities,
+    &off::CPed::SetInitialState,
+    &off::CPed::SetKeys,
+    &off::CPed::SetModelIndex,
+    &off::CPed::SetRotation,
+    &off::CPed::SetSpawnInfo,
+    &off::CPed::SetState,
+    &off::CPed::SetWalkStyle,
+    &off::CPed::SetWeaponAmmo,
+    &off::CPed::StartDancing,
+    &off::CPed::StartUrinating,
+    &off::CPed::StopDancing,
+    &off::CPed::StopUrinating,
+    &off::CPed::UsingCellphone,
+    &off::CPed::WarpFromVehicle,
+    &off::CPed::field_2de,
+    &off::CPed::m_accessories_m_bNotEmpty,
+    &off::CPed::m_accessories_m_info,
+    &off::CPed::m_accessories_m_pObject,
+    &off::CPed::m_arrow,
+    &off::CPed::m_bIsDancing,
+    &off::CPed::m_bIsUrinating,
+    &off::CPed::m_bUsingCellphone,
+    &off::CPed::m_nDanceStyle,
+    &off::CPed::m_nLastDanceMove,
+    &off::CPed::m_nPlayerNumber,
+    &off::CPed::m_pGamePed,
+    &off::CPed::m_parachuteObject,
+    &off::CPed::m_stuff_m_nDrunkLevel,
+    &off::CPed::m_stuff_m_nType,
+    &off::CPed::m_stuff_m_object,
+    &off::CPed::m_urinatingParticle,
+    &off::CPed::pad,
+    &off::CPed::pad_2a8,
+    &off::CPed::pad_2b1,
+    &off::CPed::pad_2de,
+    &off::CPed_Accessory::Size,
+    &off::CPed_Accessory::m_firstMaterialColor,
+    &off::CPed_Accessory::m_nBone,
+    &off::CPed_Accessory::m_nModel,
+    &off::CPed_Accessory::m_offset,
+    &off::CPed_Accessory::m_rotation,
+    &off::CPed_Accessory::m_scale,
+    &off::CPed_Accessory::m_secondMaterialColor,
+    &off::CPickupPool::Size,
+    &off::CPickupPool::Constructor,
+    &off::CPickupPool::Create,
+    &off::CPickupPool::CreateWeapon,
+    &off::CPickupPool::Delete,
+    &off::CPickupPool::DeleteWeapon,
+    &off::CPickupPool::GetIndex,
+    &off::CPickupPool::Process,
+    &off::CPickupPool::SendNotification,
+    &off::CPickupPool::m_handle,
+    &off::CPickupPool::m_nCount,
+    &off::CPickupPool::m_nId,
+    &off::CPickupPool::m_nTimer,
+    &off::CPickupPool::m_object,
+    &off::CPickupPool::m_weapon,
+    &off::CPickupPool::Destructor,
+    &off::CPlayerInfo::Size,
+    &off::CPlayerInfo::Constructor,
+    &off::CPlayerInfo::m_bIsNPC,
+    &off::CPlayerInfo::m_nPing,
+    &off::CPlayerInfo::m_nScore,
+    &off::CPlayerInfo::m_pPlayer,
+    &off::CPlayerInfo::m_szNick,
+    &off::CPlayerInfo::pad_0,
+    &off::CPlayerInfo::Destructor,
     &off::CPlayerPool::Size,
     &off::CPlayerPool::Constructor,
     &off::CPlayerPool::Create,
@@ -1208,6 +3262,21 @@ inline constexpr const Item* kItems[] = {
     &off::CPlayerPool::m_nLargestId,
     &off::CPlayerPool::m_pObject,
     &off::CPlayerPool::Destructor,
+    &off::CPlayerTags::Size,
+    &off::CPlayerTags::BeginHealthBar,
+    &off::CPlayerTags::BeginLabel,
+    &off::CPlayerTags::Constructor,
+    &off::CPlayerTags::DrawHealthBar,
+    &off::CPlayerTags::DrawLabel,
+    &off::CPlayerTags::EndHealthBar,
+    &off::CPlayerTags::EndLabel,
+    &off::CPlayerTags::Instance,
+    &off::CPlayerTags::OnLostDevice,
+    &off::CPlayerTags::OnResetDevice,
+    &off::CPlayerTags::m_pDevice,
+    &off::CPlayerTags::m_pSprite,
+    &off::CPlayerTags::m_pStates,
+    &off::CPlayerTags::Destructor,
     &off::CRemotePlayer::Size,
     &off::CRemotePlayer::Constructor,
     &off::CRemotePlayer::ChangeState,
@@ -1299,6 +3368,226 @@ inline constexpr const Item* kItems[] = {
     &off::CRemotePlayer::pad_6f,
     &off::CRemotePlayer::pad_bc,
     &off::CRemotePlayer::Destructor,
+    &off::CScoreboard::Size,
+    &off::CScoreboard::Constructor,
+    &off::CScoreboard::Close,
+    &off::CScoreboard::Draw,
+    &off::CScoreboard::Enable,
+    &off::CScoreboard::GetRect,
+    &off::CScoreboard::Instance,
+    &off::CScoreboard::Recalc,
+    &off::CScoreboard::ResetDialogControls,
+    &off::CScoreboard::SendNotification,
+    &off::CScoreboard::UpdateList,
+    &off::CScoreboard::m_bIsEnabled,
+    &off::CScoreboard::m_bIsSorted,
+    &off::CScoreboard::m_fScalar,
+    &off::CScoreboard::m_nCurrentOffset,
+    &off::CScoreboard::m_nPlayerCount,
+    &off::CScoreboard::m_pDevice,
+    &off::CScoreboard::m_pDialog,
+    &off::CScoreboard::m_pListBox,
+    &off::CScoreboard::m_position,
+    &off::CScoreboard::m_size,
+    &off::CScoreboard::pad,
+    &off::CSpawnScreen::Size,
+    &off::CSpawnScreen::Constructor,
+    &off::CSpawnScreen::Draw,
+    &off::CSpawnScreen::Instance,
+    &off::CSpawnScreen::OnLostDevice,
+    &off::CSpawnScreen::OnResetDevice,
+    &off::CSpawnScreen::SetText,
+    &off::CSpawnScreen::m_bEnabled,
+    &off::CSpawnScreen::m_pDevice,
+    &off::CSpawnScreen::m_pFont,
+    &off::CSpawnScreen::m_pSprite,
+    &off::CSpawnScreen::m_pStateBlockDraw,
+    &off::CSpawnScreen::m_pStateBlockSaved,
+    &off::CSpawnScreen::m_pTexture,
+    &off::CSpawnScreen::m_szSpawnText,
+    &off::CSpawnScreen::Destructor,
+    &off::CSrvNetStats::Size,
+    &off::CSrvNetStats::Constructor,
+    &off::CSrvNetStats::Draw,
+    &off::CSrvNetStats::Instance,
+    &off::CSrvNetStats::m_dwBPSDownload,
+    &off::CSrvNetStats::m_dwBPSUpload,
+    &off::CSrvNetStats::m_dwLastTotalBytesRecv,
+    &off::CSrvNetStats::m_dwLastTotalBytesSent,
+    &off::CSrvNetStats::m_dwLastUpdateTick,
+    &off::CSrvNetStats::m_pDevice,
+    &off::CTextDraw::Size,
+    &off::CTextDraw::Constructor,
+    &off::CTextDraw::Draw,
+    &off::CTextDraw::SetText,
+    &off::CTextDraw::m_data,
+    &off::CTextDraw::m_szString,
+    &off::CTextDraw::m_szText,
+    &off::CTextDraw::Destructor,
+    &off::CTextDraw_Data::Size,
+    &off::CTextDraw_Data::field_99B,
+    &off::CTextDraw_Data::field_99F,
+    &off::CTextDraw_Data::field_9A7,
+    &off::CTextDraw_Data::field_9BE,
+    &off::CTextDraw_Data::field_9BF,
+    &off::CTextDraw_Data::field_9C0,
+    &off::CTextDraw_Data::field_9C1,
+    &off::CTextDraw_Data::field_9C5,
+    &off::CTextDraw_Data::field_9C9,
+    &off::CTextDraw_Data::field_9CD,
+    &off::CTextDraw_Data::field_9D1,
+    &off::CTextDraw_Data::field_9D2,
+    &off::CTextDraw_Data::m_aColor,
+    &off::CTextDraw_Data::m_bBox,
+    &off::CTextDraw_Data::m_bCenter,
+    &off::CTextDraw_Data::m_bLeft,
+    &off::CTextDraw_Data::m_bRight,
+    &off::CTextDraw_Data::m_backgroundColor,
+    &off::CTextDraw_Data::m_boxColor,
+    &off::CTextDraw_Data::m_fBoxSizeX,
+    &off::CTextDraw_Data::m_fBoxSizeY,
+    &off::CTextDraw_Data::m_fLetterHeight,
+    &off::CTextDraw_Data::m_fLetterWidth,
+    &off::CTextDraw_Data::m_fX,
+    &off::CTextDraw_Data::m_fY,
+    &off::CTextDraw_Data::m_fZoom,
+    &off::CTextDraw_Data::m_letterColor,
+    &off::CTextDraw_Data::m_nIndex,
+    &off::CTextDraw_Data::m_nModel,
+    &off::CTextDraw_Data::m_nOutline,
+    &off::CTextDraw_Data::m_nProportional,
+    &off::CTextDraw_Data::m_nShadow,
+    &off::CTextDraw_Data::m_nStyle,
+    &off::CTextDraw_Data::m_rotation,
+    &off::CTextDraw_Data::pad_,
+    &off::CTextDraw_Data::unknown,
+    &off::CTextDraw_Transmit::Size,
+    &off::CTextDraw_Transmit::is_selectable,
+    &off::CTextDraw_Transmit::m_aColor,
+    &off::CTextDraw_Transmit::m_bBox,
+    &off::CTextDraw_Transmit::m_bCenter,
+    &off::CTextDraw_Transmit::m_bLeft,
+    &off::CTextDraw_Transmit::m_bOutline,
+    &off::CTextDraw_Transmit::m_bProportional,
+    &off::CTextDraw_Transmit::m_bRight,
+    &off::CTextDraw_Transmit::m_backgroundColor,
+    &off::CTextDraw_Transmit::m_boxColor,
+    &off::CTextDraw_Transmit::m_fBoxHeight,
+    &off::CTextDraw_Transmit::m_fBoxWidth,
+    &off::CTextDraw_Transmit::m_fLetterHeight,
+    &off::CTextDraw_Transmit::m_fLetterWidth,
+    &off::CTextDraw_Transmit::m_fX,
+    &off::CTextDraw_Transmit::m_fY,
+    &off::CTextDraw_Transmit::m_fZoom,
+    &off::CTextDraw_Transmit::m_letterColor,
+    &off::CTextDraw_Transmit::m_nFlags,
+    &off::CTextDraw_Transmit::m_nModel,
+    &off::CTextDraw_Transmit::m_nShadow,
+    &off::CTextDraw_Transmit::m_nStyle,
+    &off::CTextDraw_Transmit::m_rotation,
+    &off::CTextDraw_Transmit::unknown,
+    &off::CTextDrawPool::Size,
+    &off::CTextDrawPool::Constructor,
+    &off::CTextDrawPool::Create,
+    &off::CTextDrawPool::Delete,
+    &off::CTextDrawPool::Draw,
+    &off::CTextDrawPool::m_bNotEmpty,
+    &off::CTextDrawPool::m_pObject,
+    &off::CTextDrawPool::Destructor,
+    &off::CTextDrawSelection::Size,
+    &off::CTextDrawSelection::Disable,
+    &off::CTextDrawSelection::Enable,
+    &off::CTextDrawSelection::Instance,
+    &off::CTextDrawSelection::MsgProc,
+    &off::CTextDrawSelection::Process,
+    &off::CTextDrawSelection::RawProcess,
+    &off::CTextDrawSelection::ResetTextDraws,
+    &off::CTextDrawSelection::SendNotification,
+    &off::CTextDrawSelection::m_bIsActive,
+    &off::CTextDrawSelection::m_hoveredColor,
+    &off::CTextDrawSelection::m_nHoveredId,
+    &off::CVehicle::Size,
+    &off::CVehicle::AddComponent,
+    &off::CVehicle::AttachTrailer,
+    &off::CVehicle::Constructor,
+    &off::CVehicle::ChangeInterior,
+    &off::CVehicle::ClearWindowOpenFlag,
+    &off::CVehicle::ConstructLicensePlate,
+    &off::CVehicle::DetachTrailer,
+    &off::CVehicle::DoesExist,
+    &off::CVehicle::DriverIsPlayerPed,
+    &off::CVehicle::EnableEngine,
+    &off::CVehicle::EnableLights,
+    &off::CVehicle::EnableSiren,
+    &off::CVehicle::GetDoorsDamage,
+    &off::CVehicle::GetHealth,
+    &off::CVehicle::GetHydraThrusters,
+    &off::CVehicle::GetLandingGearState,
+    &off::CVehicle::GetLightsDamage,
+    &off::CVehicle::GetMaxPassengers,
+    &off::CVehicle::GetPanelsDamage,
+    &off::CVehicle::GetSubtype,
+    &off::CVehicle::GetTires,
+    &off::CVehicle::GetTractor,
+    &off::CVehicle::GetTrailer,
+    &off::CVehicle::GetTrainSpeed,
+    &off::CVehicle::HasDriver,
+    &off::CVehicle::HasPlayerPed,
+    &off::CVehicle::HasSiren,
+    &off::CVehicle::HasTurret,
+    &off::CVehicle::IsOccupied,
+    &off::CVehicle::IsRC,
+    &off::CVehicle::IsSunk,
+    &off::CVehicle::IsTowtruck,
+    &off::CVehicle::IsTrailer,
+    &off::CVehicle::IsTrainPart,
+    &off::CVehicle::IsWrecked,
+    &off::CVehicle::Lock,
+    &off::CVehicle::ProcessMarkers,
+    &off::CVehicle::RemoveComponent,
+    &off::CVehicle::RemovePassengers,
+    &off::CVehicle::ResetPointers,
+    &off::CVehicle::SetColor,
+    &off::CVehicle::SetHealth,
+    &off::CVehicle::SetHydraThrusters,
+    &off::CVehicle::SetInvulnerable,
+    &off::CVehicle::SetLandingGearState,
+    &off::CVehicle::SetLicensePlateText,
+    &off::CVehicle::SetLocked,
+    &off::CVehicle::SetPaintjob,
+    &off::CVehicle::SetRotation,
+    &off::CVehicle::SetTires,
+    &off::CVehicle::SetTrailer,
+    &off::CVehicle::SetTrainSpeed,
+    &off::CVehicle::SetWindowOpenFlag,
+    &off::CVehicle::ShutdownLicensePlate,
+    &off::CVehicle::SirenEnabled,
+    &off::CVehicle::UpdateColor,
+    &off::CVehicle::UpdateDamage,
+    &off::CVehicle::UpdateLastDrivenTime,
+    &off::CVehicle::m_bEngineOn,
+    &off::CVehicle::m_bEngineState,
+    &off::CVehicle::m_bHasBeenDriven,
+    &off::CVehicle::m_bHasSiren,
+    &off::CVehicle::m_bIsInvulnerable,
+    &off::CVehicle::m_bIsLightsOn,
+    &off::CVehicle::m_bIsLocked,
+    &off::CVehicle::m_bIsObjective,
+    &off::CVehicle::m_bKeepModelLoaded,
+    &off::CVehicle::m_bNeedsToUpdateColor,
+    &off::CVehicle::m_bObjectiveBlipCreated,
+    &off::CVehicle::m_bRemoteUnocSync,
+    &off::CVehicle::m_bUnoccupiedSync,
+    &off::CVehicle::m_marker,
+    &off::CVehicle::m_nPrimaryColor,
+    &off::CVehicle::m_nSecondaryColor,
+    &off::CVehicle::m_pGameVehicle,
+    &off::CVehicle::m_pLicensePlate,
+    &off::CVehicle::m_pTrailer,
+    &off::CVehicle::m_szLicensePlateText,
+    &off::CVehicle::m_timeSinceLastDriven,
+    &off::CVehicle::pad_5c,
+    &off::CVehicle::pad_71,
     &off::CVehiclePool::Size,
     &off::CVehiclePool::AddToWaitingList,
     &off::CVehiclePool::Constructor,
@@ -1348,6 +3637,102 @@ inline constexpr const Item* kItems[] = {
     &off::CVehiclePool_VehicleInfo::m_nSecondaryColor,
     &off::CVehiclePool_VehicleInfo::m_nType,
     &off::CVehiclePool_VehicleInfo::m_position,
+    &off::Commands::Setup,
+    &off::Debug::Disable,
+    &off::Debug::FirstEntity,
+    &off::Debug::Mode,
+    &off::Debug::SecondEntity,
+    &off::Debug::SetProperties,
+    &off::DebugScript::CreateObject,
+    &off::DebugScript::CreateVehicle,
+    &off::DebugScript::GetCommandParams,
+    &off::DebugScript::Initialize,
+    &off::DebugScript::NewCameraPos,
+    &off::DebugScript::ObjectCount,
+    &off::DebugScript::PrivateObjectPool,
+    &off::DebugScript::ProcessLine,
+    &off::Exception::ArrayCrashDialogText,
+    &off::Exception::ConstructCrashDialogText,
+    &off::Exception::ContextRecord,
+    &off::Exception::Count,
+    &off::Exception::CrashDialogProc,
+    &off::Exception::Handler,
+    &off::Exception::Print,
+    &off::Exception::SendCrashReport,
+    &off::GUI::ClassSelection,
+    &off::GUI::ClassSelectorEventHandler,
+    &off::GUI::Cursor,
+    &off::GUI::Device,
+    &off::GUI::Dialog,
+    &off::GUI::DialogEventHandler,
+    &off::GUI::GameUIEventHandler,
+    &off::GUI::GameUi,
+    &off::GUI::Initialize,
+    &off::GUI::OnLostDevice,
+    &off::GUI::OnResetDevice,
+    &off::GUI::ResourceMgr,
+    &off::GUI::Scoreboard,
+    &off::GUI::ScoreboardEventHandler,
+    &off::InputHandler::AntiCheatDetectCount,
+    &off::InputHandler::CharInputHandler,
+    &off::InputHandler::Initialize,
+    &off::InputHandler::KeyPressHandler,
+    &off::InputHandler::PrevWindowProc,
+    &off::InputHandler::SwitchWindowedMode,
+    &off::InputHandler::WindowProc,
+    &off::KeyStuff::ApplyKeys,
+    &off::KeyStuff::ApplyKeys_int,
+    &off::KeyStuff::ArrayPlayerKeys,
+    &off::KeyStuff::DriveByLeft,
+    &off::KeyStuff::DriveByRight,
+    &off::KeyStuff::GetInternalKeys,
+    &off::KeyStuff::GetKeys,
+    &off::KeyStuff::GetKeys_int,
+    &off::KeyStuff::Initialize,
+    &off::KeyStuff::InternalKeys,
+    &off::KeyStuff::LocalPlayerKeys,
+    &off::KeyStuff::ResetInternalKeys,
+    &off::KeyStuff::ResetKeys,
+    &off::KeyStuff::SavedDriveByLeft,
+    &off::KeyStuff::SavedDriveByRight,
+    &off::KeyStuff::SetKeys,
+    &off::KeyStuff::UpdateKeys,
+    &off::PlayerColors::Get,
+    &off::RakClient::Receive,
+    &off::RakPeer::HandleRPCPacket,
+    &off::Scripting::ArrayBuffer,
+    &off::Scripting::ArrayThreadLocals,
+    &off::Scripting::ExecBuffer,
+    &off::Scripting::Initialize,
+    &off::Scripting::LastUsedOpcode,
+    &off::Scripting::LocalDebug,
+    &off::Scripting::ProcessOneCommand,
+    &off::Scripting::Thread,
+    &off::Settings::Size,
+    &off::Settings::GetFromCommandLine,
+    &off::Settings::GetFromQuotes,
+    &off::Settings::Initialize,
+    &off::Settings::Constructor,
+    &off::Settings::m_bDebugMode,
+    &off::Settings::m_bOnlineGame,
+    &off::Settings::m_bWindowedMode,
+    &off::Settings::m_szDebugScript,
+    &off::Settings::m_szHost,
+    &off::Settings::m_szNick,
+    &off::Settings::m_szPass,
+    &off::Settings::m_szPort,
+    &off::StringCompressor::AddReference,
+    &off::StringCompressor::DecodeString,
+    &off::StringCompressor::EncodeString,
+    &off::StringCompressor::Instance,
+    &off::StringCompressor::RemoveReference,
+    &off::VehicleSelection::Camera,
+    &off::VehicleSelection::Controls,
+    &off::VehicleSelection::Initialized,
+    &off::VehicleSelection::Process,
+    &off::VehicleSelection::ResetVehicle,
+    &off::VehicleSelection::SelectedModel,
+    &off::VehicleSelection::Vehicle,
 };
 
 }  // namespace sampcompat

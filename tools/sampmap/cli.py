@@ -38,6 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     )  # fmt: skip
     pl = sub.add_parser("pipeline", help="run data/pipeline.yaml (match + verify to fixpoint)")
     pl.add_argument("--sampapi", type=Path, help="SAMP-API checkout, for cross-build matching")
+    pl.add_argument("--jobs", type=int, default=1, help="builds to verify at once (try 4)")
     sub.add_parser("validate", help="validate every map file against the schema and rules")
     f = sub.add_parser("fmt", help="rewrite map files in canonical form")
     f.add_argument("--check", action="store_true", help="only report files that need formatting")
@@ -127,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "pipeline":
         from .pipeline import run
 
-        run(args.sampapi)
+        run(args.sampapi, jobs=args.jobs)
     elif args.cmd == "validate":
         from .mapfile import map_files, validate_all
 

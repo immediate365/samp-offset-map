@@ -5,7 +5,8 @@ from capstone import CS_ARCH_X86, CS_MODE_32, Cs
 from sampmap import BINARIES_DIR
 from sampmap.analysis import Binary, Function, align, alloc_sites
 from sampmap.mapimport import _merge_items, apply_corrections
-from sampmap.match import matchable, proposal
+from sampmap.match import embedded_room, matchable, proposal
+from sampmap.verify import independent
 
 VERSIONS = ["A", "B"]
 
@@ -93,3 +94,43 @@ def test_challenge_only_imported_values():
     assert challengeable({"offset": 4, "source": "sampapi", "evidence": "auto: 2 access(es)"})
     assert not challengeable({"offset": 4, "source": "analysis", "evidence": "by hand"})
     assert not challengeable({"offset": 4, "source": "sampapi", "evidence": "checked by hand"})
+
+
+def test_verification_keeps_the_bitfield_note():
+    from sampmap.verify import Result
+
+    entry = {"offset": 0, "confidence": "unverified", "note": "bitfield bits 1-1"}
+    once = Result("unverified", "reference", "no access", "why").apply(entry)
+    assert once["note"] == "bitfield bits 1-1; why"
+    assert Result("likely", "struct-access", "x").apply(once)["note"] == "bitfield bits 1-1"
+    assert "note" not in Result("likely", "xref", "x").apply({"offset": 0, "note": "old"})
+
+
+def test_embedded_room_shows_that_a_nested_struct_grew():
+    # As CLocalPlayer::m_spawnInfo in 0.3.DL: the owner's next member is 4 bytes further away.
+    def member(name, type_, a, b):
+        return {"name": name, "type": type_, "versions": {"A": {"offset": a}, "B": b}}
+
+    owner = {"name": "C", "members": [
+        member("m_flag", "BOOL", 0x136, {"offset": 0x181}),
+        member("m_info", "C::Info", 0x108, {"offset": 0x14F}),
+        member("m_unknown", "int", 0x110, {"status": "unknown"}),
+        member("m_ptr", "C::Other*", 0x140, {"offset": 0x190}),
+    ]}  # fmt: skip
+    docs = [(None, owner)]
+    assert embedded_room(docs, "C.Info", "A", "B") == (0x2E, 0x32)
+    assert embedded_room(docs, "C.Other", "A", "B") is None  # a pointer, not embedded
+    assert embedded_room(docs, "C", "A", "B") is None  # not nested
+
+
+def test_matched_copies_are_not_independent_confirmation():
+    # CPed::GetAim: SAMP-API's wrong R5 value and the R4 entry matched from it had made the
+    # wrong DL value verified.
+    entries = {
+        "R5": {"rva": 1, "source": "sampapi", "evidence": "auto: start"},
+        "R4": {"rva": 2, "source": "analysis", "evidence": "auto: matched from R5 0x1 (x)"},
+        "R3": {"rva": 3, "source": "analysis", "evidence": "auto: matched from R4 0x2 (x)"},
+        "R1": {"rva": 4, "source": "sampapi", "evidence": "auto: start"},
+    }
+    assert independent(entries, ["R5", "R4", "R3"]) == {"R5"}
+    assert independent(entries, ["R4", "R1"]) == {"R5", "R1"}

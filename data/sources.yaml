@@ -16,6 +16,18 @@ sources:
     notes: >-
       SAMP-API's "0.3.7-R5-1" and "0.3.DL-1" address sets match this project's 0.3.7-R5 and
       0.3.DL builds (see data/versions.yaml community_names).
+  moonsamp:
+    name: moonsamp (akacross)
+    url: https://github.com/akacross/moonsamp
+    license: GPL-3.0
+    revision: 3230672e466fc3c64f1321b031ec7cd722a60cc3
+    covers: [0.3.7-R2, 0.3.7-R3-1]
+    notes: >-
+      Only bare addresses are used, and no code: it is GPL-3.0, this project is MIT. It supplies
+      the 0.3.7-R3-1 address of items SAMP-API lacks (RakNet, DXUT controls, animations, player
+      colours), and the 0.3.7-R2 offset of CNetGame::m_szHostAddress. The other builds are
+      derived by this project's own matching, so moonsamp's addresses for them (src/builds.h)
+      are an independent check.
   analysis:
     name: This project's own analysis
     url: https://github.com/immediate365/samp-offset-map

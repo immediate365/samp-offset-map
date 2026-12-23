@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: Settings
+kind: class
+description: SA-MP class Settings. (Description pending.)
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x511, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {value: 0x511, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {value: 0x511, confidence: unverified, method: reference, source: sampapi}
+  0.3.DL: {value: 0x511, confidence: unverified, method: reference, source: sampapi}
+globals:
+- name: Settings
+  description: "Global variable Settings::Settings. (Imported from SAMP-API; description pending.)"
+  aliases: [RefSettings]
+  type: Settings
+  versions:
+    0.3.7-R1: {rva: 0x219760, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 8 instruction(s) use it; used by Settings::Initialize; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2)"}
+    0.3.7-R2: {rva: 0x219768, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x219760: 2/2 aligned instruction(s) use 0x219768; in .data; 8 instruction(s) use it; used by Settings::Initialize; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2)"}
+    0.3.7-R3: {rva: 0x26DD30, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x26DD30: 2/2 aligned instruction(s) use 0x26DD30; in .data; 11 instruction(s) use it; used by Settings::Initialize; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2)"}
+    0.3.7-R3-1: {rva: 0x26DD30, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 11 instruction(s) use it; used by Settings::Initialize; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2)"}
+    0.3.7-R4: {rva: 0x26DE60, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x26DFE8: 2/2 aligned instruction(s) use 0x26DE60; in .data; 11 instruction(s) use it; used by Settings::Initialize; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2)"}
+    0.3.7-R5: {rva: 0x26DFE8, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 11 instruction(s) use it; used by Settings::Initialize; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2)"}
+    0.3.DL: {rva: 0x2ABE78, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 11 instruction(s) use it; used by Settings::Initialize; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2)"}
+functions:
+- name: Initialize
+  description: "Settings::Initialize. (Imported from SAMP-API; description pending.)"
+  signature: void __cdecl()
+  versions:
+    0.3.7-R1: {rva: 0xB2FF0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xC4E00 (1.00), 0.3.7-R3-1 0xC4E40 (1.00), 0.3.7-R4 0xC45D0 (1.00), 0.3.7-R5 0xC45B0 (1.00), 0.3.DL 0xC5C90 (1.00)"}
+    0.3.7-R2: {rva: 0xB31C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xB2FF0 (similarity 0.99); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB2FF0 (0.99), 0.3.7-R3 0xC4E00 (0.99), 0.3.7-R3-1 0xC4E40 (0.99), 0.3.7-R4 0xC45D0 (0.99), 0.3.7-R5 0xC45B0 (0.99), 0.3.DL 0xC5C90 (0.99)"}
+    0.3.7-R3: {rva: 0xC4E00, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xC4E40 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB2FF0 (1.00), 0.3.7-R2 0xB31C0 (0.99), 0.3.7-R3-1 0xC4E40 (1.00), 0.3.7-R4 0xC45D0 (1.00), 0.3.7-R5 0xC45B0 (1.00), 0.3.DL 0xC5C90 (1.00)"}
+    0.3.7-R3-1: {rva: 0xC4E40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB2FF0 (1.00), 0.3.7-R2 0xB31C0 (0.99), 0.3.7-R4 0xC45D0 (1.00), 0.3.7-R5 0xC45B0 (1.00), 0.3.DL 0xC5C90 (1.00)"}
+    0.3.7-R4: {rva: 0xC45D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xC45B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB2FF0 (1.00), 0.3.7-R2 0xB31C0 (0.99), 0.3.7-R3 0xC4E00 (1.00), 0.3.7-R3-1 0xC4E40 (1.00), 0.3.7-R5 0xC45B0 (1.00), 0.3.DL 0xC5C90 (1.00)"}
+    0.3.7-R5: {rva: 0xC45B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB2FF0 (1.00), 0.3.7-R2 0xB31C0 (0.99), 0.3.7-R3 0xC4E00 (1.00), 0.3.7-R3-1 0xC4E40 (1.00), 0.3.DL 0xC5C90 (1.00)"}
+    0.3.DL: {rva: 0xC5C90, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB2FF0 (1.00), 0.3.7-R2 0xB31C0 (0.99), 0.3.7-R3 0xC4E00 (1.00), 0.3.7-R3-1 0xC4E40 (1.00), 0.3.7-R4 0xC45D0 (1.00), 0.3.7-R5 0xC45B0 (1.00)"}
+- name: GetFromCommandLine
+  description: "Settings::GetFromCommandLine. (Imported from SAMP-API; description pending.)"
+  signature: void __cdecl(const char* szLine, char* szString)
+  versions:
+    0.3.7-R1: {rva: 0xB28F0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R3 0xC4700 (1.00), 0.3.7-R3-1 0xC4740 (1.00), 0.3.7-R4 0xC3ED0 (1.00), 0.3.7-R5 0xC3EC0 (1.00), 0.3.DL 0xC5590 (1.00)"}
+    0.3.7-R2: {rva: 0xB2AC0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xB28F0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB28F0 (1.00), 0.3.7-R3 0xC4700 (1.00), 0.3.7-R3-1 0xC4740 (1.00), 0.3.7-R4 0xC3ED0 (1.00), 0.3.7-R5 0xC3EC0 (1.00), 0.3.DL 0xC5590 (1.00)"}
+    0.3.7-R3: {rva: 0xC4700, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xC4740 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB28F0 (1.00), 0.3.7-R2 0xB2AC0 (1.00), 0.3.7-R3-1 0xC4740 (1.00), 0.3.7-R4 0xC3ED0 (1.00), 0.3.7-R5 0xC3EC0 (1.00), 0.3.DL 0xC5590 (1.00)"}
+    0.3.7-R3-1: {rva: 0xC4740, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB28F0 (1.00), 0.3.7-R2 0xB2AC0 (1.00), 0.3.7-R4 0xC3ED0 (1.00), 0.3.7-R5 0xC3EC0 (1.00), 0.3.DL 0xC5590 (1.00)"}
+    0.3.7-R4: {rva: 0xC3ED0, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xC3EC0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB28F0 (1.00), 0.3.7-R2 0xB2AC0 (1.00), 0.3.7-R3 0xC4700 (1.00), 0.3.7-R3-1 0xC4740 (1.00), 0.3.7-R5 0xC3EC0 (1.00), 0.3.DL 0xC5590 (1.00)"}
+    0.3.7-R5: {rva: 0xC3EC0, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB28F0 (1.00), 0.3.7-R2 0xB2AC0 (1.00), 0.3.7-R3 0xC4700 (1.00), 0.3.7-R3-1 0xC4740 (1.00), 0.3.DL 0xC5590 (1.00)"}
+    0.3.DL: {rva: 0xC5590, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB28F0 (1.00), 0.3.7-R2 0xB2AC0 (1.00), 0.3.7-R3 0xC4700 (1.00), 0.3.7-R3-1 0xC4740 (1.00), 0.3.7-R4 0xC3ED0 (1.00), 0.3.7-R5 0xC3EC0 (1.00)"}
+- name: GetFromQuotes
+  description: "Settings::GetFromQuotes. (Imported from SAMP-API; description pending.)"
+  signature: void __cdecl(const char* szLine, char* szString)
+  versions:
+    0.3.7-R1: {rva: 0xB2940, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R3 0xC4750 (1.00), 0.3.7-R3-1 0xC4790 (1.00), 0.3.7-R4 0xC3F20 (1.00), 0.3.7-R5 0xC3F10 (1.00), 0.3.DL 0xC55E0 (1.00)"}
+    0.3.7-R2: {rva: 0xB2B10, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xB2940 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB2940 (1.00), 0.3.7-R3 0xC4750 (1.00), 0.3.7-R3-1 0xC4790 (1.00), 0.3.7-R4 0xC3F20 (1.00), 0.3.7-R5 0xC3F10 (1.00), 0.3.DL 0xC55E0 (1.00)"}
+    0.3.7-R3: {rva: 0xC4750, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xC4790 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB2940 (1.00), 0.3.7-R2 0xB2B10 (1.00), 0.3.7-R3-1 0xC4790 (1.00), 0.3.7-R4 0xC3F20 (1.00), 0.3.7-R5 0xC3F10 (1.00), 0.3.DL 0xC55E0 (1.00)"}
+    0.3.7-R3-1: {rva: 0xC4790, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB2940 (1.00), 0.3.7-R2 0xB2B10 (1.00), 0.3.7-R4 0xC3F20 (1.00), 0.3.7-R5 0xC3F10 (1.00), 0.3.DL 0xC55E0 (1.00)"}
+    0.3.7-R4: {rva: 0xC3F20, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xC3F10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB2940 (1.00), 0.3.7-R2 0xB2B10 (1.00), 0.3.7-R3 0xC4750 (1.00), 0.3.7-R3-1 0xC4790 (1.00), 0.3.7-R5 0xC3F10 (1.00), 0.3.DL 0xC55E0 (1.00)"}
+    0.3.7-R5: {rva: 0xC3F10, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB2940 (1.00), 0.3.7-R2 0xB2B10 (1.00), 0.3.7-R3 0xC4750 (1.00), 0.3.7-R3-1 0xC4790 (1.00), 0.3.DL 0xC55E0 (1.00)"}
+    0.3.DL: {rva: 0xC55E0, signature: "void __cdecl(const char* szLine, char* szBuffer)", confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 2 stack arg(s); same code as 0.3.7-R1 0xB2940 (1.00), 0.3.7-R2 0xB2B10 (1.00), 0.3.7-R3 0xC4750 (1.00), 0.3.7-R3-1 0xC4790 (1.00), 0.3.7-R4 0xC3F20 (1.00), 0.3.7-R5 0xC3F10 (1.00)"}
+members:
+- name: m_bDebugMode
+  description: "Field m_bDebugMode of Settings. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_bOnlineGame
+  description: "Field m_bOnlineGame of Settings. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: likely, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 1, expected 1"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x4, confidence: likely, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 1, expected 1"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x4, confidence: likely, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 1, expected 1"}
+    0.3.DL: {offset: 0x4, confidence: likely, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 1, expected 1"}
+- name: m_bWindowedMode
+  description: "Field m_bWindowedMode of Settings. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x8, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x8, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x8, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x8, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_szPass
+  description: "Field m_szPass of Settings. (Imported from SAMP-API; description pending.)"
+  type: "char[257]"
+  versions:
+    0.3.7-R1: {offset: 0xC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0xC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0xC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0xC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_szHost
+  description: "Field m_szHost of Settings. (Imported from SAMP-API; description pending.)"
+  type: "char[257]"
+  versions:
+    0.3.7-R1: {offset: 0x10D, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x10D, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x10D, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""}
+    0.3.DL: {offset: 0x10D, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""}
+- name: m_szPort
+  description: "Field m_szPort of Settings. (Imported from SAMP-API; description pending.)"
+  type: "char[257]"
+  versions:
+    0.3.7-R1: {offset: 0x20E, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"7790\", expected \"7790\""}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x20E, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"7790\", expected \"7790\""}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x20E, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"7790\", expected \"7790\""}
+    0.3.DL: {offset: 0x20E, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"7790\", expected \"7790\""}
+- name: m_szNick
+  description: "Field m_szNick of Settings. (Imported from SAMP-API; description pending.)"
+  type: "char[257]"
+  versions:
+    0.3.7-R1: {offset: 0x30F, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"sctest_R1\", expected \"sctest_R1\""}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x30F, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"sctest_R3_1\", expected \"sctest_R3_1\""}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x30F, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"sctest_R5\", expected \"sctest_R5\""}
+    0.3.DL: {offset: 0x30F, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"sctest_DL\", expected \"sctest_DL\""}
+- name: m_szDebugScript
+  description: "Field m_szDebugScript of Settings. (Imported from SAMP-API; description pending.)"
+  type: "char[257]"
+  versions:
+    0.3.7-R1: {offset: 0x410, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x410, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x410, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x410, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}

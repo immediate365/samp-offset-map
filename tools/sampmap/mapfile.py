@@ -20,6 +20,8 @@ SECTIONS = {  # section name -> key holding the per-version value
     "values": "value",
 }
 VERSIONED_KINDS = ("size",)
+# The C parser reads the same data about 8 times faster; not every PyYAML build has it.
+LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 @dataclass
@@ -34,12 +36,14 @@ class Problem:
 
 
 def map_files(root: Path = MAP_DIR) -> list[Path]:
-    return sorted(root.rglob("*.yaml"))
+    # Ignoring case, on every system: Windows paths sort that way by themselves, others do not, and
+    # the order ends up in offsets.json.
+    return sorted(root.rglob("*.yaml"), key=lambda p: [part.lower() for part in p.parts])
 
 
 def load(path: Path) -> dict:
     with path.open(encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+        return yaml.load(f, Loader=LOADER) or {}
 
 
 def schema_validator() -> Draft202012Validator:

@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CPlayerInfo
+kind: class
+description: SA-MP class CPlayerInfo. (Description pending.)
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x2C, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x2C; call <alloc> before CPlayerInfo::CPlayerInfo call at 0x10D90"}
+  0.3.7-R2: {value: 0x2C, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R1 (size): `push 0x2C; push 0x2C; call <alloc> before CPlayerInfo::CPlayerInfo call at 0x10E40"}
+  0.3.7-R3: {value: 0x2C, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): `push 0x2C; push 0x2C; call <alloc> before CPlayerInfo::CPlayerInfo call at 0x13EC0"}
+  0.3.7-R3-1: {value: 0x2C, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x2C; call <alloc> before CPlayerInfo::CPlayerInfo call at 0x13EC0"}
+  0.3.7-R4: {value: 0x30, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): `push 0x30; push 0x30; call <alloc> before CPlayerInfo::CPlayerInfo call at 0x14240"}
+  0.3.7-R5: {value: 0x30, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x30; call <alloc> before CPlayerInfo::CPlayerInfo call at 0x14290"}
+  0.3.DL: {value: 0x2C, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x2C; call <alloc> before CPlayerInfo::CPlayerInfo call at 0x14140"}
+functions:
+- name: CPlayerInfo
+  description: "CPlayerInfo::CPlayerInfo. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CPlayerInfo* this, const char* szName, BOOL bIsNPC)
+  versions:
+    0.3.7-R1: {rva: 0x10CB0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x13DE0 (1.00), 0.3.7-R3-1 0x13DE0 (1.00), 0.3.7-R4 0x14160 (1.00), 0.3.7-R5 0x141B0 (1.00), 0.3.DL 0x14060 (0.98)"}
+    0.3.7-R2: {rva: 0x10D60, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x10CB0 (similarity 0.98); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10CB0 (0.98), 0.3.7-R3 0x13DE0 (0.98), 0.3.7-R3-1 0x13DE0 (0.98), 0.3.7-R4 0x14160 (0.98), 0.3.7-R5 0x141B0 (0.98), 0.3.DL 0x14060 (1.00)"}
+    0.3.7-R3: {rva: 0x13DE0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x13DE0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10CB0 (1.00), 0.3.7-R2 0x10D60 (0.98), 0.3.7-R3-1 0x13DE0 (1.00), 0.3.7-R4 0x14160 (1.00), 0.3.7-R5 0x141B0 (1.00), 0.3.DL 0x14060 (0.98)"}
+    0.3.7-R3-1: {rva: 0x13DE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10CB0 (1.00), 0.3.7-R2 0x10D60 (0.98), 0.3.7-R4 0x14160 (1.00), 0.3.7-R5 0x141B0 (1.00), 0.3.DL 0x14060 (0.98)"}
+    0.3.7-R4: {rva: 0x14160, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x141B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10CB0 (1.00), 0.3.7-R2 0x10D60 (0.98), 0.3.7-R3 0x13DE0 (1.00), 0.3.7-R3-1 0x13DE0 (1.00), 0.3.7-R5 0x141B0 (1.00), 0.3.DL 0x14060 (0.98)"}
+    0.3.7-R5: {rva: 0x141B0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10CB0 (1.00), 0.3.7-R2 0x10D60 (0.98), 0.3.7-R3 0x13DE0 (1.00), 0.3.7-R3-1 0x13DE0 (1.00), 0.3.DL 0x14060 (0.98)"}
+    0.3.DL: {rva: 0x14060, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10CB0 (0.98), 0.3.7-R2 0x10D60 (1.00), 0.3.7-R3 0x13DE0 (0.98), 0.3.7-R3-1 0x13DE0 (0.98), 0.3.7-R4 0x14160 (0.98), 0.3.7-R5 0x141B0 (0.98)"}
+- name: "~CPlayerInfo"
+  description: "CPlayerInfo::~CPlayerInfo. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CPlayerInfo* this)
+  versions:
+    0.3.7-R1: {rva: 0x10A50, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x13B60 (1.00), 0.3.7-R3-1 0x13B60 (1.00), 0.3.7-R4 0x13F10 (0.82), 0.3.7-R5 0x13F60 (0.82), 0.3.DL 0x13E10 (0.82)"}
+    0.3.7-R2: {rva: 0x10B10, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x10A50 (similarity 0.82; start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x10A50 (0.82), 0.3.7-R3 0x13B60 (0.82), 0.3.7-R3-1 0x13B60 (0.82), 0.3.7-R4 0x13F10 (1.00), 0.3.7-R5 0x13F60 (1.00), 0.3.DL 0x13E10 (1.00)"}
+    0.3.7-R3: {rva: 0x13B60, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x13B60 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x10A50 (1.00), 0.3.7-R2 0x10B10 (0.82), 0.3.7-R3-1 0x13B60 (1.00), 0.3.7-R4 0x13F10 (0.82), 0.3.7-R5 0x13F60 (0.82), 0.3.DL 0x13E10 (0.82)"}
+    0.3.7-R3-1: {rva: 0x13B60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x10A50 (1.00), 0.3.7-R2 0x10B10 (0.82), 0.3.7-R4 0x13F10 (0.82), 0.3.7-R5 0x13F60 (0.82), 0.3.DL 0x13E10 (0.82)"}
+    0.3.7-R4: {rva: 0x13F10, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x13F60 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x10A50 (0.82), 0.3.7-R2 0x10B10 (1.00), 0.3.7-R3 0x13B60 (0.82), 0.3.7-R3-1 0x13B60 (0.82), 0.3.7-R5 0x13F60 (1.00), 0.3.DL 0x13E10 (1.00)"}
+    0.3.7-R5: {rva: 0x13F60, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x10A50 (0.82), 0.3.7-R2 0x10B10 (1.00), 0.3.7-R3 0x13B60 (0.82), 0.3.7-R3-1 0x13B60 (0.82), 0.3.DL 0x13E10 (1.00)"}
+    0.3.DL: {rva: 0x13E10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x10A50 (0.82), 0.3.7-R2 0x10B10 (1.00), 0.3.7-R3 0x13B60 (0.82), 0.3.7-R3-1 0x13B60 (0.82), 0.3.7-R4 0x13F10 (1.00), 0.3.7-R5 0x13F60 (1.00)"}
+members:
+- name: m_pPlayer
+  description: "Field m_pPlayer of CPlayerInfo. (Imported from SAMP-API; description pending.)"
+  type: CRemotePlayer*
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov edi, dword ptr [esi]` in CPlayerInfo::~CPlayerInfo at 0x10A6E; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3)"}
+    0.3.7-R2: {offset: 0xC, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 3/3 aligned access(es) use 0xC; 4 access(es) of width 4, e.g. `mov edi, dword ptr [esi + 0xc]` in CPlayerInfo::~CPlayerInfo at 0x10B2F; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4)"}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) of width 4, e.g. `mov edi, dword ptr [esi]` in CPlayerInfo::~CPlayerInfo at 0x13B7E; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (3), 0.3.7-R3-1 (4), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3)"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov edi, dword ptr [esi]` in CPlayerInfo::~CPlayerInfo at 0x13B7E; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3)"}
+    0.3.7-R4: {offset: 0x10, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x10: 4/4 aligned access(es) use 0x10; 4 access(es) of width 4, e.g. `mov edi, dword ptr [esi + 0x10]` in CPlayerInfo::~CPlayerInfo at 0x13F2F; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (4), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (4), 0.3.DL (4)"}
+    0.3.7-R5: {offset: 0x10, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov edi, dword ptr [esi + 0x10]` in CPlayerInfo::~CPlayerInfo at 0x13F7F; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (4), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (4)"}
+    0.3.DL: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov edi, dword ptr [esi + 8]` in CPlayerInfo::~CPlayerInfo at 0x13E2F; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (4), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (4), 0.3.7-R5 (4)"}
+- name: m_bIsNPC
+  description: "Field m_bIsNPC of CPlayerInfo. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], eax` in CPlayerInfo::CPlayerInfo at 0x10CEA; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {offset: 0x8, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x4: 1/1 aligned access(es) use 0x8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CPlayerInfo::CPlayerInfo at 0x10D9A; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3: {offset: 0x28, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x28: 1/1 aligned access(es) use 0x28; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x28], eax` in CPlayerInfo::CPlayerInfo at 0x13E1A; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x28, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x28], eax` in CPlayerInfo::CPlayerInfo at 0x13E1A; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x8, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x8: 1/1 aligned access(es) use 0x8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CPlayerInfo::CPlayerInfo at 0x1419A; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CPlayerInfo::CPlayerInfo at 0x141EA; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], eax` in CPlayerInfo::CPlayerInfo at 0x1409A; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_szNick
+  description: "Field m_szNick of CPlayerInfo. (Imported from SAMP-API; description pending.)"
+  type: "std::string"
+  versions:
+    0.3.7-R1: {offset: 0xC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov eax, dword ptr [esi + 0xc]` in CPlayerInfo::~CPlayerInfo at 0x10A98"}
+    0.3.7-R2: {offset: 0x14, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xC: 1/1 aligned access(es) use 0x14; 2 access(es) at/inside the member, e.g. `mov eax, dword ptr [esi + 0x14]` in CPlayerInfo::~CPlayerInfo at 0x10B55"}
+    0.3.7-R3: {offset: 0xC, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xC: 2/2 aligned access(es) use 0xC; 2 access(es) at/inside the member, e.g. `mov eax, dword ptr [esi + 0xc]` in CPlayerInfo::~CPlayerInfo at 0x13BA8"}
+    0.3.7-R3-1: {offset: 0xC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov eax, dword ptr [esi + 0xc]` in CPlayerInfo::~CPlayerInfo at 0x13BA8"}
+    0.3.7-R4: {offset: 0x18, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x18: 2/2 aligned access(es) use 0x18; 2 access(es) at/inside the member, e.g. `mov eax, dword ptr [esi + 0x18]` in CPlayerInfo::~CPlayerInfo at 0x13F55"}
+    0.3.7-R5: {offset: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov eax, dword ptr [esi + 0x18]` in CPlayerInfo::~CPlayerInfo at 0x13FA5"}
+    0.3.DL: {offset: 0x14, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov eax, dword ptr [esi + 0x14]` in CPlayerInfo::~CPlayerInfo at 0x13E55"}
+- name: m_nScore
+  description: "Field m_nScore of CPlayerInfo. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x24, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x24], ebx` in CPlayerInfo::CPlayerInfo at 0x10CF6; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x24: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [esi], ebx` in CPlayerInfo::CPlayerInfo at 0x10DA6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3: {offset: 0x24, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x24: 1/1 aligned access(es) use 0x24; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x24], ebx` in CPlayerInfo::CPlayerInfo at 0x13E26; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x24, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x24], ebx` in CPlayerInfo::CPlayerInfo at 0x13E26; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ebx` in CPlayerInfo::CPlayerInfo at 0x141A6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ebx` in CPlayerInfo::CPlayerInfo at 0x141F6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi], ebx` in CPlayerInfo::CPlayerInfo at 0x140A6; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_nPing
+  description: "Field m_nPing of CPlayerInfo. (Imported from SAMP-API; description pending.)"
+  type: unsigned int
+  versions:
+    0.3.7-R1: {offset: 0x28, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x28], ebx` in CPlayerInfo::CPlayerInfo at 0x10CF3; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x28: 1/1 aligned access(es) use 0x4; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ebx` in CPlayerInfo::CPlayerInfo at 0x10DA3; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3: {offset: 0x4, type: int, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ebx` in CPlayerInfo::CPlayerInfo at 0x13E23; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x4, type: int, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], ebx` in CPlayerInfo::CPlayerInfo at 0x13E23; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0xC, type: int, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xC: 1/1 aligned access(es) use 0xC; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], ebx` in CPlayerInfo::CPlayerInfo at 0x141A3; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0xC, type: int, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], ebx` in CPlayerInfo::CPlayerInfo at 0x141F3; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], ebx` in CPlayerInfo::CPlayerInfo at 0x140A3; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: pad_0
+  description: "Field pad_0 of CPlayerInfo. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {offset: 0x0, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: no aligned access, but every aligned access in CPlayerInfo kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {status: unknown}

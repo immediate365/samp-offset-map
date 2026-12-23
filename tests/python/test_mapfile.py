@@ -3,7 +3,7 @@ import copy
 import yaml
 from sampmap.build import lifecycle, render_docs
 from sampmap.fmt import format_doc
-from sampmap.mapfile import load_sources, validate_doc
+from sampmap.mapfile import load_sources, map_files, validate_doc
 from sampmap.versions import load_versions
 
 REL = "map/classes/CExample.yaml"
@@ -155,3 +155,10 @@ def test_changes_report_lists_confirmed_differences(versions):
     text = render_changes(model)
     assert f"## {a} → {b}" in text
     assert "`m_x`: offset `0x4` → `0x8`; named `m_x` → `m_new`" in text
+
+
+def test_map_files_come_in_the_same_order_on_every_system(tmp_path):
+    for name in ("CDialog", "CDXUTListBox", "CDeathWindow", "Commands", "CPed"):
+        (tmp_path / f"{name}.yaml").write_text("", encoding="utf-8")
+    names = [p.stem for p in map_files(tmp_path)]
+    assert names == ["CDeathWindow", "CDialog", "CDXUTListBox", "Commands", "CPed"]

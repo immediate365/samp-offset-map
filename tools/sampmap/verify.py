@@ -19,6 +19,7 @@ from .analysis import (
     Function,
     alloc_before,
     alloc_sites,
+    different_game_calls,
     element,
     pointer_member_accesses,
     similarity,
@@ -54,6 +55,19 @@ def matched_origin(entry: dict) -> str | None:
     return p.split()[3] if p else None
 
 
+def independent(entries: dict[str, dict], builds) -> set[str]:
+    """The builds whose values the values of `builds` come from: an entry matched from another
+    build repeats that build's value, so R5 and an R4 entry matched from it count once."""
+    roots = set()
+    for v in builds:
+        seen = {v}
+        while (origin := matched_origin(entries.get(v, {}))) and origin not in seen:
+            v = origin
+            seen.add(v)
+        roots.add(v)
+    return roots
+
+
 def _h(v: int) -> str:
     return f"0x{v:X}"
 
@@ -79,8 +93,12 @@ class Result:
             out["evidence"] = f"{origin}; {self.evidence}"
             if self.method == "reference":  # it was found by matching, not copied
                 out["method"] = entry.get("method", "call-pattern")
+        layout = str(entry.get("note", "")).split("; ")[0]
+        notes = [layout] if layout.startswith("bitfield") else []  # part of the layout: keep it
         if self.note:
-            out["note"] = self.note
+            notes.append(self.note)
+        if notes:
+            out["note"] = "; ".join(notes)
         return out
 
 
@@ -181,10 +199,13 @@ def check_function(ctx: Context, cls: str, item: dict, rva: int) -> Result:
             beyond = [a for a in fn.this_accesses if not a.indexed and a.disp >= size]
             if beyond:  # casts doubt on the recorded size, not on this function
                 facts.append(f"this+{_h(beyond[0].disp)} beyond recorded sizeof {_h(size)}")
-    matches = []
+    matches, conflicts = [], []
     for other_vid, orva in sorted(ctx.other_builds.get((cls, item["name"]), {}).items()):
-        sim = similarity(fn, ctx.binary_for(other_vid).function(orva))
-        if sim >= SIM_THRESHOLD:
+        other_fn = ctx.binary_for(other_vid).function(orva)
+        sim = similarity(fn, other_fn)
+        if different_game_calls(fn, other_fn):
+            conflicts.append((other_vid, orva))
+        elif sim >= SIM_THRESHOLD:
             matches.append((other_vid, orva, sim))
     # A match only identifies the function if nothing else is as close (look-alikes).
     distinct, ambiguous = [], []
@@ -202,7 +223,14 @@ def check_function(ctx: Context, cls: str, item: dict, rva: int) -> Result:
             f"e.g. {v} {_h(r)} ({sim:.2f}): {why}"
         )
     distinct_matches = [m for m, _ in distinct]
+    if conflicts:
+        facts.append(
+            "calls other gta_sa.exe functions than "
+            + ", ".join(f"{v} {_h(r)}" for v, r in conflicts)
+        )
     evidence = "; ".join(facts)
+    if conflicts and len(conflicts) >= len(matches):
+        return Result("unverified", "reference", evidence, "not the same function as elsewhere")
     if stack_ok is False or not this_ok:
         return Result("unverified", "reference", evidence, "ABI check failed")
     origin = matched_origin(item["versions"].get(ctx.vid, {}))
@@ -211,7 +239,8 @@ def check_function(ctx: Context, cls: str, item: dict, rva: int) -> Result:
         ok = [m for m in distinct_matches if m[0] == origin and m[2] >= 0.9]
         if ok and src.get("confidence") == "verified":
             return Result("verified", "call-pattern", evidence)
-    if len(distinct_matches) >= 2:
+    entries = ctx.entries[(cls, item["name"])]
+    if len(independent(entries, [m[0] for m in distinct_matches])) >= 2:
         return Result("verified", "call-pattern", evidence)
     if matches or (stack_ok and expected):
         note = None if distinct_matches or not matches else "look-alike code; identity not settled"
