@@ -73556,7 +73556,7 @@
           "confidence": "verified",
           "method": "call-pattern",
           "source": "sampapi",
-          "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x6E8B0 (1.00): as close to 0.3.7-R5 CGame::GetAudio (0x2D20)"
+          "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6A1F0 (1.00), 0.3.7-R2 0x6A2B0 (1.00), 0.3.DL 0x6E2E0 (1.00); similar to 2 more build(s) but not distinctly, e.g. 0.3.7-R4 0x6E870 (1.00): as close to 0.3.7-R4 CChat::GetMode (0x61270)"
         },
         "0.3.7-R4": {
           "rva": 452720,
