@@ -48,6 +48,7 @@ These are the builds shipped by the open.mp launcher.
 | [`docs/map-format.md`](docs/map-format.md) | The map format in detail. |
 | [`docs/verification.md`](docs/verification.md) | What "verified" means and how each check works. |
 | [`docs/porting-guide.md`](docs/porting-guide.md) | Porting a single-build mod to every build, step by step. |
+| [`docs/maintenance.md`](docs/maintenance.md) | Keeping the project working: what to run after a change. |
 | [`docs/ingame-test.md`](docs/ingame-test.md) | The in-game test plugin: checking the map against a running client. |
 
 ## Using the C++ library
@@ -178,8 +179,8 @@ build, but nothing else confirms the name.
 5. ✅ Address resolution in the C++ library + porting guide with a worked example
 6. ✅ Verification hardening: cross-build checks that reject look-alikes and neighbouring
    fields, `sampmap selftest` (mutation testing + matcher regression), known answers in CI
-7. 🚧 [In-game test](docs/ingame-test.md): `sampcompat-test.asi` checks the map against a running
-   client (built; results from each build pending)
+7. ✅ [In-game test](docs/ingame-test.md): `sampcompat-test.asi` checks the map against a running
+   client (run on all seven builds, no failures)
 
 ## Contributing
 

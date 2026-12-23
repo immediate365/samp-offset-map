@@ -307,7 +307,7 @@ analysis`, evidence **without** the `auto:` prefix (so the tooling never overwri
 ```sh
 sampmap verify 0.3.7-R1 --sampapi path/to/SAMP-API   # one build: rewrites tool-owned entries
 sampmap match 0.3.7-R3-1 0.3.7-R3                    # one matching step
-sampmap pipeline --sampapi path/to/SAMP-API          # everything in data/pipeline.yaml
+sampmap pipeline --sampapi path/to/SAMP-API --jobs 4 # everything in data/pipeline.yaml
 SAMPAPI_DIR=path/to/SAMP-API pytest -q               # includes a determinism check
 sampmap selftest                                     # check the checks (see above)
 ```
