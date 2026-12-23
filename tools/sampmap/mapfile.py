@@ -36,7 +36,9 @@ class Problem:
 
 
 def map_files(root: Path = MAP_DIR) -> list[Path]:
-    return sorted(root.rglob("*.yaml"))
+    # Ignoring case, on every system: Windows paths sort that way by themselves, others do not, and
+    # the order ends up in offsets.json.
+    return sorted(root.rglob("*.yaml"), key=lambda p: [part.lower() for part in p.parts])
 
 
 def load(path: Path) -> dict:
