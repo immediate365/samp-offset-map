@@ -16,11 +16,13 @@ Main facilities:
 from __future__ import annotations
 
 import struct
+import sys
 from collections import defaultdict
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from functools import cache, cached_property, lru_cache, wraps
 from pathlib import Path
+from typing import NamedTuple
 
 import pefile
 from capstone import CS_ARCH_X86, CS_MODE_32, CS_OP_IMM, CS_OP_MEM, CS_OP_REG, Cs
@@ -75,6 +77,69 @@ RARE = {
 MAX_FUNC = 0x8000  # bytes; larger extents are treated as analysis failure
 
 
+class Mem(NamedTuple):
+    base: int
+    index: int
+    scale: int
+    disp: int
+
+
+class Operand(NamedTuple):
+    """Only the field for its `type` is set: reg, imm or mem."""
+
+    type: int
+    size: int
+    access: int
+    reg: int | None
+    imm: int | None
+    mem: Mem | None
+
+
+class Insn:
+    """The parts of a capstone instruction the tools use, with the same names. A capstone object
+    takes about 5 KB, and a matching run keeps several hundred thousand instructions."""
+
+    __slots__ = ("address", "size", "id", "mnemonic", "op_str", "operands", "groups", "_regs")
+    _shared: dict = {}  # equal operands and register lists are one object
+    _names: dict[int, str] = {}
+
+    def __init__(self, src):
+        def share(value):
+            return self._shared.setdefault(value, value)
+
+        self.address, self.size, self.id = src.address, src.size, src.id
+        self.mnemonic, self.op_str = sys.intern(src.mnemonic), sys.intern(src.op_str)
+        ops = []
+        for o in src.operands:
+            m = o.mem if o.type == CS_OP_MEM else None
+            op = Operand(
+                o.type,
+                o.size,
+                o.access,
+                o.reg if o.type == CS_OP_REG else None,
+                o.imm if o.type == CS_OP_IMM else None,
+                Mem(m.base, m.index, m.scale, m.disp) if m is not None else None,
+            )
+            ops.append(share(op))
+            for r in (op.reg, *(op.mem[:2] if op.mem else ())):
+                if r and r not in self._names:
+                    self._names[r] = src.reg_name(r)
+        self.operands = share(tuple(ops))
+        self.groups = share(tuple(src.groups))
+        read, written = src.regs_access()
+        self._regs = share((tuple(read), tuple(written)))
+
+    def regs_access(self) -> tuple[tuple[int, ...], tuple[int, ...]]:
+        """(registers read, registers written)"""
+        return self._regs
+
+    def group(self, gid: int) -> bool:
+        return gid in self.groups
+
+    def reg_name(self, reg: int) -> str:
+        return self._names[reg]
+
+
 @dataclass
 class Access:
     disp: int
@@ -88,7 +153,7 @@ class Access:
 @dataclass
 class Function:
     rva: int
-    insns: list  # capstone instructions, sorted by address
+    insns: list  # Insn (or capstone instructions), sorted by address
     rets: set[int] = field(default_factory=set)  # stack bytes popped by `ret N`
     calls: list[tuple[int, int]] = field(default_factory=list)  # (site rva, target rva)
     tail_jumps: list[tuple[int, int]] = field(default_factory=list)
@@ -221,10 +286,10 @@ class Binary:
             i = blob.find(b"\xe8", i + 1, end - 5)
         return out
 
-    def decode_at(self, rva: int):
+    def decode_at(self, rva: int) -> Insn | None:
         code = self.read(rva, 16)
         for insn in self.cs.disasm(code, rva, 1):
-            return insn
+            return Insn(insn)
         return None
 
     def decoded_call_sites(self, target: int) -> list[int]:

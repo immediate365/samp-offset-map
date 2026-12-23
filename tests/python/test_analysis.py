@@ -1,9 +1,17 @@
 from pathlib import Path
 
 import pytest
-from capstone import CS_ARCH_X86, CS_MODE_32, Cs
+from capstone import CS_ARCH_X86, CS_MODE_32, CS_OP_IMM, CS_OP_REG, Cs
 from sampmap import BINARIES_DIR
-from sampmap.analysis import Function, element, pointer_member_accesses, stack_bytes, type_size
+from sampmap.analysis import (
+    Binary,
+    Function,
+    Insn,
+    element,
+    pointer_member_accesses,
+    stack_bytes,
+    type_size,
+)
 from sampmap.verify import parse_signature
 
 
@@ -57,3 +65,30 @@ def test_r1_known_facts():
     assert not ok
     stub = b.function(0x9C10)  # CNetGame::Packet_AuthKey: protector stub
     assert stub.protected_stub == ".poop1"
+
+
+@pytest.mark.skipif(not R1.exists(), reason="local binaries/ not present (CI)")
+def test_insn_has_the_same_content_as_capstone():
+    b = Binary.load(R1)
+    checked = 0
+    for start in range(0x64000, 0x6C000, 0x400):
+        for src in b.cs.disasm(b.read(start, 0x400), start):
+            got = Insn(src)
+            for name in ("address", "size", "id", "mnemonic", "op_str"):
+                assert getattr(got, name) == getattr(src, name)
+            assert list(got.groups) == list(src.groups)
+            assert [list(r) for r in got.regs_access()] == [list(r) for r in src.regs_access()]
+            assert len(got.operands) == len(src.operands)
+            for g, s in zip(got.operands, src.operands, strict=True):
+                assert (g.type, g.size, g.access) == (s.type, s.size, s.access)
+                if s.type == CS_OP_REG:
+                    assert g.reg == s.reg and got.reg_name(g.reg) == src.reg_name(s.reg)
+                elif s.type == CS_OP_IMM:
+                    assert g.imm == s.imm
+                else:
+                    m = s.mem
+                    assert g.mem == (m.base, m.index, m.scale, m.disp)
+                    for r in (m.base, m.index):
+                        assert not r or got.reg_name(r) == src.reg_name(r)
+            checked += 1
+    assert checked > 5000
