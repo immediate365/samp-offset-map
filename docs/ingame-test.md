@@ -25,7 +25,12 @@ The live cross-checks are pairs that must agree if the map is right:
   game window;
 - **observable effects**: a chat message (`AddMessage`) must appear in `CChat::m_entry`, and
   the `/sctest` command (`CInput::AddCommand`) must appear in the command table and run when
-  typed.
+  typed;
+- **pools and entities**: for objects and actors, `Get(id)` against the pool's own arrays;
+  model, position, health and armour from SA-MP's `CEntity`, `CPed`, `CVehicle` and `CActor`
+  against GTA's own entity;
+- **single instances**: the scoreboard, death window, spawn screen, name tags, labels, fonts and
+  others hold the same Direct3D device as `CChat`; `CConfig` holds the path of `sa-mp.cfg`.
 
 `CPlayerPool::GetScore`, `GetPing` and `IsNPC` read player fields that move in every build, so
 no static check can tell them apart (they are *likely*). The automated run checks them against
@@ -35,8 +40,9 @@ each player to **compare with the TAB scoreboard**.
 **Known values (automated run).** On the test server the game is in a state the test knows:
 server name, port and settings (gravity, chat radius, name-tag distance, weather, time, a mix
 of on/off switches), the player's spawn (position, angle, skin, team, weapons), score, money
-and colour, the vehicle they sit in, a dialog with a known caption, and an NPC with a known
-name, score and colour. Each one is checked:
+and colour, the vehicle they sit in, a dialog with a known caption, an NPC with a known
+name, score and colour, and one object, pickup, 3D label, gang zone, actor, text draw and menu
+with known contents. Each one is checked:
 
 - for a map item the default policy offers, a mismatch is a **FAIL**;
 - for an item the map has only as *unverified*, a match is an **INFO** "this confirms it" (the
@@ -44,7 +50,8 @@ name, score and colour. Each one is checked:
   mismatch a **WARN** "this contradicts it".
 
 Booleans are weak evidence on their own (a wrong offset often holds 0 or 1): the settings mix
-on and off so that a whole group has to line up.
+on and off so that a whole group has to line up. Checks that a wrong function could pass too
+("the player is not dead", "at least one pickup") are in the report but not in the results file.
 
 Nothing is written to game memory except through SA-MP's own `AddMessage` and `AddCommand`, and
 every check runs under structured exception handling: a wrong address shows up as a FAIL in the
