@@ -139,17 +139,20 @@ elsewhere, its `source`. Renames, signature changes and added/removed items are 
 
 ## Coverage
 
-15 types (CNetGame, CChat, CInput, CDialog, CGame, CPlayerPool, CLocalPlayer, CRemotePlayer,
-CVehiclePool and their nested structs) in every build. Verified / likely / unverified; `?` =
+32 types in every build: CNetGame, CChat, CInput, CDialog, CGame, CPlayerPool, CLocalPlayer,
+CRemotePlayer, CVehiclePool, CScoreboard, CDeathWindow, CTextDrawPool, CTextDraw and CLabelPool
+with their nested structs; the DXUT and Direct3D globals (GUI); and the most used functions of
+RakNet (BitStream, StringCompressor, RakClient, RakPeer), DXUT list and edit boxes, animations
+and player colours. Verified / likely / unverified; `?` =
 not mapped in that build yet. Per-type tables and the full matrix are generated in
 [docs/reference](docs/reference/README.md).
 
 | | R1 | R2 | R3 | R3-1 | R4 | R5 | DL |
 |---|---|---|---|---|---|---|---|
-| Functions (319) | 283 / 30 / 1 | 282 / 28 / 0 | 293 / 26 / 0 | 293 / 26 / 0 | 293 / 25 / 0 | 294 / 25 / 0 | 297 / 22 / 0 |
-| Globals (16) | 15 / 1 / 0 | 15 / 0 / 0 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 0 | 15 / 0 / 1 | 15 / 0 / 1 |
-| Members (296) | 188 / 56 / 41 | 177 / 56 / 19 | 200 / 59 / 26 | 200 / 59 / 26 | 200 / 59 / 25 | 200 / 59 / 26 | 200 / 60 / 27 |
-| Sizes (15) | 4 / 5 / 6 | 3 / 4 / 2 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 |
+| Functions (376) | 339 / 31 / 1 | 338 / 29 / 0 | 349 / 27 / 0 | 349 / 27 / 0 | 349 / 26 / 0 | 350 / 26 / 0 | 353 / 23 / 0 |
+| Globals (26) | 23 / 3 / 0 | 23 / 2 / 0 | 24 / 1 / 0 | 24 / 1 / 1 | 24 / 1 / 0 | 24 / 1 / 1 | 24 / 1 / 1 |
+| Members (385) | 243 / 63 / 67 | 232 / 63 / 23 | 255 / 66 / 29 | 255 / 66 / 52 | 255 / 66 / 28 | 255 / 66 / 52 | 255 / 67 / 53 |
+| Sizes (22) | 7 / 5 / 10 | 6 / 4 / 3 | 16 / 4 / 1 | 16 / 4 / 2 | 16 / 4 / 1 | 16 / 4 / 2 | 16 / 4 / 2 |
 
 R2, R3 and R4 are not covered by SAMP-API: they were derived by code matching from the
 nearest mapped builds and verified on their own. R1 and R2 ship with a code protector that
@@ -185,6 +188,10 @@ how it was identified, so it can be checked against the binaries.
   layouts and addresses for 0.3.7-R1, R3-1, R5-1 and 0.3.DL-1 used as a starting point.
   Every value taken from it is cited with `source: sampapi` and verified against the
   binaries before being marked `verified`.
+- [moonsamp](https://github.com/akacross/moonsamp) by akacross (GPL-3.0): addresses of 14 items
+  SAMP-API lacks (RakNet, DXUT controls, animations, player colours), each in one build, and one
+  member offset. No code is used. Its addresses for the other builds agree with the ones derived
+  here.
 
 SA-MP is a trademark of its respective owners; this project is not affiliated with SA-MP,
 open.mp or Rockstar Games. It contains no SA-MP binaries or code.

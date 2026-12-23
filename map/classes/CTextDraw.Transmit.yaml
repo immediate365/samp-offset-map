@@ -1,0 +1,278 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CTextDraw.Transmit
+kind: struct
+description: "CTextDraw::Transmit, nested in CTextDraw. (Description pending.)"
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x3F, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {value: 0x3F, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {value: 0x3F, confidence: unverified, method: reference, source: sampapi}
+  0.3.DL: {value: 0x3F, confidence: unverified, method: reference, source: sampapi}
+members:
+- name: m_bBox
+  description: "Field m_bBox of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 0-0"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 0-0"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 0-0"}
+    0.3.DL: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 0-0"}
+- name: m_bLeft
+  description: "Field m_bLeft of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 1-1"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 1-1"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 1-1"}
+    0.3.DL: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 1-1"}
+- name: m_bRight
+  description: "Field m_bRight of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 2-2"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 2-2"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 2-2"}
+    0.3.DL: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 2-2"}
+- name: m_bCenter
+  description: "Field m_bCenter of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 3-3"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 3-3"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 3-3"}
+    0.3.DL: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 3-3"}
+- name: m_bProportional
+  description: "Field m_bProportional of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 4-4"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 4-4"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 4-4"}
+    0.3.DL: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods", note: "bitfield bits 4-4"}
+- name: m_nFlags
+  description: "Field m_nFlags of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_fLetterWidth
+  description: "Field m_fLetterWidth of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x1, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x1, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x1, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x1, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_fLetterHeight
+  description: "Field m_fLetterHeight of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x5, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x5, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x5, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x5, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_letterColor
+  description: "Field m_letterColor of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0x9, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x9, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x9, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x9, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_fBoxWidth
+  description: "Field m_fBoxWidth of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0xD, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0xD, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0xD, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0xD, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_fBoxHeight
+  description: "Field m_fBoxHeight of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x11, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x11, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x11, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x11, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_boxColor
+  description: "Field m_boxColor of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0x15, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x15, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x15, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x15, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nShadow
+  description: "Field m_nShadow of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {offset: 0x19, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x19, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x19, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x19, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_bOutline
+  description: "Field m_bOutline of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: bool
+  versions:
+    0.3.7-R1: {offset: 0x1A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x1A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x1A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x1A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_backgroundColor
+  description: "Field m_backgroundColor of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0x1B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x1B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x1B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x1B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nStyle
+  description: "Field m_nStyle of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {offset: 0x1F, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x1F, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x1F, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x1F, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: unknown
+  description: "Field unknown of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {offset: 0x20, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x20, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x20, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_fX
+  description: "Field m_fX of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x21, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x21, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x21, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x21, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_fY
+  description: "Field m_fY of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x25, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x25, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x25, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x25, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nModel
+  description: "Field m_nModel of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned short
+  versions:
+    0.3.7-R1: {offset: 0x29, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x29, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x29, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x29, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_rotation
+  description: "Field m_rotation of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: CVector
+  versions:
+    0.3.7-R1: {offset: 0x2B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x2B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x2B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x2B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_fZoom
+  description: "Field m_fZoom of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x37, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x37, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x37, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x37, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_aColor
+  description: "Field m_aColor of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: "unsigned short[2]"
+  versions:
+    0.3.7-R1: {offset: 0x3B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x3B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x3B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x3B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: is_selectable
+  description: "Field is_selectable of CTextDraw::Transmit. (Imported from SAMP-API; description pending.)"
+  type: unsigned char
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x20, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {status: unknown}

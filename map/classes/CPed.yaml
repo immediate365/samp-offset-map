@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CPed
+kind: class
+description: SA-MP wrapper around a GTA ped.
+sources: [moonsamp]
+functions:
+- name: GetCurrentAnimation
+  description: "SA-MP id of the animation being played in the low word, its flags in the high word; 0 if none."
+  signature: unsigned int __thiscall(CPed* this)
+  versions:
+    0.3.7-R1: {rva: 0xA9030, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xADF00 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.DL 0xAE390 (1.00)"}
+    0.3.7-R2: {rva: 0xA9200, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xA9030 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00)"}
+    0.3.7-R3: {rva: 0xADEC0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xADF00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00)"}
+    0.3.7-R3-1: {rva: 0xADF00, confidence: verified, method: call-pattern, source: moonsamp, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0xA9200 (1.00), 0.3.7-R5 0xAE790 (1.00)"}
+    0.3.7-R4: {rva: 0xAE7A0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xADF00 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00)"}
+    0.3.7-R5: {rva: 0xAE790, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xA9030 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.DL 0xAE390 (1.00)"}
+    0.3.DL: {rva: 0xAE390, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xADF00 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00)"}

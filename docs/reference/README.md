@@ -7,10 +7,10 @@ Per version: verified / likely / unverified, then not yet mapped (`?`). See [ver
 
 | | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| functions | 283 / 30 / 1, ? 5 | 282 / 28 / 0, ? 9 | 293 / 26 / 0 | 293 / 26 / 0 | 293 / 25 / 0, ? 1 | 294 / 25 / 0 | 297 / 22 / 0 |
-| globals | 15 / 1 / 0 | 15 / 0 / 0, ? 1 | 15 / 0 / 0, ? 1 | 15 / 0 / 1 | 15 / 0 / 0, ? 1 | 15 / 0 / 1 | 15 / 0 / 1 |
-| members | 188 / 56 / 41, ? 11 | 177 / 56 / 19, ? 44 | 200 / 59 / 26, ? 11 | 200 / 59 / 26, ? 11 | 200 / 59 / 25, ? 12 | 200 / 59 / 26, ? 11 | 200 / 60 / 27, ? 9 |
-| sizes | 4 / 5 / 6 | 3 / 4 / 2, ? 6 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 | 11 / 4 / 0 |
+| functions | 339 / 31 / 1, ? 5 | 338 / 29 / 0, ? 9 | 349 / 27 / 0 | 349 / 27 / 0 | 349 / 26 / 0, ? 1 | 350 / 26 / 0 | 353 / 23 / 0 |
+| globals | 23 / 3 / 0 | 23 / 2 / 0, ? 1 | 24 / 1 / 0, ? 1 | 24 / 1 / 1 | 24 / 1 / 0, ? 1 | 24 / 1 / 1 | 24 / 1 / 1 |
+| members | 243 / 63 / 67, ? 12 | 232 / 63 / 23, ? 67 | 255 / 66 / 29, ? 35 | 255 / 66 / 52, ? 12 | 255 / 66 / 28, ? 36 | 255 / 66 / 52, ? 12 | 255 / 67 / 53, ? 10 |
+| sizes | 7 / 5 / 10 | 6 / 4 / 3, ? 9 | 16 / 4 / 1, ? 1 | 16 / 4 / 2 | 16 / 4 / 1, ? 1 | 16 / 4 / 2 | 16 / 4 / 2 |
 
 What differs from one build to the next: [changes.md](changes.md).
 
@@ -20,18 +20,35 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Type | Kind | Description |
 |---|---|---|
+| [Animation](Animation.md) | module | SA-MP animation table. |
+| [BitStream](BitStream.md) | class | RakNet bit stream: the payload of every packet and RPC. |
 | [CChat](CChat.md) | class | In-game chat window: message history, rendering and the optional chat log. |
 | [CChat.ChatEntry](CChat.ChatEntry.md) | struct | One line in the chat history (CChat::m_entry). |
+| [CDXUTEditBox](CDXUTEditBox.md) | class | DXUT edit box control (chat input, input dialogs). |
+| [CDXUTListBox](CDXUTListBox.md) | class | DXUT list box control (dialog lists, scoreboard). |
+| [CDeathWindow](CDeathWindow.md) | class | SA-MP class CDeathWindow. (Description pending.) |
 | [CDialog](CDialog.md) | class | Server-driven dialog window (ShowPlayerDialog): message box, input, list, password and tab-list styles. |
 | [CGame](CGame.md) | class | Wrapper around GTA:SA game state used by SA-MP: models, world settings, HUD, checkpoints, cursor and game-entity creation. |
 | [CInput](CInput.md) | class | Chat input box (opened with T/F6) and client command dispatcher. |
+| [CLabelPool](CLabelPool.md) | class | SA-MP class CLabelPool. (Description pending.) |
 | [CLocalPlayer](CLocalPlayer.md) | class | The local player: spawning, class selection, spectating, and sending sync data to the server. |
 | [CLocalPlayer.CameraTarget](CLocalPlayer.CameraTarget.md) | struct | Entity ids the local player's camera currently points at - CLocalPlayer::m_cameraTarget. |
 | [CLocalPlayer.SpawnInfo](CLocalPlayer.SpawnInfo.md) | struct | Spawn parameters set by the server (team, skin, position, weapons) - CLocalPlayer::m_spawnInfo. |
 | [CNetGame](CNetGame.md) | class | Network game session: owns the RakNet client, the entity pools and the server settings received on connect. One global instance exists while connected. |
 | [CNetGame.Pools](CNetGame.Pools.md) | struct | Pointers to every entity pool owned by CNetGame (reached through CNetGame::m_pPools). |
 | [CNetGame.Settings](CNetGame.Settings.md) | struct | Server-defined gameplay settings received on connect (reached through CNetGame::m_pSettings). |
+| [CPed](CPed.md) | class | SA-MP wrapper around a GTA ped. |
 | [CPlayerPool](CPlayerPool.md) | class | All players on the server: the local player's info plus a CPlayerInfo slot per remote player id. |
 | [CRemotePlayer](CRemotePlayer.md) | class | A remote (other) player: applies received sync data and interpolates position, rotation and state. |
+| [CScoreboard](CScoreboard.md) | class | SA-MP class CScoreboard. (Description pending.) |
+| [CTextDraw](CTextDraw.md) | class | SA-MP class CTextDraw. (Description pending.) |
+| [CTextDraw.Data](CTextDraw.Data.md) | struct | CTextDraw::Data, nested in CTextDraw. (Description pending.) |
+| [CTextDraw.Transmit](CTextDraw.Transmit.md) | struct | CTextDraw::Transmit, nested in CTextDraw. (Description pending.) |
+| [CTextDrawPool](CTextDrawPool.md) | class | SA-MP class CTextDrawPool. (Description pending.) |
 | [CVehiclePool](CVehiclePool.md) | class | All server vehicles: slots, GTA references, the creation waiting list and licence plates. |
 | [CVehiclePool.VehicleInfo](CVehiclePool.VehicleInfo.md) | struct | Creation parameters of a vehicle waiting to be spawned (CVehiclePool waiting list entry). |
+| [GUI](GUI.md) | module | Direct3D device, DXUT dialogs and their event handlers. |
+| [PlayerColors](PlayerColors.md) | module | Player colour table. |
+| [RakClient](RakClient.md) | class | RakNet client, reached through CNetGame::m_pRakClient. |
+| [RakPeer](RakPeer.md) | class | RakNet peer: the network layer below RakClient. |
+| [StringCompressor](StringCompressor.md) | class | RakNet string compressor (Huffman coding), used for dialog and chat text among others. |

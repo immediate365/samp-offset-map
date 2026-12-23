@@ -26,6 +26,8 @@ answers:
 - {type: CLocalPlayer, section: members, item: m_head.m_direction, version: 0.3.7-R1, value: 0x1BC, wrong: 0x1B8}
 - {type: CLocalPlayer, section: members, item: m_head.m_lastUpdate, version: 0.3.7-R1, value: 0x1C8, wrong: 0x1C4}
 - {type: CLocalPlayer, section: members, item: m_head.m_lastLook, version: 0.3.7-R1, value: 0x1CC, wrong: 0x1C8}
+- {type: CDeathWindow, section: globals, item: Instance, version: 0.3.DL, value: 0x2ACA18, wrong: 0x26EB88}
+- {type: CTextDraw, section: functions, item: SetText, version: 0.3.7-R5, value: 0xB2F60, wrong: 0xB36E0}
 - {type: CDialog, section: size, version: 0.3.7-R1, value: 0x29D, wrong: 0x85}
 - {type: CDialog, section: size, version: 0.3.DL, value: 0x29D, wrong: 0x85}
 - {type: CRemotePlayer, section: size, version: 0.3.DL, value: 0x1FD, wrong: 0x2BD}

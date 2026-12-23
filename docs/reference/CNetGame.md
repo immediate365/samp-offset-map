@@ -32,13 +32,13 @@ Type: `CNetGame*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x21A0F8` | verified | xref | sampapi | auto: in .data; 292 instruction(s) use it; 12 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a0f8] at 0x12908 -> ecx -> call CNetGame::GetCounter; same instruction uses it in 0.3.7-R3 (81), 0.3.7-R3-1 (81), 0.3.7-R4 (81), 0.3.7-R5 (81), 0.3.DL (81) |
-| 0.3.7-R2 | `0x21A100` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0F8: 80/80 aligned instruction(s) use 0x21A100; in .data; 300 instruction(s) use it; 13 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a100] at 0x12A2C -> ecx -> call CNetGame::GetCounter; same instruction uses it in 0.3.7-R1 (80), 0.3.7-R3 (80), 0.3.7-R3-1 (80), 0.3.7-R4 (80), 0.3.7-R5 (80), 0.3.DL (80) |
-| 0.3.7-R3 | `0x26E8DC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8DC: 83/83 aligned instruction(s) use 0x26E8DC; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R3-1 (83), 0.3.7-R4 (83), 0.3.7-R5 (83), 0.3.DL (83) |
-| 0.3.7-R3-1 | `0x26E8DC` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R4 (83), 0.3.7-R5 (83), 0.3.DL (83) |
-| 0.3.7-R4 | `0x26EA0C` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB94: 83/83 aligned instruction(s) use 0x26EA0C; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026ea0c] at 0x109E3 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R3 (83), 0.3.7-R3-1 (83), 0.3.7-R5 (83), 0.3.DL (83) |
-| 0.3.7-R5 | `0x26EB94` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026eb94] at 0x10A03 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R3 (83), 0.3.7-R3-1 (83), 0.3.DL (83) |
-| 0.3.DL | `0x2ACA24` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x102aca24] at 0x108D2 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (81), 0.3.7-R2 (80), 0.3.7-R3 (83), 0.3.7-R3-1 (83), 0.3.7-R4 (83), 0.3.7-R5 (83) |
+| 0.3.7-R1 | `0x21A0F8` | verified | xref | sampapi | auto: in .data; 292 instruction(s) use it; 12 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a0f8] at 0x12908 -> ecx -> call CNetGame::GetCounter; same instruction uses it in 0.3.7-R3 (96), 0.3.7-R3-1 (96), 0.3.7-R4 (96), 0.3.7-R5 (96), 0.3.DL (96) |
+| 0.3.7-R2 | `0x21A100` | verified | xref | analysis | auto: matched from 0.3.7-R1 0x21A0F8: 95/95 aligned instruction(s) use 0x21A100; in .data; 300 instruction(s) use it; 13 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1021a100] at 0x12A2C -> ecx -> call CNetGame::GetCounter; same instruction uses it in 0.3.7-R1 (95), 0.3.7-R3 (95), 0.3.7-R3-1 (95), 0.3.7-R4 (95), 0.3.7-R5 (95), 0.3.DL (95) |
+| 0.3.7-R3 | `0x26E8DC` | verified | xref | analysis | auto: matched from 0.3.7-R3-1 0x26E8DC: 98/98 aligned instruction(s) use 0x26E8DC; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (96), 0.3.7-R2 (95), 0.3.7-R3-1 (98), 0.3.7-R4 (98), 0.3.7-R5 (98), 0.3.DL (98) |
+| 0.3.7-R3-1 | `0x26E8DC` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026e8dc] at 0x106C6 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (96), 0.3.7-R2 (95), 0.3.7-R4 (98), 0.3.7-R5 (98), 0.3.DL (98) |
+| 0.3.7-R4 | `0x26EA0C` | verified | xref | analysis | auto: matched from 0.3.7-R5 0x26EB94: 98/98 aligned instruction(s) use 0x26EA0C; in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026ea0c] at 0x109E3 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (96), 0.3.7-R2 (95), 0.3.7-R3 (98), 0.3.7-R3-1 (98), 0.3.7-R5 (98), 0.3.DL (98) |
+| 0.3.7-R5 | `0x26EB94` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x1026eb94] at 0x10A03 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (96), 0.3.7-R2 (95), 0.3.7-R3 (98), 0.3.7-R3-1 (98), 0.3.DL (98) |
+| 0.3.DL | `0x2ACA24` | verified | xref | sampapi | auto: in .data; 394 instruction(s) use it; 15 load(s) used as this for CNetGame methods, e.g. mov ecx, dword ptr [0x102aca24] at 0x108D2 -> ecx -> call CNetGame::InitializeGameLogic; same instruction uses it in 0.3.7-R1 (96), 0.3.7-R2 (95), 0.3.7-R3 (98), 0.3.7-R3-1 (98), 0.3.7-R4 (98), 0.3.7-R5 (98) |
 
 ### `CNetGame::VehiclePoolProcessFlag`
 
@@ -1022,7 +1022,7 @@ Signature: `void __thiscall(CNetGame* this)`
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
 | `pad_0` | `0x0` ?? | ? | `0x0` ?? | `0x0` ?? | `0x0` ?? | `0x4` ?? | `0x0` ?? |
-| `m_szHostAddress` | `0x20` | ? | `0x30` | `0x30` | `0x30` | `0x30` | `0x30` |
+| `m_szHostAddress` | `0x20` | `0x1C` ?? | `0x30` | `0x30` | `0x30` | `0x30` | `0x30` |
 | `m_szHostname` | `0x121` | ? | `0x131` | `0x131` | `0x131` | `0x131` | `0x131` |
 | `m_bDisableCollision` | `0x222` ?? | ? | `0x232` | `0x232` | `0x232` | `0x232` | `0x232` |
 | `m_bUpdateCameraTarget` | `0x223` ?? | ? | `0x233` | `0x233` | `0x233` | `0x233` | `0x233` |
@@ -1064,7 +1064,7 @@ Type: `char[257]`
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
 | 0.3.7-R1 | `0x20` | verified | manual | sampapi | in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's IP address, confirmed by hand |
-| 0.3.7-R2 | unknown | | | |  |
+| 0.3.7-R2 | `0x1C` | unverified | reference | moonsamp | auto: no this-relative access in the mapped methods |
 | 0.3.7-R3 | `0x30` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read "127.0.0.1", expected "127.0.0.1" |
 | 0.3.7-R3-1 | `0x30` | verified | manual | sampapi | in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read "127.0.0.1", expected "127.0.0.1" |
 | 0.3.7-R4 | `0x30` | verified | manual | analysis | in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read "127.0.0.1", expected "127.0.0.1" |

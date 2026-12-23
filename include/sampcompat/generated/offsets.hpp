@@ -8,6 +8,15 @@
 namespace sampcompat {
 namespace off {
 
+namespace Animation {
+inline constexpr Item GetEntry{"Animation::GetEntry", Kind::Function, "const char* __cdecl(short nId)", {{0x98870u, Confidence::Verified}, {0x98910u, Confidence::Verified}, {0x9C7C0u, Confidence::Verified}, {0x9C7C0u, Confidence::Verified}, {0x9CF00u, Confidence::Verified}, {0x9CED0u, Confidence::Verified}, {0x9C950u, Confidence::Verified}}};
+}  // namespace Animation
+
+namespace BitStream {
+inline constexpr Item Constructor{"BitStream::BitStream", Kind::Function, "void __thiscall(BitStream* this)", {{0x1BC40u, Confidence::Verified}, {0x1BD20u, Confidence::Verified}, {0x1EFF0u, Confidence::Verified}, {0x1EFF0u, Confidence::Verified}, {0x1F6E0u, Confidence::Verified}, {0x1F730u, Confidence::Verified}, {0x1F1F0u, Confidence::Verified}}};
+inline constexpr Item Destructor{"BitStream::~BitStream", Kind::Function, "void __thiscall(BitStream* this)", {{0x1BDE0u, Confidence::Verified}, {0x1BEC0u, Confidence::Verified}, {0x1F190u, Confidence::Verified}, {0x1F190u, Confidence::Verified}, {0x1F880u, Confidence::Verified}, {0x1F8D0u, Confidence::Verified}, {0x1F390u, Confidence::Verified}}};
+}  // namespace BitStream
+
 namespace CChat {
 inline constexpr Item Size{"CChat::sizeof", Kind::Size, "", {{0x63EAu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x63EAu, Confidence::Verified}, {0x63EAu, Confidence::Verified}, {0x63EAu, Confidence::Verified}, {0x63EAu, Confidence::Verified}, {0x63EAu, Confidence::Verified}}};
 inline constexpr Item AddChatMessage{"CChat::AddChatMessage", Kind::Function, "void __thiscall(CChat* this, const char* pNick, D3DCOLOR dwNickColor, const char* pText)", {{0x64450u, Confidence::Verified}, {0x64520u, Confidence::Verified}, {0x678A0u, Confidence::Verified}, {0x678A0u, Confidence::Verified}, {0x67FE0u, Confidence::Verified}, {0x68020u, Confidence::Verified}, {0x67A90u, Confidence::Verified}}};
@@ -75,6 +84,44 @@ inline constexpr Item m_textColor{"CChat.ChatEntry::m_textColor", Kind::Member, 
 inline constexpr Item m_timestamp{"CChat.ChatEntry::m_timestamp", Kind::Member, "int", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
 inline constexpr Item unused{"CChat.ChatEntry::unused", Kind::Member, "char[64]", {{0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}, {0xB0u, Confidence::Unverified}}};
 }  // namespace CChat_ChatEntry
+
+namespace CDXUTEditBox {
+inline constexpr Item GetText{"CDXUTEditBox::GetText", Kind::Function, "const char* __thiscall(CDXUTEditBox* this)", {{0x81030u, Confidence::Verified}, {0x810D0u, Confidence::Verified}, {0x84F40u, Confidence::Verified}, {0x84F40u, Confidence::Verified}, {0x85680u, Confidence::Verified}, {0x85650u, Confidence::Verified}, {0x850D0u, Confidence::Verified}}};
+inline constexpr Item SetText{"CDXUTEditBox::SetText", Kind::Function, "void __thiscall(CDXUTEditBox* this, const char* szText, bool bSelected)", {{0x80F60u, Confidence::Verified}, {0x81000u, Confidence::Verified}, {0x84E70u, Confidence::Verified}, {0x84E70u, Confidence::Verified}, {0x855B0u, Confidence::Verified}, {0x85580u, Confidence::Verified}, {0x85000u, Confidence::Verified}}};
+}  // namespace CDXUTEditBox
+
+namespace CDXUTListBox {
+inline constexpr Item GetSelectedIndex{"CDXUTListBox::GetSelectedIndex", Kind::Function, "int __thiscall(CDXUTListBox* this, int nPreviousSelected)", {{0x84850u, Confidence::Verified}, {0x848F0u, Confidence::Verified}, {0x88760u, Confidence::Verified}, {0x88760u, Confidence::Verified}, {0x88EA0u, Confidence::Verified}, {0x88E70u, Confidence::Verified}, {0x888F0u, Confidence::Verified}}};
+inline constexpr Item SelectItem{"CDXUTListBox::SelectItem", Kind::Function, "void __thiscall(CDXUTListBox* this, int nNewIndex)", {{0x863C0u, Confidence::Verified}, {0x86460u, Confidence::Verified}, {0x8A2E0u, Confidence::Verified}, {0x8A2E0u, Confidence::Verified}, {0x8AA20u, Confidence::Verified}, {0x8A9F0u, Confidence::Verified}, {0x8A470u, Confidence::Verified}}};
+}  // namespace CDXUTListBox
+
+namespace CDeathWindow {
+inline constexpr Item Size{"CDeathWindow::sizeof", Kind::Size, "", {{0x157u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x157u, Confidence::Verified}, {0x157u, Confidence::Verified}, {0x157u, Confidence::Verified}, {0x157u, Confidence::Verified}, {0x157u, Confidence::Verified}}};
+inline constexpr Item AddEntry{"CDeathWindow::AddEntry", Kind::Function, "void __thiscall(CDeathWindow* this, const char* szKiller, const char* szVictim, D3DCOLOR killerColor, D3DCOLOR victimColor, char nWeapon)", {{0x66930u, Confidence::Verified}, {0x66A00u, Confidence::Verified}, {0x69E60u, Confidence::Verified}, {0x69E60u, Confidence::Verified}, {0x6A590u, Confidence::Verified}, {0x6A5D0u, Confidence::Verified}, {0x6A010u, Confidence::Verified}}};
+inline constexpr Item AddMessage{"CDeathWindow::AddMessage", Kind::Function, "void __thiscall(CDeathWindow* this, const char* szKiller, const char* szVictim, D3DCOLOR killerColor, D3DCOLOR victimColor, char nWeapon)", {{0x66A10u, Confidence::Likely}, {0x66AE0u, Confidence::Likely}, {0x69F40u, Confidence::Likely}, {0x69F40u, Confidence::Likely}, {0x6A670u, Confidence::Likely}, {0x6A6B0u, Confidence::Likely}, {0x6A0F0u, Confidence::Likely}}};
+inline constexpr Item Constructor{"CDeathWindow::CDeathWindow", Kind::Function, "void __thiscall(CDeathWindow* this, IDirect3DDevice9* pDevice pDevice)", {{0x669B0u, Confidence::Verified}, {0x66A80u, Confidence::Verified}, {0x69EE0u, Confidence::Verified}, {0x69EE0u, Confidence::Verified}, {0x6A610u, Confidence::Verified}, {0x6A650u, Confidence::Verified}, {0x6A090u, Confidence::Verified}}};
+inline constexpr Item Draw{"CDeathWindow::Draw", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x66640u, Confidence::Verified}, {0x66710u, Confidence::Verified}, {0x69B70u, Confidence::Verified}, {0x69B70u, Confidence::Verified}, {0x6A2A0u, Confidence::Verified}, {0x6A2E0u, Confidence::Verified}, {0x69D20u, Confidence::Verified}}};
+inline constexpr Item DrawText{"CDeathWindow::DrawText", Kind::Function, "void __thiscall(CDeathWindow* this, const char* szText, CRect rect, D3DCOLOR color, int nFormat)", {{0x65FA0u, Confidence::Verified}, {0x66070u, Confidence::Verified}, {0x694D0u, Confidence::Verified}, {0x694D0u, Confidence::Verified}, {0x69C00u, Confidence::Verified}, {0x69C40u, Confidence::Verified}, {0x69680u, Confidence::Verified}}};
+inline constexpr Item DrawWeaponSprite{"CDeathWindow::DrawWeaponSprite", Kind::Function, "void __thiscall(CDeathWindow* this, const char* szSpriteId, CRect rect, D3DCOLOR color)", {{0x660A0u, Confidence::Verified}, {0x66170u, Confidence::Verified}, {0x695D0u, Confidence::Verified}, {0x695D0u, Confidence::Verified}, {0x69D00u, Confidence::Verified}, {0x69D40u, Confidence::Verified}, {0x69780u, Confidence::Verified}}};
+inline constexpr Item GetWeaponSpriteId{"CDeathWindow::GetWeaponSpriteId", Kind::Function, "const char* __thiscall(CDeathWindow* this, char nWeapon)", {{0x661B0u, Confidence::Verified}, {0x66280u, Confidence::Verified}, {0x696E0u, Confidence::Verified}, {0x696E0u, Confidence::Verified}, {0x69E10u, Confidence::Verified}, {0x69E50u, Confidence::Verified}, {0x69890u, Confidence::Verified}}};
+inline constexpr Item GetWeaponSpriteRectSize{"CDeathWindow::GetWeaponSpriteRectSize", Kind::Function, "void __thiscall(CDeathWindow* this, void* pPoint)", {{0x66130u, Confidence::Verified}, {0x66200u, Confidence::Verified}, {0x69660u, Confidence::Verified}, {0x69660u, Confidence::Verified}, {0x69D90u, Confidence::Verified}, {0x69DD0u, Confidence::Verified}, {0x69810u, Confidence::Verified}}};
+inline constexpr Item InitializeAuxFonts{"CDeathWindow::InitializeAuxFonts", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x65F10u, Confidence::Verified}, {0x65FE0u, Confidence::Verified}, {0x69440u, Confidence::Verified}, {0x69440u, Confidence::Verified}, {0x69B70u, Confidence::Verified}, {0x69BB0u, Confidence::Verified}, {0x695F0u, Confidence::Verified}}};
+inline constexpr Item Instance{"CDeathWindow::Instance", Kind::Global, "CDeathWindow*", {{0x21A0ECu, Confidence::Verified}, {0x21A0F4u, Confidence::Verified}, {0x26E8D0u, Confidence::Verified}, {0x26E8D0u, Confidence::Verified}, {0x26EA00u, Confidence::Verified}, {0x26EB88u, Confidence::Verified}, {0x2ACA18u, Confidence::Verified}}};
+inline constexpr Item PushBack{"CDeathWindow::PushBack", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x65F80u, Confidence::Verified}, {0x66050u, Confidence::Verified}, {0x694B0u, Confidence::Verified}, {0x694B0u, Confidence::Verified}, {0x69BE0u, Confidence::Verified}, {0x69C20u, Confidence::Verified}, {0x69660u, Confidence::Verified}}};
+inline constexpr Item ResetFonts{"CDeathWindow::ResetFonts", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x664B0u, Confidence::Verified}, {0x66580u, Confidence::Verified}, {0x699E0u, Confidence::Verified}, {0x699E0u, Confidence::Verified}, {0x6A110u, Confidence::Verified}, {0x6A150u, Confidence::Verified}, {0x69B90u, Confidence::Verified}}};
+inline constexpr Item m_bAuxFontInited{"CDeathWindow::m_bAuxFontInited", Kind::Member, "BOOL", {{0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}, {0x14Bu, Confidence::Verified}}};
+inline constexpr Item m_bEnabled{"CDeathWindow::m_bEnabled", Kind::Member, "BOOL", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_nLongestNickWidth{"CDeathWindow::m_nLongestNickWidth", Kind::Member, "int", {{0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}, {0x12Bu, Confidence::Verified}}};
+inline constexpr Item m_pAuxFont1{"CDeathWindow::m_pAuxFont1", Kind::Member, "ID3DXFont*", {{0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}, {0x14Fu, Confidence::Verified}}};
+inline constexpr Item m_pAuxFont2{"CDeathWindow::m_pAuxFont2", Kind::Member, "ID3DXFont*", {{0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}, {0x153u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CDeathWindow::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}, {0x147u, Confidence::Verified}}};
+inline constexpr Item m_pFont{"CDeathWindow::m_pFont", Kind::Member, "ID3DXFont*", {{0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}, {0x137u, Confidence::Verified}}};
+inline constexpr Item m_pSprite{"CDeathWindow::m_pSprite", Kind::Member, "ID3DXSprite*", {{0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}, {0x143u, Confidence::Verified}}};
+inline constexpr Item m_pWeaponFont1{"CDeathWindow::m_pWeaponFont1", Kind::Member, "ID3DXFont*", {{0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}, {0x13Bu, Confidence::Verified}}};
+inline constexpr Item m_pWeaponFont2{"CDeathWindow::m_pWeaponFont2", Kind::Member, "ID3DXFont*", {{0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}, {0x13Fu, Confidence::Verified}}};
+inline constexpr Item m_position{"CDeathWindow::m_position", Kind::Member, "int[2]", {{0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}, {0x12Fu, Confidence::Verified}}};
+inline constexpr Item Destructor{"CDeathWindow::~CDeathWindow", Kind::Function, "void __thiscall(CDeathWindow* this)", {{0x65EA0u, Confidence::Verified}, {0x65F70u, Confidence::Verified}, {0x693D0u, Confidence::Verified}, {0x693D0u, Confidence::Verified}, {0x69B00u, Confidence::Verified}, {0x69B40u, Confidence::Verified}, {0x69580u, Confidence::Verified}}};
+}  // namespace CDeathWindow
 
 namespace CDialog {
 inline constexpr Item Size{"CDialog::sizeof", Kind::Size, "", {{0x29Du, Confidence::Likely}, {0x0u, Confidence::Unknown}, {0x29Du, Confidence::Verified}, {0x29Du, Confidence::Verified}, {0x29Du, Confidence::Verified}, {0x29Du, Confidence::Verified}, {0x29Du, Confidence::Verified}}};
@@ -238,6 +285,17 @@ inline constexpr Item m_szCurrentBuffer{"CInput::m_szCurrentBuffer", Kind::Membe
 inline constexpr Item m_szInput{"CInput::m_szInput", Kind::Member, "char[129]", {{0x14E4u, Confidence::Likely}, {0x14E4u, Confidence::Likely}, {0x14E4u, Confidence::Likely}, {0x14E4u, Confidence::Likely}, {0x14E4u, Confidence::Likely}, {0x14E4u, Confidence::Likely}, {0x14E4u, Confidence::Likely}}};
 inline constexpr Item m_szRecallBufffer{"CInput::m_szRecallBufffer", Kind::Member, "char[10][129]", {{0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}, {0x1565u, Confidence::Likely}}};
 }  // namespace CInput
+
+namespace CLabelPool {
+inline constexpr Item Size{"CLabelPool::sizeof", Kind::Size, "", {{0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}, {0x10800u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CLabelPool::CLabelPool", Kind::Function, "void __thiscall(CLabelPool* this)", {{0x1180u, Confidence::Verified}, {0x1190u, Confidence::Verified}, {0x1180u, Confidence::Verified}, {0x1180u, Confidence::Verified}, {0x1190u, Confidence::Verified}, {0x1190u, Confidence::Verified}, {0x1190u, Confidence::Verified}}};
+inline constexpr Item Create{"CLabelPool::Create", Kind::Function, "void __thiscall(CLabelPool* this, ID nId, const char* szText, D3DCOLOR color, CVector position, float fDrawDistance, bool bBehindWalls, ID nAttachedToPlayer, ID nAttachedToVehicle)", {{0x11C0u, Confidence::Verified}, {0x11D0u, Confidence::Verified}, {0x11C0u, Confidence::Verified}, {0x11C0u, Confidence::Verified}, {0x11D0u, Confidence::Verified}, {0x11D0u, Confidence::Verified}, {0x11D0u, Confidence::Verified}}};
+inline constexpr Item Delete{"CLabelPool::Delete", Kind::Function, "BOOL __thiscall(CLabelPool* this, ID nId)", {{0x12D0u, Confidence::Verified}, {0x12E0u, Confidence::Verified}, {0x12D0u, Confidence::Verified}, {0x12D0u, Confidence::Verified}, {0x12E0u, Confidence::Verified}, {0x12E0u, Confidence::Verified}, {0x12E0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CLabelPool::Draw", Kind::Function, "void __thiscall(CLabelPool* this)", {{0x1340u, Confidence::Verified}, {0x1350u, Confidence::Verified}, {0x1340u, Confidence::Verified}, {0x1340u, Confidence::Verified}, {0x1350u, Confidence::Verified}, {0x1350u, Confidence::Verified}, {0x1350u, Confidence::Verified}}};
+inline constexpr Item m_bNotEmpty{"CLabelPool::m_bNotEmpty", Kind::Member, "BOOL[2048]", {{0xE800u, Confidence::Likely}, {0xE800u, Confidence::Likely}, {0xE800u, Confidence::Likely}, {0xE800u, Confidence::Likely}, {0xE800u, Confidence::Likely}, {0xE800u, Confidence::Likely}, {0xE800u, Confidence::Likely}}};
+inline constexpr Item m_object{"CLabelPool::m_object", Kind::Member, "TextLabel[2048]", {{0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}}};
+inline constexpr Item Destructor{"CLabelPool::~CLabelPool", Kind::Function, "void __thiscall(CLabelPool* this)", {{0x15D0u, Confidence::Verified}, {0x15E0u, Confidence::Verified}, {0x15D0u, Confidence::Verified}, {0x15D0u, Confidence::Verified}, {0x15E0u, Confidence::Verified}, {0x15E0u, Confidence::Verified}, {0x15E0u, Confidence::Verified}}};
+}  // namespace CLabelPool
 
 namespace CLocalPlayer {
 inline constexpr Item Size{"CLocalPlayer::sizeof", Kind::Size, "", {{0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x324u, Confidence::Verified}, {0x328u, Confidence::Verified}}};
@@ -462,7 +520,7 @@ inline constexpr Item m_nPort{"CNetGame::m_nPort", Kind::Member, "int", {{0x225u
 inline constexpr Item m_pPools{"CNetGame::m_pPools", Kind::Member, "Pools*", {{0x3CDu, Confidence::Verified}, {0x3C5u, Confidence::Verified}, {0x3DEu, Confidence::Verified}, {0x3DEu, Confidence::Verified}, {0x3DEu, Confidence::Verified}, {0x3DEu, Confidence::Verified}, {0x3DEu, Confidence::Verified}}};
 inline constexpr Item m_pRakClient{"CNetGame::m_pRakClient", Kind::Member, "RakClientInterface*", {{0x3C9u, Confidence::Verified}, {0x18u, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x2Cu, Confidence::Verified}}};
 inline constexpr Item m_pSettings{"CNetGame::m_pSettings", Kind::Member, "Settings*", {{0x3C5u, Confidence::Verified}, {0x3C1u, Confidence::Verified}, {0x3D5u, Confidence::Verified}, {0x3D5u, Confidence::Verified}, {0x3D5u, Confidence::Verified}, {0x3D5u, Confidence::Verified}, {0x3D5u, Confidence::Verified}}};
-inline constexpr Item m_szHostAddress{"CNetGame::m_szHostAddress", Kind::Member, "char[257]", {{0x20u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}}};
+inline constexpr Item m_szHostAddress{"CNetGame::m_szHostAddress", Kind::Member, "char[257]", {{0x20u, Confidence::Verified}, {0x1Cu, Confidence::Unverified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}}};
 inline constexpr Item m_szHostname{"CNetGame::m_szHostname", Kind::Member, "char[257]", {{0x121u, Confidence::Verified}, {0x0u, Confidence::Unknown}, {0x131u, Confidence::Verified}, {0x131u, Confidence::Verified}, {0x131u, Confidence::Verified}, {0x131u, Confidence::Verified}, {0x131u, Confidence::Verified}}};
 inline constexpr Item pad_0{"CNetGame::pad_0", Kind::Member, "char[32]", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}, {0x4u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
 inline constexpr Item pad_2{"CNetGame::pad_2", Kind::Member, "char[5]", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x3D9u, Confidence::Verified}, {0x3D9u, Confidence::Verified}, {0x3D9u, Confidence::Verified}, {0x3D9u, Confidence::Verified}, {0x3D9u, Confidence::Verified}}};
@@ -507,6 +565,10 @@ inline constexpr Item m_nWeather{"CNetGame.Settings::m_nWeather", Kind::Member, 
 inline constexpr Item m_nWorldTimeHour{"CNetGame.Settings::m_nWorldTimeHour", Kind::Member, "unsigned char", {{0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}}};
 inline constexpr Item m_nWorldTimeMinute{"CNetGame.Settings::m_nWorldTimeMinute", Kind::Member, "unsigned char", {{0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}, {0x2Du, Confidence::Verified}}};
 }  // namespace CNetGame_Settings
+
+namespace CPed {
+inline constexpr Item GetCurrentAnimation{"CPed::GetCurrentAnimation", Kind::Function, "unsigned int __thiscall(CPed* this)", {{0xA9030u, Confidence::Verified}, {0xA9200u, Confidence::Verified}, {0xADEC0u, Confidence::Verified}, {0xADF00u, Confidence::Verified}, {0xAE7A0u, Confidence::Verified}, {0xAE790u, Confidence::Verified}, {0xAE390u, Confidence::Verified}}};
+}  // namespace CPed
 
 namespace CPlayerPool {
 inline constexpr Item Size{"CPlayerPool::sizeof", Kind::Size, "", {{0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}, {0x2F3Eu, Confidence::Verified}}};
@@ -644,6 +706,121 @@ inline constexpr Item pad_bc{"CRemotePlayer::pad_bc", Kind::Member, "int[3]", {{
 inline constexpr Item Destructor{"CRemotePlayer::~CRemotePlayer", Kind::Function, "void __thiscall(CRemotePlayer* this)", {{0x12EA0u, Confidence::Verified}, {0x12FC0u, Confidence::Verified}, {0x160C0u, Confidence::Verified}, {0x160C0u, Confidence::Verified}, {0x16610u, Confidence::Verified}, {0x16660u, Confidence::Verified}, {0x162C0u, Confidence::Verified}}};
 }  // namespace CRemotePlayer
 
+namespace CScoreboard {
+inline constexpr Item Size{"CScoreboard::sizeof", Kind::Size, "", {{0x44u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CScoreboard::CScoreboard", Kind::Function, "void __thiscall(CScoreboard* this, IDirect3DDevice9* pDevice)", {{0x6A370u, Confidence::Verified}, {0x6A430u, Confidence::Verified}, {0x6E2C0u, Confidence::Verified}, {0x6E2C0u, Confidence::Verified}, {0x6E9F0u, Confidence::Verified}, {0x6EA30u, Confidence::Verified}, {0x6E460u, Confidence::Verified}}};
+inline constexpr Item Close{"CScoreboard::Close", Kind::Function, "void __thiscall(CScoreboard* this, bool bHideCursor)", {{0x6A320u, Confidence::Verified}, {0x6A3E0u, Confidence::Verified}, {0x6E270u, Confidence::Verified}, {0x6E270u, Confidence::Verified}, {0x6E9A0u, Confidence::Verified}, {0x6E9E0u, Confidence::Verified}, {0x6E410u, Confidence::Verified}}};
+inline constexpr Item Draw{"CScoreboard::Draw", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6AA10u, Confidence::Verified}, {0x6AAC0u, Confidence::Verified}, {0x6E960u, Confidence::Verified}, {0x6E960u, Confidence::Verified}, {0x6F080u, Confidence::Verified}, {0x6F0B0u, Confidence::Verified}, {0x6EAF0u, Confidence::Verified}}};
+inline constexpr Item Enable{"CScoreboard::Enable", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6AD30u, Confidence::Verified}, {0x6ADE0u, Confidence::Verified}, {0x6EC80u, Confidence::Verified}, {0x6EC80u, Confidence::Verified}, {0x6F3A0u, Confidence::Verified}, {0x6F3D0u, Confidence::Verified}, {0x6EE10u, Confidence::Verified}}};
+inline constexpr Item GetRect{"CScoreboard::GetRect", Kind::Function, "void __thiscall(CScoreboard* this, CRect* pRect)", {{0x6A2D0u, Confidence::Verified}, {0x6A390u, Confidence::Verified}, {0x6E220u, Confidence::Verified}, {0x6E220u, Confidence::Verified}, {0x6E950u, Confidence::Verified}, {0x6E990u, Confidence::Verified}, {0x6E3C0u, Confidence::Verified}}};
+inline constexpr Item Instance{"CScoreboard::Instance", Kind::Global, "CScoreboard*", {{0x21A0B4u, Confidence::Verified}, {0x21A0BCu, Confidence::Verified}, {0x26E894u, Confidence::Verified}, {0x26E894u, Confidence::Verified}, {0x26E9C4u, Confidence::Verified}, {0x26EB4Cu, Confidence::Verified}, {0x2AC9DCu, Confidence::Verified}}};
+inline constexpr Item Recalc{"CScoreboard::Recalc", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6A270u, Confidence::Verified}, {0x6A330u, Confidence::Verified}, {0x6E1C0u, Confidence::Verified}, {0x6E1C0u, Confidence::Verified}, {0x6E8F0u, Confidence::Verified}, {0x6E930u, Confidence::Verified}, {0x6E360u, Confidence::Verified}}};
+inline constexpr Item ResetDialogControls{"CScoreboard::ResetDialogControls", Kind::Function, "void __thiscall(CScoreboard* this, CDXUTDialog* pDialog)", {{0x6A3F0u, Confidence::Verified}, {0x6A4B0u, Confidence::Verified}, {0x6E340u, Confidence::Verified}, {0x6E340u, Confidence::Verified}, {0x6EA70u, Confidence::Verified}, {0x6EAB0u, Confidence::Verified}, {0x6E4E0u, Confidence::Verified}}};
+inline constexpr Item SendNotification{"CScoreboard::SendNotification", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6A550u, Confidence::Verified}, {0x6A610u, Confidence::Verified}, {0x6E4A0u, Confidence::Verified}, {0x6E4A0u, Confidence::Verified}, {0x6EBD0u, Confidence::Verified}, {0x6EC10u, Confidence::Verified}, {0x6E640u, Confidence::Verified}}};
+inline constexpr Item UpdateList{"CScoreboard::UpdateList", Kind::Function, "void __thiscall(CScoreboard* this)", {{0x6A680u, Confidence::Verified}, {0x6A730u, Confidence::Verified}, {0x6E5C0u, Confidence::Verified}, {0x6E5C0u, Confidence::Verified}, {0x6ECF0u, Confidence::Verified}, {0x6ED30u, Confidence::Verified}, {0x6E760u, Confidence::Verified}}};
+inline constexpr Item m_bIsEnabled{"CScoreboard::m_bIsEnabled", Kind::Member, "BOOL", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item m_bIsSorted{"CScoreboard::m_bIsSorted", Kind::Member, "BOOL", {{0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}}};
+inline constexpr Item m_fScalar{"CScoreboard::m_fScalar", Kind::Member, "float", {{0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}, {0x10u, Confidence::Verified}}};
+inline constexpr Item m_nCurrentOffset{"CScoreboard::m_nCurrentOffset", Kind::Member, "int", {{0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}}};
+inline constexpr Item m_nPlayerCount{"CScoreboard::m_nPlayerCount", Kind::Member, "int", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_pDevice{"CScoreboard::m_pDevice", Kind::Member, "IDirect3DDevice9*", {{0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}, {0x30u, Confidence::Verified}}};
+inline constexpr Item m_pDialog{"CScoreboard::m_pDialog", Kind::Member, "CDXUTDialog*", {{0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}, {0x34u, Confidence::Verified}}};
+inline constexpr Item m_pListBox{"CScoreboard::m_pListBox", Kind::Member, "CDXUTListBox*", {{0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}}};
+inline constexpr Item m_position{"CScoreboard::m_position", Kind::Member, "float[2]", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_size{"CScoreboard::m_size", Kind::Member, "float[2]", {{0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}, {0x14u, Confidence::Verified}}};
+inline constexpr Item pad{"CScoreboard::pad", Kind::Member, "float[5]", {{0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}}};
+}  // namespace CScoreboard
+
+namespace CTextDraw {
+inline constexpr Item Size{"CTextDraw::sizeof", Kind::Size, "", {{0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}, {0x9D6u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CTextDraw::CTextDraw", Kind::Function, "void __thiscall(CTextDraw* this, Transmit* pTransmit, const char* szText)", {{0xACF10u, Confidence::Verified}, {0xAD0E0u, Confidence::Verified}, {0xB2E10u, Confidence::Verified}, {0xB2E50u, Confidence::Verified}, {0xB36F0u, Confidence::Verified}, {0xB36E0u, Confidence::Verified}, {0xB32E0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CTextDraw::Draw", Kind::Function, "void __thiscall(CTextDraw* this)", {{0xACD90u, Confidence::Verified}, {0xACF60u, Confidence::Verified}, {0xB2BB0u, Confidence::Verified}, {0xB2BF0u, Confidence::Verified}, {0xB3490u, Confidence::Verified}, {0xB3480u, Confidence::Verified}, {0xB3080u, Confidence::Verified}}};
+inline constexpr Item SetText{"CTextDraw::SetText", Kind::Function, "void __thiscall(CTextDraw* this, const char* szText)", {{0xAC870u, Confidence::Verified}, {0xACA40u, Confidence::Verified}, {0xB2690u, Confidence::Verified}, {0xB26D0u, Confidence::Verified}, {0xB2F70u, Confidence::Verified}, {0xB2F60u, Confidence::Verified}, {0xB2B60u, Confidence::Verified}}};
+inline constexpr Item m_data{"CTextDraw::m_data", Kind::Member, "CTextDraw::Data", {{0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}, {0x963u, Confidence::Likely}}};
+inline constexpr Item m_szString{"CTextDraw::m_szString", Kind::Member, "char[1602]", {{0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}, {0x321u, Confidence::Unverified}}};
+inline constexpr Item m_szText{"CTextDraw::m_szText", Kind::Member, "char[801]", {{0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}, {0x0u, Confidence::Verified}}};
+inline constexpr Item Destructor{"CTextDraw::~CTextDraw", Kind::Function, "void __thiscall(CTextDraw* this)", {{0xAC860u, Confidence::Verified}, {0xACA30u, Confidence::Verified}, {0xB2680u, Confidence::Verified}, {0xB26C0u, Confidence::Verified}, {0xB2F60u, Confidence::Verified}, {0xB2F50u, Confidence::Verified}, {0xB2B50u, Confidence::Verified}}};
+}  // namespace CTextDraw
+
+namespace CTextDraw_Data {
+inline constexpr Item Size{"CTextDraw.Data::sizeof", Kind::Size, "", {{0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}, {0x73u, Confidence::Unverified}}};
+inline constexpr Item field_99B{"CTextDraw.Data::field_99B", Kind::Member, "unsigned long", {{0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}, {0x38u, Confidence::Verified}}};
+inline constexpr Item field_99F{"CTextDraw.Data::field_99F", Kind::Member, "unsigned long", {{0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}, {0x3Cu, Confidence::Verified}}};
+inline constexpr Item field_9A7{"CTextDraw.Data::field_9A7", Kind::Member, "unsigned char", {{0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}, {0x44u, Confidence::Verified}}};
+inline constexpr Item field_9BE{"CTextDraw.Data::field_9BE", Kind::Member, "unsigned char", {{0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}, {0x5Bu, Confidence::Unverified}}};
+inline constexpr Item field_9BF{"CTextDraw.Data::field_9BF", Kind::Member, "unsigned char", {{0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}, {0x5Cu, Confidence::Verified}}};
+inline constexpr Item field_9C0{"CTextDraw.Data::field_9C0", Kind::Member, "unsigned char", {{0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}, {0x5Du, Confidence::Verified}}};
+inline constexpr Item field_9C1{"CTextDraw.Data::field_9C1", Kind::Member, "unsigned long", {{0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}, {0x5Eu, Confidence::Verified}}};
+inline constexpr Item field_9C5{"CTextDraw.Data::field_9C5", Kind::Member, "unsigned long", {{0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}, {0x62u, Confidence::Verified}}};
+inline constexpr Item field_9C9{"CTextDraw.Data::field_9C9", Kind::Member, "unsigned long", {{0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}, {0x66u, Confidence::Verified}}};
+inline constexpr Item field_9CD{"CTextDraw.Data::field_9CD", Kind::Member, "unsigned long", {{0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}, {0x6Au, Confidence::Verified}}};
+inline constexpr Item field_9D1{"CTextDraw.Data::field_9D1", Kind::Member, "unsigned char", {{0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}, {0x6Eu, Confidence::Verified}}};
+inline constexpr Item field_9D2{"CTextDraw.Data::field_9D2", Kind::Member, "unsigned long", {{0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}, {0x6Fu, Confidence::Verified}}};
+inline constexpr Item m_aColor{"CTextDraw.Data::m_aColor", Kind::Member, "unsigned short[2]", {{0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}, {0x57u, Confidence::Verified}}};
+inline constexpr Item m_bBox{"CTextDraw.Data::m_bBox", Kind::Member, "unsigned char", {{0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}, {0xEu, Confidence::Verified}}};
+inline constexpr Item m_bCenter{"CTextDraw.Data::m_bCenter", Kind::Member, "unsigned char", {{0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}, {0xDu, Confidence::Verified}}};
+inline constexpr Item m_bLeft{"CTextDraw.Data::m_bLeft", Kind::Member, "unsigned char", {{0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}, {0x22u, Confidence::Verified}}};
+inline constexpr Item m_bRight{"CTextDraw.Data::m_bRight", Kind::Member, "unsigned char", {{0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}, {0x23u, Confidence::Verified}}};
+inline constexpr Item m_backgroundColor{"CTextDraw.Data::m_backgroundColor", Kind::Member, "D3DCOLOR", {{0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}, {0x1Cu, Confidence::Verified}}};
+inline constexpr Item m_boxColor{"CTextDraw.Data::m_boxColor", Kind::Member, "D3DCOLOR", {{0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}, {0x17u, Confidence::Verified}}};
+inline constexpr Item m_fBoxSizeX{"CTextDraw.Data::m_fBoxSizeX", Kind::Member, "float", {{0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}, {0xFu, Confidence::Verified}}};
+inline constexpr Item m_fBoxSizeY{"CTextDraw.Data::m_fBoxSizeY", Kind::Member, "float", {{0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}, {0x13u, Confidence::Verified}}};
+inline constexpr Item m_fLetterHeight{"CTextDraw.Data::m_fLetterHeight", Kind::Member, "float", {{0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}, {0x4u, Confidence::Verified}}};
+inline constexpr Item m_fLetterWidth{"CTextDraw.Data::m_fLetterWidth", Kind::Member, "float", {{0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}}};
+inline constexpr Item m_fX{"CTextDraw.Data::m_fX", Kind::Member, "float", {{0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}, {0x28u, Confidence::Verified}}};
+inline constexpr Item m_fY{"CTextDraw.Data::m_fY", Kind::Member, "float", {{0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}, {0x2Cu, Confidence::Verified}}};
+inline constexpr Item m_fZoom{"CTextDraw.Data::m_fZoom", Kind::Member, "float", {{0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}, {0x53u, Confidence::Verified}}};
+inline constexpr Item m_letterColor{"CTextDraw.Data::m_letterColor", Kind::Member, "D3DCOLOR", {{0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}, {0x8u, Confidence::Verified}}};
+inline constexpr Item m_nIndex{"CTextDraw.Data::m_nIndex", Kind::Member, "unsigned long", {{0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}, {0x40u, Confidence::Verified}}};
+inline constexpr Item m_nModel{"CTextDraw.Data::m_nModel", Kind::Member, "unsigned short", {{0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}, {0x45u, Confidence::Verified}}};
+inline constexpr Item m_nOutline{"CTextDraw.Data::m_nOutline", Kind::Member, "unsigned char", {{0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}, {0x21u, Confidence::Verified}}};
+inline constexpr Item m_nProportional{"CTextDraw.Data::m_nProportional", Kind::Member, "unsigned char", {{0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}, {0x1Bu, Confidence::Verified}}};
+inline constexpr Item m_nShadow{"CTextDraw.Data::m_nShadow", Kind::Member, "unsigned char", {{0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}, {0x20u, Confidence::Verified}}};
+inline constexpr Item m_nStyle{"CTextDraw.Data::m_nStyle", Kind::Member, "int", {{0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}, {0x24u, Confidence::Verified}}};
+inline constexpr Item m_rotation{"CTextDraw.Data::m_rotation", Kind::Member, "CVector", {{0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}, {0x47u, Confidence::Likely}}};
+inline constexpr Item pad_{"CTextDraw.Data::pad_", Kind::Member, "unsigned char[8]", {{0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}, {0x30u, Confidence::Unverified}}};
+inline constexpr Item unknown{"CTextDraw.Data::unknown", Kind::Member, "unsigned char", {{0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}, {0xCu, Confidence::Verified}}};
+}  // namespace CTextDraw_Data
+
+namespace CTextDraw_Transmit {
+inline constexpr Item Size{"CTextDraw.Transmit::sizeof", Kind::Size, "", {{0x3Fu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x3Fu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x3Fu, Confidence::Unverified}, {0x3Fu, Confidence::Unverified}}};
+inline constexpr Item is_selectable{"CTextDraw.Transmit::is_selectable", Kind::Member, "unsigned char", {{0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x20u, Confidence::Unverified}, {0x0u, Confidence::Unknown}}};
+inline constexpr Item m_aColor{"CTextDraw.Transmit::m_aColor", Kind::Member, "unsigned short[2]", {{0x3Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x3Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x3Bu, Confidence::Unverified}, {0x3Bu, Confidence::Unverified}}};
+inline constexpr Item m_bBox{"CTextDraw.Transmit::m_bBox", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_bCenter{"CTextDraw.Transmit::m_bCenter", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_bLeft{"CTextDraw.Transmit::m_bLeft", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_bOutline{"CTextDraw.Transmit::m_bOutline", Kind::Member, "bool", {{0x1Au, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1Au, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1Au, Confidence::Unverified}, {0x1Au, Confidence::Unverified}}};
+inline constexpr Item m_bProportional{"CTextDraw.Transmit::m_bProportional", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_bRight{"CTextDraw.Transmit::m_bRight", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_backgroundColor{"CTextDraw.Transmit::m_backgroundColor", Kind::Member, "D3DCOLOR", {{0x1Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1Bu, Confidence::Unverified}, {0x1Bu, Confidence::Unverified}}};
+inline constexpr Item m_boxColor{"CTextDraw.Transmit::m_boxColor", Kind::Member, "D3DCOLOR", {{0x15u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x15u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x15u, Confidence::Unverified}, {0x15u, Confidence::Unverified}}};
+inline constexpr Item m_fBoxHeight{"CTextDraw.Transmit::m_fBoxHeight", Kind::Member, "float", {{0x11u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x11u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x11u, Confidence::Unverified}, {0x11u, Confidence::Unverified}}};
+inline constexpr Item m_fBoxWidth{"CTextDraw.Transmit::m_fBoxWidth", Kind::Member, "float", {{0xDu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0xDu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0xDu, Confidence::Unverified}, {0xDu, Confidence::Unverified}}};
+inline constexpr Item m_fLetterHeight{"CTextDraw.Transmit::m_fLetterHeight", Kind::Member, "float", {{0x5u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x5u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x5u, Confidence::Unverified}, {0x5u, Confidence::Unverified}}};
+inline constexpr Item m_fLetterWidth{"CTextDraw.Transmit::m_fLetterWidth", Kind::Member, "float", {{0x1u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1u, Confidence::Unverified}, {0x1u, Confidence::Unverified}}};
+inline constexpr Item m_fX{"CTextDraw.Transmit::m_fX", Kind::Member, "float", {{0x21u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x21u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x21u, Confidence::Unverified}, {0x21u, Confidence::Unverified}}};
+inline constexpr Item m_fY{"CTextDraw.Transmit::m_fY", Kind::Member, "float", {{0x25u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x25u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x25u, Confidence::Unverified}, {0x25u, Confidence::Unverified}}};
+inline constexpr Item m_fZoom{"CTextDraw.Transmit::m_fZoom", Kind::Member, "float", {{0x37u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x37u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x37u, Confidence::Unverified}, {0x37u, Confidence::Unverified}}};
+inline constexpr Item m_letterColor{"CTextDraw.Transmit::m_letterColor", Kind::Member, "D3DCOLOR", {{0x9u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x9u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x9u, Confidence::Unverified}, {0x9u, Confidence::Unverified}}};
+inline constexpr Item m_nFlags{"CTextDraw.Transmit::m_nFlags", Kind::Member, "unsigned char", {{0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unverified}, {0x0u, Confidence::Unverified}}};
+inline constexpr Item m_nModel{"CTextDraw.Transmit::m_nModel", Kind::Member, "unsigned short", {{0x29u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x29u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x29u, Confidence::Unverified}, {0x29u, Confidence::Unverified}}};
+inline constexpr Item m_nShadow{"CTextDraw.Transmit::m_nShadow", Kind::Member, "unsigned char", {{0x19u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x19u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x19u, Confidence::Unverified}, {0x19u, Confidence::Unverified}}};
+inline constexpr Item m_nStyle{"CTextDraw.Transmit::m_nStyle", Kind::Member, "unsigned char", {{0x1Fu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x1Fu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x1Fu, Confidence::Unverified}, {0x1Fu, Confidence::Unverified}}};
+inline constexpr Item m_rotation{"CTextDraw.Transmit::m_rotation", Kind::Member, "CVector", {{0x2Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x2Bu, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x2Bu, Confidence::Unverified}, {0x2Bu, Confidence::Unverified}}};
+inline constexpr Item unknown{"CTextDraw.Transmit::unknown", Kind::Member, "unsigned char", {{0x20u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x20u, Confidence::Unverified}, {0x0u, Confidence::Unknown}, {0x0u, Confidence::Unknown}, {0x20u, Confidence::Unverified}}};
+}  // namespace CTextDraw_Transmit
+
+namespace CTextDrawPool {
+inline constexpr Item Size{"CTextDrawPool::sizeof", Kind::Size, "", {{0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}, {0x4800u, Confidence::Verified}}};
+inline constexpr Item Constructor{"CTextDrawPool::CTextDrawPool", Kind::Function, "void __thiscall(CTextDrawPool* this)", {{0x1ACB0u, Confidence::Verified}, {0x1AD90u, Confidence::Verified}, {0x1E050u, Confidence::Verified}, {0x1E050u, Confidence::Verified}, {0x1E750u, Confidence::Verified}, {0x1E7A0u, Confidence::Verified}, {0x1E260u, Confidence::Verified}}};
+inline constexpr Item Create{"CTextDrawPool::Create", Kind::Function, "CTextDraw* __thiscall(CTextDrawPool* this, int nId, CTextDraw::Transmit* pTransmit, const char* szText)", {{0x1AE20u, Confidence::Verified}, {0x1AF00u, Confidence::Verified}, {0x1E1C0u, Confidence::Verified}, {0x1E1C0u, Confidence::Verified}, {0x1E8C0u, Confidence::Verified}, {0x1E910u, Confidence::Verified}, {0x1E3D0u, Confidence::Verified}}};
+inline constexpr Item Delete{"CTextDrawPool::Delete", Kind::Function, "void __thiscall(CTextDrawPool* this, ID nId)", {{0x1AD00u, Confidence::Verified}, {0x1ADE0u, Confidence::Verified}, {0x1E0A0u, Confidence::Verified}, {0x1E0A0u, Confidence::Verified}, {0x1E7A0u, Confidence::Verified}, {0x1E7F0u, Confidence::Verified}, {0x1E2B0u, Confidence::Verified}}};
+inline constexpr Item Draw{"CTextDrawPool::Draw", Kind::Function, "void __thiscall(CTextDrawPool* this)", {{0x1AD40u, Confidence::Verified}, {0x1AE20u, Confidence::Verified}, {0x1E0E0u, Confidence::Verified}, {0x1E0E0u, Confidence::Verified}, {0x1E7E0u, Confidence::Verified}, {0x1E830u, Confidence::Verified}, {0x1E2F0u, Confidence::Verified}}};
+inline constexpr Item m_bNotEmpty{"CTextDrawPool::m_bNotEmpty", Kind::Member, "BOOL[2304]", {{0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}, {0x0u, Confidence::Likely}}};
+inline constexpr Item m_pObject{"CTextDrawPool::m_pObject", Kind::Member, "CTextDraw*[2304]", {{0x2400u, Confidence::Likely}, {0x2400u, Confidence::Likely}, {0x2400u, Confidence::Likely}, {0x2400u, Confidence::Likely}, {0x2400u, Confidence::Likely}, {0x2400u, Confidence::Likely}, {0x2400u, Confidence::Likely}}};
+inline constexpr Item Destructor{"CTextDrawPool::~CTextDrawPool", Kind::Function, "void __thiscall(CTextDrawPool* this)", {{0x1ADE0u, Confidence::Verified}, {0x1AEC0u, Confidence::Verified}, {0x1E180u, Confidence::Verified}, {0x1E180u, Confidence::Verified}, {0x1E880u, Confidence::Verified}, {0x1E8D0u, Confidence::Verified}, {0x1E390u, Confidence::Verified}}};
+}  // namespace CTextDrawPool
+
 namespace CVehiclePool {
 inline constexpr Item Size{"CVehiclePool::sizeof", Kind::Size, "", {{0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}, {0x17898u, Confidence::Verified}}};
 inline constexpr Item AddToWaitingList{"CVehiclePool::AddToWaitingList", Kind::Function, "void __thiscall(CVehiclePool* this, const VehicleInfo* pVehicle)", {{0x1B220u, Confidence::Verified}, {0x1B300u, Confidence::Verified}, {0x1E5C0u, Confidence::Verified}, {0x1E5C0u, Confidence::Verified}, {0x1ECC0u, Confidence::Verified}, {0x1ED10u, Confidence::Verified}, {0x1E7D0u, Confidence::Verified}}};
@@ -698,10 +875,50 @@ inline constexpr Item m_nSecondaryColor{"CVehiclePool.VehicleInfo::m_nSecondaryC
 inline constexpr Item m_nType{"CVehiclePool.VehicleInfo::m_nType", Kind::Member, "int", {{0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}, {0x2u, Confidence::Unverified}}};
 inline constexpr Item m_position{"CVehiclePool.VehicleInfo::m_position", Kind::Member, "CVector", {{0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}, {0x6u, Confidence::Unverified}}};
 }  // namespace CVehiclePool_VehicleInfo
+
+namespace GUI {
+inline constexpr Item ClassSelection{"GUI::ClassSelection", Kind::Global, "CDXUTDialog*", {{0x21A18Cu, Confidence::Verified}, {0x21A194u, Confidence::Verified}, {0x26E974u, Confidence::Verified}, {0x26E974u, Confidence::Verified}, {0x26EAA4u, Confidence::Verified}, {0x26EC2Cu, Confidence::Verified}, {0x2ACABCu, Confidence::Verified}}};
+inline constexpr Item ClassSelectorEventHandler{"GUI::ClassSelectorEventHandler", Kind::Function, "void __stdcall(unsigned int nEvent, int nControlId, CDXUTControl* pControl, void* pUserContext)", {{0xB3F50u, Confidence::Verified}, {0xB4120u, Confidence::Verified}, {0xC5DF0u, Confidence::Verified}, {0xC5E30u, Confidence::Verified}, {0xC55C0u, Confidence::Verified}, {0xC55A0u, Confidence::Verified}, {0xC6C60u, Confidence::Verified}}};
+inline constexpr Item Cursor{"GUI::Cursor", Kind::Global, "IDirect3DSurface9*", {{0x21A198u, Confidence::Verified}, {0x21A1A0u, Confidence::Verified}, {0x26E984u, Confidence::Verified}, {0x26E984u, Confidence::Verified}, {0x26EAB4u, Confidence::Verified}, {0x26EC3Cu, Confidence::Verified}, {0x2ACACCu, Confidence::Verified}}};
+inline constexpr Item Device{"GUI::Device", Kind::Global, "IDirect3DDevice9*", {{0x21A0A8u, Confidence::Verified}, {0x21A0B0u, Confidence::Verified}, {0x26E888u, Confidence::Verified}, {0x26E888u, Confidence::Verified}, {0x26E9B8u, Confidence::Verified}, {0x26EB40u, Confidence::Verified}, {0x2AC9D0u, Confidence::Verified}}};
+inline constexpr Item Dialog{"GUI::Dialog", Kind::Global, "CDXUTDialog*", {{0x21A190u, Confidence::Likely}, {0x21A198u, Confidence::Likely}, {0x26E978u, Confidence::Verified}, {0x26E978u, Confidence::Verified}, {0x26EAA8u, Confidence::Verified}, {0x26EC30u, Confidence::Verified}, {0x2ACAC0u, Confidence::Verified}}};
+inline constexpr Item DialogEventHandler{"GUI::DialogEventHandler", Kind::Function, "void __stdcall(unsigned int nEvent, int nControlId, CDXUTControl* pControl, void* pUserContext)", {{0xB3E50u, Confidence::Verified}, {0xB4020u, Confidence::Verified}, {0xC5CF0u, Confidence::Verified}, {0xC5D30u, Confidence::Verified}, {0xC54C0u, Confidence::Verified}, {0xC54A0u, Confidence::Verified}, {0xC6B60u, Confidence::Verified}}};
+inline constexpr Item GameUIEventHandler{"GUI::GameUIEventHandler", Kind::Function, "void __stdcall(unsigned int nEvent, int nControlId, CDXUTControl* pControl, void* pUserContext)", {{0xB3EE0u, Confidence::Verified}, {0xB40B0u, Confidence::Verified}, {0xC5D80u, Confidence::Verified}, {0xC5DC0u, Confidence::Verified}, {0xC5550u, Confidence::Verified}, {0xC5530u, Confidence::Verified}, {0xC6BF0u, Confidence::Verified}}};
+inline constexpr Item GameUi{"GUI::GameUi", Kind::Global, "CDXUTDialog*", {{0x21A184u, Confidence::Verified}, {0x21A18Cu, Confidence::Verified}, {0x26E96Cu, Confidence::Verified}, {0x26E96Cu, Confidence::Verified}, {0x26EA9Cu, Confidence::Verified}, {0x26EC24u, Confidence::Verified}, {0x2ACAB4u, Confidence::Verified}}};
+inline constexpr Item Initialize{"GUI::Initialize", Kind::Function, "void __cdecl()", {{0xB3FC0u, Confidence::Verified}, {0xB4190u, Confidence::Verified}, {0xC5E70u, Confidence::Verified}, {0xC5EB0u, Confidence::Verified}, {0xC5640u, Confidence::Verified}, {0xC5620u, Confidence::Verified}, {0xC6CE0u, Confidence::Verified}}};
+inline constexpr Item OnLostDevice{"GUI::OnLostDevice", Kind::Function, "void __cdecl()", {{0xB2980u, Confidence::Verified}, {0xB2B50u, Confidence::Verified}, {0xC4790u, Confidence::Verified}, {0xC47D0u, Confidence::Verified}, {0xC3F60u, Confidence::Verified}, {0xC3F50u, Confidence::Verified}, {0xC5620u, Confidence::Verified}}};
+inline constexpr Item OnResetDevice{"GUI::OnResetDevice", Kind::Function, "void __cdecl()", {{0xB2BE0u, Confidence::Verified}, {0xB2DB0u, Confidence::Verified}, {0xC49F0u, Confidence::Verified}, {0xC4A30u, Confidence::Verified}, {0xC41C0u, Confidence::Verified}, {0xC41B0u, Confidence::Verified}, {0xC5880u, Confidence::Verified}}};
+inline constexpr Item ResourceMgr{"GUI::ResourceMgr", Kind::Global, "CDXUTDialogResourceManager*", {{0x21A180u, Confidence::Verified}, {0x21A188u, Confidence::Verified}, {0x26E968u, Confidence::Verified}, {0x26E968u, Confidence::Verified}, {0x26EA98u, Confidence::Verified}, {0x26EC20u, Confidence::Verified}, {0x2ACAB0u, Confidence::Verified}}};
+inline constexpr Item Scoreboard{"GUI::Scoreboard", Kind::Global, "CDXUTDialog*", {{0x21A188u, Confidence::Verified}, {0x21A190u, Confidence::Verified}, {0x26E970u, Confidence::Verified}, {0x26E970u, Confidence::Verified}, {0x26EAA0u, Confidence::Verified}, {0x26EC28u, Confidence::Verified}, {0x2ACAB8u, Confidence::Verified}}};
+inline constexpr Item ScoreboardEventHandler{"GUI::ScoreboardEventHandler", Kind::Function, "void __stdcall(unsigned int nEvent, int nControlId, CDXUTControl* pControl, void* pUserContext)", {{0xB3F20u, Confidence::Verified}, {0xB40F0u, Confidence::Verified}, {0xC5DC0u, Confidence::Verified}, {0xC5E00u, Confidence::Verified}, {0xC5590u, Confidence::Verified}, {0xC5570u, Confidence::Verified}, {0xC6C30u, Confidence::Verified}}};
+}  // namespace GUI
+
+namespace PlayerColors {
+inline constexpr Item Get{"PlayerColors::Get", Kind::Function, "unsigned long __stdcall(unsigned int nId)", {{0xAD570u, Confidence::Verified}, {0xAD740u, Confidence::Verified}, {0xA6AB0u, Confidence::Verified}, {0xA6AF0u, Confidence::Verified}, {0xA7240u, Confidence::Verified}, {0xA7230u, Confidence::Verified}, {0xA6F70u, Confidence::Verified}}};
+}  // namespace PlayerColors
+
+namespace RakClient {
+inline constexpr Item Receive{"RakClient::Receive", Kind::Function, "Packet* __thiscall(RakClient* this)", {{0x3D4E0u, Confidence::Verified}, {0x3D5C0u, Confidence::Verified}, {0x40890u, Confidence::Verified}, {0x40890u, Confidence::Verified}, {0x40F80u, Confidence::Verified}, {0x40FD0u, Confidence::Verified}, {0x40A90u, Confidence::Verified}}};
+}  // namespace RakClient
+
+namespace RakPeer {
+inline constexpr Item HandleRPCPacket{"RakPeer::HandleRPCPacket", Kind::Function, "bool __thiscall(RakPeer* this, const char* pData, int nLength, PlayerID playerId)", {{0x372F0u, Confidence::Verified}, {0x373D0u, Confidence::Verified}, {0x3A6A0u, Confidence::Verified}, {0x3A6A0u, Confidence::Verified}, {0x3AD90u, Confidence::Verified}, {0x3ADE0u, Confidence::Verified}, {0x3A8A0u, Confidence::Verified}}};
+}  // namespace RakPeer
+
+namespace StringCompressor {
+inline constexpr Item AddReference{"StringCompressor::AddReference", Kind::Function, "void __cdecl()", {{0x50BA0u, Confidence::Verified}, {0x50C80u, Confidence::Verified}, {0x53F50u, Confidence::Verified}, {0x53F50u, Confidence::Verified}, {0x54640u, Confidence::Verified}, {0x54690u, Confidence::Verified}, {0x54150u, Confidence::Verified}}};
+inline constexpr Item DecodeString{"StringCompressor::DecodeString", Kind::Function, "bool __thiscall(StringCompressor* this, char* szOutput, int nMaxChars, BitStream* pInput, int nLanguageId)", {{0x507E0u, Confidence::Verified}, {0x508C0u, Confidence::Verified}, {0x53B90u, Confidence::Verified}, {0x53B90u, Confidence::Verified}, {0x54280u, Confidence::Verified}, {0x542D0u, Confidence::Verified}, {0x53D90u, Confidence::Verified}}};
+inline constexpr Item EncodeString{"StringCompressor::EncodeString", Kind::Function, "void __thiscall(StringCompressor* this, const char* szInput, int nMaxChars, BitStream* pOutput, int nLanguageId)", {{0x506B0u, Confidence::Verified}, {0x50790u, Confidence::Verified}, {0x53A60u, Confidence::Verified}, {0x53A60u, Confidence::Verified}, {0x54150u, Confidence::Verified}, {0x541A0u, Confidence::Verified}, {0x53C60u, Confidence::Verified}}};
+inline constexpr Item Instance{"StringCompressor::Instance", Kind::Global, "StringCompressor*", {{0x10D894u, Confidence::Likely}, {0x10D894u, Confidence::Likely}, {0x121914u, Confidence::Likely}, {0x121914u, Confidence::Likely}, {0x121A3Cu, Confidence::Likely}, {0x121A3Cu, Confidence::Likely}, {0x15FA54u, Confidence::Likely}}};
+inline constexpr Item RemoveReference{"StringCompressor::RemoveReference", Kind::Function, "void __cdecl()", {{0x50C30u, Confidence::Verified}, {0x50D10u, Confidence::Verified}, {0x53FE0u, Confidence::Verified}, {0x53FE0u, Confidence::Verified}, {0x546D0u, Confidence::Verified}, {0x54720u, Confidence::Verified}, {0x541E0u, Confidence::Verified}}};
+}  // namespace StringCompressor
 }  // namespace off
 
 /// Every item above, for iteration (tests, tools).
 inline constexpr const Item* kItems[] = {
+    &off::Animation::GetEntry,
+    &off::BitStream::Constructor,
+    &off::BitStream::Destructor,
     &off::CChat::Size,
     &off::CChat::AddChatMessage,
     &off::CChat::AddEntry,
@@ -764,6 +981,35 @@ inline constexpr const Item* kItems[] = {
     &off::CChat_ChatEntry::m_textColor,
     &off::CChat_ChatEntry::m_timestamp,
     &off::CChat_ChatEntry::unused,
+    &off::CDXUTEditBox::GetText,
+    &off::CDXUTEditBox::SetText,
+    &off::CDXUTListBox::GetSelectedIndex,
+    &off::CDXUTListBox::SelectItem,
+    &off::CDeathWindow::Size,
+    &off::CDeathWindow::AddEntry,
+    &off::CDeathWindow::AddMessage,
+    &off::CDeathWindow::Constructor,
+    &off::CDeathWindow::Draw,
+    &off::CDeathWindow::DrawText,
+    &off::CDeathWindow::DrawWeaponSprite,
+    &off::CDeathWindow::GetWeaponSpriteId,
+    &off::CDeathWindow::GetWeaponSpriteRectSize,
+    &off::CDeathWindow::InitializeAuxFonts,
+    &off::CDeathWindow::Instance,
+    &off::CDeathWindow::PushBack,
+    &off::CDeathWindow::ResetFonts,
+    &off::CDeathWindow::m_bAuxFontInited,
+    &off::CDeathWindow::m_bEnabled,
+    &off::CDeathWindow::m_nLongestNickWidth,
+    &off::CDeathWindow::m_pAuxFont1,
+    &off::CDeathWindow::m_pAuxFont2,
+    &off::CDeathWindow::m_pDevice,
+    &off::CDeathWindow::m_pFont,
+    &off::CDeathWindow::m_pSprite,
+    &off::CDeathWindow::m_pWeaponFont1,
+    &off::CDeathWindow::m_pWeaponFont2,
+    &off::CDeathWindow::m_position,
+    &off::CDeathWindow::Destructor,
     &off::CDialog::Size,
     &off::CDialog::Constructor,
     &off::CDialog::Close,
@@ -918,6 +1164,14 @@ inline constexpr const Item* kItems[] = {
     &off::CInput::m_szCurrentBuffer,
     &off::CInput::m_szInput,
     &off::CInput::m_szRecallBufffer,
+    &off::CLabelPool::Size,
+    &off::CLabelPool::Constructor,
+    &off::CLabelPool::Create,
+    &off::CLabelPool::Delete,
+    &off::CLabelPool::Draw,
+    &off::CLabelPool::m_bNotEmpty,
+    &off::CLabelPool::m_object,
+    &off::CLabelPool::Destructor,
     &off::CLocalPlayer::Size,
     &off::CLocalPlayer::Constructor,
     &off::CLocalPlayer::ChangeInterior,
@@ -1169,6 +1423,7 @@ inline constexpr const Item* kItems[] = {
     &off::CNetGame_Settings::m_nWeather,
     &off::CNetGame_Settings::m_nWorldTimeHour,
     &off::CNetGame_Settings::m_nWorldTimeMinute,
+    &off::CPed::GetCurrentAnimation,
     &off::CPlayerPool::Size,
     &off::CPlayerPool::Constructor,
     &off::CPlayerPool::Create,
@@ -1299,6 +1554,106 @@ inline constexpr const Item* kItems[] = {
     &off::CRemotePlayer::pad_6f,
     &off::CRemotePlayer::pad_bc,
     &off::CRemotePlayer::Destructor,
+    &off::CScoreboard::Size,
+    &off::CScoreboard::Constructor,
+    &off::CScoreboard::Close,
+    &off::CScoreboard::Draw,
+    &off::CScoreboard::Enable,
+    &off::CScoreboard::GetRect,
+    &off::CScoreboard::Instance,
+    &off::CScoreboard::Recalc,
+    &off::CScoreboard::ResetDialogControls,
+    &off::CScoreboard::SendNotification,
+    &off::CScoreboard::UpdateList,
+    &off::CScoreboard::m_bIsEnabled,
+    &off::CScoreboard::m_bIsSorted,
+    &off::CScoreboard::m_fScalar,
+    &off::CScoreboard::m_nCurrentOffset,
+    &off::CScoreboard::m_nPlayerCount,
+    &off::CScoreboard::m_pDevice,
+    &off::CScoreboard::m_pDialog,
+    &off::CScoreboard::m_pListBox,
+    &off::CScoreboard::m_position,
+    &off::CScoreboard::m_size,
+    &off::CScoreboard::pad,
+    &off::CTextDraw::Size,
+    &off::CTextDraw::Constructor,
+    &off::CTextDraw::Draw,
+    &off::CTextDraw::SetText,
+    &off::CTextDraw::m_data,
+    &off::CTextDraw::m_szString,
+    &off::CTextDraw::m_szText,
+    &off::CTextDraw::Destructor,
+    &off::CTextDraw_Data::Size,
+    &off::CTextDraw_Data::field_99B,
+    &off::CTextDraw_Data::field_99F,
+    &off::CTextDraw_Data::field_9A7,
+    &off::CTextDraw_Data::field_9BE,
+    &off::CTextDraw_Data::field_9BF,
+    &off::CTextDraw_Data::field_9C0,
+    &off::CTextDraw_Data::field_9C1,
+    &off::CTextDraw_Data::field_9C5,
+    &off::CTextDraw_Data::field_9C9,
+    &off::CTextDraw_Data::field_9CD,
+    &off::CTextDraw_Data::field_9D1,
+    &off::CTextDraw_Data::field_9D2,
+    &off::CTextDraw_Data::m_aColor,
+    &off::CTextDraw_Data::m_bBox,
+    &off::CTextDraw_Data::m_bCenter,
+    &off::CTextDraw_Data::m_bLeft,
+    &off::CTextDraw_Data::m_bRight,
+    &off::CTextDraw_Data::m_backgroundColor,
+    &off::CTextDraw_Data::m_boxColor,
+    &off::CTextDraw_Data::m_fBoxSizeX,
+    &off::CTextDraw_Data::m_fBoxSizeY,
+    &off::CTextDraw_Data::m_fLetterHeight,
+    &off::CTextDraw_Data::m_fLetterWidth,
+    &off::CTextDraw_Data::m_fX,
+    &off::CTextDraw_Data::m_fY,
+    &off::CTextDraw_Data::m_fZoom,
+    &off::CTextDraw_Data::m_letterColor,
+    &off::CTextDraw_Data::m_nIndex,
+    &off::CTextDraw_Data::m_nModel,
+    &off::CTextDraw_Data::m_nOutline,
+    &off::CTextDraw_Data::m_nProportional,
+    &off::CTextDraw_Data::m_nShadow,
+    &off::CTextDraw_Data::m_nStyle,
+    &off::CTextDraw_Data::m_rotation,
+    &off::CTextDraw_Data::pad_,
+    &off::CTextDraw_Data::unknown,
+    &off::CTextDraw_Transmit::Size,
+    &off::CTextDraw_Transmit::is_selectable,
+    &off::CTextDraw_Transmit::m_aColor,
+    &off::CTextDraw_Transmit::m_bBox,
+    &off::CTextDraw_Transmit::m_bCenter,
+    &off::CTextDraw_Transmit::m_bLeft,
+    &off::CTextDraw_Transmit::m_bOutline,
+    &off::CTextDraw_Transmit::m_bProportional,
+    &off::CTextDraw_Transmit::m_bRight,
+    &off::CTextDraw_Transmit::m_backgroundColor,
+    &off::CTextDraw_Transmit::m_boxColor,
+    &off::CTextDraw_Transmit::m_fBoxHeight,
+    &off::CTextDraw_Transmit::m_fBoxWidth,
+    &off::CTextDraw_Transmit::m_fLetterHeight,
+    &off::CTextDraw_Transmit::m_fLetterWidth,
+    &off::CTextDraw_Transmit::m_fX,
+    &off::CTextDraw_Transmit::m_fY,
+    &off::CTextDraw_Transmit::m_fZoom,
+    &off::CTextDraw_Transmit::m_letterColor,
+    &off::CTextDraw_Transmit::m_nFlags,
+    &off::CTextDraw_Transmit::m_nModel,
+    &off::CTextDraw_Transmit::m_nShadow,
+    &off::CTextDraw_Transmit::m_nStyle,
+    &off::CTextDraw_Transmit::m_rotation,
+    &off::CTextDraw_Transmit::unknown,
+    &off::CTextDrawPool::Size,
+    &off::CTextDrawPool::Constructor,
+    &off::CTextDrawPool::Create,
+    &off::CTextDrawPool::Delete,
+    &off::CTextDrawPool::Draw,
+    &off::CTextDrawPool::m_bNotEmpty,
+    &off::CTextDrawPool::m_pObject,
+    &off::CTextDrawPool::Destructor,
     &off::CVehiclePool::Size,
     &off::CVehiclePool::AddToWaitingList,
     &off::CVehiclePool::Constructor,
@@ -1348,6 +1703,28 @@ inline constexpr const Item* kItems[] = {
     &off::CVehiclePool_VehicleInfo::m_nSecondaryColor,
     &off::CVehiclePool_VehicleInfo::m_nType,
     &off::CVehiclePool_VehicleInfo::m_position,
+    &off::GUI::ClassSelection,
+    &off::GUI::ClassSelectorEventHandler,
+    &off::GUI::Cursor,
+    &off::GUI::Device,
+    &off::GUI::Dialog,
+    &off::GUI::DialogEventHandler,
+    &off::GUI::GameUIEventHandler,
+    &off::GUI::GameUi,
+    &off::GUI::Initialize,
+    &off::GUI::OnLostDevice,
+    &off::GUI::OnResetDevice,
+    &off::GUI::ResourceMgr,
+    &off::GUI::Scoreboard,
+    &off::GUI::ScoreboardEventHandler,
+    &off::PlayerColors::Get,
+    &off::RakClient::Receive,
+    &off::RakPeer::HandleRPCPacket,
+    &off::StringCompressor::AddReference,
+    &off::StringCompressor::DecodeString,
+    &off::StringCompressor::EncodeString,
+    &off::StringCompressor::Instance,
+    &off::StringCompressor::RemoveReference,
 };
 
 }  // namespace sampcompat

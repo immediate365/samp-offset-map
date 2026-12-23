@@ -77,6 +77,7 @@ Confirmed differences only: both builds have a value and the values differ, or t
   - `m_pPools`: offset `0x3CD` → `0x3C5`
   - `m_pRakClient`: offset `0x3C9` → `0x18`
   - `m_pSettings`: offset `0x3C5` → `0x3C1`
+  - `m_szHostAddress`: offset `0x20` → `0x1C`
 - **[CPlayerPool](CPlayerPool.md)**
   - `m_bNotEmpty`: offset `0xFDE` → `0xFD6`
   - `m_bPrevCollisionFlag`: offset `0x1F8E` → `0x1F86`
@@ -119,7 +120,7 @@ Confirmed differences only: both builds have a value and the values differ, or t
 - **[CVehiclePool](CVehiclePool.md)**
   - `pad_6ef4`: type `int[2000]` → `unsigned int[2000]`
 
-_54 item(s) not compared (not mapped in one of the two)._
+_77 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R2 → 0.3.7-R3
 
@@ -129,6 +130,9 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `FilterOutInvalidChars`: signature `void __thiscall(CChat* this, char* szText)` → `void __thiscall(CChat* this, char* szString)`
   - `ResetDialogControls`: signature `void __thiscall(CChat* this, CDXUTDialog* pGameUI)` → `void __thiscall(CChat* this, CDXUTDialog* pGameUi)`
   - `SetPageSize`: signature `void __thiscall(CChat* this, int nPageSize)` → `void __thiscall(CChat* this, int nValue)`
+- **[CDeathWindow](CDeathWindow.md)**
+  - `CDeathWindow`: signature `void __thiscall(CDeathWindow* this, IDirect3DDevice9* pDevice pDevice)` → `void __thiscall(CDeathWindow* this, IDirect3DDevice9* pDevice)`
+  - `m_bAuxFontInited`: named `m_bAuxFontInited` → `m_bAuxFontInitialized`
 - **[CDialog](CDialog.md)**
   - `GetTextScreenLength`: signature `int __thiscall(CDialog* this, const char* pText)` → `int __thiscall(CDialog* this, const char* szString)`
   - `m_nId`: type `int` → `unsigned int`
@@ -188,6 +192,7 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `m_pPools`: offset `0x3C5` → `0x3DE`
   - `m_pRakClient`: offset `0x18` → `0x2C`
   - `m_pSettings`: offset `0x3C1` → `0x3D5`
+  - `m_szHostAddress`: offset `0x1C` → `0x30`
 - **[CPlayerPool](CPlayerPool.md)**
   - `Delete`: signature `int __thiscall(CPlayerPool* this, ID nId, int nReason)` → `BOOL __thiscall(CPlayerPool* this, ID nId, int nReason)`
   - `Find`: signature `ID __thiscall(CPlayerPool* this, ::CPed* pPed)` → `ID __thiscall(CPlayerPool* this, ::CPed* pGamePed)`
@@ -239,6 +244,13 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `m_pVehicle`: offset `0x20` → `0x4`
   - `m_passengerData`: offset `0xDD` → `0xAD`
   - `m_positionDifference`: offset `0x154` → `0x190`
+- **[CScoreboard](CScoreboard.md)**
+  - `m_pListBox`: named `m_pListBox` → `m_pListbox`
+  - `pad`: named `pad` → `pad_`
+- **[CTextDraw](CTextDraw.md)**
+  - `CTextDraw`: signature `void __thiscall(CTextDraw* this, Transmit* pTransmit, const char* szText)` → `void __thiscall(CTextDraw* this, Transmit* pData, const char* szText)`
+- **[CTextDrawPool](CTextDrawPool.md)**
+  - `Create`: signature `CTextDraw* __thiscall(CTextDrawPool* this, int nId, CTextDraw::Transmit* pTransmit, const char* szText)` → `CTextDraw* __thiscall(CTextDrawPool* this, int nId, CTextDraw::Transmit* pData, const char* szText)`
 - **[CVehiclePool](CVehiclePool.md)**
   - `AddToWaitingList`: signature `void __thiscall(CVehiclePool* this, const VehicleInfo* pVehicle)` → `void __thiscall(CVehiclePool* this, const VehicleInfo* pInfo)`
   - `ChangeInterior`: signature `void __thiscall(CVehiclePool* this, ID nId, char nInteriorId)` → `void __thiscall(CVehiclePool* this, ID nId, int nInteriorId)`
@@ -246,14 +258,16 @@ _54 item(s) not compared (not mapped in one of the two)._
   - `SetParams`: signature `void __thiscall(CVehiclePool* this, ID nVehicle, bool bIsObjective, bool bIsLocked)` → `void __thiscall(CVehiclePool* this, ID nId, bool bIsObjective, bool bIsLocked)`
   - `m_waiting.m_bNotEmpty`: named `m_waiting.m_bNotEmpty` → `m_waitingList.m_bNotEmpty`
   - `m_waiting.m_entry`: named `m_waiting.m_entry` → `m_waitingList.m_entry`
+- **[GUI](GUI.md)**
+  - `ClassSelectorEventHandler`: named `ClassSelectorEventHandler` → `ClassSelectionEventHandler`
 
-_54 item(s) not compared (not mapped in one of the two)._
+_77 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R3 → 0.3.7-R3-1
 
 No confirmed differences.
 
-_12 item(s) not compared (not mapped in one of the two)._
+_36 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R3-1 → 0.3.7-R4
 
@@ -306,8 +320,18 @@ _12 item(s) not compared (not mapped in one of the two)._
   - `m_positionDifference`: offset `0x190` → `0x160`
   - `pad_1`: offset `0x144` → `0x114`
   - `pad_2`: offset `0x1B4` → `0xD`
+- **[CTextDraw.Data](CTextDraw.Data.md)**
+  - `field_9A7`: named `field_9A7` → `is_selectable`
+  - `field_9BF`: named `field_9BF` → `drawn_this_frame`
+  - `field_9C0`: named `field_9C0` → `text_contains_keys`
+  - `field_9C1`: named `field_9C1` → `computed_left`
+  - `field_9C5`: named `field_9C5` → `computed_top`
+  - `field_9C9`: named `field_9C9` → `computed_right`
+  - `field_9CD`: named `field_9CD` → `computed_bottom`
+  - `field_9D1`: named `field_9D1` → `is_selected`
+  - `field_9D2`: named `field_9D2` → `color_if_selected`
 
-_14 item(s) not compared (not mapped in one of the two)._
+_38 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R4 → 0.3.7-R5
 
@@ -335,7 +359,7 @@ _14 item(s) not compared (not mapped in one of the two)._
   - `m_nLargestId`: offset `0x0` → `0x2F3A`
   - `m_pObject`: offset `0x2E` → `0x1F8A`
 
-_14 item(s) not compared (not mapped in one of the two)._
+_38 item(s) not compared (not mapped in one of the two)._
 
 ## 0.3.7-R3-1 → 0.3.DL
 
@@ -400,6 +424,8 @@ _14 item(s) not compared (not mapped in one of the two)._
   - `m_aWeapon`: offset `0x16` → `0x1A`
   - `m_fRotation`: offset `0x12` → `0x16`
   - `m_position`: offset `0x6` → `0xA`
+- **[CDeathWindow](CDeathWindow.md)**
+  - `m_bAuxFontInited`: named `m_bAuxFontInitialized` → `m_bAuxFontInited`
 - **[CDialog](CDialog.md)**
   - `m_nId`: type `unsigned int` → `int`
   - `m_textSize`: type `unsigned long[2]` → `int[2]`
@@ -437,9 +463,12 @@ _14 item(s) not compared (not mapped in one of the two)._
   - `m_pVehicle`: offset `0x4` → `0x8`
   - `m_passengerData`: offset `0xAD` → `0x24`
   - `m_trailerData`: offset `0x58` → `0xBF`
+- **[CScoreboard](CScoreboard.md)**
+  - `m_pListBox`: named `m_pListbox` → `m_pListBox`
+  - `pad`: named `pad_` → `pad`
 - **[CVehiclePool](CVehiclePool.md)**
   - `m_waiting.m_bNotEmpty`: named `m_waitingList.m_bNotEmpty` → `m_waiting.m_bNotEmpty`
   - `m_waiting.m_entry`: named `m_waitingList.m_entry` → `m_waiting.m_entry`
   - `pad_6ef4`: type `unsigned int[2000]` → `int[2000]`
 
-_15 item(s) not compared (not mapped in one of the two)._
+_16 item(s) not compared (not mapped in one of the two)._

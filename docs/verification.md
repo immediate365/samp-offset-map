@@ -276,6 +276,8 @@ analysis`, evidence **without** the `auto:` prefix (so the tooling never overwri
 | `CPlayerPool::SetLocalPlayerName` | R5, DL | `0xB8A0`, `0xB580` | `0xB900`, `0xB5E0` | The real function does `add ecx, <m_szName>` before `std::string::assign`; SAMP-API's addresses are the assign helper. |
 | `CRemotePlayer::UpdateOnfootSpeedAndPosition` | R1 | `0x11840` | `0x11670` | Identical (1.00) to R3-1/R5 and called once; `0x11840` is the next function. |
 | `CLocalPlayer::UpdateWeapons` | DL | `0x5F40` (= `ProcessClassSelection`) | `0x60D0` | Identical (1.00) to R3-1's. |
+| `CTextDraw::SetText` | R5 | `0xB36E0` (= the constructor) | `0xB2F60` | Identical (1.00) to R3-1's; `0xB36E0` is identical to R3-1's constructor. |
+| `CDeathWindow`, all functions and `Instance` | DL | R5's addresses (the DL source file is a copy of R5's) | derived from R3-1, e.g. `Instance` `0x2ACA18` | Most of R5's addresses are not even function starts in the DL binary, and no instruction there uses R5's `Instance`. |
 | `CLocalPlayer::m_head.*` | R1 | `0x1B8`, `0x1C4`, `0x1C8` | `0x1BC`, `0x1C8`, `0x1CC` | SAMP-API's R1 header lacks `m_lastCameraTargetUpdate` (written at `0x1B8` in `ResetData`, aligned with R3-1 `0x127`); its `m_lastHeadUpdate` is `m_head.m_lastLook`. |
 | `CGame` checkpoints, cursor, clock, frame limiter | DL | header order | R3-1 offsets | DL's `SetCheckpoint`, `SetRacingCheckpoint`, `SetCursorMode`, `EnableClock` and `SetFrameLimiter` use exactly R3-1's offsets (17 members overruled by `challenge`). |
 | `CRemotePlayer` layout, `sizeof` | DL | members from `0x250`, size `0x2BD` | R3-1 offsets, `0x1FD` | DL allocates `0x1FD` bytes; aligned code uses R3-1's offsets (18 members overruled by `challenge`). |

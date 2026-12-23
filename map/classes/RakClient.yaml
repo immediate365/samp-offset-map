@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: RakClient
+kind: class
+description: "RakNet client, reached through CNetGame::m_pRakClient."
+sources: [moonsamp]
+functions:
+- name: Receive
+  description: "Returns the next incoming packet or NULL. RPC packets are passed to RakPeer::HandleRPCPacket on the way."
+  signature: Packet* __thiscall(RakClient* this)
+  versions:
+    0.3.7-R1: {rva: 0x3D4E0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x40890 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.DL 0x40A90 (1.00)"}
+    0.3.7-R2: {rva: 0x3D5C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x3D4E0 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.7-R5 0x40FD0 (1.00), 0.3.DL 0x40A90 (1.00)"}
+    0.3.7-R3: {rva: 0x40890, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x40890 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.7-R5 0x40FD0 (1.00), 0.3.DL 0x40A90 (1.00)"}
+    0.3.7-R3-1: {rva: 0x40890, confidence: verified, method: call-pattern, source: moonsamp, evidence: "auto: start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R5 0x40FD0 (1.00)"}
+    0.3.7-R4: {rva: 0x40F80, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x40890 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R5 0x40FD0 (1.00), 0.3.DL 0x40A90 (1.00)"}
+    0.3.7-R5: {rva: 0x40FD0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x3D4E0 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.DL 0x40A90 (1.00)"}
+    0.3.DL: {rva: 0x40A90, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x40890 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.7-R5 0x40FD0 (1.00)"}
