@@ -43,7 +43,7 @@ Type: `CHelpDialog*`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `CHelpDialog` | `0x67440` | `0x67510` | `0x6B3B0` | `0x6B3B0` | `0x6BAE0` | `0x6BB20` | `0x6B560` |
+| `CHelpDialog` | `0x67440` | `0x67510` | `0x6B3B0` | `0x6B3B0` ~ | `0x6BAE0` | `0x6BB20` | `0x6B560` |
 | `Show` | `0x67450` | `0x67520` | `0x6B3C0` | `0x6B3C0` | `0x6BAF0` | `0x6BB30` | `0x6B570` |
 
 <details><summary>Details</summary>
@@ -59,7 +59,7 @@ Signature: `void __thiscall(CHelpDialog* this, IDirect3DDevice9* pDevice)`
 | 0.3.7-R1 | `0x67440` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.DL 0x6B560 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R5 0x83D0 (1.00): as close to 0.3.7-R5 CHelpDialog::CHelpDialog (0x6BB20) |
 | 0.3.7-R2 | `0x67510` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x67440 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00), 0.3.DL 0x6B560 (1.00) |
 | 0.3.7-R3 | `0x6B3B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6B3B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00), 0.3.DL 0x6B560 (1.00) |
-| 0.3.7-R3-1 | `0x6B3B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00) |
+| 0.3.7-R3-1 | `0x6B3B0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00) |
 | 0.3.7-R4 | `0x6BAE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x6BB20 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R5 0x6BB20 (1.00), 0.3.DL 0x6B560 (1.00) |
 | 0.3.7-R5 | `0x6BB20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x67440 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.DL 0x6B560 (1.00) |
 | 0.3.DL | `0x6B560` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6B3B0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R3 0x6B3B0 (1.00), 0.3.7-R3-1 0x6B3B0 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00) |

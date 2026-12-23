@@ -5772,49 +5772,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 624752,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9C7C0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 1 stack arg(s); same code as 0.3.7-R3 0x9C7C0 (1.00), 0.3.7-R3-1 0x9C7C0 (1.00), 0.3.7-R4 0x9CF00 (1.00), 0.3.DL 0x9C950 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 624912,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98870 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 1 stack arg(s); same code as 0.3.7-R1 0x98870 (1.00), 0.3.7-R3 0x9C7C0 (1.00), 0.3.7-R3-1 0x9C7C0 (1.00), 0.3.7-R4 0x9CF00 (1.00), 0.3.7-R5 0x9CED0 (1.00), 0.3.DL 0x9C950 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 640960,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9C7C0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 1 stack arg(s); same code as 0.3.7-R1 0x98870 (1.00), 0.3.7-R2 0x98910 (1.00), 0.3.7-R3-1 0x9C7C0 (1.00), 0.3.7-R4 0x9CF00 (1.00), 0.3.7-R5 0x9CED0 (1.00), 0.3.DL 0x9C950 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 640960,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 1 stack arg(s); same code as 0.3.7-R2 0x98910 (1.00), 0.3.7-R5 0x9CED0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 642816,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9C7C0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 1 stack arg(s); same code as 0.3.7-R1 0x98870 (1.00), 0.3.7-R2 0x98910 (1.00), 0.3.7-R3 0x9C7C0 (1.00), 0.3.7-R3-1 0x9C7C0 (1.00), 0.3.7-R5 0x9CED0 (1.00), 0.3.DL 0x9C950 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 642768,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98870 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 1 stack arg(s); same code as 0.3.7-R1 0x98870 (1.00), 0.3.7-R2 0x98910 (1.00), 0.3.7-R3 0x9C7C0 (1.00), 0.3.7-R3-1 0x9C7C0 (1.00), 0.3.7-R4 0x9CF00 (1.00), 0.3.DL 0x9C950 (1.00)"
         },
         "0.3.DL": {
           "rva": 641360,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9C7C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 1 stack arg(s); same code as 0.3.7-R1 0x98870 (1.00), 0.3.7-R2 0x98910 (1.00), 0.3.7-R3 0x9C7C0 (1.00), 0.3.7-R3-1 0x9C7C0 (1.00), 0.3.7-R4 0x9CF00 (1.00), 0.3.7-R5 0x9CED0 (1.00)"
@@ -5831,49 +5831,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 113728,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x1EFF0 (similarity 1.00; start (77 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1EFF0 (1.00), 0.3.7-R3-1 0x1EFF0 (1.00), 0.3.7-R4 0x1F6E0 (1.00), 0.3.DL 0x1F1F0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 113952,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x1BC40 (similarity 1.00); start (77 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BC40 (1.00), 0.3.7-R3 0x1EFF0 (1.00), 0.3.7-R3-1 0x1EFF0 (1.00), 0.3.7-R4 0x1F6E0 (1.00), 0.3.7-R5 0x1F730 (1.00), 0.3.DL 0x1F1F0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 126960,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x1EFF0 (similarity 1.00); start (84 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BC40 (1.00), 0.3.7-R2 0x1BD20 (1.00), 0.3.7-R3-1 0x1EFF0 (1.00), 0.3.7-R4 0x1F6E0 (1.00), 0.3.7-R5 0x1F730 (1.00), 0.3.DL 0x1F1F0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 126960,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (84 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x1BD20 (1.00), 0.3.7-R5 0x1F730 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 128736,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x1EFF0 (identical code at the same place between matched neighbours); start (84 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BC40 (1.00), 0.3.7-R2 0x1BD20 (1.00), 0.3.7-R3 0x1EFF0 (1.00), 0.3.7-R3-1 0x1EFF0 (1.00), 0.3.7-R5 0x1F730 (1.00), 0.3.DL 0x1F1F0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 128816,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x1BC40 (similarity 1.00; start (84 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BC40 (1.00), 0.3.7-R2 0x1BD20 (1.00), 0.3.7-R3 0x1EFF0 (1.00), 0.3.7-R3-1 0x1EFF0 (1.00), 0.3.7-R4 0x1F6E0 (1.00), 0.3.DL 0x1F1F0 (1.00)"
         },
         "0.3.DL": {
           "rva": 127472,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x1EFF0 (identical code at the same place between matched neighbours); start (84 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BC40 (1.00), 0.3.7-R2 0x1BD20 (1.00), 0.3.7-R3 0x1EFF0 (1.00), 0.3.7-R3-1 0x1EFF0 (1.00), 0.3.7-R4 0x1F6E0 (1.00), 0.3.7-R5 0x1F730 (1.00)"
@@ -5890,49 +5890,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 114144,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x1F190 (similarity 1.00; start (222 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x1F190 (1.00), 0.3.7-R3-1 0x1F190 (1.00), 0.3.7-R4 0x1F880 (1.00), 0.3.DL 0x1F390 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 114368,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x1BDE0 (similarity 1.00); start (229 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BDE0 (1.00), 0.3.7-R3 0x1F190 (1.00), 0.3.7-R3-1 0x1F190 (1.00), 0.3.7-R4 0x1F880 (1.00), 0.3.7-R5 0x1F8D0 (1.00), 0.3.DL 0x1F390 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 127376,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x1F190 (similarity 1.00); start (305 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BDE0 (1.00), 0.3.7-R2 0x1BEC0 (1.00), 0.3.7-R3-1 0x1F190 (1.00), 0.3.7-R4 0x1F880 (1.00), 0.3.7-R5 0x1F8D0 (1.00), 0.3.DL 0x1F390 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 127376,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (305 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x1BEC0 (1.00), 0.3.7-R5 0x1F8D0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 129152,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x1F190 (identical code at the same place between matched neighbours); start (305 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BDE0 (1.00), 0.3.7-R2 0x1BEC0 (1.00), 0.3.7-R3 0x1F190 (1.00), 0.3.7-R3-1 0x1F190 (1.00), 0.3.7-R5 0x1F8D0 (1.00), 0.3.DL 0x1F390 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 129232,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x1BDE0 (similarity 1.00; start (305 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BDE0 (1.00), 0.3.7-R2 0x1BEC0 (1.00), 0.3.7-R3 0x1F190 (1.00), 0.3.7-R3-1 0x1F190 (1.00), 0.3.7-R4 0x1F880 (1.00), 0.3.DL 0x1F390 (1.00)"
         },
         "0.3.DL": {
           "rva": 127888,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x1F190 (identical code at the same place between matched neighbours); start (305 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x1BDE0 (1.00), 0.3.7-R2 0x1BEC0 (1.00), 0.3.7-R3 0x1F190 (1.00), 0.3.7-R3-1 0x1F190 (1.00), 0.3.7-R4 0x1F880 (1.00), 0.3.7-R5 0x1F8D0 (1.00)"
@@ -6589,49 +6589,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 622576,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9BF40 (1.00), 0.3.7-R4 0x9C680 (1.00), 0.3.DL 0x9C0D0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 622736,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x97FF0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x97FF0 (1.00), 0.3.7-R3 0x9BF40 (1.00), 0.3.7-R3-1 0x9BF40 (1.00), 0.3.7-R4 0x9C680 (1.00), 0.3.7-R5 0x9C650 (1.00), 0.3.DL 0x9C0D0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 638784,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9BF40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x97FF0 (1.00), 0.3.7-R2 0x98090 (1.00), 0.3.7-R3-1 0x9BF40 (1.00), 0.3.7-R4 0x9C680 (1.00), 0.3.7-R5 0x9C650 (1.00), 0.3.DL 0x9C0D0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 638784,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x97FF0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x97FF0 (1.00), 0.3.7-R2 0x98090 (1.00), 0.3.7-R4 0x9C680 (1.00), 0.3.7-R5 0x9C650 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 640640,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9C650 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x97FF0 (1.00), 0.3.7-R2 0x98090 (1.00), 0.3.7-R3 0x9BF40 (1.00), 0.3.7-R3-1 0x9BF40 (1.00), 0.3.7-R5 0x9C650 (1.00), 0.3.DL 0x9C0D0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 640592,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x97FF0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x97FF0 (1.00), 0.3.7-R2 0x98090 (1.00), 0.3.7-R3 0x9BF40 (1.00), 0.3.7-R3-1 0x9BF40 (1.00), 0.3.DL 0x9C0D0 (1.00)"
         },
         "0.3.DL": {
           "rva": 639184,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9BF40 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x97FF0 (1.00), 0.3.7-R2 0x98090 (1.00), 0.3.7-R3 0x9BF40 (1.00), 0.3.7-R3-1 0x9BF40 (1.00), 0.3.7-R4 0x9C680 (1.00), 0.3.7-R5 0x9C650 (1.00)"
@@ -6648,49 +6648,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 622624,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9BF70 (1.00), 0.3.7-R4 0x9C6B0 (1.00), 0.3.DL 0x9C100 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 622784,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98020 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98020 (1.00), 0.3.7-R3 0x9BF70 (1.00), 0.3.7-R3-1 0x9BF70 (1.00), 0.3.7-R4 0x9C6B0 (1.00), 0.3.7-R5 0x9C680 (1.00), 0.3.DL 0x9C100 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 638832,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9BF70 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98020 (1.00), 0.3.7-R2 0x980C0 (1.00), 0.3.7-R3-1 0x9BF70 (1.00), 0.3.7-R4 0x9C6B0 (1.00), 0.3.7-R5 0x9C680 (1.00), 0.3.DL 0x9C100 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 638832,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98020 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98020 (1.00), 0.3.7-R2 0x980C0 (1.00), 0.3.7-R4 0x9C6B0 (1.00), 0.3.7-R5 0x9C680 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 640688,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9C680 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98020 (1.00), 0.3.7-R2 0x980C0 (1.00), 0.3.7-R3 0x9BF70 (1.00), 0.3.7-R3-1 0x9BF70 (1.00), 0.3.7-R5 0x9C680 (1.00), 0.3.DL 0x9C100 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 640640,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98020 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98020 (1.00), 0.3.7-R2 0x980C0 (1.00), 0.3.7-R3 0x9BF70 (1.00), 0.3.7-R3-1 0x9BF70 (1.00), 0.3.DL 0x9C100 (1.00)"
         },
         "0.3.DL": {
           "rva": 639232,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9BF70 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98020 (1.00), 0.3.7-R2 0x980C0 (1.00), 0.3.7-R3 0x9BF70 (1.00), 0.3.7-R3-1 0x9BF70 (1.00), 0.3.7-R4 0x9C6B0 (1.00), 0.3.7-R5 0x9C680 (1.00)"
@@ -6707,49 +6707,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 622688,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9BFB0 (1.00), 0.3.7-R4 0x9C6F0 (1.00), 0.3.DL 0x9C140 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 622848,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98060 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x98060 (1.00), 0.3.7-R3 0x9BFB0 (1.00), 0.3.7-R3-1 0x9BFB0 (1.00), 0.3.7-R4 0x9C6F0 (1.00), 0.3.7-R5 0x9C6C0 (1.00), 0.3.DL 0x9C140 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 638896,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9BFB0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x98060 (1.00), 0.3.7-R2 0x98100 (1.00), 0.3.7-R3-1 0x9BFB0 (1.00), 0.3.7-R4 0x9C6F0 (1.00), 0.3.7-R5 0x9C6C0 (1.00), 0.3.DL 0x9C140 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 638896,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98060 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x98060 (1.00), 0.3.7-R2 0x98100 (1.00), 0.3.7-R4 0x9C6F0 (1.00), 0.3.7-R5 0x9C6C0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 640752,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9C6C0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x98060 (1.00), 0.3.7-R2 0x98100 (1.00), 0.3.7-R3 0x9BFB0 (1.00), 0.3.7-R3-1 0x9BFB0 (1.00), 0.3.7-R5 0x9C6C0 (1.00), 0.3.DL 0x9C140 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 640704,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98060 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x98060 (1.00), 0.3.7-R2 0x98100 (1.00), 0.3.7-R3 0x9BFB0 (1.00), 0.3.7-R3-1 0x9BFB0 (1.00), 0.3.DL 0x9C140 (1.00)"
         },
         "0.3.DL": {
           "rva": 639296,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9BFB0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x98060 (1.00), 0.3.7-R2 0x98100 (1.00), 0.3.7-R3 0x9BFB0 (1.00), 0.3.7-R3-1 0x9BFB0 (1.00), 0.3.7-R4 0x9C6F0 (1.00), 0.3.7-R5 0x9C6C0 (1.00)"
@@ -6766,49 +6766,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 622672,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9BFA0 (1.00), 0.3.7-R4 0x9C6E0 (1.00), 0.3.DL 0x9C130 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 622832,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98050 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98050 (1.00), 0.3.7-R3 0x9BFA0 (1.00), 0.3.7-R3-1 0x9BFA0 (1.00), 0.3.7-R4 0x9C6E0 (1.00), 0.3.7-R5 0x9C6B0 (1.00), 0.3.DL 0x9C130 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 638880,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9BFA0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98050 (1.00), 0.3.7-R2 0x980F0 (1.00), 0.3.7-R3-1 0x9BFA0 (1.00), 0.3.7-R4 0x9C6E0 (1.00), 0.3.7-R5 0x9C6B0 (1.00), 0.3.DL 0x9C130 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 638880,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98050 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98050 (1.00), 0.3.7-R2 0x980F0 (1.00), 0.3.7-R4 0x9C6E0 (1.00), 0.3.7-R5 0x9C6B0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 640736,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9C6B0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98050 (1.00), 0.3.7-R2 0x980F0 (1.00), 0.3.7-R3 0x9BFA0 (1.00), 0.3.7-R3-1 0x9BFA0 (1.00), 0.3.7-R5 0x9C6B0 (1.00), 0.3.DL 0x9C130 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 640688,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x98050 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98050 (1.00), 0.3.7-R2 0x980F0 (1.00), 0.3.7-R3 0x9BFA0 (1.00), 0.3.7-R3-1 0x9BFA0 (1.00), 0.3.DL 0x9C130 (1.00)"
         },
         "0.3.DL": {
           "rva": 639280,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9BFA0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x98050 (1.00), 0.3.7-R2 0x980F0 (1.00), 0.3.7-R3 0x9BFA0 (1.00), 0.3.7-R3-1 0x9BFA0 (1.00), 0.3.7-R4 0x9C6E0 (1.00), 0.3.7-R5 0x9C6B0 (1.00)"
@@ -8232,7 +8232,7 @@
         },
         "0.3.7-R5": {
           "rva": 664160,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D880 (1.00), 0.3.7-R2 0x9D890 (1.00), 0.3.7-R3 0xA1B30 (1.00), 0.3.7-R3-1 0xA1B30 (1.00), 0.3.DL 0xA2080 (1.00)"
@@ -14999,7 +14999,7 @@
         },
         "0.3.DL": {
           "rva": 420176,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0x66E90 (1.00), 0.3.7-R5 0x66ED0 (1.00)"
@@ -19492,49 +19492,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 437936,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6EDB0 (1.00), 0.3.7-R4 0x6F4D0 (1.00), 0.3.DL 0x6EF40 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 438112,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x6AEB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6AEB0 (1.00), 0.3.7-R3 0x6EDB0 (1.00), 0.3.7-R3-1 0x6EDB0 (1.00), 0.3.7-R4 0x6F4D0 (1.00), 0.3.7-R5 0x6F500 (1.00), 0.3.DL 0x6EF40 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 454064,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x6EDB0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6AEB0 (1.00), 0.3.7-R2 0x6AF60 (1.00), 0.3.7-R3-1 0x6EDB0 (1.00), 0.3.7-R4 0x6F4D0 (1.00), 0.3.7-R5 0x6F500 (1.00), 0.3.DL 0x6EF40 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 454064,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x6AEB0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6AEB0 (1.00), 0.3.7-R2 0x6AF60 (1.00), 0.3.7-R4 0x6F4D0 (1.00), 0.3.7-R5 0x6F500 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 455888,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x6F500 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6AEB0 (1.00), 0.3.7-R2 0x6AF60 (1.00), 0.3.7-R3 0x6EDB0 (1.00), 0.3.7-R3-1 0x6EDB0 (1.00), 0.3.7-R5 0x6F500 (1.00), 0.3.DL 0x6EF40 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 455936,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x6AEB0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6AEB0 (1.00), 0.3.7-R2 0x6AF60 (1.00), 0.3.7-R3 0x6EDB0 (1.00), 0.3.7-R3-1 0x6EDB0 (1.00), 0.3.DL 0x6EF40 (1.00)"
         },
         "0.3.DL": {
           "rva": 454464,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x6EDB0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6AEB0 (1.00), 0.3.7-R2 0x6AF60 (1.00), 0.3.7-R3 0x6EDB0 (1.00), 0.3.7-R3-1 0x6EDB0 (1.00), 0.3.7-R4 0x6F4D0 (1.00), 0.3.7-R5 0x6F500 (1.00)"
@@ -21953,49 +21953,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 528432,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x84F40 (similarity 1.00; start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x84F40 (1.00), 0.3.7-R3-1 0x84F40 (1.00), 0.3.7-R4 0x85680 (1.00), 0.3.DL 0x850D0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 528592,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x81030 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x81030 (1.00), 0.3.7-R3 0x84F40 (1.00), 0.3.7-R3-1 0x84F40 (1.00), 0.3.7-R4 0x85680 (1.00), 0.3.7-R5 0x85650 (1.00), 0.3.DL 0x850D0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 544576,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x84F40 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x81030 (1.00), 0.3.7-R2 0x810D0 (1.00), 0.3.7-R3-1 0x84F40 (1.00), 0.3.7-R4 0x85680 (1.00), 0.3.7-R5 0x85650 (1.00), 0.3.DL 0x850D0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 544576,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x810D0 (1.00), 0.3.7-R5 0x85650 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 546432,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x84F40 (similarity 1.00; start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x81030 (1.00), 0.3.7-R2 0x810D0 (1.00), 0.3.7-R3 0x84F40 (1.00), 0.3.7-R3-1 0x84F40 (1.00), 0.3.7-R5 0x85650 (1.00), 0.3.DL 0x850D0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 546384,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x81030 (similarity 1.00; start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x81030 (1.00), 0.3.7-R2 0x810D0 (1.00), 0.3.7-R3 0x84F40 (1.00), 0.3.7-R3-1 0x84F40 (1.00), 0.3.7-R4 0x85680 (1.00), 0.3.DL 0x850D0 (1.00)"
         },
         "0.3.DL": {
           "rva": 544976,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x84F40 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x81030 (1.00), 0.3.7-R2 0x810D0 (1.00), 0.3.7-R3 0x84F40 (1.00), 0.3.7-R3-1 0x84F40 (1.00), 0.3.7-R4 0x85680 (1.00), 0.3.7-R5 0x85650 (1.00)"
@@ -22012,49 +22012,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 528224,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x84E70 (similarity 1.00; start (9 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x84E70 (1.00), 0.3.7-R3-1 0x84E70 (1.00), 0.3.7-R4 0x855B0 (1.00), 0.3.DL 0x85000 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 528384,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x80F60 (identical code at the same place between matched neighbours); start (9 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x80F60 (1.00), 0.3.7-R3 0x84E70 (1.00), 0.3.7-R3-1 0x84E70 (1.00), 0.3.7-R4 0x855B0 (1.00), 0.3.7-R5 0x85580 (1.00), 0.3.DL 0x85000 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 544368,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x84E70 (identical code at the same place between matched neighbours); start (9 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x80F60 (1.00), 0.3.7-R2 0x81000 (1.00), 0.3.7-R3-1 0x84E70 (1.00), 0.3.7-R4 0x855B0 (1.00), 0.3.7-R5 0x85580 (1.00), 0.3.DL 0x85000 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 544368,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (9 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R2 0x81000 (1.00), 0.3.7-R5 0x85580 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 546224,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x84E70 (similarity 1.00; start (9 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x80F60 (1.00), 0.3.7-R2 0x81000 (1.00), 0.3.7-R3 0x84E70 (1.00), 0.3.7-R3-1 0x84E70 (1.00), 0.3.7-R5 0x85580 (1.00), 0.3.DL 0x85000 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 546176,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x80F60 (similarity 1.00; start (9 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x80F60 (1.00), 0.3.7-R2 0x81000 (1.00), 0.3.7-R3 0x84E70 (1.00), 0.3.7-R3-1 0x84E70 (1.00), 0.3.7-R4 0x855B0 (1.00), 0.3.DL 0x85000 (1.00)"
         },
         "0.3.DL": {
           "rva": 544768,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x84E70 (identical code at the same place between matched neighbours); start (9 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x80F60 (1.00), 0.3.7-R2 0x81000 (1.00), 0.3.7-R3 0x84E70 (1.00), 0.3.7-R3-1 0x84E70 (1.00), 0.3.7-R4 0x855B0 (1.00), 0.3.7-R5 0x85580 (1.00)"
@@ -22071,49 +22071,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 542800,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x88760 (similarity 1.00; start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x88760 (1.00), 0.3.7-R3-1 0x88760 (1.00), 0.3.7-R4 0x88EA0 (1.00), 0.3.DL 0x888F0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 542960,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x84850 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x84850 (1.00), 0.3.7-R3 0x88760 (1.00), 0.3.7-R3-1 0x88760 (1.00), 0.3.7-R4 0x88EA0 (1.00), 0.3.7-R5 0x88E70 (1.00), 0.3.DL 0x888F0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 558944,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x88760 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x84850 (1.00), 0.3.7-R2 0x848F0 (1.00), 0.3.7-R3-1 0x88760 (1.00), 0.3.7-R4 0x88EA0 (1.00), 0.3.7-R5 0x88E70 (1.00), 0.3.DL 0x888F0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 558944,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R2 0x848F0 (1.00), 0.3.7-R5 0x88E70 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 560800,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x88760 (similarity 1.00; start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x84850 (1.00), 0.3.7-R2 0x848F0 (1.00), 0.3.7-R3 0x88760 (1.00), 0.3.7-R3-1 0x88760 (1.00), 0.3.7-R5 0x88E70 (1.00), 0.3.DL 0x888F0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 560752,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x84850 (similarity 1.00; start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x84850 (1.00), 0.3.7-R2 0x848F0 (1.00), 0.3.7-R3 0x88760 (1.00), 0.3.7-R3-1 0x88760 (1.00), 0.3.7-R4 0x88EA0 (1.00), 0.3.DL 0x888F0 (1.00)"
         },
         "0.3.DL": {
           "rva": 559344,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x88760 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x84850 (1.00), 0.3.7-R2 0x848F0 (1.00), 0.3.7-R3 0x88760 (1.00), 0.3.7-R3-1 0x88760 (1.00), 0.3.7-R4 0x88EA0 (1.00), 0.3.7-R5 0x88E70 (1.00)"
@@ -22130,49 +22130,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 549824,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x8A2E0 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x8A2E0 (1.00), 0.3.7-R3-1 0x8A2E0 (1.00), 0.3.7-R4 0x8AA20 (1.00), 0.3.DL 0x8A470 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 549984,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x863C0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x863C0 (1.00), 0.3.7-R3 0x8A2E0 (1.00), 0.3.7-R3-1 0x8A2E0 (1.00), 0.3.7-R4 0x8AA20 (1.00), 0.3.7-R5 0x8A9F0 (1.00), 0.3.DL 0x8A470 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 565984,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x8A2E0 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x863C0 (1.00), 0.3.7-R2 0x86460 (1.00), 0.3.7-R3-1 0x8A2E0 (1.00), 0.3.7-R4 0x8AA20 (1.00), 0.3.7-R5 0x8A9F0 (1.00), 0.3.DL 0x8A470 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 565984,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R2 0x86460 (1.00), 0.3.7-R5 0x8A9F0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 567840,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x8A2E0 (similarity 1.00; start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x863C0 (1.00), 0.3.7-R2 0x86460 (1.00), 0.3.7-R3 0x8A2E0 (1.00), 0.3.7-R3-1 0x8A2E0 (1.00), 0.3.7-R5 0x8A9F0 (1.00), 0.3.DL 0x8A470 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 567792,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x863C0 (similarity 1.00; start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x863C0 (1.00), 0.3.7-R2 0x86460 (1.00), 0.3.7-R3 0x8A2E0 (1.00), 0.3.7-R3-1 0x8A2E0 (1.00), 0.3.7-R4 0x8AA20 (1.00), 0.3.DL 0x8A470 (1.00)"
         },
         "0.3.DL": {
           "rva": 566384,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x8A2E0 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x863C0 (1.00), 0.3.7-R2 0x86460 (1.00), 0.3.7-R3 0x8A2E0 (1.00), 0.3.7-R3-1 0x8A2E0 (1.00), 0.3.7-R4 0x8AA20 (1.00), 0.3.7-R5 0x8A9F0 (1.00)"
@@ -23494,49 +23494,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 634320,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x9F080 (1.00), 0.3.7-R4 0x9F7C0 (1.00), 0.3.DL 0x9F5D0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 634480,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x9ADD0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9ADD0 (1.00), 0.3.7-R3 0x9F080 (1.00), 0.3.7-R3-1 0x9F080 (1.00), 0.3.7-R4 0x9F7C0 (1.00), 0.3.7-R5 0x9F790 (1.00), 0.3.DL 0x9F5D0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 651392,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9F080 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9ADD0 (1.00), 0.3.7-R2 0x9AE70 (1.00), 0.3.7-R3-1 0x9F080 (1.00), 0.3.7-R4 0x9F7C0 (1.00), 0.3.7-R5 0x9F790 (1.00), 0.3.DL 0x9F5D0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 651392,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x9ADD0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9ADD0 (1.00), 0.3.7-R2 0x9AE70 (1.00), 0.3.7-R4 0x9F7C0 (1.00), 0.3.7-R5 0x9F790 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 653248,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9F790 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9ADD0 (1.00), 0.3.7-R2 0x9AE70 (1.00), 0.3.7-R3 0x9F080 (1.00), 0.3.7-R3-1 0x9F080 (1.00), 0.3.7-R5 0x9F790 (1.00), 0.3.DL 0x9F5D0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 653200,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x9ADD0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9ADD0 (1.00), 0.3.7-R2 0x9AE70 (1.00), 0.3.7-R3 0x9F080 (1.00), 0.3.7-R3-1 0x9F080 (1.00), 0.3.DL 0x9F5D0 (1.00)"
         },
         "0.3.DL": {
           "rva": 652752,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9F080 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x9ADD0 (1.00), 0.3.7-R2 0x9AE70 (1.00), 0.3.7-R3 0x9F080 (1.00), 0.3.7-R3-1 0x9F080 (1.00), 0.3.7-R4 0x9F7C0 (1.00), 0.3.7-R5 0x9F790 (1.00)"
@@ -23553,49 +23553,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 634416,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R3 0x9F0E0 (1.00), 0.3.7-R4 0x9F820 (1.00), 0.3.DL 0x9F630 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 634576,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x9AE30 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x9AE30 (1.00), 0.3.7-R3 0x9F0E0 (1.00), 0.3.7-R3-1 0x9F0E0 (1.00), 0.3.7-R4 0x9F820 (1.00), 0.3.7-R5 0x9F7F0 (1.00), 0.3.DL 0x9F630 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 651488,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9F0E0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x9AE30 (1.00), 0.3.7-R2 0x9AED0 (1.00), 0.3.7-R3-1 0x9F0E0 (1.00), 0.3.7-R4 0x9F820 (1.00), 0.3.7-R5 0x9F7F0 (1.00), 0.3.DL 0x9F630 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 651488,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x9AE30 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x9AE30 (1.00), 0.3.7-R2 0x9AED0 (1.00), 0.3.7-R4 0x9F820 (1.00), 0.3.7-R5 0x9F7F0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 653344,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9F7F0 (similarity 1.00); start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x9AE30 (1.00), 0.3.7-R2 0x9AED0 (1.00), 0.3.7-R3 0x9F0E0 (1.00), 0.3.7-R3-1 0x9F0E0 (1.00), 0.3.7-R5 0x9F7F0 (1.00), 0.3.DL 0x9F630 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 653296,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x9AE30 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x9AE30 (1.00), 0.3.7-R2 0x9AED0 (1.00), 0.3.7-R3 0x9F0E0 (1.00), 0.3.7-R3-1 0x9F0E0 (1.00), 0.3.DL 0x9F630 (1.00)"
         },
         "0.3.DL": {
           "rva": 652848,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9F0E0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0x9AE30 (1.00), 0.3.7-R2 0x9AED0 (1.00), 0.3.7-R3 0x9F0E0 (1.00), 0.3.7-R3-1 0x9F0E0 (1.00), 0.3.7-R4 0x9F820 (1.00), 0.3.7-R5 0x9F7F0 (1.00)"
@@ -23676,49 +23676,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 634896,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding, standard prologue); ret 0x18 matches 2 stack arg(s); same code as 0.3.7-R3 0x9F2C0 (1.00), 0.3.7-R4 0x9FA00 (1.00), 0.3.DL 0x9F810 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 635056,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x9B010 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x18 matches 2 stack arg(s); same code as 0.3.7-R1 0x9B010 (1.00), 0.3.7-R3 0x9F2C0 (1.00), 0.3.7-R3-1 0x9F2C0 (1.00), 0.3.7-R4 0x9FA00 (1.00), 0.3.7-R5 0x9F9D0 (1.00), 0.3.DL 0x9F810 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 651968,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9F2C0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x18 matches 2 stack arg(s); same code as 0.3.7-R1 0x9B010 (1.00), 0.3.7-R2 0x9B0B0 (1.00), 0.3.7-R3-1 0x9F2C0 (1.00), 0.3.7-R4 0x9FA00 (1.00), 0.3.7-R5 0x9F9D0 (1.00), 0.3.DL 0x9F810 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 651968,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x9B010 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x18 matches 2 stack arg(s); same code as 0.3.7-R1 0x9B010 (1.00), 0.3.7-R2 0x9B0B0 (1.00), 0.3.7-R4 0x9FA00 (1.00), 0.3.7-R5 0x9F9D0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 653824,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9F9D0 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x18 matches 2 stack arg(s); same code as 0.3.7-R1 0x9B010 (1.00), 0.3.7-R2 0x9B0B0 (1.00), 0.3.7-R3 0x9F2C0 (1.00), 0.3.7-R3-1 0x9F2C0 (1.00), 0.3.7-R5 0x9F9D0 (1.00), 0.3.DL 0x9F810 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 653776,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x9B010 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x18 matches 2 stack arg(s); same code as 0.3.7-R1 0x9B010 (1.00), 0.3.7-R2 0x9B0B0 (1.00), 0.3.7-R3 0x9F2C0 (1.00), 0.3.7-R3-1 0x9F2C0 (1.00), 0.3.DL 0x9F810 (1.00)"
         },
         "0.3.DL": {
           "rva": 653328,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9F2C0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x18 matches 2 stack arg(s); same code as 0.3.7-R1 0x9B010 (1.00), 0.3.7-R2 0x9B0B0 (1.00), 0.3.7-R3 0x9F2C0 (1.00), 0.3.7-R3-1 0x9F2C0 (1.00), 0.3.7-R4 0x9FA00 (1.00), 0.3.7-R5 0x9F9D0 (1.00)"
@@ -24353,7 +24353,7 @@
         },
         "0.3.7-R5": {
           "rva": 440528,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.DL 0x6B310 (1.00)"
@@ -32229,7 +32229,7 @@
         },
         "0.3.7-R3-1": {
           "rva": 439216,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x67440 (1.00), 0.3.7-R2 0x67510 (1.00), 0.3.7-R4 0x6BAE0 (1.00), 0.3.7-R5 0x6BB20 (1.00)"
@@ -40572,49 +40572,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 46640,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xE0E0 (1.00), 0.3.7-R4 0xE410 (1.00), 0.3.DL 0xE2B0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 46608,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xB630 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB630 (1.00), 0.3.7-R3 0xE0E0 (1.00), 0.3.7-R3-1 0xE0E0 (1.00), 0.3.7-R4 0xE410 (1.00), 0.3.7-R5 0xE420 (1.00), 0.3.DL 0xE2B0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 57568,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xE0E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB630 (1.00), 0.3.7-R2 0xB610 (1.00), 0.3.7-R3-1 0xE0E0 (1.00), 0.3.7-R4 0xE410 (1.00), 0.3.7-R5 0xE420 (1.00), 0.3.DL 0xE2B0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 57568,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xB630 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB630 (1.00), 0.3.7-R2 0xB610 (1.00), 0.3.7-R4 0xE410 (1.00), 0.3.7-R5 0xE420 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 58384,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0xE420 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB630 (1.00), 0.3.7-R2 0xB610 (1.00), 0.3.7-R3 0xE0E0 (1.00), 0.3.7-R3-1 0xE0E0 (1.00), 0.3.7-R5 0xE420 (1.00), 0.3.DL 0xE2B0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 58400,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xB630 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB630 (1.00), 0.3.7-R2 0xB610 (1.00), 0.3.7-R3 0xE0E0 (1.00), 0.3.7-R3-1 0xE0E0 (1.00), 0.3.DL 0xE2B0 (1.00)"
         },
         "0.3.DL": {
           "rva": 58032,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xE0E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xB630 (1.00), 0.3.7-R2 0xB610 (1.00), 0.3.7-R3 0xE0E0 (1.00), 0.3.7-R3-1 0xE0E0 (1.00), 0.3.7-R4 0xE410 (1.00), 0.3.7-R5 0xE420 (1.00)"
@@ -40808,49 +40808,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 14880,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x3A20 (1.00), 0.3.7-R4 0x3B60 (1.00), 0.3.DL 0x3A70 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 14896,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x3A20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3A20 (1.00), 0.3.7-R3 0x3A20 (1.00), 0.3.7-R3-1 0x3A20 (1.00), 0.3.7-R4 0x3B60 (1.00), 0.3.7-R5 0x3B60 (1.00), 0.3.DL 0x3A70 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 14880,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x3A20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3A20 (1.00), 0.3.7-R2 0x3A30 (1.00), 0.3.7-R3-1 0x3A20 (1.00), 0.3.7-R4 0x3B60 (1.00), 0.3.7-R5 0x3B60 (1.00), 0.3.DL 0x3A70 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 14880,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x3A20 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3A20 (1.00), 0.3.7-R2 0x3A30 (1.00), 0.3.7-R4 0x3B60 (1.00), 0.3.7-R5 0x3B60 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 15200,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x3B60 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3A20 (1.00), 0.3.7-R2 0x3A30 (1.00), 0.3.7-R3 0x3A20 (1.00), 0.3.7-R3-1 0x3A20 (1.00), 0.3.7-R5 0x3B60 (1.00), 0.3.DL 0x3A70 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 15200,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x3A20 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3A20 (1.00), 0.3.7-R2 0x3A30 (1.00), 0.3.7-R3 0x3A20 (1.00), 0.3.7-R3-1 0x3A20 (1.00), 0.3.DL 0x3A70 (1.00)"
         },
         "0.3.DL": {
           "rva": 14960,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x3A20 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3A20 (1.00), 0.3.7-R2 0x3A30 (1.00), 0.3.7-R3 0x3A20 (1.00), 0.3.7-R3-1 0x3A20 (1.00), 0.3.7-R4 0x3B60 (1.00), 0.3.7-R5 0x3B60 (1.00)"
@@ -63959,49 +63959,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 692272,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xADF00 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.DL 0xAE390 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 692736,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA9030 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 712384,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xADF00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 712448,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0xA9200 (1.00), 0.3.7-R5 0xAE790 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 714656,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xADF00 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 714640,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA9030 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.DL 0xAE390 (1.00)"
         },
         "0.3.DL": {
           "rva": 713616,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xADF00 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00)"
@@ -64271,7 +64271,7 @@
           "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
-          "evidence": "auto: start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 2 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB350 (1.00): as close to 0.3.7-R3 CChat::~CChat (0x66C90)",
+          "evidence": "auto: start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 4 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB350 (1.00): as close to 0.3.7-R3 CChat::~CChat (0x66C90)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R2": {
@@ -64279,7 +64279,7 @@
           "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0xA64E0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 3 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840)",
+          "evidence": "auto: matched from 0.3.7-R1 0xA64E0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3": {
@@ -64287,7 +64287,7 @@
           "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0xAB390 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 3 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840)",
+          "evidence": "auto: matched from 0.3.7-R3-1 0xAB390 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3-1": {
@@ -64295,29 +64295,32 @@
           "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
-          "evidence": "auto: start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 2 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840)",
+          "evidence": "auto: start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 4 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R4": {
-          "rva": 703488,
-          "confidence": "verified",
-          "method": "call-pattern",
-          "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0xABBF0 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0xABBF0 (1.00), 0.3.DL 0xAB810 (1.00)"
-        },
-        "0.3.7-R5": {
-          "rva": 703472,
+          "rva": 703536,
           "confidence": "likely",
           "method": "call-pattern",
-          "source": "sampapi",
-          "evidence": "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.DL 0xAB810 (1.00)"
+          "source": "analysis",
+          "evidence": "auto: matched from 0.3.7-R5 0xABC20 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840)",
+          "note": "look-alike code; identity not settled"
+        },
+        "0.3.7-R5": {
+          "rva": 703520,
+          "confidence": "likely",
+          "method": "call-pattern",
+          "source": "analysis",
+          "evidence": "auto: matched from 0.3.7-R1 0xA64E0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840)",
+          "note": "look-alike code; identity not settled"
         },
         "0.3.DL": {
-          "rva": 702480,
-          "confidence": "verified",
+          "rva": 702528,
+          "confidence": "likely",
           "method": "call-pattern",
-          "source": "sampapi",
-          "evidence": "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0xABC00 (1.00), 0.3.7-R5 0xABBF0 (1.00)"
+          "source": "analysis",
+          "evidence": "auto: matched from 0.3.7-R3-1 0xAB390 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840)",
+          "note": "look-alike code; identity not settled"
         }
       }
     },
@@ -68394,49 +68397,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 696416,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (9 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.DL 0xAF390 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 696880,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xAA060 (similarity 1.00); start (9 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.7-R5 0xAF790 (1.00), 0.3.DL 0xAF390 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 716480,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xAEF00 (similarity 1.00); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.7-R5 0xAF790 (1.00), 0.3.DL 0xAF390 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 716544,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xAA060 (identical code at the same place between matched neighbours); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.7-R5 0xAF790 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 718752,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0xAF790 (similarity 1.00); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.7-R5 0xAF790 (1.00), 0.3.DL 0xAF390 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 718736,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xAA060 (identical code at the same place between matched neighbours); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.DL 0xAF390 (1.00)"
         },
         "0.3.DL": {
           "rva": 717712,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xAEF00 (identical code at the same place between matched neighbours); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.7-R5 0xAF790 (1.00)"
@@ -68630,49 +68633,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 681776,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (39 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.DL 0xABA90 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 682240,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA6730 (similarity 1.00); start (40 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.7-R5 0xABE70 (1.00), 0.3.DL 0xABA90 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 701856,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xAB5E0 (similarity 1.00); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.7-R5 0xABE70 (1.00), 0.3.DL 0xABA90 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 701920,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA6730 (identical code at the same place between matched neighbours); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.7-R5 0xABE70 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 704128,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0xABE70 (identical code at the same place between matched neighbours); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.7-R5 0xABE70 (1.00), 0.3.DL 0xABA90 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 704112,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA6730 (identical code at the same place between matched neighbours); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.DL 0xABA90 (1.00)"
         },
         "0.3.DL": {
           "rva": 703120,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xAB5E0 (identical code at the same place between matched neighbours); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.7-R5 0xABE70 (1.00)"
@@ -68807,49 +68810,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 682496,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB870 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.DL 0xABD60 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 682960,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA6A00 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R3 0xAB870 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.7-R5 0xAC140 (1.00), 0.3.DL 0xABD60 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 702576,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xAB8B0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.7-R5 0xAC140 (1.00), 0.3.DL 0xABD60 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 702640,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA6A00 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.7-R5 0xAC140 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 704848,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0xAC140 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R3 0xAB870 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.7-R5 0xAC140 (1.00), 0.3.DL 0xABD60 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 704832,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA6A00 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R3 0xAB870 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.DL 0xABD60 (1.00)"
         },
         "0.3.DL": {
           "rva": 703840,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xAB8B0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R3 0xAB870 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.7-R5 0xAC140 (1.00)"
@@ -69692,49 +69695,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 684928,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.DL 0xAC6E0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 685392,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA7380 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.7-R5 0xACAC0 (1.00), 0.3.DL 0xAC6E0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 705008,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xAC230 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.7-R5 0xACAC0 (1.00), 0.3.DL 0xAC6E0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 705072,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA7380 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.7-R5 0xACAC0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 707280,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0xACAC0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.7-R5 0xACAC0 (1.00), 0.3.DL 0xAC6E0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 707264,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xA7380 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.DL 0xAC6E0 (1.00)"
         },
         "0.3.DL": {
           "rva": 706272,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xAC230 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.7-R5 0xACAC0 (1.00)"
@@ -74198,49 +74201,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 46784,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.DL 0xE340 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 46752,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xB6C0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00), 0.3.DL 0xE340 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 57712,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xE170 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00), 0.3.DL 0xE340 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 57712,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xB6C0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 58528,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0xE4B0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R5 0xE4B0 (1.00), 0.3.DL 0xE340 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 58544,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xB6C0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.DL 0xE340 (1.00)"
         },
         "0.3.DL": {
           "rva": 58176,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xE170 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00)"
@@ -76903,7 +76906,7 @@
         },
         "0.3.7-R3-1": {
           "rva": 86912,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R4 0x15880 (1.00), 0.3.7-R5 0x158D0 (1.00)"
@@ -76917,14 +76920,14 @@
         },
         "0.3.7-R5": {
           "rva": 88272,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15380 (1.00), 0.3.7-R3-1 0x15380 (1.00)"
         },
         "0.3.DL": {
           "rva": 87552,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x121D0 (1.00), 0.3.7-R2 0x12300 (1.00)"
@@ -96618,49 +96621,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 628448,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 3 stack arg(s); same code as 0.3.7-R3 0x9D990 (1.00), 0.3.7-R4 0x9E0D0 (1.00), 0.3.DL 0x9DEE0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 628608,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x996E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 3 stack arg(s); same code as 0.3.7-R1 0x996E0 (1.00), 0.3.7-R3 0x9D990 (1.00), 0.3.7-R3-1 0x9D990 (1.00), 0.3.7-R4 0x9E0D0 (1.00), 0.3.7-R5 0x9E0A0 (1.00), 0.3.DL 0x9DEE0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 645520,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9D990 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 3 stack arg(s); same code as 0.3.7-R1 0x996E0 (1.00), 0.3.7-R2 0x99780 (1.00), 0.3.7-R3-1 0x9D990 (1.00), 0.3.7-R4 0x9E0D0 (1.00), 0.3.7-R5 0x9E0A0 (1.00), 0.3.DL 0x9DEE0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 645520,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x996E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 3 stack arg(s); same code as 0.3.7-R1 0x996E0 (1.00), 0.3.7-R2 0x99780 (1.00), 0.3.7-R4 0x9E0D0 (1.00), 0.3.7-R5 0x9E0A0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 647376,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9E0A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 3 stack arg(s); same code as 0.3.7-R1 0x996E0 (1.00), 0.3.7-R2 0x99780 (1.00), 0.3.7-R3 0x9D990 (1.00), 0.3.7-R3-1 0x9D990 (1.00), 0.3.7-R5 0x9E0A0 (1.00), 0.3.DL 0x9DEE0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 647328,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x996E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 3 stack arg(s); same code as 0.3.7-R1 0x996E0 (1.00), 0.3.7-R2 0x99780 (1.00), 0.3.7-R3 0x9D990 (1.00), 0.3.7-R3-1 0x9D990 (1.00), 0.3.DL 0x9DEE0 (1.00)"
         },
         "0.3.DL": {
           "rva": 646880,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9D990 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 3 stack arg(s); same code as 0.3.7-R1 0x996E0 (1.00), 0.3.7-R2 0x99780 (1.00), 0.3.7-R3 0x9D990 (1.00), 0.3.7-R3-1 0x9D990 (1.00), 0.3.7-R4 0x9E0D0 (1.00), 0.3.7-R5 0x9E0A0 (1.00)"
@@ -96677,49 +96680,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 628480,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9D9B0 (1.00), 0.3.7-R4 0x9E0F0 (1.00), 0.3.DL 0x9DF00 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 628640,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x99700 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99700 (1.00), 0.3.7-R3 0x9D9B0 (1.00), 0.3.7-R3-1 0x9D9B0 (1.00), 0.3.7-R4 0x9E0F0 (1.00), 0.3.7-R5 0x9E0C0 (1.00), 0.3.DL 0x9DF00 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 645552,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9D9B0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99700 (1.00), 0.3.7-R2 0x997A0 (1.00), 0.3.7-R3-1 0x9D9B0 (1.00), 0.3.7-R4 0x9E0F0 (1.00), 0.3.7-R5 0x9E0C0 (1.00), 0.3.DL 0x9DF00 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 645552,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x99700 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99700 (1.00), 0.3.7-R2 0x997A0 (1.00), 0.3.7-R4 0x9E0F0 (1.00), 0.3.7-R5 0x9E0C0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 647408,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9E0C0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99700 (1.00), 0.3.7-R2 0x997A0 (1.00), 0.3.7-R3 0x9D9B0 (1.00), 0.3.7-R3-1 0x9D9B0 (1.00), 0.3.7-R5 0x9E0C0 (1.00), 0.3.DL 0x9DF00 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 647360,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x99700 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99700 (1.00), 0.3.7-R2 0x997A0 (1.00), 0.3.7-R3 0x9D9B0 (1.00), 0.3.7-R3-1 0x9D9B0 (1.00), 0.3.DL 0x9DF00 (1.00)"
         },
         "0.3.DL": {
           "rva": 646912,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9D9B0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99700 (1.00), 0.3.7-R2 0x997A0 (1.00), 0.3.7-R3 0x9D9B0 (1.00), 0.3.7-R3-1 0x9D9B0 (1.00), 0.3.7-R4 0x9E0F0 (1.00), 0.3.7-R5 0x9E0C0 (1.00)"
@@ -100051,49 +100054,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 710000,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.DL 0xA6F70 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 710464,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xAD570 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.7-R5 0xA7230 (1.00), 0.3.DL 0xA6F70 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 682672,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.7-R5 0xA7230 (1.00), 0.3.DL 0xA6F70 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 682736,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R2 0xAD740 (1.00), 0.3.7-R5 0xA7230 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 684608,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R5 0xA7230 (1.00), 0.3.DL 0xA6F70 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 684592,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0xAD570 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.DL 0xA6F70 (1.00)"
         },
         "0.3.DL": {
           "rva": 683888,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.7-R5 0xA7230 (1.00)"
@@ -100110,49 +100113,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 251104,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x40890 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.DL 0x40A90 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 251328,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x3D4E0 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.7-R5 0x40FD0 (1.00), 0.3.DL 0x40A90 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 264336,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x40890 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.7-R5 0x40FD0 (1.00), 0.3.DL 0x40A90 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 264336,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R5 0x40FD0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 266112,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x40890 (identical code at the same place between matched neighbours); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R5 0x40FD0 (1.00), 0.3.DL 0x40A90 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 266192,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x3D4E0 (similarity 1.00); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.DL 0x40A90 (1.00)"
         },
         "0.3.DL": {
           "rva": 264848,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x40890 (identical code at the same place between matched neighbours); start (2 direct call(s), 1 absolute reference(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x3D4E0 (1.00), 0.3.7-R2 0x3D5C0 (1.00), 0.3.7-R3 0x40890 (1.00), 0.3.7-R3-1 0x40890 (1.00), 0.3.7-R4 0x40F80 (1.00), 0.3.7-R5 0x40FD0 (1.00)"
@@ -100169,49 +100172,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 226032,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x3A6A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 3 stack arg(s); same code as 0.3.7-R3 0x3A6A0 (1.00), 0.3.7-R3-1 0x3A6A0 (1.00), 0.3.7-R4 0x3AD90 (1.00), 0.3.DL 0x3A8A0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 226256,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x372F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 3 stack arg(s); same code as 0.3.7-R1 0x372F0 (1.00), 0.3.7-R3 0x3A6A0 (1.00), 0.3.7-R3-1 0x3A6A0 (1.00), 0.3.7-R4 0x3AD90 (1.00), 0.3.7-R5 0x3ADE0 (1.00), 0.3.DL 0x3A8A0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 239264,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x3A6A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 3 stack arg(s); same code as 0.3.7-R1 0x372F0 (1.00), 0.3.7-R2 0x373D0 (1.00), 0.3.7-R3-1 0x3A6A0 (1.00), 0.3.7-R4 0x3AD90 (1.00), 0.3.7-R5 0x3ADE0 (1.00), 0.3.DL 0x3A8A0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 239264,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 3 stack arg(s); same code as 0.3.7-R2 0x373D0 (1.00), 0.3.7-R5 0x3ADE0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 241040,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x3A6A0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 3 stack arg(s); same code as 0.3.7-R1 0x372F0 (1.00), 0.3.7-R2 0x373D0 (1.00), 0.3.7-R3 0x3A6A0 (1.00), 0.3.7-R3-1 0x3A6A0 (1.00), 0.3.7-R5 0x3ADE0 (1.00), 0.3.DL 0x3A8A0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 241120,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x372F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 3 stack arg(s); same code as 0.3.7-R1 0x372F0 (1.00), 0.3.7-R2 0x373D0 (1.00), 0.3.7-R3 0x3A6A0 (1.00), 0.3.7-R3-1 0x3A6A0 (1.00), 0.3.7-R4 0x3AD90 (1.00), 0.3.DL 0x3A8A0 (1.00)"
         },
         "0.3.DL": {
           "rva": 239776,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x3A6A0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x10 matches 3 stack arg(s); same code as 0.3.7-R1 0x372F0 (1.00), 0.3.7-R2 0x373D0 (1.00), 0.3.7-R3 0x3A6A0 (1.00), 0.3.7-R3-1 0x3A6A0 (1.00), 0.3.7-R4 0x3AD90 (1.00), 0.3.7-R5 0x3ADE0 (1.00)"
@@ -101390,49 +101393,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 329392,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53A60 (similarity 1.00); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3 0x53A60 (1.00), 0.3.7-R3-1 0x53A60 (1.00), 0.3.7-R4 0x54150 (1.00), 0.3.DL 0x53C60 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 329616,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x506B0 (similarity 1.00); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x506B0 (1.00), 0.3.7-R3 0x53A60 (1.00), 0.3.7-R3-1 0x53A60 (1.00), 0.3.7-R4 0x54150 (1.00), 0.3.7-R5 0x541A0 (1.00), 0.3.DL 0x53C60 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 342624,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53A60 (similarity 1.00); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x506B0 (1.00), 0.3.7-R2 0x50790 (1.00), 0.3.7-R3-1 0x53A60 (1.00), 0.3.7-R4 0x54150 (1.00), 0.3.7-R5 0x541A0 (1.00), 0.3.DL 0x53C60 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 342624,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R2 0x50790 (1.00), 0.3.7-R5 0x541A0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 344400,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53A60 (identical code at the same place between matched neighbours); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x506B0 (1.00), 0.3.7-R2 0x50790 (1.00), 0.3.7-R3 0x53A60 (1.00), 0.3.7-R3-1 0x53A60 (1.00), 0.3.7-R5 0x541A0 (1.00), 0.3.DL 0x53C60 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 344480,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x506B0 (similarity 1.00); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x506B0 (1.00), 0.3.7-R2 0x50790 (1.00), 0.3.7-R3 0x53A60 (1.00), 0.3.7-R3-1 0x53A60 (1.00), 0.3.7-R4 0x54150 (1.00), 0.3.DL 0x53C60 (1.00)"
         },
         "0.3.DL": {
           "rva": 343136,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53A60 (identical code at the same place between matched neighbours); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x506B0 (1.00), 0.3.7-R2 0x50790 (1.00), 0.3.7-R3 0x53A60 (1.00), 0.3.7-R3-1 0x53A60 (1.00), 0.3.7-R4 0x54150 (1.00), 0.3.7-R5 0x541A0 (1.00)"
@@ -101449,49 +101452,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 329696,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53B90 (similarity 1.00); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R3 0x53B90 (1.00), 0.3.7-R3-1 0x53B90 (1.00), 0.3.7-R4 0x54280 (1.00), 0.3.DL 0x53D90 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 329920,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x507E0 (similarity 1.00); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x507E0 (1.00), 0.3.7-R3 0x53B90 (1.00), 0.3.7-R3-1 0x53B90 (1.00), 0.3.7-R4 0x54280 (1.00), 0.3.7-R5 0x542D0 (1.00), 0.3.DL 0x53D90 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 342928,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53B90 (similarity 1.00); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x507E0 (1.00), 0.3.7-R2 0x508C0 (1.00), 0.3.7-R3-1 0x53B90 (1.00), 0.3.7-R4 0x54280 (1.00), 0.3.7-R5 0x542D0 (1.00), 0.3.DL 0x53D90 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 342928,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "moonsamp",
           "evidence": "auto: start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R2 0x508C0 (1.00), 0.3.7-R5 0x542D0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 344704,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53B90 (identical code at the same place between matched neighbours); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x507E0 (1.00), 0.3.7-R2 0x508C0 (1.00), 0.3.7-R3 0x53B90 (1.00), 0.3.7-R3-1 0x53B90 (1.00), 0.3.7-R5 0x542D0 (1.00), 0.3.DL 0x53D90 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 344784,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x507E0 (similarity 1.00); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x507E0 (1.00), 0.3.7-R2 0x508C0 (1.00), 0.3.7-R3 0x53B90 (1.00), 0.3.7-R3-1 0x53B90 (1.00), 0.3.7-R4 0x54280 (1.00), 0.3.DL 0x53D90 (1.00)"
         },
         "0.3.DL": {
           "rva": 343440,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53B90 (identical code at the same place between matched neighbours); start (17 direct call(s), 16-byte aligned after padding); ret 0x10 matches 4 stack arg(s); same code as 0.3.7-R1 0x507E0 (1.00), 0.3.7-R2 0x508C0 (1.00), 0.3.7-R3 0x53B90 (1.00), 0.3.7-R3-1 0x53B90 (1.00), 0.3.7-R4 0x54280 (1.00), 0.3.7-R5 0x542D0 (1.00)"
@@ -101508,49 +101511,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 330656,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53F50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x53F50 (1.00), 0.3.7-R3-1 0x53F50 (1.00), 0.3.7-R4 0x54640 (1.00), 0.3.DL 0x54150 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 330880,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x50BA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50BA0 (1.00), 0.3.7-R3 0x53F50 (1.00), 0.3.7-R3-1 0x53F50 (1.00), 0.3.7-R4 0x54640 (1.00), 0.3.7-R5 0x54690 (1.00), 0.3.DL 0x54150 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 343888,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53F50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50BA0 (1.00), 0.3.7-R2 0x50C80 (1.00), 0.3.7-R3-1 0x53F50 (1.00), 0.3.7-R4 0x54640 (1.00), 0.3.7-R5 0x54690 (1.00), 0.3.DL 0x54150 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 343888,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x50C80 (1.00), 0.3.7-R5 0x54690 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 345664,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53F50 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50BA0 (1.00), 0.3.7-R2 0x50C80 (1.00), 0.3.7-R3 0x53F50 (1.00), 0.3.7-R3-1 0x53F50 (1.00), 0.3.7-R5 0x54690 (1.00), 0.3.DL 0x54150 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 345744,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x50BA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50BA0 (1.00), 0.3.7-R2 0x50C80 (1.00), 0.3.7-R3 0x53F50 (1.00), 0.3.7-R3-1 0x53F50 (1.00), 0.3.7-R4 0x54640 (1.00), 0.3.DL 0x54150 (1.00)"
         },
         "0.3.DL": {
           "rva": 344400,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53F50 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50BA0 (1.00), 0.3.7-R2 0x50C80 (1.00), 0.3.7-R3 0x53F50 (1.00), 0.3.7-R3-1 0x53F50 (1.00), 0.3.7-R4 0x54640 (1.00), 0.3.7-R5 0x54690 (1.00)"
@@ -101567,49 +101570,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 330800,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53FE0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x53FE0 (1.00), 0.3.7-R3-1 0x53FE0 (1.00), 0.3.7-R4 0x546D0 (1.00), 0.3.DL 0x541E0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 331024,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x50C30 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50C30 (1.00), 0.3.7-R3 0x53FE0 (1.00), 0.3.7-R3-1 0x53FE0 (1.00), 0.3.7-R4 0x546D0 (1.00), 0.3.7-R5 0x54720 (1.00), 0.3.DL 0x541E0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 344032,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53FE0 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50C30 (1.00), 0.3.7-R2 0x50D10 (1.00), 0.3.7-R3-1 0x53FE0 (1.00), 0.3.7-R4 0x546D0 (1.00), 0.3.7-R5 0x54720 (1.00), 0.3.DL 0x541E0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 344032,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x50D10 (1.00), 0.3.7-R5 0x54720 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 345808,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53FE0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50C30 (1.00), 0.3.7-R2 0x50D10 (1.00), 0.3.7-R3 0x53FE0 (1.00), 0.3.7-R3-1 0x53FE0 (1.00), 0.3.7-R5 0x54720 (1.00), 0.3.DL 0x541E0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 345888,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x50C30 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50C30 (1.00), 0.3.7-R2 0x50D10 (1.00), 0.3.7-R3 0x53FE0 (1.00), 0.3.7-R3-1 0x53FE0 (1.00), 0.3.7-R4 0x546D0 (1.00), 0.3.DL 0x541E0 (1.00)"
         },
         "0.3.DL": {
           "rva": 344544,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x53FE0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x50C30 (1.00), 0.3.7-R2 0x50D10 (1.00), 0.3.7-R3 0x53FE0 (1.00), 0.3.7-R3-1 0x53FE0 (1.00), 0.3.7-R4 0x546D0 (1.00), 0.3.7-R5 0x54720 (1.00)"
@@ -101865,49 +101868,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 628496,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.DL 0x9DF10 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 628656,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x99710 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.7-R5 0x9E0D0 (1.00), 0.3.DL 0x9DF10 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 645568,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9D9C0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.7-R5 0x9E0D0 (1.00), 0.3.DL 0x9DF10 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 645568,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x99710 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.7-R5 0x9E0D0 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 647424,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9E0D0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.7-R5 0x9E0D0 (1.00), 0.3.DL 0x9DF10 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 647376,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x99710 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.DL 0x9DF10 (1.00)"
         },
         "0.3.DL": {
           "rva": 646928,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9D9C0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.7-R5 0x9E0D0 (1.00)"
@@ -101924,49 +101927,49 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 629456,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "sampapi",
           "evidence": "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.DL 0x9E2D0 (1.00)"
         },
         "0.3.7-R2": {
           "rva": 629616,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x99AD0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.7-R5 0x9E490 (1.00), 0.3.DL 0x9E2D0 (1.00)"
         },
         "0.3.7-R3": {
           "rva": 646528,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9DD80 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.7-R5 0x9E490 (1.00), 0.3.DL 0x9E2D0 (1.00)"
         },
         "0.3.7-R3-1": {
           "rva": 646528,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x99AD0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.7-R5 0x9E490 (1.00)"
         },
         "0.3.7-R4": {
           "rva": 648384,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R5 0x9E490 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.7-R5 0x9E490 (1.00), 0.3.DL 0x9E2D0 (1.00)"
         },
         "0.3.7-R5": {
           "rva": 648336,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R1 0x99AD0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.DL 0x9E2D0 (1.00)"
         },
         "0.3.DL": {
           "rva": 647888,
-          "confidence": "verified",
+          "confidence": "likely",
           "method": "call-pattern",
           "source": "analysis",
           "evidence": "auto: matched from 0.3.7-R3-1 0x9DD80 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.7-R5 0x9E490 (1.00)"

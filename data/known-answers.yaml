@@ -50,6 +50,8 @@ answers:
 - {type: CHelpDialog, section: functions, item: CHelpDialog, version: 0.3.7-R5, value: 0x6BB20, wrong: 0x83D0}
 - {type: CPed, section: functions, item: GetBonePosition, version: 0.3.7-R1, value: 0xA8D20, wrong: 0xA8D70}
 - {type: CFonts, section: functions, item: OnLostDevice, version: 0.3.7-R5, value: 0x6B180, wrong: 0x70EA0}
+- {type: CPed, section: functions, item: GetAim, version: 0.3.7-R5, value: 0xABC20, wrong: 0xABBF0}
+- {type: CPed, section: functions, item: GetAim, version: 0.3.DL, value: 0xAB840, wrong: 0xAB810}
 - {type: CDialog, section: size, version: 0.3.7-R1, value: 0x29D, wrong: 0x85}
 - {type: CDialog, section: size, version: 0.3.DL, value: 0x29D, wrong: 0x85}
 - {type: CRemotePlayer, section: size, version: 0.3.DL, value: 0x1FD, wrong: 0x2BD}

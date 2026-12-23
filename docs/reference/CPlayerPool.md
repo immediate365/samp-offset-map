@@ -37,7 +37,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `IsConnected` | `0x10B0` | `0x10B0` | `0x10B0` | `0x10B0` | `0x10B0` | `0x10B0` | `0x10B0` |
 | `IsNPC` | `0xB680` ~ | `0xB660` ~ | `0xE130` ~ | `0xE130` ~ | `0xE460` ~ | `0xE470` ~ | `0xE300` ~ |
 | `SetPing` | `0xB6F0` | `0xB6E0` | `0xE1B0` | `0xE1B0` | `0xE4D0` | `0xE4F0` | `0xE380` |
-| `SetScore` | `0xB6C0` | `0xB6A0` | `0xE170` | `0xE170` | `0xE4A0` | `0xE4B0` | `0xE340` |
+| `SetScore` | `0xB6C0` ~ | `0xB6A0` ~ | `0xE170` ~ | `0xE170` ~ | `0xE4A0` ~ | `0xE4B0` ~ | `0xE340` ~ |
 | `GetLocalPlayer` | `0x1A30` | `0x1A40` | `0x1A30` | `0x1A30` | `0x1A40` | `0x1A40` | `0x1A80` |
 | `GetScore` | `0x6A190` | `0x6A260` | `0x6E0E0` | `0x6E0E0` | `0x6E810` | `0x6E850` | `0x6E290` |
 | `GetPing` | `0x6A1C0` ~ | `0x6A280` ~ | `0x6E110` ~ | `0x6E110` ~ | `0x6E840` ~ | `0x6E880` ~ | `0x6E2B0` ~ |
@@ -375,13 +375,13 @@ Signature: `void __thiscall(CPlayerPool* this, ID nId, int nValue)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xB6C0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.DL 0xE340 (1.00) |
-| 0.3.7-R2 | `0xB6A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB6C0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00), 0.3.DL 0xE340 (1.00) |
-| 0.3.7-R3 | `0xE170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xE170 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00), 0.3.DL 0xE340 (1.00) |
-| 0.3.7-R3-1 | `0xE170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB6C0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00) |
-| 0.3.7-R4 | `0xE4A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xE4B0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R5 0xE4B0 (1.00), 0.3.DL 0xE340 (1.00) |
-| 0.3.7-R5 | `0xE4B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB6C0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.DL 0xE340 (1.00) |
-| 0.3.DL | `0xE340` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xE170 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00) |
+| 0.3.7-R1 | `0xB6C0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.DL 0xE340 (1.00) |
+| 0.3.7-R2 | `0xB6A0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB6C0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00), 0.3.DL 0xE340 (1.00) |
+| 0.3.7-R3 | `0xE170` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xE170 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00), 0.3.DL 0xE340 (1.00) |
+| 0.3.7-R3-1 | `0xE170` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB6C0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00) |
+| 0.3.7-R4 | `0xE4A0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xE4B0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R5 0xE4B0 (1.00), 0.3.DL 0xE340 (1.00) |
+| 0.3.7-R5 | `0xE4B0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xB6C0 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.DL 0xE340 (1.00) |
+| 0.3.DL | `0xE340` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xE170 (similarity 1.00; start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xB6C0 (1.00), 0.3.7-R2 0xB6A0 (1.00), 0.3.7-R3 0xE170 (1.00), 0.3.7-R3-1 0xE170 (1.00), 0.3.7-R4 0xE4A0 (1.00), 0.3.7-R5 0xE4B0 (1.00) |
 
 ### `CPlayerPool::GetLocalPlayer`
 

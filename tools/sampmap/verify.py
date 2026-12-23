@@ -55,6 +55,19 @@ def matched_origin(entry: dict) -> str | None:
     return p.split()[3] if p else None
 
 
+def independent(entries: dict[str, dict], builds) -> set[str]:
+    """The builds whose values the values of `builds` come from: an entry matched from another
+    build repeats that build's value, so R5 and an R4 entry matched from it count once."""
+    roots = set()
+    for v in builds:
+        seen = {v}
+        while (origin := matched_origin(entries.get(v, {}))) and origin not in seen:
+            v = origin
+            seen.add(v)
+        roots.add(v)
+    return roots
+
+
 def _h(v: int) -> str:
     return f"0x{v:X}"
 
@@ -226,7 +239,8 @@ def check_function(ctx: Context, cls: str, item: dict, rva: int) -> Result:
         ok = [m for m in distinct_matches if m[0] == origin and m[2] >= 0.9]
         if ok and src.get("confidence") == "verified":
             return Result("verified", "call-pattern", evidence)
-    if len(distinct_matches) >= 2:
+    entries = ctx.entries[(cls, item["name"])]
+    if len(independent(entries, [m[0] for m in distinct_matches])) >= 2:
         return Result("verified", "call-pattern", evidence)
     if matches or (stack_ok and expected):
         note = None if distinct_matches or not matches else "look-alike code; identity not settled"

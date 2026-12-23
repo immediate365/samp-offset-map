@@ -11,7 +11,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `Get` | `0xAD570` | `0xAD740` | `0xA6AB0` | `0xA6AF0` | `0xA7240` | `0xA7230` | `0xA6F70` |
+| `Get` | `0xAD570` ~ | `0xAD740` ~ | `0xA6AB0` ~ | `0xA6AF0` ~ | `0xA7240` ~ | `0xA7230` ~ | `0xA6F70` ~ |
 
 <details><summary>Details</summary>
 
@@ -23,12 +23,12 @@ Signature: `unsigned long __stdcall(unsigned int nId)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xAD570` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.DL 0xA6F70 (1.00) |
-| 0.3.7-R2 | `0xAD740` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAD570 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.7-R5 0xA7230 (1.00), 0.3.DL 0xA6F70 (1.00) |
-| 0.3.7-R3 | `0xA6AB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.7-R5 0xA7230 (1.00), 0.3.DL 0xA6F70 (1.00) |
-| 0.3.7-R3-1 | `0xA6AF0` | verified | call-pattern | moonsamp | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R2 0xAD740 (1.00), 0.3.7-R5 0xA7230 (1.00) |
-| 0.3.7-R4 | `0xA7240` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R5 0xA7230 (1.00), 0.3.DL 0xA6F70 (1.00) |
-| 0.3.7-R5 | `0xA7230` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAD570 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.DL 0xA6F70 (1.00) |
-| 0.3.DL | `0xA6F70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.7-R5 0xA7230 (1.00) |
+| 0.3.7-R1 | `0xAD570` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.DL 0xA6F70 (1.00) |
+| 0.3.7-R2 | `0xAD740` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAD570 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.7-R5 0xA7230 (1.00), 0.3.DL 0xA6F70 (1.00) |
+| 0.3.7-R3 | `0xA6AB0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.7-R5 0xA7230 (1.00), 0.3.DL 0xA6F70 (1.00) |
+| 0.3.7-R3-1 | `0xA6AF0` | likely | call-pattern | moonsamp | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R2 0xAD740 (1.00), 0.3.7-R5 0xA7230 (1.00) |
+| 0.3.7-R4 | `0xA7240` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R5 0xA7230 (1.00), 0.3.DL 0xA6F70 (1.00) |
+| 0.3.7-R5 | `0xA7230` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAD570 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.DL 0xA6F70 (1.00) |
+| 0.3.DL | `0xA6F70` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA6AF0 (similarity 1.00; start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAD570 (1.00), 0.3.7-R2 0xAD740 (1.00), 0.3.7-R3 0xA6AB0 (1.00), 0.3.7-R3-1 0xA6AF0 (1.00), 0.3.7-R4 0xA7240 (1.00), 0.3.7-R5 0xA7230 (1.00) |
 
 </details>

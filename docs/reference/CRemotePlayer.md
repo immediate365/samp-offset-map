@@ -30,7 +30,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `OnExitVehicle` | `0x113A0` | `0x11430` | `0x144E0` | `0x144E0` | `0x148A0` | `0x148F0` | `0x14730` |
 | `ProcessSpecialAction` | `0x113F0` | `0x11480` | `0x14530` | `0x14530` | `0x14900` | `0x14950` | `0x14780` |
 | `Update_AimData` | `0x12080` | `0x121A0` | `0x15230` | `0x15230` | `0x15710` | `0x15760` | `0x154A0` |
-| `Update_UnoccupiedData` | `0x121D0` ~ | `0x12300` | `0x15380` | `0x15380` | `0x15880` | `0x158D0` | `0x15600` |
+| `Update_UnoccupiedData` | `0x121D0` ~ | `0x12300` | `0x15380` | `0x15380` ~ | `0x15880` | `0x158D0` ~ | `0x15600` ~ |
 | `Update_TrailerData` | `0x12520` | `0x12650` | `0x15740` | `0x15740` | `0x15C40` | `0x15C90` | `0x15950` |
 | `ResetData` | `0x12830` | `0x12960` | `0x15A50` | `0x15A50` | `0x15F50` | `0x15FA0` | `0x15C60` |
 | `GetDistanceToPlayer` | `0x12930` | `0x12A50` | `0x15B40` | `0x15B40` | `0x16050` | `0x160A0` | `0x15D50` |
@@ -280,10 +280,10 @@ Signature: `void __thiscall(CRemotePlayer* this, Synchronization::UnoccupiedData
 | 0.3.7-R1 | `0x121D0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.DL 0x15600 (1.00) |
 | 0.3.7-R2 | `0x12300` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x121D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x121D0 (1.00), 0.3.DL 0x15600 (1.00) |
 | 0.3.7-R3 | `0x15380` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x15380 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3-1 0x15380 (1.00), 0.3.7-R4 0x15880 (1.00), 0.3.7-R5 0x158D0 (1.00) |
-| 0.3.7-R3-1 | `0x15380` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R4 0x15880 (1.00), 0.3.7-R5 0x158D0 (1.00) |
+| 0.3.7-R3-1 | `0x15380` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R4 0x15880 (1.00), 0.3.7-R5 0x158D0 (1.00) |
 | 0.3.7-R4 | `0x15880` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x158D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15380 (1.00), 0.3.7-R3-1 0x15380 (1.00), 0.3.7-R5 0x158D0 (1.00) |
-| 0.3.7-R5 | `0x158D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15380 (1.00), 0.3.7-R3-1 0x15380 (1.00) |
-| 0.3.DL | `0x15600` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x121D0 (1.00), 0.3.7-R2 0x12300 (1.00) |
+| 0.3.7-R5 | `0x158D0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x15380 (1.00), 0.3.7-R3-1 0x15380 (1.00) |
+| 0.3.DL | `0x15600` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x121D0 (1.00), 0.3.7-R2 0x12300 (1.00) |
 
 ### `CRemotePlayer::Update_TrailerData`
 

@@ -57,7 +57,7 @@ functions:
     0.3.7-R3-1: {rva: 0x66760, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
     0.3.7-R4: {rva: 0x66E90, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x66ED0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0x66ED0 (1.00), 0.3.DL 0x66950 (1.00)"}
     0.3.7-R5: {rva: 0x66ED0, confidence: likely, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.DL 0x66950 (1.00)"}
-    0.3.DL: {rva: 0x66950, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0x66E90 (1.00), 0.3.7-R5 0x66ED0 (1.00)"}
+    0.3.DL: {rva: 0x66950, confidence: likely, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0x66E90 (1.00), 0.3.7-R5 0x66ED0 (1.00)"}
 members:
 - name: m_player
   description: "Field m_player of CChatBubble. (Imported from SAMP-API; description pending.)"

@@ -17,7 +17,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `CFont` | `0x671F0` | `0x672C0` | `0x6B160` | `0x6B160` | `0x6B890` | `0x6B8D0` | `0x6B310` |
+| `CFont` | `0x671F0` | `0x672C0` | `0x6B160` | `0x6B160` | `0x6B890` | `0x6B8D0` ~ | `0x6B310` |
 
 <details><summary>Details</summary>
 
@@ -34,7 +34,7 @@ Signature: `void __thiscall(CFont* this)`
 | 0.3.7-R3 | `0x6B160` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6B160 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.7-R4 0x6B890 (1.00), 0.3.7-R5 0x6B8D0 (1.00), 0.3.DL 0x6B310 (1.00) |
 | 0.3.7-R3-1 | `0x6B160` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x672C0 (1.00), 0.3.7-R4 0x6B890 (1.00), 0.3.7-R5 0x6B8D0 (1.00) |
 | 0.3.7-R4 | `0x6B890` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x6B8D0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.7-R5 0x6B8D0 (1.00), 0.3.DL 0x6B310 (1.00) |
-| 0.3.7-R5 | `0x6B8D0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.DL 0x6B310 (1.00) |
+| 0.3.7-R5 | `0x6B8D0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.DL 0x6B310 (1.00) |
 | 0.3.DL | `0x6B310` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x6B160 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.7-R4 0x6B890 (1.00), 0.3.7-R5 0x6B8D0 (1.00) |
 
 </details>

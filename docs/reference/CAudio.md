@@ -21,7 +21,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `StartRadio` | `0x9D860` | `0x9D870` | `0xA1B10` | `0xA1B10` | `0xA2250` | `0xA2240` | `0xA2060` |
 | `GetRadioVolume` | `0x9D8A0` | `0x9D8B0` | `0xA1B50` | `0xA1B50` | `0xA2290` | `0xA2280` | `0xA20A0` |
 | `GetRadioStation` | `0x9D830` | `0x9D840` | `0xA1AE0` | `0xA1AE0` | `0xA2220` | `0xA2210` | `0xA2030` |
-| `StopRadio` | `0x9D880` | `0x9D890` | `0xA1B30` | `0xA1B30` | `0xA2270` | `0xA2260` | `0xA2080` |
+| `StopRadio` | `0x9D880` | `0x9D890` | `0xA1B30` | `0xA1B30` | `0xA2270` | `0xA2260` ~ | `0xA2080` |
 | `StopOutdoorAmbienceTrack` | ? | `0x9D8C0` | `0xA1B60` | `0xA1B60` | `0xA22A0` | `0xA2290` | `0xA20B0` |
 | `SetOutdoorAmbienceTrack` | ? | `0x9D8D0` | `0xA1B70` | `0xA1B70` | `0xA22B0` | `0xA22A0` | `0xA20C0` |
 | `IsOutdoorAmbienceTrackDisabled` | ? | ? | ? | `0xA1C70` | `0xA23B0` | `0xA23A0` | `0xA21C0` |
@@ -105,7 +105,7 @@ Signature: `void __thiscall(CAudio* this)`
 | 0.3.7-R3 | `0xA1B30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA1B30 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D880 (1.00), 0.3.7-R2 0x9D890 (1.00), 0.3.7-R3-1 0xA1B30 (1.00), 0.3.7-R4 0xA2270 (1.00), 0.3.7-R5 0xA2260 (1.00), 0.3.DL 0xA2080 (1.00) |
 | 0.3.7-R3-1 | `0xA1B30` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x9D890 (1.00), 0.3.7-R4 0xA2270 (1.00), 0.3.7-R5 0xA2260 (1.00) |
 | 0.3.7-R4 | `0xA2270` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xA2260 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D880 (1.00), 0.3.7-R2 0x9D890 (1.00), 0.3.7-R3 0xA1B30 (1.00), 0.3.7-R3-1 0xA1B30 (1.00), 0.3.7-R5 0xA2260 (1.00), 0.3.DL 0xA2080 (1.00) |
-| 0.3.7-R5 | `0xA2260` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D880 (1.00), 0.3.7-R2 0x9D890 (1.00), 0.3.7-R3 0xA1B30 (1.00), 0.3.7-R3-1 0xA1B30 (1.00), 0.3.DL 0xA2080 (1.00) |
+| 0.3.7-R5 | `0xA2260` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D880 (1.00), 0.3.7-R2 0x9D890 (1.00), 0.3.7-R3 0xA1B30 (1.00), 0.3.7-R3-1 0xA1B30 (1.00), 0.3.DL 0xA2080 (1.00) |
 | 0.3.DL | `0xA2080` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xA1B30 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x9D880 (1.00), 0.3.7-R2 0x9D890 (1.00), 0.3.7-R3 0xA1B30 (1.00), 0.3.7-R3-1 0xA1B30 (1.00), 0.3.7-R4 0xA2270 (1.00), 0.3.7-R5 0xA2260 (1.00) |
 
 ### `CAudio::StopOutdoorAmbienceTrack`

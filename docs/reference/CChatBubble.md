@@ -45,7 +45,7 @@ Type: `CChatBubble*`
 |---|---|---|---|---|---|---|---|
 | `CChatBubble` | `0x63220` | `0x632F0` | `0x66670` | `0x66670` | `0x66DA0` | `0x66DE0` | `0x66860` |
 | `Add` | `0x63250` | `0x63320` | `0x666A0` | `0x666A0` | `0x66DD0` | `0x66E10` | `0x66890` |
-| `Draw` | `0x63310` ?? | ? | `0x66760` ~ | `0x66760` ?? | `0x66E90` | `0x66ED0` ~ | `0x66950` |
+| `Draw` | `0x63310` ?? | ? | `0x66760` ~ | `0x66760` ?? | `0x66E90` | `0x66ED0` ~ | `0x66950` ~ |
 
 <details><summary>Details</summary>
 
@@ -95,7 +95,7 @@ Signature: `void __thiscall(CChatBubble* this)`
 | 0.3.7-R3-1 | `0x66760` | unverified | reference | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); no independent corroboration |
 | 0.3.7-R4 | `0x66E90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x66ED0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0x66ED0 (1.00), 0.3.DL 0x66950 (1.00) |
 | 0.3.7-R5 | `0x66ED0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.DL 0x66950 (1.00) |
-| 0.3.DL | `0x66950` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0x66E90 (1.00), 0.3.7-R5 0x66ED0 (1.00) |
+| 0.3.DL | `0x66950` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0x66E90 (1.00), 0.3.7-R5 0x66ED0 (1.00) |
 
 </details>
 

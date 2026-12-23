@@ -150,7 +150,7 @@ not mapped in that build yet. Per-type tables and the full matrix are generated 
 
 | | R1 | R2 | R3 | R3-1 | R4 | R5 | DL |
 |---|---|---|---|---|---|---|---|
-| Functions (884) | 762 / 83 / 4 | 763 / 80 / 1 | 782 / 74 / 0 | 783 / 73 / 1 | 781 / 77 / 0 | 780 / 78 / 0 | 784 / 88 / 11 |
+| Functions (884) | 728 / 117 / 4 | 729 / 114 / 1 | 748 / 108 / 0 | 747 / 109 / 1 | 746 / 112 / 0 | 743 / 115 / 0 | 747 / 125 / 11 |
 | Globals (95) | 69 / 13 / 11 | 70 / 3 / 11 | 70 / 3 / 11 | 70 / 8 / 12 | 70 / 3 / 11 | 70 / 8 / 12 | 70 / 10 / 12 |
 | Members (695) | 399 / 116 / 132 | 389 / 116 / 56 | 416 / 120 / 71 | 416 / 120 / 113 | 416 / 119 / 72 | 416 / 119 / 115 | 416 / 148 / 120 |
 | Sizes (64) | 18 / 10 / 33 | 18 / 9 / 5 | 40 / 9 / 3 | 40 / 9 / 13 | 40 / 9 / 3 | 40 / 9 / 13 | 42 / 9 / 13 |
@@ -163,7 +163,9 @@ classes, and wrong DL layouts. All of them are corrected and listed in
 [docs/verification.md](docs/verification.md).
 
 "Unverified" means not proven yet, not wrong. Most *likely* functions are code identical to
-another function's (getters, packet handlers), which no static check can tell apart.
+another function's (getters, packet handlers), which no static check can tell apart. The
+others are mostly functions whose name comes from a single build: the code is the same in every
+build, but nothing else confirms the name.
 
 ## Roadmap
 

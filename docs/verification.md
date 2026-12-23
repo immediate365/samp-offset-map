@@ -42,7 +42,7 @@ only echo this build back.
 
 Functions whose code is identical to another function's even after this (pure getters, the
 `Packet_*` handlers that differ only in a message) cannot be told apart statically. They are
-**likely**, with the note "look-alike code; identity not settled": 71 to 74 per build.
+**likely**, with the note "look-alike code; identity not settled": 71 to 75 per build.
 
 ### Checking the checks (`sampmap selftest`)
 
@@ -54,9 +54,9 @@ member, a size ±4. None may come out verified:
 
 | Wrong value planted (all 7 builds) | Tried | Verified |
 |---|---|---|
-| function: a look-alike | 1430 | 0 |
-| function: the next mapped function | 5402 | 0 |
-| function: the next unmapped function | 5409 | 0 |
+| function: a look-alike | 1379 | 0 |
+| function: the next mapped function | 5155 | 0 |
+| function: the next unmapped function | 5162 | 0 |
 | global: the dword before or after | 527 | 0 |
 | global: another global of the same type | 277 | 0 |
 | member: the nearest member of the same width | 2701 | 0 |
@@ -87,7 +87,8 @@ the map still holds the right ones.
 The signature checked is the version's own (`versions.<id>.signature`) when one is recorded.
 
 - **verified**: start, extent, stack (or no `ret`: a noreturn/tail-calling function) and this
-  pass, and the code distinctly matches in at least **two** other builds. An entry **matched**
+  pass, and the code distinctly matches in at least **two** other builds that
+  do not have the value from one another. An entry **matched**
   from another build (see below) is also verified when its origin entry is verified and the code
   is at least 90% identical to it and distinct.
 - **likely**: start, extent, stack and this pass, and either some build matches (distinctly or
@@ -181,7 +182,9 @@ kept in `aliases` and as that version's `name`.
   aligned accesses must agree, since constructors zero fields in declaration order and so pair
   up different fields when the layout is reordered. A member is never put on an offset that
   another mapped member already holds in that build. If a type's aligned accesses all kept their
-  offsets and its size is unchanged, unaccessed members keep their offsets too.
+  offsets and its size is unchanged, unaccessed members keep their offsets too. For a
+  struct embedded in another one, the room its owner leaves for it must not have changed
+  (`CLocalPlayer.SpawnInfo` grew by 4 bytes in 0.3.DL).
 - **Sizes**: the allocation before the matched constructor's call sites. For nested structs
   whose accesses all kept their offsets, the source size.
 
@@ -283,6 +286,7 @@ analysis`, evidence **without** the `auto:` prefix (so the tooling never overwri
 | `CActorPool::Get`, `CHelpDialog::CHelpDialog` | DL | `0x1615`, `0x6B566` | `0x1610`, `0x6B560` | SAMP-API's addresses are inside the functions. |
 | `CHelpDialog::CHelpDialog` | R5 | `0x83D0` | `0x6BB20` | A look-alike constructor elsewhere; `0x6BB20` is directly before `Show`, as in every other build. |
 | `CPed::GetBonePosition` | R1 | `0xA8D70` | `0xA8D20` | The function after it, which calls gta_sa.exe `0x5E01C0`; the other builds call `0x5E4280`. |
+| `CPed::GetAim` | R5, DL | `0xABBF0`, `0xAB810` | `0xABC20`, `0xAB840` | The function before it. `GetAim` is a jump into AimStuff directly before `SetAim`, as in R1 and R3-1. |
 | `KeyStuff::ApplyKeys` / `UpdateKeys` | R1 | swapped | `0xA22A0` / `0xA2260` | `0xA22A0` writes the stored keys into the game, `0xA2260` reads them from it. |
 | `CCamera::Detach` / `Restore` | R1 | swapped | `0x991D0` / `0x990E0` | Each is identical (1.00) to the function with that name in R3-1, R5 and DL. |
 | `CPed::SetRotation` / `ForceRotation` | R1 | swapped | `0xA6820` / `0xA67D0` | As above. The code does not show which name fits better; the later builds' use is kept. |
