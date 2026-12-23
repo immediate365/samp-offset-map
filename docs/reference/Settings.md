@@ -104,12 +104,12 @@ Signature: `void __cdecl(const char* szLine, char* szString)`
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
 | `m_bDebugMode` | `0x0` ?? | ? | ? | `0x0` ?? | ? | `0x0` ?? | `0x0` ?? |
-| `m_bOnlineGame` | `0x4` ?? | ? | ? | `0x4` ?? | ? | `0x4` ?? | `0x4` ?? |
+| `m_bOnlineGame` | `0x4` ~ | ? | ? | `0x4` ~ | ? | `0x4` ~ | `0x4` ~ |
 | `m_bWindowedMode` | `0x8` ?? | ? | ? | `0x8` ?? | ? | `0x8` ?? | `0x8` ?? |
 | `m_szPass` | `0xC` ?? | ? | ? | `0xC` ?? | ? | `0xC` ?? | `0xC` ?? |
-| `m_szHost` | `0x10D` ?? | ? | ? | `0x10D` ?? | ? | `0x10D` ?? | `0x10D` ?? |
-| `m_szPort` | `0x20E` ?? | ? | ? | `0x20E` ?? | ? | `0x20E` ?? | `0x20E` ?? |
-| `m_szNick` | `0x30F` ?? | ? | ? | `0x30F` ?? | ? | `0x30F` ?? | `0x30F` ?? |
+| `m_szHost` | `0x10D` | ? | ? | `0x10D` | ? | `0x10D` | `0x10D` |
+| `m_szPort` | `0x20E` | ? | ? | `0x20E` | ? | `0x20E` | `0x20E` |
+| `m_szNick` | `0x30F` | ? | ? | `0x30F` | ? | `0x30F` | `0x30F` |
 | `m_szDebugScript` | `0x410` ?? | ? | ? | `0x410` ?? | ? | `0x410` ?? | `0x410` ?? |
 
 <details><summary>Details</summary>
@@ -138,13 +138,13 @@ Type: `BOOL`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x4` | likely | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 1, expected 1 |
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | `0x4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x4` | likely | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 1, expected 1 |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x4` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R5 | `0x4` | likely | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 1, expected 1 |
+| 0.3.DL | `0x4` | likely | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 1, expected 1 |
 
 ### `Settings::m_bWindowedMode`
 
@@ -186,13 +186,13 @@ Type: `char[257]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x10D` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x10D` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read "127.0.0.1", expected "127.0.0.1" |
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | `0x10D` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x10D` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read "127.0.0.1", expected "127.0.0.1" |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x10D` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x10D` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R5 | `0x10D` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read "127.0.0.1", expected "127.0.0.1" |
+| 0.3.DL | `0x10D` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read "127.0.0.1", expected "127.0.0.1" |
 
 ### `Settings::m_szPort`
 
@@ -202,13 +202,13 @@ Type: `char[257]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x20E` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x20E` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read "7790", expected "7790" |
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | `0x20E` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x20E` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read "7790", expected "7790" |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x20E` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x20E` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R5 | `0x20E` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read "7790", expected "7790" |
+| 0.3.DL | `0x20E` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read "7790", expected "7790" |
 
 ### `Settings::m_szNick`
 
@@ -218,13 +218,13 @@ Type: `char[257]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x30F` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x30F` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read "sctest_R1", expected "sctest_R1" |
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | `0x30F` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x30F` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read "sctest_R3_1", expected "sctest_R3_1" |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x30F` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
-| 0.3.DL | `0x30F` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R5 | `0x30F` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read "sctest_R5", expected "sctest_R5" |
+| 0.3.DL | `0x30F` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read "sctest_DL", expected "sctest_DL" |
 
 ### `Settings::m_szDebugScript`
 

@@ -111,8 +111,8 @@ Signature: `void __thiscall(CLabelPool* this)`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_object` | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ |
-| `m_bNotEmpty` | `0xE800` ~ | `0xE800` ~ | `0xE800` ~ | `0xE800` ~ | `0xE800` ~ | `0xE800` ~ | `0xE800` ~ |
+| `m_object` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` |
+| `m_bNotEmpty` | `0xE800` | `0xE800` | `0xE800` | `0xE800` | `0xE800` | `0xE800` | `0xE800` |
 
 <details><summary>Details</summary>
 
@@ -124,13 +124,13 @@ Type: `TextLabel[2048]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x1196 |
-| 0.3.7-R2 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6 |
-| 0.3.7-R3 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x1196 |
-| 0.3.7-R3-1 | `0x0` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x1196 |
-| 0.3.7-R4 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6 |
-| 0.3.7-R5 | `0x0` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6 |
-| 0.3.DL | `0x0` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6 |
+| 0.3.7-R1 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R2 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R3 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R3-1 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R4 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R5 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.DL | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found in slot 0, expected the server's label |
 
 ### `CLabelPool::m_bNotEmpty`
 
@@ -140,12 +140,12 @@ Type: `BOOL[2048]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xE800` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1187 |
-| 0.3.7-R2 | `0xE800` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0xE800: 4/4 aligned access(es) use 0xE800; 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197 |
-| 0.3.7-R3 | `0xE800` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xE800: 4/4 aligned access(es) use 0xE800; 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1187 |
-| 0.3.7-R3-1 | `0xE800` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1187 |
-| 0.3.7-R4 | `0xE800` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0xE800: 4/4 aligned access(es) use 0xE800; 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197 |
-| 0.3.7-R5 | `0xE800` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197 |
-| 0.3.DL | `0xE800` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197 |
+| 0.3.7-R1 | `0xE800` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R2 | `0xE800` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R3 | `0xE800` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R3-1 | `0xE800` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R4 | `0xE800` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.7-R5 | `0xE800` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found in slot 0, expected the server's label |
+| 0.3.DL | `0xE800` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found in slot 0, expected the server's label |
 
 </details>

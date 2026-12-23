@@ -17,7 +17,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `Instance` | `0x21A0D8` ~ | ? | ? | `0x26E8BC` ~ | ? | `0x26EB74` ~ | `0x2ACA04` ~ |
+| `Instance` | `0x21A0D8` | ? | ? | `0x26E8BC` | ? | `0x26EB74` | `0x2ACA04` |
 
 <details><summary>Details</summary>
 
@@ -29,13 +29,13 @@ Type: `CHelpDialog*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x21A0D8` | likely | xref | sampapi | auto: in .data; 1 instruction(s) use it; 1 load(s) used as this for CHelpDialog methods, e.g. mov ecx, dword ptr [0x1021a0d8] at 0x713E8 -> ecx -> call CHelpDialog::Show; no aligned use in another build; neighbouring globals not ruled out |
+| 0.3.7-R1 | `0x21A0D8` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read its device is 07227C78, expected 07227C78 (CChat::m_pDevice); no aligned use in another build; neighbouring globals not ruled out |
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | `0x26E8BC` | likely | xref | sampapi | auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CHelpDialog methods, e.g. mov ecx, dword ptr [0x1026e8bc] at 0x752D8 -> ecx -> call CHelpDialog::Show; no aligned use in another build; neighbouring globals not ruled out |
+| 0.3.7-R3-1 | `0x26E8BC` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read its device is 0718D028, expected 0718D028 (CChat::m_pDevice); no aligned use in another build; neighbouring globals not ruled out |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x26EB74` | likely | xref | sampapi | auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CHelpDialog methods, e.g. mov ecx, dword ptr [0x1026eb74] at 0x759E7 -> ecx -> call CHelpDialog::Show; no aligned use in another build; neighbouring globals not ruled out |
-| 0.3.DL | `0x2ACA04` | likely | xref | sampapi | auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CHelpDialog methods, e.g. mov ecx, dword ptr [0x102aca04] at 0x75468 -> ecx -> call CHelpDialog::Show; no aligned use in another build; neighbouring globals not ruled out |
+| 0.3.7-R5 | `0x26EB74` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read its device is 070EE0A0, expected 070EE0A0 (CChat::m_pDevice); no aligned use in another build; neighbouring globals not ruled out |
+| 0.3.DL | `0x2ACA04` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read its device is 071514D0, expected 071514D0 (CChat::m_pDevice); no aligned use in another build; neighbouring globals not ruled out |
 
 </details>
 

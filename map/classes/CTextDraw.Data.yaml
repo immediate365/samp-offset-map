@@ -16,13 +16,13 @@ members:
   description: "Field m_fLetterWidth of CTextDraw::Data. (Imported from SAMP-API; description pending.)"
   type: float
   versions:
-    0.3.7-R1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xACF15"}
-    0.3.7-R2: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xAD0E5"}
-    0.3.7-R3: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB2E15"}
-    0.3.7-R3-1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB2E55"}
-    0.3.7-R4: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB36F5"}
-    0.3.7-R5: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB36E5"}
-    0.3.DL: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB32E5"}
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 0.41, expected 0.41"}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 0.41, expected 0.41"}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 0.41, expected 0.41"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 0.41, expected 0.41"}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 0.41, expected 0.41"}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 0.41, expected 0.41"}
+    0.3.DL: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 0.41, expected 0.41"}
 - name: m_fLetterHeight
   description: "Field m_fLetterHeight of CTextDraw::Data. (Imported from SAMP-API; description pending.)"
   type: float

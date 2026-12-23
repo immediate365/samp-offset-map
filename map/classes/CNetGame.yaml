@@ -672,7 +672,7 @@ members:
   type: "char[257]"
   versions:
     0.3.7-R1: {offset: 0x20, confidence: verified, method: manual, source: sampapi, evidence: "in-game test (sampcompat-test 1.1, 2026-12-10): while connected, the string at this offset was the joined server's IP address, confirmed by hand"}
-    0.3.7-R2: {offset: 0x1C, confidence: unverified, method: reference, source: moonsamp, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x1C, confidence: verified, method: manual, source: moonsamp, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""}
     0.3.7-R3: {offset: 0x30, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R3 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""}
     0.3.7-R3-1: {offset: 0x30, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R3-1 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""}
     0.3.7-R4: {offset: 0x30, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.4 on 0.3.7-R4 against the test server (2026-12-10) read \"127.0.0.1\", expected \"127.0.0.1\""}

@@ -1723,6 +1723,9 @@ static void checkSingletons(const Live& l) {
         std::string file;
         if (const char* p = fieldPtr(c, off::CConfig::m_szFilename)) {
             const bool ok = cstring(p, 261, &file) && file.find("sa-mp.cfg") != std::string::npos;
+            // Only the file name: the folder has the player's Windows user name in it, and results
+            // go into the public map.
+            file = file.substr(file.find_last_of("\\/") + 1);
             confirm(off::CConfig::m_szFilename, ok, "\"" + file + "\"", "a path to sa-mp.cfg");
             confirm(off::CConfig::Instance, ok, "its file is \"" + file + "\"", "sa-mp.cfg");
         }

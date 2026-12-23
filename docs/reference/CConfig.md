@@ -377,7 +377,7 @@ Signature: `int __thiscall(CConfig* this, const char* szString)`
 |---|---|---|---|---|---|---|---|
 | `m_entry` | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ |
 | `m_bNotEmpty` | `0x7A00` ~ | `0x7A00` ~ | `0x7A00` ~ | `0x7A00` ~ | `0x7A00` ~ | `0x7A00` ~ | `0x7A00` ~ |
-| `m_szFilename` | `0x8200` ~ | `0x8200` ~ | `0x8200` ~ | `0x8200` ~ | `0x8200` ~ | `0x8200` ~ | `0x8200` ~ |
+| `m_szFilename` | `0x8200` | `0x8200` | `0x8200` | `0x8200` | `0x8200` | `0x8200` | `0x8200` |
 | `m_nFirstFree` | `0x8305` | `0x8305` | `0x8305` | `0x8305` | `0x8305` | `0x8305` | `0x8305` |
 
 <details><summary>Details</summary>
@@ -422,13 +422,13 @@ Type: `char[261]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x8200` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x62414 |
-| 0.3.7-R2 | `0x8200` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x8200: 1/1 aligned access(es) use 0x8200; 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x624E4 |
-| 0.3.7-R3 | `0x8200` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x8200: 1/1 aligned access(es) use 0x8200; 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65864 |
-| 0.3.7-R3-1 | `0x8200` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65864 |
-| 0.3.7-R4 | `0x8200` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x8200: 1/1 aligned access(es) use 0x8200; 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65F94 |
-| 0.3.7-R5 | `0x8200` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65FD4 |
-| 0.3.DL | `0x8200` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65A54 |
+| 0.3.7-R1 | `0x8200` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read "...\sa-mp.cfg", expected a path to sa-mp.cfg |
+| 0.3.7-R2 | `0x8200` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read "...\sa-mp.cfg", expected a path to sa-mp.cfg |
+| 0.3.7-R3 | `0x8200` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read "...\sa-mp.cfg", expected a path to sa-mp.cfg |
+| 0.3.7-R3-1 | `0x8200` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read "...\sa-mp.cfg", expected a path to sa-mp.cfg |
+| 0.3.7-R4 | `0x8200` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read "...\sa-mp.cfg", expected a path to sa-mp.cfg |
+| 0.3.7-R5 | `0x8200` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read "...\sa-mp.cfg", expected a path to sa-mp.cfg |
+| 0.3.DL | `0x8200` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read "...\sa-mp.cfg", expected a path to sa-mp.cfg |
 
 ### `CConfig::m_nFirstFree`
 

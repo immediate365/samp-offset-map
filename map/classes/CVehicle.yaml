@@ -886,13 +886,13 @@ members:
   description: "Field m_szLicensePlateText of CVehicle. (Imported from SAMP-API; description pending.)"
   type: "char[33]"
   versions:
-    0.3.7-R1: {offset: 0x93, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB1C4E"}
+    0.3.7-R1: {offset: 0x93, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""}
     0.3.7-R2: {offset: 0x93, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x93: 2/2 aligned access(es) use 0x93; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB1E1E"}
-    0.3.7-R3: {offset: 0x93, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x93: 2/2 aligned access(es) use 0x93; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB78CE"}
-    0.3.7-R3-1: {offset: 0x93, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB790E"}
-    0.3.7-R4: {offset: 0x93, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x93: 2/2 aligned access(es) use 0x93; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB81BE"}
-    0.3.7-R5: {offset: 0x93, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB81AE"}
-    0.3.DL: {offset: 0x93, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB7CDE"}
+    0.3.7-R3: {offset: 0x93, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""}
+    0.3.7-R3-1: {offset: 0x93, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""}
+    0.3.7-R4: {offset: 0x93, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""}
+    0.3.7-R5: {offset: 0x93, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""}
+    0.3.DL: {offset: 0x93, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""}
 - name: m_marker
   description: "Field m_marker of CVehicle. (Imported from SAMP-API; description pending.)"
   type: GTAREF

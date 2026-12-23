@@ -20,14 +20,15 @@ These are the builds shipped by the open.mp launcher.
 > **Status:** milestone 6: core classes mapped and machine-verified for all seven builds
 > (see [coverage](#coverage)), resolvable by name from C++, with a
 > [porting guide](docs/porting-guide.md). "Verified" now also rules out look-alikes and
-> neighbouring fields, and the checks themselves are tested: none of 6,663 deliberately planted
-> wrong values passes ([how](docs/verification.md#telling-look-alikes-apart)). See
+> neighbouring fields, and the checks themselves are tested: none of about 16,000 deliberately
+> planted wrong values passes ([how](docs/verification.md#telling-look-alikes-apart)). See
 > [Roadmap](#roadmap).
 
 > [!NOTE]
 > Verification is static analysis of the binaries. It proves that a value is the item the
 > community name points to in every build, not that the program behaves as the name suggests.
-> An [in-game test](docs/ingame-test.md) is being run on each build. Please report anything wrong.
+> An [in-game test](docs/ingame-test.md) (2026-12-23, no failures on any of the seven builds)
+> confirms about 100 items per build in the running client. Please report anything wrong.
 
 ## What's in the repo
 
@@ -150,9 +151,9 @@ not mapped in that build yet. Per-type tables and the full matrix are generated 
 
 | | R1 | R2 | R3 | R3-1 | R4 | R5 | DL |
 |---|---|---|---|---|---|---|---|
-| Functions (884) | 728 / 117 / 4 | 729 / 114 / 1 | 748 / 108 / 0 | 747 / 109 / 1 | 746 / 112 / 0 | 743 / 115 / 0 | 747 / 125 / 11 |
-| Globals (95) | 69 / 13 / 11 | 70 / 3 / 11 | 70 / 3 / 11 | 70 / 8 / 12 | 70 / 3 / 11 | 70 / 8 / 12 | 70 / 10 / 12 |
-| Members (695) | 399 / 116 / 132 | 389 / 116 / 56 | 416 / 120 / 71 | 416 / 120 / 113 | 416 / 119 / 72 | 416 / 119 / 115 | 416 / 148 / 120 |
+| Functions (884) | 731 / 114 / 4 | 732 / 111 / 1 | 751 / 105 / 0 | 750 / 106 / 1 | 750 / 108 / 0 | 746 / 112 / 0 | 750 / 122 / 11 |
+| Globals (95) | 71 / 11 / 11 | 70 / 3 / 11 | 70 / 3 / 11 | 72 / 6 / 12 | 70 / 3 / 11 | 72 / 6 / 12 | 72 / 8 / 12 |
+| Members (695) | 415 / 105 / 127 | 401 / 105 / 55 | 428 / 108 / 71 | 431 / 109 / 109 | 428 / 107 / 72 | 431 / 108 / 111 | 431 / 137 / 116 |
 | Sizes (64) | 18 / 10 / 33 | 18 / 9 / 5 | 40 / 9 / 3 | 40 / 9 / 13 | 40 / 9 / 3 | 40 / 9 / 13 | 42 / 9 / 13 |
 
 R2, R3 and R4 are not covered by SAMP-API: they were derived by code matching from the

@@ -282,13 +282,13 @@ members:
   description: Centre of the object's model in the world (its collision sphere), not the object's origin. Updated each time the object is drawn.
   type: CVector
   versions:
-    0.3.7-R1: {offset: 0x5C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA48D9"}
-    0.3.7-R2: {offset: 0x5C, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x5C: 1/1 aligned access(es) use 0x5C; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA4AA9"}
-    0.3.7-R3: {offset: 0x5C, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x5C: 1/1 aligned access(es) use 0x5C; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA96F9"}
-    0.3.7-R3-1: {offset: 0x5C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9739"}
-    0.3.7-R4: {offset: 0x5C, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x5C: 1/1 aligned access(es) use 0x5C; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9FD9"}
-    0.3.7-R5: {offset: 0x5C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9FC9"}
-    0.3.DL: {offset: 0x5C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9BB9"}
+    0.3.7-R1: {offset: 0x5C, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"}
+    0.3.7-R2: {offset: 0x5C, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"}
+    0.3.7-R3: {offset: 0x5C, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"}
+    0.3.7-R3-1: {offset: 0x5C, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"}
+    0.3.7-R4: {offset: 0x5C, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"}
+    0.3.7-R5: {offset: 0x5C, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"}
+    0.3.DL: {offset: 0x5C, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"}
 - name: m_fDistanceToCamera
   description: "Field m_fDistanceToCamera of CObject. (Imported from SAMP-API; description pending.)"
   type: float
@@ -326,13 +326,13 @@ members:
   description: "Field m_rotation of CObject. (Imported from SAMP-API; description pending.)"
   type: CVector
   versions:
-    0.3.7-R1: {offset: 0xAD, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA2A82"}
-    0.3.7-R2: {offset: 0xAD, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA2C52"}
-    0.3.7-R3: {offset: 0xAD, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA7812"}
-    0.3.7-R3-1: {offset: 0xAD, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA7852"}
-    0.3.7-R4: {offset: 0xAD, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA80F2"}
-    0.3.7-R5: {offset: 0xAD, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA80E2"}
-    0.3.DL: {offset: 0xAD, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA7CD2"}
+    0.3.7-R1: {offset: 0xAD, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"}
+    0.3.7-R2: {offset: 0xAD, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"}
+    0.3.7-R3: {offset: 0xAD, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"}
+    0.3.7-R3-1: {offset: 0xAD, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"}
+    0.3.7-R4: {offset: 0xAD, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"}
+    0.3.7-R5: {offset: 0xAD, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"}
+    0.3.DL: {offset: 0xAD, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"}
 - name: pad_3
   description: "Field pad_3 of CObject. (Imported from SAMP-API; description pending.)"
   type: "char[5]"

@@ -138,13 +138,13 @@ members:
   description: "Field m_pGameObject of CActorPool. (Imported from SAMP-API; description pending.)"
   type: "::CPed*[1000]"
   versions:
-    0.3.7-R1: {offset: 0x1F44, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1720"}
-    0.3.7-R2: {offset: 0x1F44, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1F44: 2/2 aligned access(es) use 0x1F44; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730"}
-    0.3.7-R3: {offset: 0x1F44, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1F44: 2/2 aligned access(es) use 0x1F44; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1720"}
-    0.3.7-R3-1: {offset: 0x1F44, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1720"}
-    0.3.7-R4: {offset: 0x1F44, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1F44: 2/2 aligned access(es) use 0x1F44; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730"}
-    0.3.7-R5: {offset: 0x1F44, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730"}
-    0.3.DL: {offset: 0x1F44, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730"}
+    0.3.7-R1: {offset: 0x1F44, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 131677E4, expected 131677E4 (CActor::m_pGamePed)"}
+    0.3.7-R2: {offset: 0x1F44, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 131757E4, expected 131757E4 (CActor::m_pGamePed)"}
+    0.3.7-R3: {offset: 0x1F44, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 110F17E4, expected 110F17E4 (CActor::m_pGamePed)"}
+    0.3.7-R3-1: {offset: 0x1F44, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 110B47E4, expected 110B47E4 (CActor::m_pGamePed)"}
+    0.3.7-R4: {offset: 0x1F44, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 130B77E4, expected 130B77E4 (CActor::m_pGamePed)"}
+    0.3.7-R5: {offset: 0x1F44, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 130B07E4, expected 130B07E4 (CActor::m_pGamePed)"}
+    0.3.DL: {offset: 0x1F44, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 135C67E4, expected 135C67E4 (CActor::m_pGamePed)"}
 - name: pad_2ee4
   description: "Field pad_2ee4 of CActorPool. (Imported from SAMP-API; description pending.)"
   type: "int[1000]"

@@ -261,13 +261,13 @@ members:
   description: "Field m_szFilename of CConfig. (Imported from SAMP-API; description pending.)"
   type: "char[261]"
   versions:
-    0.3.7-R1: {offset: 0x8200, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x62414"}
-    0.3.7-R2: {offset: 0x8200, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x8200: 1/1 aligned access(es) use 0x8200; 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x624E4"}
-    0.3.7-R3: {offset: 0x8200, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x8200: 1/1 aligned access(es) use 0x8200; 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65864"}
-    0.3.7-R3-1: {offset: 0x8200, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65864"}
-    0.3.7-R4: {offset: 0x8200, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x8200: 1/1 aligned access(es) use 0x8200; 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65F94"}
-    0.3.7-R5: {offset: 0x8200, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65FD4"}
-    0.3.DL: {offset: 0x8200, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65A54"}
+    0.3.7-R1: {offset: 0x8200, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"}
+    0.3.7-R2: {offset: 0x8200, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"}
+    0.3.7-R3: {offset: 0x8200, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"}
+    0.3.7-R3-1: {offset: 0x8200, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"}
+    0.3.7-R4: {offset: 0x8200, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"}
+    0.3.7-R5: {offset: 0x8200, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"}
+    0.3.DL: {offset: 0x8200, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"}
 - name: m_nFirstFree
   description: "Field m_nFirstFree of CConfig. (Imported from SAMP-API; description pending.)"
   type: int

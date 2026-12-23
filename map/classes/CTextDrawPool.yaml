@@ -72,21 +72,21 @@ members:
   description: "Field m_bNotEmpty of CTextDrawPool. (Imported from SAMP-API; description pending.)"
   type: "BOOL[2304]"
   versions:
-    0.3.7-R1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1ACC7"}
-    0.3.7-R2: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1ADA7"}
-    0.3.7-R3: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E067"}
-    0.3.7-R3-1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E067"}
-    0.3.7-R4: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E767"}
-    0.3.7-R5: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E7B7"}
-    0.3.DL: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E277"}
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.DL: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found, expected the server's text draw"}
 - name: m_pObject
   description: "Field m_pObject of CTextDrawPool. (Imported from SAMP-API; description pending.)"
   type: "CTextDraw*[2304]"
   versions:
-    0.3.7-R1: {offset: 0x2400, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1ADE3"}
-    0.3.7-R2: {offset: 0x2400, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x2400: 7/7 aligned access(es) use 0x2400; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1AEC3"}
-    0.3.7-R3: {offset: 0x2400, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x2400: 7/7 aligned access(es) use 0x2400; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E183"}
-    0.3.7-R3-1: {offset: 0x2400, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E183"}
-    0.3.7-R4: {offset: 0x2400, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x2400: 7/7 aligned access(es) use 0x2400; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E883"}
-    0.3.7-R5: {offset: 0x2400, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E8D3"}
-    0.3.DL: {offset: 0x2400, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E393"}
+    0.3.7-R1: {offset: 0x2400, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R2: {offset: 0x2400, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R3: {offset: 0x2400, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R3-1: {offset: 0x2400, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R4: {offset: 0x2400, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.7-R5: {offset: 0x2400, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found, expected the server's text draw"}
+    0.3.DL: {offset: 0x2400, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found, expected the server's text draw"}

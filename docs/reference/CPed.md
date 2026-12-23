@@ -29,9 +29,9 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `DeleteArrow` | `0xA6570` | `0xA6740` | `0xAB3E0` | `0xAB420` | `0xABCC0` | `0xABCB0` | `0xAB8D0` |
 | `IsOnScreen` | `0xA65A0` | `0xA6770` | `0xAB410` | `0xAB450` | `0xABCF0` | `0xABCE0` | `0xAB900` |
 | `SetImmunities` | `0xA65C0` | `0xA6790` | `0xAB430` | `0xAB470` | `0xABD10` | `0xABD00` | `0xAB920` |
-| `GetHealth` | `0xA6610` ~ | `0xA67E0` ~ | `0xAB480` ~ | `0xAB4C0` ~ | `0xABD60` ~ | `0xABD50` ~ | `0xAB970` ~ |
+| `GetHealth` | `0xA6610` | `0xA67E0` | `0xAB480` | `0xAB4C0` | `0xABD60` | `0xABD50` | `0xAB970` |
 | `SetHealth` | `0xA6630` ~ | `0xA6800` ~ | `0xAB4A0` ~ | `0xAB4E0` ~ | `0xABD80` ~ | `0xABD70` ~ | `0xAB990` ~ |
-| `GetArmour` | `0xA6650` ~ | `0xA6820` ~ | `0xAB4C0` ~ | `0xAB500` ~ | `0xABDA0` ~ | `0xABD90` ~ | `0xAB9B0` ~ |
+| `GetArmour` | `0xA6650` | `0xA6820` | `0xAB4C0` | `0xAB500` | `0xABDA0` | `0xABD90` | `0xAB9B0` |
 | `SetArmour` | `0xA6670` ~ | `0xA6840` ~ | `0xAB4E0` ~ | `0xAB520` ~ | `0xABDC0` ~ | `0xABDB0` ~ | `0xAB9D0` ~ |
 | `GetFlags` | `0xA6690` | `0xA6860` | `0xAB500` | `0xAB540` | `0xABDE0` | `0xABDD0` | `0xAB9F0` |
 | `SetFlags` | `0xA66B0` ~ | `0xA6880` ~ | `0xAB520` ~ | `0xAB560` ~ | `0xABE00` ~ | `0xABDF0` ~ | `0xABA10` ~ |
@@ -326,13 +326,13 @@ Signature: `float __thiscall(CPed* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xA6610` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB480 (1.00): as close to 0.3.7-R3 CPed::GetArmour (0xAB4C0); look-alike code; identity not settled |
-| 0.3.7-R2 | `0xA67E0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6610 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
-| 0.3.7-R3 | `0xAB480` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB4C0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
-| 0.3.7-R3-1 | `0xAB4C0` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
-| 0.3.7-R4 | `0xABD60` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABD50 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
-| 0.3.7-R5 | `0xABD50` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
-| 0.3.DL | `0xAB970` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
+| 0.3.7-R1 | `0xA6610` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 100, expected 100 (GTA); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA67E0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 100, expected 100 (GTA); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAB480` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 100, expected 100 (GTA); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAB4C0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 100, expected 100 (GTA); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xABD60` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 100, expected 100 (GTA); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xABD50` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 100, expected 100 (GTA); look-alike code; identity not settled |
+| 0.3.DL | `0xAB970` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 100, expected 100 (GTA); look-alike code; identity not settled |
 
 ### `CPed::SetHealth`
 
@@ -358,13 +358,13 @@ Signature: `float __thiscall(CPed* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xA6650` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB4C0 (1.00): as close to 0.3.7-R3 CPed::GetHealth (0xAB480); look-alike code; identity not settled |
-| 0.3.7-R2 | `0xA6820` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6650 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
-| 0.3.7-R3 | `0xAB4C0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB500 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
-| 0.3.7-R3-1 | `0xAB500` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
-| 0.3.7-R4 | `0xABDA0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABD90 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
-| 0.3.7-R5 | `0xABD90` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
-| 0.3.DL | `0xAB9B0` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
+| 0.3.7-R1 | `0xA6650` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 55, expected 55 (GTA); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA6820` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 55, expected 55 (GTA); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAB4C0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 55, expected 55 (GTA); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAB500` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 55, expected 55 (GTA); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xABDA0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 55, expected 55 (GTA); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xABD90` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 55, expected 55 (GTA); look-alike code; identity not settled |
+| 0.3.DL | `0xAB9B0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 55, expected 55 (GTA); look-alike code; identity not settled |
 
 ### `CPed::SetArmour`
 

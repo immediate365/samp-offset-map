@@ -184,7 +184,7 @@ Signature: `void __thiscall(CPickupPool* this)`
 | `m_nId` | `0x4004` ~ | `0x4004` ~ | `0x4004` ~ | `0x4004` ~ | `0x4004` ~ | `0x4004` ~ | `0x4004` ~ |
 | `m_nTimer` | `0x8004` ~ | `0x8004` ~ | `0x8004` ~ | `0x8004` ~ | `0x8004` ~ | `0x8004` ~ | `0x8004` ~ |
 | `m_weapon` | `0xC004` ~ | `0xC004` ~ | `0xC004` ~ | `0xC004` ~ | `0xC004` ~ | `0xC004` ~ | `0xC004` ~ |
-| `m_object` | `0xF004` ~ | `0xF004` ~ | `0xF004` ~ | `0xF004` ~ | `0xF004` ~ | `0xF004` ~ | `0xF004` ~ |
+| `m_object` | `0xF004` | `0xF004` | `0xF004` | `0xF004` | `0xF004` | `0xF004` | `0xF004` |
 
 <details><summary>Details</summary>
 
@@ -276,12 +276,12 @@ Type: `Pickup[4096]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xF004` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x80FA |
-| 0.3.7-R2 | `0xF004` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0xF004: 2/2 aligned access(es) use 0xF004; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x810A |
-| 0.3.7-R3 | `0xF004` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xF004: 2/2 aligned access(es) use 0xF004; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x813A |
-| 0.3.7-R3-1 | `0xF004` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x813A |
-| 0.3.7-R4 | `0xF004` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0xF004: 2/2 aligned access(es) use 0xF004; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x849A |
-| 0.3.7-R5 | `0xF004` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x84AA |
-| 0.3.DL | `0xF004` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x819A |
+| 0.3.7-R1 | `0xF004` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found in slot 0, expected the server's pickup |
+| 0.3.7-R2 | `0xF004` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found in slot 0, expected the server's pickup |
+| 0.3.7-R3 | `0xF004` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found in slot 0, expected the server's pickup |
+| 0.3.7-R3-1 | `0xF004` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found in slot 0, expected the server's pickup |
+| 0.3.7-R4 | `0xF004` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found in slot 0, expected the server's pickup |
+| 0.3.7-R5 | `0xF004` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found in slot 0, expected the server's pickup |
+| 0.3.DL | `0xF004` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found in slot 0, expected the server's pickup |
 
 </details>

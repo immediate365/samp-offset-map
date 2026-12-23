@@ -111,8 +111,8 @@ Signature: `void __thiscall(CTextDrawPool* this)`
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_bNotEmpty` | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ |
-| `m_pObject` | `0x2400` ~ | `0x2400` ~ | `0x2400` ~ | `0x2400` ~ | `0x2400` ~ | `0x2400` ~ | `0x2400` ~ |
+| `m_bNotEmpty` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` |
+| `m_pObject` | `0x2400` | `0x2400` | `0x2400` | `0x2400` | `0x2400` | `0x2400` | `0x2400` |
 
 <details><summary>Details</summary>
 
@@ -124,13 +124,13 @@ Type: `BOOL[2304]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1ACC7 |
-| 0.3.7-R2 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1ADA7 |
-| 0.3.7-R3 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E067 |
-| 0.3.7-R3-1 | `0x0` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E067 |
-| 0.3.7-R4 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E767 |
-| 0.3.7-R5 | `0x0` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E7B7 |
-| 0.3.DL | `0x0` | likely | struct-access | sampapi | auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E277 |
+| 0.3.7-R1 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R2 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R3 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R3-1 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R4 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R5 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.DL | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found, expected the server's text draw |
 
 ### `CTextDrawPool::m_pObject`
 
@@ -140,12 +140,12 @@ Type: `CTextDraw*[2304]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x2400` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1ADE3 |
-| 0.3.7-R2 | `0x2400` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x2400: 7/7 aligned access(es) use 0x2400; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1AEC3 |
-| 0.3.7-R3 | `0x2400` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2400: 7/7 aligned access(es) use 0x2400; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E183 |
-| 0.3.7-R3-1 | `0x2400` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E183 |
-| 0.3.7-R4 | `0x2400` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x2400: 7/7 aligned access(es) use 0x2400; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E883 |
-| 0.3.7-R5 | `0x2400` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E8D3 |
-| 0.3.DL | `0x2400` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E393 |
+| 0.3.7-R1 | `0x2400` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R2 | `0x2400` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R3 | `0x2400` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R3-1 | `0x2400` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R4 | `0x2400` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.7-R5 | `0x2400` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found, expected the server's text draw |
+| 0.3.DL | `0x2400` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found, expected the server's text draw |
 
 </details>

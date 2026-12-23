@@ -6261,58 +6261,58 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 622416,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x9BEA0 (1.00): as close to 0.3.7-R3 CActor::GetArmour (0x9BF00)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 77, expected 77 (GTA's ped)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R2": {
           "rva": 622576,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x97F50 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 77, expected 77 (GTA's ped)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3": {
           "rva": 638624,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x9BEA0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 77, expected 77 (GTA's ped)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3-1": {
           "rva": 638624,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 77, expected 77 (GTA's ped)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R4": {
           "rva": 640480,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x9C5B0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 77, expected 77 (GTA's ped)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R5": {
           "rva": 640432,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 77, expected 77 (GTA's ped)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.DL": {
           "rva": 639024,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 77, expected 77 (GTA's ped)",
           "note": "look-alike code; identity not settled"
         }
       }
@@ -7779,52 +7779,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 8004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1720"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 131677E4, expected 131677E4 (CActor::m_pGamePed)"
         },
         "0.3.7-R2": {
           "offset": 8004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x1F44: 2/2 aligned access(es) use 0x1F44; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 131757E4, expected 131757E4 (CActor::m_pGamePed)"
         },
         "0.3.7-R3": {
           "offset": 8004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x1F44: 2/2 aligned access(es) use 0x1F44; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1720"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 110F17E4, expected 110F17E4 (CActor::m_pGamePed)"
         },
         "0.3.7-R3-1": {
           "offset": 8004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1720"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 110B47E4, expected 110B47E4 (CActor::m_pGamePed)"
         },
         "0.3.7-R4": {
           "offset": 8004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x1F44: 2/2 aligned access(es) use 0x1F44; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 130B77E4, expected 130B77E4 (CActor::m_pGamePed)"
         },
         "0.3.7-R5": {
           "offset": 8004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 130B07E4, expected 130B07E4 (CActor::m_pGamePed)"
         },
         "0.3.DL": {
           "offset": 8004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 135C67E4, expected 135C67E4 (CActor::m_pGamePed)"
         }
       }
     },
@@ -16740,52 +16740,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 33280,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x62414"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"
         },
         "0.3.7-R2": {
           "offset": 33280,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x8200: 1/1 aligned access(es) use 0x8200; 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x624E4"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"
         },
         "0.3.7-R3": {
           "offset": 33280,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x8200: 1/1 aligned access(es) use 0x8200; 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65864"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"
         },
         "0.3.7-R3-1": {
           "offset": 33280,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65864"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"
         },
         "0.3.7-R4": {
           "offset": 33280,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x8200: 1/1 aligned access(es) use 0x8200; 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65F94"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"
         },
         "0.3.7-R5": {
           "offset": 33280,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65FD4"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"
         },
         "0.3.DL": {
           "offset": 33280,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea eax, [edi + 0x8200]` in CConfig::Save at 0x65A54"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"...\\sa-mp.cfg\", expected a path to sa-mp.cfg"
         }
       }
     },
@@ -32157,10 +32157,10 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 2203864,
-          "confidence": "likely",
-          "method": "xref",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: in .data; 1 instruction(s) use it; 1 load(s) used as this for CHelpDialog methods, e.g. mov ecx, dword ptr [0x1021a0d8] at 0x713E8 -> ecx -> call CHelpDialog::Show",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read its device is 07227C78, expected 07227C78 (CChat::m_pDevice)",
           "note": "no aligned use in another build; neighbouring globals not ruled out"
         },
         "0.3.7-R2": {
@@ -32171,10 +32171,10 @@
         },
         "0.3.7-R3-1": {
           "rva": 2549948,
-          "confidence": "likely",
-          "method": "xref",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CHelpDialog methods, e.g. mov ecx, dword ptr [0x1026e8bc] at 0x752D8 -> ecx -> call CHelpDialog::Show",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read its device is 0718D028, expected 0718D028 (CChat::m_pDevice)",
           "note": "no aligned use in another build; neighbouring globals not ruled out"
         },
         "0.3.7-R4": {
@@ -32182,18 +32182,18 @@
         },
         "0.3.7-R5": {
           "rva": 2550644,
-          "confidence": "likely",
-          "method": "xref",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CHelpDialog methods, e.g. mov ecx, dword ptr [0x1026eb74] at 0x759E7 -> ecx -> call CHelpDialog::Show",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read its device is 070EE0A0, expected 070EE0A0 (CChat::m_pDevice)",
           "note": "no aligned use in another build; neighbouring globals not ruled out"
         },
         "0.3.DL": {
           "rva": 2804228,
-          "confidence": "likely",
-          "method": "xref",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CHelpDialog methods, e.g. mov ecx, dword ptr [0x102aca04] at 0x75468 -> ecx -> call CHelpDialog::Show",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read its device is 071514D0, expected 071514D0 (CChat::m_pDevice)",
           "note": "no aligned use in another build; neighbouring globals not ruled out"
         }
       }
@@ -36706,52 +36706,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x1196"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R2": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R3": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x1196"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R3-1": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x1196"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R4": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R5": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.DL": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found in slot 0, expected the server's label"
         }
       }
     },
@@ -36765,52 +36765,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 59392,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1187"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R2": {
           "offset": 59392,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0xE800: 4/4 aligned access(es) use 0xE800; 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R3": {
           "offset": 59392,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0xE800: 4/4 aligned access(es) use 0xE800; 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1187"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R3-1": {
           "offset": 59392,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1187"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R4": {
           "offset": 59392,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0xE800: 4/4 aligned access(es) use 0xE800; 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.7-R5": {
           "offset": 59392,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found in slot 0, expected the server's label"
         },
         "0.3.DL": {
           "offset": 59392,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found in slot 0, expected the server's label"
         }
       }
     },
@@ -53369,10 +53369,10 @@
         },
         "0.3.7-R2": {
           "offset": 28,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "moonsamp",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""
         },
         "0.3.7-R3": {
           "offset": 48,
@@ -54155,10 +54155,10 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 2203856,
-          "confidence": "likely",
-          "method": "xref",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: in .data; 1 instruction(s) use it; 1 load(s) used as this for CNetStats methods, e.g. mov ecx, dword ptr [0x1021a0d0] at 0x7138C -> ecx -> call CNetStats::Draw",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read its device is 07227C78, expected 07227C78 (CChat::m_pDevice)",
           "note": "no aligned use in another build; neighbouring globals not ruled out"
         },
         "0.3.7-R2": {
@@ -54169,10 +54169,10 @@
         },
         "0.3.7-R3-1": {
           "rva": 2549940,
-          "confidence": "likely",
-          "method": "xref",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CNetStats methods, e.g. mov ecx, dword ptr [0x1026e8b4] at 0x7527C -> ecx -> call CNetStats::Draw",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read its device is 0718D028, expected 0718D028 (CChat::m_pDevice)",
           "note": "no aligned use in another build; neighbouring globals not ruled out"
         },
         "0.3.7-R4": {
@@ -54180,18 +54180,18 @@
         },
         "0.3.7-R5": {
           "rva": 2550636,
-          "confidence": "likely",
-          "method": "xref",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CNetStats methods, e.g. mov ecx, dword ptr [0x1026eb6c] at 0x7598B -> ecx -> call CNetStats::Draw",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read its device is 070EE0A0, expected 070EE0A0 (CChat::m_pDevice)",
           "note": "no aligned use in another build; neighbouring globals not ruled out"
         },
         "0.3.DL": {
           "rva": 2804220,
-          "confidence": "likely",
-          "method": "xref",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CNetStats methods, e.g. mov ecx, dword ptr [0x102ac9fc] at 0x7540C -> ecx -> call CNetStats::Draw",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read its device is 071514D0, expected 071514D0 (CChat::m_pDevice)",
           "note": "no aligned use in another build; neighbouring globals not ruled out"
         }
       }
@@ -54620,10 +54620,10 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 20,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 07227C78, expected 07227C78 (CChat::m_pDevice)"
         },
         "0.3.7-R2": {
           "offset": 20,
@@ -57157,52 +57157,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 92,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA48D9"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"
         },
         "0.3.7-R2": {
           "offset": 92,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x5C: 1/1 aligned access(es) use 0x5C; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA4AA9"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"
         },
         "0.3.7-R3": {
           "offset": 92,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x5C: 1/1 aligned access(es) use 0x5C; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA96F9"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"
         },
         "0.3.7-R3-1": {
           "offset": 92,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9739"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"
         },
         "0.3.7-R4": {
           "offset": 92,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x5C: 1/1 aligned access(es) use 0x5C; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9FD9"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"
         },
         "0.3.7-R5": {
           "offset": 92,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9FC9"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"
         },
         "0.3.DL": {
           "offset": 92,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9BB9"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model)"
         }
       }
     },
@@ -57393,52 +57393,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 173,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA2A82"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"
         },
         "0.3.7-R2": {
           "offset": 173,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA2C52"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"
         },
         "0.3.7-R3": {
           "offset": 173,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA7812"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"
         },
         "0.3.7-R3-1": {
           "offset": 173,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA7852"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"
         },
         "0.3.7-R4": {
           "offset": 173,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA80F2"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"
         },
         "0.3.7-R5": {
           "offset": 173,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA80E2"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"
         },
         "0.3.DL": {
           "offset": 173,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA7CD2"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0"
         }
       }
     },
@@ -62834,53 +62834,53 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 4004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0xF3A3"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read the server's object is in it, expected the server's object"
         },
         "0.3.7-R2": {
           "offset": 4004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0xFA4: 12/12 aligned access(es) use 0xFA4; 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0xF453"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read the server's object is in it, expected the server's object"
         },
         "0.3.7-R3": {
           "offset": 4004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0xFA4: 12/12 aligned access(es) use 0xFA4; 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0x124B3"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read the server's object is in it, expected the server's object"
         },
         "0.3.7-R3-1": {
           "offset": 4004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0x124B3"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read the server's object is in it, expected the server's object"
         },
         "0.3.7-R4": {
           "offset": 4004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0xFA4: 12/12 aligned access(es) use 0xFA4; 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0x127D3"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read the server's object is in it, expected the server's object"
         },
         "0.3.7-R5": {
           "offset": 4004,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0x12803"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read the server's object is in it, expected the server's object"
         },
         "0.3.DL": {
           "offset": 8404,
           "type": "CObject*[2100]",
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0x20d4]` in CObjectPool::CObjectPool at 0x12703"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read the server's object is in it, expected the server's object"
         }
       }
     },
@@ -64693,58 +64693,58 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 681488,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB480 (1.00): as close to 0.3.7-R3 CPed::GetArmour (0xAB4C0)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 100, expected 100 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R2": {
           "rva": 681952,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0xA6610 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 100, expected 100 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3": {
           "rva": 701568,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0xAB4C0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 100, expected 100 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3-1": {
           "rva": 701632,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 100, expected 100 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R4": {
           "rva": 703840,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0xABD50 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 100, expected 100 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R5": {
           "rva": 703824,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 100, expected 100 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.DL": {
           "rva": 702832,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 100, expected 100 (GTA)",
           "note": "look-alike code; identity not settled"
         }
       }
@@ -64825,58 +64825,58 @@
       "versions": {
         "0.3.7-R1": {
           "rva": 681552,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB4C0 (1.00): as close to 0.3.7-R3 CPed::GetHealth (0xAB480)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 55, expected 55 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R2": {
           "rva": 682016,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0xA6650 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 55, expected 55 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3": {
           "rva": 701632,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0xAB500 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 55, expected 55 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R3-1": {
           "rva": 701696,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 55, expected 55 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R4": {
           "rva": 703904,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0xABD90 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 55, expected 55 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R5": {
           "rva": 703888,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 55, expected 55 (GTA)",
           "note": "look-alike code; identity not settled"
         },
         "0.3.DL": {
           "rva": 702896,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610)",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 55, expected 55 (GTA)",
           "note": "look-alike code; identity not settled"
         }
       }
@@ -72475,52 +72475,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 61444,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x80FA"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"
         },
         "0.3.7-R2": {
           "offset": 61444,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0xF004: 2/2 aligned access(es) use 0xF004; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x810A"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"
         },
         "0.3.7-R3": {
           "offset": 61444,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0xF004: 2/2 aligned access(es) use 0xF004; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x813A"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"
         },
         "0.3.7-R3-1": {
           "offset": 61444,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x813A"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"
         },
         "0.3.7-R4": {
           "offset": 61444,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0xF004: 2/2 aligned access(es) use 0xF004; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x849A"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"
         },
         "0.3.7-R5": {
           "offset": 61444,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x84AA"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"
         },
         "0.3.DL": {
           "offset": 61444,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x819A"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found in slot 0, expected the server's pickup"
         }
       }
     },
@@ -73560,10 +73560,10 @@
         },
         "0.3.7-R4": {
           "rva": 452720,
-          "confidence": "likely",
-          "method": "call-pattern",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x6E140 (same code once the class layout is translated to this build); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x6A1F0 (1.00): 0.3.7-R1 code is as close to CChat::GetMode at 0x61270",
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 1234, expected 1234",
           "note": "look-alike code; identity not settled"
         },
         "0.3.7-R5": {
@@ -83973,52 +83973,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xACF15"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 0.41, expected 0.41"
         },
         "0.3.7-R2": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xAD0E5"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 0.41, expected 0.41"
         },
         "0.3.7-R3": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB2E15"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 0.41, expected 0.41"
         },
         "0.3.7-R3-1": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB2E55"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 0.41, expected 0.41"
         },
         "0.3.7-R4": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB36F5"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 0.41, expected 0.41"
         },
         "0.3.7-R5": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB36E5"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 0.41, expected 0.41"
         },
         "0.3.DL": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB32E5"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 0.41, expected 0.41"
         }
       }
     },
@@ -87993,52 +87993,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1ACC7"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R2": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1ADA7"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R3": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E067"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R3-1": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E067"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R4": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x0: 4/4 aligned access(es) use 0x0; 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E767"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R5": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E7B7"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.DL": {
           "offset": 0,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 4 access(es) at/inside the member, e.g. `mov dword ptr [esi + eax*4], ecx` in CTextDrawPool::CTextDrawPool at 0x1E277"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found, expected the server's text draw"
         }
       }
     },
@@ -88052,52 +88052,52 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 9216,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1ADE3"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R2": {
           "offset": 9216,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R1 0x2400: 7/7 aligned access(es) use 0x2400; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1AEC3"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R3": {
           "offset": 9216,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x2400: 7/7 aligned access(es) use 0x2400; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E183"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R3-1": {
           "offset": 9216,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E183"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R4": {
           "offset": 9216,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x2400: 7/7 aligned access(es) use 0x2400; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E883"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.7-R5": {
           "offset": 9216,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E8D3"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found, expected the server's text draw"
         },
         "0.3.DL": {
           "offset": 9216,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x2400]` in CTextDrawPool::~CTextDrawPool at 0x1E393"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found, expected the server's text draw"
         }
       }
     },
@@ -93496,10 +93496,10 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 147,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB1C4E"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""
         },
         "0.3.7-R2": {
           "offset": 147,
@@ -93510,38 +93510,38 @@
         },
         "0.3.7-R3": {
           "offset": 147,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R3-1 0x93: 2/2 aligned access(es) use 0x93; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB78CE"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""
         },
         "0.3.7-R3-1": {
           "offset": 147,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB790E"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""
         },
         "0.3.7-R4": {
           "offset": 147,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "analysis",
-          "evidence": "auto: matched from 0.3.7-R5 0x93: 2/2 aligned access(es) use 0x93; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB81BE"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""
         },
         "0.3.7-R5": {
           "offset": 147,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB81AE"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""
         },
         "0.3.DL": {
           "offset": 147,
-          "confidence": "likely",
-          "method": "struct-access",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB7CDE"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"SCTEST\", expected \"SCTEST\""
         }
       }
     },
@@ -101005,10 +101005,10 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 4,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 1, expected 1"
         },
         "0.3.7-R2": {
           "status": "unknown"
@@ -101018,27 +101018,27 @@
         },
         "0.3.7-R3-1": {
           "offset": 4,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 1, expected 1"
         },
         "0.3.7-R4": {
           "status": "unknown"
         },
         "0.3.7-R5": {
           "offset": 4,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 1, expected 1"
         },
         "0.3.DL": {
           "offset": 4,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "likely",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 1, expected 1"
         }
       }
     },
@@ -101146,10 +101146,10 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 269,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""
         },
         "0.3.7-R2": {
           "status": "unknown"
@@ -101159,27 +101159,27 @@
         },
         "0.3.7-R3-1": {
           "offset": 269,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""
         },
         "0.3.7-R4": {
           "status": "unknown"
         },
         "0.3.7-R5": {
           "offset": 269,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""
         },
         "0.3.DL": {
           "offset": 269,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""
         }
       }
     },
@@ -101193,10 +101193,10 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 526,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"7790\", expected \"7790\""
         },
         "0.3.7-R2": {
           "status": "unknown"
@@ -101206,27 +101206,27 @@
         },
         "0.3.7-R3-1": {
           "offset": 526,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"7790\", expected \"7790\""
         },
         "0.3.7-R4": {
           "status": "unknown"
         },
         "0.3.7-R5": {
           "offset": 526,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"7790\", expected \"7790\""
         },
         "0.3.DL": {
           "offset": 526,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"7790\", expected \"7790\""
         }
       }
     },
@@ -101240,10 +101240,10 @@
       "versions": {
         "0.3.7-R1": {
           "offset": 783,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"sctest_R1\", expected \"sctest_R1\""
         },
         "0.3.7-R2": {
           "status": "unknown"
@@ -101253,27 +101253,27 @@
         },
         "0.3.7-R3-1": {
           "offset": 783,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"sctest_R3_1\", expected \"sctest_R3_1\""
         },
         "0.3.7-R4": {
           "status": "unknown"
         },
         "0.3.7-R5": {
           "offset": 783,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"sctest_R5\", expected \"sctest_R5\""
         },
         "0.3.DL": {
           "offset": 783,
-          "confidence": "unverified",
-          "method": "reference",
+          "confidence": "verified",
+          "method": "manual",
           "source": "sampapi",
-          "evidence": "auto: no this-relative access in the mapped methods"
+          "evidence": "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"sctest_DL\", expected \"sctest_DL\""
         }
       }
     },

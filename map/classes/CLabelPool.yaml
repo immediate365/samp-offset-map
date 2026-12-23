@@ -72,21 +72,21 @@ members:
   description: "Field m_object of CLabelPool. (Imported from SAMP-API; description pending.)"
   type: "TextLabel[2048]"
   versions:
-    0.3.7-R1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x1196"}
-    0.3.7-R2: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6"}
-    0.3.7-R3: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x1196"}
-    0.3.7-R3-1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x1196"}
-    0.3.7-R4: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 2/2 aligned access(es) use 0x0; 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6"}
-    0.3.7-R5: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6"}
-    0.3.DL: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [ebx], ecx` in CLabelPool::CLabelPool at 0x11A6"}
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.DL: {offset: 0x0, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found in slot 0, expected the server's label"}
 - name: m_bNotEmpty
   description: "Field m_bNotEmpty of CLabelPool. (Imported from SAMP-API; description pending.)"
   type: "BOOL[2048]"
   versions:
-    0.3.7-R1: {offset: 0xE800, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1187"}
-    0.3.7-R2: {offset: 0xE800, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xE800: 4/4 aligned access(es) use 0xE800; 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197"}
-    0.3.7-R3: {offset: 0xE800, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xE800: 4/4 aligned access(es) use 0xE800; 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1187"}
-    0.3.7-R3-1: {offset: 0xE800, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1187"}
-    0.3.7-R4: {offset: 0xE800, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xE800: 4/4 aligned access(es) use 0xE800; 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197"}
-    0.3.7-R5: {offset: 0xE800, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197"}
-    0.3.DL: {offset: 0xE800, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea edx, [eax + 0xe800]` in CLabelPool::CLabelPool at 0x1197"}
+    0.3.7-R1: {offset: 0xE800, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R2: {offset: 0xE800, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R3: {offset: 0xE800, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R3-1: {offset: 0xE800, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R4: {offset: 0xE800, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.7-R5: {offset: 0xE800, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found in slot 0, expected the server's label"}
+    0.3.DL: {offset: 0xE800, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found in slot 0, expected the server's label"}

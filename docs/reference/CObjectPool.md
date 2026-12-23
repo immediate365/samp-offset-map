@@ -292,7 +292,7 @@ Signature: `CObject* __thiscall(CObjectPool* this, ID nId)`
 |---|---|---|---|---|---|---|---|
 | `m_nLargestId` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` |
 | `m_bNotEmpty` | `0x4` ~ | `0x4` ~ | `0x4` ~ | `0x4` ~ | `0x4` ~ | `0x4` ~ | `0x4` ~ |
-| `m_pObject` | `0xFA4` ~ | `0xFA4` ~ | `0xFA4` ~ | `0xFA4` ~ | `0xFA4` ~ | `0xFA4` ~ | `0x20D4` ~ |
+| `m_pObject` | `0xFA4` | `0xFA4` | `0xFA4` | `0xFA4` | `0xFA4` | `0xFA4` | `0x20D4` |
 
 <details><summary>Details</summary>
 
@@ -336,12 +336,12 @@ Type: `CObject*[1000]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xFA4` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0xF3A3 |
-| 0.3.7-R2 | `0xFA4` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0xFA4: 12/12 aligned access(es) use 0xFA4; 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0xF453 |
-| 0.3.7-R3 | `0xFA4` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xFA4: 12/12 aligned access(es) use 0xFA4; 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0x124B3 |
-| 0.3.7-R3-1 | `0xFA4` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0x124B3 |
-| 0.3.7-R4 | `0xFA4` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0xFA4: 12/12 aligned access(es) use 0xFA4; 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0x127D3 |
-| 0.3.7-R5 | `0xFA4` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0xfa4]` in CObjectPool::CObjectPool at 0x12803 |
-| 0.3.DL | `0x20D4` | likely | struct-access | sampapi | auto: 5 access(es) at/inside the member, e.g. `lea edx, [eax + 0x20d4]` in CObjectPool::CObjectPool at 0x12703 |
+| 0.3.7-R1 | `0xFA4` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read the server's object is in it, expected the server's object |
+| 0.3.7-R2 | `0xFA4` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read the server's object is in it, expected the server's object |
+| 0.3.7-R3 | `0xFA4` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read the server's object is in it, expected the server's object |
+| 0.3.7-R3-1 | `0xFA4` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read the server's object is in it, expected the server's object |
+| 0.3.7-R4 | `0xFA4` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read the server's object is in it, expected the server's object |
+| 0.3.7-R5 | `0xFA4` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read the server's object is in it, expected the server's object |
+| 0.3.DL | `0x20D4` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read the server's object is in it, expected the server's object |
 
 </details>

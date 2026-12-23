@@ -1033,7 +1033,7 @@ Signature: `void __thiscall(CVehicle* this, BOOL bEnable)`
 | `m_bKeepModelLoaded` | `0x87` | `0x87` | `0x87` | `0x87` | `0x87` | `0x87` | `0x87` |
 | `m_bHasSiren` | `0x8B` | `0x8B` | `0x8B` | `0x8B` | `0x8B` | `0x8B` | `0x8B` |
 | `m_pLicensePlate` | `0x8F` | `0x8F` | `0x8F` | `0x8F` | `0x8F` | `0x8F` | `0x8F` |
-| `m_szLicensePlateText` | `0x93` ~ | `0x93` ~ | `0x93` ~ | `0x93` ~ | `0x93` ~ | `0x93` ~ | `0x93` ~ |
+| `m_szLicensePlateText` | `0x93` | `0x93` ~ | `0x93` | `0x93` | `0x93` | `0x93` | `0x93` |
 | `m_marker` | `0xB4` | `0xB4` | `0xB4` | `0xB4` | `0xB4` | `0xB4` | `0xB4` |
 
 <details><summary>Details</summary>
@@ -1382,13 +1382,13 @@ Type: `char[33]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x93` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB1C4E |
+| 0.3.7-R1 | `0x93` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read "SCTEST", expected "SCTEST" |
 | 0.3.7-R2 | `0x93` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x93: 2/2 aligned access(es) use 0x93; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB1E1E |
-| 0.3.7-R3 | `0x93` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x93: 2/2 aligned access(es) use 0x93; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB78CE |
-| 0.3.7-R3-1 | `0x93` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB790E |
-| 0.3.7-R4 | `0x93` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x93: 2/2 aligned access(es) use 0x93; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB81BE |
-| 0.3.7-R5 | `0x93` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB81AE |
-| 0.3.DL | `0x93` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x93]` in CVehicle::ConstructLicensePlate at 0xB7CDE |
+| 0.3.7-R3 | `0x93` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read "SCTEST", expected "SCTEST" |
+| 0.3.7-R3-1 | `0x93` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read "SCTEST", expected "SCTEST" |
+| 0.3.7-R4 | `0x93` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read "SCTEST", expected "SCTEST" |
+| 0.3.7-R5 | `0x93` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read "SCTEST", expected "SCTEST" |
+| 0.3.DL | `0x93` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read "SCTEST", expected "SCTEST" |
 
 ### `CVehicle::m_marker`
 

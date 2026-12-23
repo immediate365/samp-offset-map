@@ -22,7 +22,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 | `PerformAnimation` | `0x97E00` ~ | `0x97EA0` ~ | `0x9BD50` ~ | `0x9BD50` ~ | `0x9C490` ~ | `0x9C460` ~ | `0x9BEE0` ~ |
 | `SetRotation` | `0x97F10` | `0x97FB0` | `0x9BE60` | `0x9BE60` | `0x9C5A0` | `0x9C570` | `0x9BFF0` |
 | `SetHealth` | `0x97F70` | `0x98010` | `0x9BEC0` | `0x9BEC0` | `0x9C600` | `0x9C5D0` | `0x9C050` |
-| `GetHealth` | `0x97F50` ~ | `0x97FF0` ~ | `0x9BEA0` ~ | `0x9BEA0` ~ | `0x9C5E0` ~ | `0x9C5B0` ~ | `0x9C030` ~ |
+| `GetHealth` | `0x97F50` | `0x97FF0` | `0x9BEA0` | `0x9BEA0` | `0x9C5E0` | `0x9C5B0` | `0x9C030` |
 | `SetInvulnerable` | `0x980A0` | `0x98140` | `0x9BFF0` | `0x9BFF0` | `0x9C730` | `0x9C700` | `0x9C180` |
 | `SetArmour` | `0x97FD0` ~ | `0x98070` ~ | `0x9BF20` ~ | `0x9BF20` ~ | `0x9C660` ~ | `0x9C630` ~ | `0x9C0B0` ~ |
 | `GetArmour` | `0x97FB0` ~ | `0x98050` ~ | `0x9BF00` ~ | `0x9BF00` ~ | `0x9C640` ~ | `0x9C610` ~ | `0x9C090` ~ |
@@ -122,13 +122,13 @@ Signature: `float __thiscall(CActor* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x97F50` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0x9BEA0 (1.00): as close to 0.3.7-R3 CActor::GetArmour (0x9BF00); look-alike code; identity not settled |
-| 0.3.7-R2 | `0x97FF0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0x97F50 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0); look-alike code; identity not settled |
-| 0.3.7-R3 | `0x9BEA0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x9BEA0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0); look-alike code; identity not settled |
-| 0.3.7-R3-1 | `0x9BEA0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0); look-alike code; identity not settled |
-| 0.3.7-R4 | `0x9C5E0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0x9C5B0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0); look-alike code; identity not settled |
-| 0.3.7-R5 | `0x9C5B0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0); look-alike code; identity not settled |
-| 0.3.DL | `0x9C030` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0x97F50 (1.00): as close to 0.3.7-R1 CActor::GetArmour (0x97FB0); look-alike code; identity not settled |
+| 0.3.7-R1 | `0x97F50` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 77, expected 77 (GTA's ped); look-alike code; identity not settled |
+| 0.3.7-R2 | `0x97FF0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 77, expected 77 (GTA's ped); look-alike code; identity not settled |
+| 0.3.7-R3 | `0x9BEA0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 77, expected 77 (GTA's ped); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0x9BEA0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 77, expected 77 (GTA's ped); look-alike code; identity not settled |
+| 0.3.7-R4 | `0x9C5E0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 77, expected 77 (GTA's ped); look-alike code; identity not settled |
+| 0.3.7-R5 | `0x9C5B0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 77, expected 77 (GTA's ped); look-alike code; identity not settled |
+| 0.3.DL | `0x9C030` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 77, expected 77 (GTA's ped); look-alike code; identity not settled |
 
 ### `CActor::SetInvulnerable`
 

@@ -17,7 +17,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `m_fLetterWidth` | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ | `0x0` ~ |
+| `m_fLetterWidth` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` |
 | `m_fLetterHeight` | `0x4` | `0x4` | `0x4` | `0x4` | `0x4` | `0x4` | `0x4` |
 | `m_letterColor` | `0x8` | `0x8` | `0x8` | `0x8` | `0x8` | `0x8` | `0x8` |
 | `unknown` | `0xC` | `0xC` | `0xC` | `0xC` | `0xC` | `0xC` | `0xC` |
@@ -64,13 +64,13 @@ Type: `float`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xACF15 |
-| 0.3.7-R2 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xAD0E5 |
-| 0.3.7-R3 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB2E15 |
-| 0.3.7-R3-1 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB2E55 |
-| 0.3.7-R4 | `0x0` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB36F5 |
-| 0.3.7-R5 | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB36E5 |
-| 0.3.DL | `0x0` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edx, [esi + 0x963]` in CTextDraw::CTextDraw via m_data at 0xB32E5 |
+| 0.3.7-R1 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 0.41, expected 0.41 |
+| 0.3.7-R2 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 0.41, expected 0.41 |
+| 0.3.7-R3 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 0.41, expected 0.41 |
+| 0.3.7-R3-1 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 0.41, expected 0.41 |
+| 0.3.7-R4 | `0x0` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 0.41, expected 0.41 |
+| 0.3.7-R5 | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 0.41, expected 0.41 |
+| 0.3.DL | `0x0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 0.41, expected 0.41 |
 
 ### `CTextDraw.Data::m_fLetterHeight`
 

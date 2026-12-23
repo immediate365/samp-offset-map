@@ -171,10 +171,10 @@ members:
   description: "Field m_object of CPickupPool. (Imported from SAMP-API; description pending.)"
   type: "Pickup[4096]"
   versions:
-    0.3.7-R1: {offset: 0xF004, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x80FA"}
-    0.3.7-R2: {offset: 0xF004, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0xF004: 2/2 aligned access(es) use 0xF004; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x810A"}
-    0.3.7-R3: {offset: 0xF004, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xF004: 2/2 aligned access(es) use 0xF004; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x813A"}
-    0.3.7-R3-1: {offset: 0xF004, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x813A"}
-    0.3.7-R4: {offset: 0xF004, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xF004: 2/2 aligned access(es) use 0xF004; 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x849A"}
-    0.3.7-R5: {offset: 0xF004, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x84AA"}
-    0.3.DL: {offset: 0xF004, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [edx + 0xf004]` in CPickupPool::CPickupPool at 0x819A"}
+    0.3.7-R1: {offset: 0xF004, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"}
+    0.3.7-R2: {offset: 0xF004, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"}
+    0.3.7-R3: {offset: 0xF004, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"}
+    0.3.7-R3-1: {offset: 0xF004, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"}
+    0.3.7-R4: {offset: 0xF004, confidence: verified, method: manual, source: analysis, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"}
+    0.3.7-R5: {offset: 0xF004, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read found in slot 0, expected the server's pickup"}
+    0.3.DL: {offset: 0xF004, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read found in slot 0, expected the server's pickup"}

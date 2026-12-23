@@ -165,7 +165,7 @@ Signature: `ID __thiscall(CActorPool* this, ::CPed* pPed)`
 | `m_nLargestId` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` | `0x0` |
 | `m_pObject` | `0x4` ~ | `0x4` ~ | `0x4` ~ | `0x4` ~ | `0x4` ~ | `0x4` ~ | `0x4` ~ |
 | `m_bNotEmpty` | `0xFA4` ~ | `0xFA4` ~ | `0xFA4` ~ | `0xFA4` ~ | `0xFA4` ~ | `0xFA4` ~ | `0xFA4` ~ |
-| `m_pGameObject` | `0x1F44` ~ | `0x1F44` ~ | `0x1F44` ~ | `0x1F44` ~ | `0x1F44` ~ | `0x1F44` ~ | `0x1F44` ~ |
+| `m_pGameObject` | `0x1F44` | `0x1F44` | `0x1F44` | `0x1F44` | `0x1F44` | `0x1F44` | `0x1F44` |
 | `pad_2ee4` | `0x2EE4` ~ | `0x2EE4` ~ | `0x2EE4` ~ | `0x2EE4` ~ | `0x2EE4` ~ | `0x2EE4` ~ | `0x2EE4` ~ |
 | `pad_3e84` | `0x3E84` ~ | `0x3E84` ~ | `0x3E84` ~ | `0x3E84` ~ | `0x3E84` ~ | `0x3E84` ~ | `0x3E84` ~ |
 
@@ -227,13 +227,13 @@ Type: `::CPed*[1000]`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x1F44` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1720 |
-| 0.3.7-R2 | `0x1F44` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x1F44: 2/2 aligned access(es) use 0x1F44; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730 |
-| 0.3.7-R3 | `0x1F44` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x1F44: 2/2 aligned access(es) use 0x1F44; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1720 |
-| 0.3.7-R3-1 | `0x1F44` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1720 |
-| 0.3.7-R4 | `0x1F44` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x1F44: 2/2 aligned access(es) use 0x1F44; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730 |
-| 0.3.7-R5 | `0x1F44` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730 |
-| 0.3.DL | `0x1F44` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + edi*4 + 0x1f44], 0` in CActorPool::Delete at 0x1730 |
+| 0.3.7-R1 | `0x1F44` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 131677E4, expected 131677E4 (CActor::m_pGamePed) |
+| 0.3.7-R2 | `0x1F44` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 131757E4, expected 131757E4 (CActor::m_pGamePed) |
+| 0.3.7-R3 | `0x1F44` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 110F17E4, expected 110F17E4 (CActor::m_pGamePed) |
+| 0.3.7-R3-1 | `0x1F44` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 110B47E4, expected 110B47E4 (CActor::m_pGamePed) |
+| 0.3.7-R4 | `0x1F44` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 130B77E4, expected 130B77E4 (CActor::m_pGamePed) |
+| 0.3.7-R5 | `0x1F44` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 130B07E4, expected 130B07E4 (CActor::m_pGamePed) |
+| 0.3.DL | `0x1F44` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 135C67E4, expected 135C67E4 (CActor::m_pGamePed) |
 
 ### `CActorPool::pad_2ee4`
 

@@ -74,13 +74,13 @@ members:
   description: "Field m_bOnlineGame of Settings. (Imported from SAMP-API; description pending.)"
   type: BOOL
   versions:
-    0.3.7-R1: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R1: {offset: 0x4, confidence: likely, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 1, expected 1"}
     0.3.7-R2: {status: unknown}
     0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x4, confidence: likely, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 1, expected 1"}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x4, confidence: likely, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 1, expected 1"}
+    0.3.DL: {offset: 0x4, confidence: likely, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 1, expected 1"}
 - name: m_bWindowedMode
   description: "Field m_bWindowedMode of Settings. (Imported from SAMP-API; description pending.)"
   type: BOOL
@@ -107,35 +107,35 @@ members:
   description: "Field m_szHost of Settings. (Imported from SAMP-API; description pending.)"
   type: "char[257]"
   versions:
-    0.3.7-R1: {offset: 0x10D, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R1: {offset: 0x10D, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""}
     0.3.7-R2: {status: unknown}
     0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {offset: 0x10D, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x10D, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {offset: 0x10D, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {offset: 0x10D, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x10D, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""}
+    0.3.DL: {offset: 0x10D, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"127.0.0.1\", expected \"127.0.0.1\""}
 - name: m_szPort
   description: "Field m_szPort of Settings. (Imported from SAMP-API; description pending.)"
   type: "char[257]"
   versions:
-    0.3.7-R1: {offset: 0x20E, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R1: {offset: 0x20E, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"7790\", expected \"7790\""}
     0.3.7-R2: {status: unknown}
     0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {offset: 0x20E, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x20E, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"7790\", expected \"7790\""}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {offset: 0x20E, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {offset: 0x20E, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x20E, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"7790\", expected \"7790\""}
+    0.3.DL: {offset: 0x20E, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"7790\", expected \"7790\""}
 - name: m_szNick
   description: "Field m_szNick of Settings. (Imported from SAMP-API; description pending.)"
   type: "char[257]"
   versions:
-    0.3.7-R1: {offset: 0x30F, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R1: {offset: 0x30F, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read \"sctest_R1\", expected \"sctest_R1\""}
     0.3.7-R2: {status: unknown}
     0.3.7-R3: {status: unknown}
-    0.3.7-R3-1: {offset: 0x30F, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x30F, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read \"sctest_R3_1\", expected \"sctest_R3_1\""}
     0.3.7-R4: {status: unknown}
-    0.3.7-R5: {offset: 0x30F, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
-    0.3.DL: {offset: 0x30F, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x30F, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read \"sctest_R5\", expected \"sctest_R5\""}
+    0.3.DL: {offset: 0x30F, confidence: verified, method: manual, source: sampapi, evidence: "in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read \"sctest_DL\", expected \"sctest_DL\""}
 - name: m_szDebugScript
   description: "Field m_szDebugScript of Settings. (Imported from SAMP-API; description pending.)"
   type: "char[257]"

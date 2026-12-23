@@ -338,11 +338,11 @@ Signature: `void __thiscall(CObject* this)`
 | `m_bDontCollideWithCamera` | `0x53` | `0x53` | `0x53` | `0x53` | `0x53` | `0x53` | `0x53` |
 | `m_fDrawDistance` | `0x54` | `0x54` | `0x54` | `0x54` | `0x54` | `0x54` | `0x54` |
 | `field_58` | `0x58` | `0x58` | `0x58` | `0x58` | `0x58` | `0x58` | `0x58` (field_58) |
-| `m_position` | `0x5C` ~ | `0x5C` ~ | `0x5C` ~ | `0x5C` ~ | `0x5C` ~ | `0x5C` ~ | `0x5C` ~ |
+| `m_position` | `0x5C` | `0x5C` | `0x5C` | `0x5C` | `0x5C` | `0x5C` | `0x5C` |
 | `m_fDistanceToCamera` | `0x68` | `0x68` | `0x68` | `0x68` | `0x68` | `0x68` | `0x68` |
 | `m_bDrawLast` | `0x6C` | `0x6C` | `0x6C` | `0x6C` | `0x6C` | `0x6C` | `0x6C` |
 | `pad_2` | `0x6D` ?? | `0x6D` ?? | `0x6D` ?? | `0x6D` ?? | `0x6D` ?? | `0x6D` ?? | `0x6D` ?? |
-| `m_rotation` | `0xAD` ~ | `0xAD` ~ | `0xAD` ~ | `0xAD` ~ | `0xAD` ~ | `0xAD` ~ | `0xAD` ~ |
+| `m_rotation` | `0xAD` | `0xAD` | `0xAD` | `0xAD` | `0xAD` | `0xAD` | `0xAD` |
 | `pad_3` | `0xB9` | `0xB9` | `0xB9` | `0xB9` | `0xB9` | `0xB9` | `0xB9` |
 | `m_nAttachedToVehicle` | `0xBE` | `0xBE` | `0xBE` | `0xBE` | `0xBE` | `0xBE` | `0xBE` |
 | `m_nAttachedToObject` | `0xC0` | `0xC0` | `0xC0` | `0xC0` | `0xC0` | `0xC0` | `0xC0` |
@@ -464,13 +464,13 @@ Type: `CVector`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x5C` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA48D9 |
-| 0.3.7-R2 | `0x5C` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x5C: 1/1 aligned access(es) use 0x5C; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA4AA9 |
-| 0.3.7-R3 | `0x5C` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x5C: 1/1 aligned access(es) use 0x5C; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA96F9 |
-| 0.3.7-R3-1 | `0x5C` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9739 |
-| 0.3.7-R4 | `0x5C` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x5C: 1/1 aligned access(es) use 0x5C; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9FD9 |
-| 0.3.7-R5 | `0x5C` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9FC9 |
-| 0.3.DL | `0x5C` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x5c]` in CObject::Draw at 0xA9BB9 |
+| 0.3.7-R1 | `0x5C` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model) |
+| 0.3.7-R2 | `0x5C` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model) |
+| 0.3.7-R3 | `0x5C` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model) |
+| 0.3.7-R3-1 | `0x5C` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model) |
+| 0.3.7-R4 | `0x5C` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model) |
+| 0.3.7-R5 | `0x5C` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model) |
+| 0.3.DL | `0x5C` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read (1630.302, -2321.464, 16.690), expected (1630.302, -2321.464, 16.690) (centre of GTA's model) |
 
 ### `CObject::m_fDistanceToCamera`
 
@@ -528,13 +528,13 @@ Type: `CVector`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xAD` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA2A82 |
-| 0.3.7-R2 | `0xAD` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA2C52 |
-| 0.3.7-R3 | `0xAD` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA7812 |
-| 0.3.7-R3-1 | `0xAD` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA7852 |
-| 0.3.7-R4 | `0xAD` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0xAD: 2/2 aligned access(es) use 0xAD; 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA80F2 |
-| 0.3.7-R5 | `0xAD` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA80E2 |
-| 0.3.DL | `0xAD` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [edi + 0xad], edx` in CObject::SetRotation at 0xA7CD2 |
+| 0.3.7-R1 | `0xAD` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0 |
+| 0.3.7-R2 | `0xAD` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R2 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0 |
+| 0.3.7-R3 | `0xAD` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R3 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0 |
+| 0.3.7-R3-1 | `0xAD` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0 |
+| 0.3.7-R4 | `0xAD` | verified | manual | analysis | in-game: sampcompat-test 1.5 on 0.3.7-R4 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0 |
+| 0.3.7-R5 | `0xAD` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0 |
+| 0.3.DL | `0xAD` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read 10, 20, 30, expected 10.0, 20.0, 30.0 |
 
 ### `CObject::pad_3`
 

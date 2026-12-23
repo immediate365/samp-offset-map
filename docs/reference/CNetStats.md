@@ -17,7 +17,7 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| `Instance` | `0x21A0D0` ~ | ? | ? | `0x26E8B4` ~ | ? | `0x26EB6C` ~ | `0x2AC9FC` ~ |
+| `Instance` | `0x21A0D0` | ? | ? | `0x26E8B4` | ? | `0x26EB6C` | `0x2AC9FC` |
 
 <details><summary>Details</summary>
 
@@ -29,13 +29,13 @@ Type: `CNetStats*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x21A0D0` | likely | xref | sampapi | auto: in .data; 1 instruction(s) use it; 1 load(s) used as this for CNetStats methods, e.g. mov ecx, dword ptr [0x1021a0d0] at 0x7138C -> ecx -> call CNetStats::Draw; no aligned use in another build; neighbouring globals not ruled out |
+| 0.3.7-R1 | `0x21A0D0` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read its device is 07227C78, expected 07227C78 (CChat::m_pDevice); no aligned use in another build; neighbouring globals not ruled out |
 | 0.3.7-R2 | unknown | | | |  |
 | 0.3.7-R3 | unknown | | | |  |
-| 0.3.7-R3-1 | `0x26E8B4` | likely | xref | sampapi | auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CNetStats methods, e.g. mov ecx, dword ptr [0x1026e8b4] at 0x7527C -> ecx -> call CNetStats::Draw; no aligned use in another build; neighbouring globals not ruled out |
+| 0.3.7-R3-1 | `0x26E8B4` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R3-1 against the test server (2026-12-23) read its device is 0718D028, expected 0718D028 (CChat::m_pDevice); no aligned use in another build; neighbouring globals not ruled out |
 | 0.3.7-R4 | unknown | | | |  |
-| 0.3.7-R5 | `0x26EB6C` | likely | xref | sampapi | auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CNetStats methods, e.g. mov ecx, dword ptr [0x1026eb6c] at 0x7598B -> ecx -> call CNetStats::Draw; no aligned use in another build; neighbouring globals not ruled out |
-| 0.3.DL | `0x2AC9FC` | likely | xref | sampapi | auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CNetStats methods, e.g. mov ecx, dword ptr [0x102ac9fc] at 0x7540C -> ecx -> call CNetStats::Draw; no aligned use in another build; neighbouring globals not ruled out |
+| 0.3.7-R5 | `0x26EB6C` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R5 against the test server (2026-12-23) read its device is 070EE0A0, expected 070EE0A0 (CChat::m_pDevice); no aligned use in another build; neighbouring globals not ruled out |
+| 0.3.DL | `0x2AC9FC` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.DL against the test server (2026-12-23) read its device is 071514D0, expected 071514D0 (CChat::m_pDevice); no aligned use in another build; neighbouring globals not ruled out |
 
 </details>
 
@@ -91,7 +91,7 @@ Signature: `void __thiscall(CNetStats* this)`
 | `m_dwLastUpdateTick` | `0x8` | `0x8` | `0x8` | `0x8` | `0x8` | `0x8` | `0x8` |
 | `m_dwBPSUpload` | `0xC` | `0xC` | `0xC` | `0xC` | `0xC` | `0xC` | `0xC` |
 | `m_dwBPSDownload` | `0x10` | `0x10` | `0x10` | `0x10` | `0x10` | `0x10` | `0x10` |
-| `m_pDevice` | `0x14` ?? | `0x14` | `0x14` | `0x14` | `0x14` | `0x14` | `0x14` |
+| `m_pDevice` | `0x14` | `0x14` | `0x14` | `0x14` | `0x14` | `0x14` | `0x14` |
 
 <details><summary>Details</summary>
 
@@ -183,7 +183,7 @@ Type: `IDirect3DDevice9*`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0x14` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R1 | `0x14` | verified | manual | sampapi | in-game: sampcompat-test 1.5 on 0.3.7-R1 against the test server (2026-12-23) read 07227C78, expected 07227C78 (CChat::m_pDevice) |
 | 0.3.7-R2 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14: 1/1 aligned access(es) use 0x14; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CNetStats::CNetStats at 0x5D31D; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
 | 0.3.7-R3 | `0x14` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x14: 1/1 aligned access(es) use 0x14; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CNetStats::CNetStats at 0x605DD; same instruction uses it in 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
 | 0.3.7-R3-1 | `0x14` | verified | struct-access | sampapi | auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CNetStats::CNetStats at 0x605DD; same instruction uses it in 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1) |
