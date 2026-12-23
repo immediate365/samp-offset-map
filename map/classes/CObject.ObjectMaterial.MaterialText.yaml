@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CObject.ObjectMaterial.MaterialText
+kind: struct
+description: "CObject::ObjectMaterial::MaterialText, nested in CObject. (Description pending.)"
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0xD7, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {value: 0xD7, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {value: 0xD7, confidence: unverified, method: reference, source: sampapi}
+  0.3.DL: {value: 0xD7, confidence: unverified, method: reference, source: sampapi}
+members:
+- name: m_nMaterialIndex
+  description: "Field m_nMaterialIndex of CObject::ObjectMaterial::MaterialText. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: pad_0
+  description: "Field pad_0 of CObject::ObjectMaterial::MaterialText. (Imported from SAMP-API; description pending.)"
+  type: "char[137]"
+  versions:
+    0.3.7-R1: {offset: 0x1, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x1, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x1, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x1, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nMaterialSize
+  description: "Field m_nMaterialSize of CObject::ObjectMaterial::MaterialText. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0x8A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x8A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x8A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x8A, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_szFont
+  description: "Field m_szFont of CObject::ObjectMaterial::MaterialText. (Imported from SAMP-API; description pending.)"
+  type: "char[65]"
+  versions:
+    0.3.7-R1: {offset: 0x8B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x8B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x8B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x8B, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nFontSize
+  description: "Field m_nFontSize of CObject::ObjectMaterial::MaterialText. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0xCC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0xCC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0xCC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0xCC, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_bBold
+  description: "Field m_bBold of CObject::ObjectMaterial::MaterialText. (Imported from SAMP-API; description pending.)"
+  type: bool
+  versions:
+    0.3.7-R1: {offset: 0xCD, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0xCD, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0xCD, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0xCD, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_fontColor
+  description: "Field m_fontColor of CObject::ObjectMaterial::MaterialText. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0xCE, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0xCE, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0xCE, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0xCE, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_backgroundColor
+  description: "Field m_backgroundColor of CObject::ObjectMaterial::MaterialText. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0xD2, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0xD2, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0xD2, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0xD2, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_align
+  description: "Field m_align of CObject::ObjectMaterial::MaterialText. (Imported from SAMP-API; description pending.)"
+  type: char
+  versions:
+    0.3.7-R1: {offset: 0xD6, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0xD6, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0xD6, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0xD6, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}

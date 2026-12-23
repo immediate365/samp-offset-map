@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: VehicleSelection
+kind: module
+description: SA-MP functions grouped as VehicleSelection in SAMP-API. (Description pending.)
+sources: [sampapi]
+globals:
+- name: Camera
+  description: "Global variable VehicleSelection::Camera. (Imported from SAMP-API; description pending.)"
+  aliases: [RefCamera]
+  type: CCamera*
+  versions:
+    0.3.7-R1: {rva: 0x13BA7C, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 5 instruction(s) use it; 4 load(s) used as this for CCamera methods, e.g. mov ecx, dword ptr [0x1013ba7c] at 0x99794 -> ecx -> call CCamera::PointAt", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Vehicle
+  description: "Global variable VehicleSelection::Vehicle. (Imported from SAMP-API; description pending.)"
+  aliases: [RefVehicle]
+  type: CVehicle*
+  versions:
+    0.3.7-R1: {rva: 0x13BB64, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 10 instruction(s) use it; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R4 (2), 0.3.DL (2)"}
+    0.3.7-R2: {rva: 0x13BB64, confidence: likely, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x13BB64: 2/2 aligned instruction(s) use 0x13BB64; in .data; 10 instruction(s) use it; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2)"}
+    0.3.7-R3: {rva: 0x14FCEC, confidence: likely, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x14FCEC: 2/2 aligned instruction(s) use 0x14FCEC; in .data; 10 instruction(s) use it; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2)"}
+    0.3.7-R3-1: {rva: 0x14FCEC, confidence: likely, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x13BB64: 2/2 aligned instruction(s) use 0x14FCEC; in .data; 10 instruction(s) use it; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2)"}
+    0.3.7-R4: {rva: 0x14FE14, confidence: likely, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x14FF9C: 2/2 aligned instruction(s) use 0x14FE14; in .data; 10 instruction(s) use it; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2)"}
+    0.3.7-R5: {rva: 0x14FF9C, confidence: likely, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x13BB64: 2/2 aligned instruction(s) use 0x14FF9C; in .data; 10 instruction(s) use it; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2)"}
+    0.3.DL: {rva: 0x18DE34, confidence: likely, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x14FCEC: 2/2 aligned instruction(s) use 0x18DE34; in .data; 10 instruction(s) use it; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2)"}
+- name: Controls
+  description: "Global variable VehicleSelection::Controls. (Imported from SAMP-API; description pending.)"
+  aliases: [RefControls]
+  type: CPad*
+  versions:
+    0.3.7-R1: {rva: 0x13BA78, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 2 instruction(s) use it"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: Initialized
+  description: "Global variable VehicleSelection::Initialized. (Imported from SAMP-API; description pending.)"
+  aliases: [RefInitialized]
+  type: BOOL
+  versions:
+    0.3.7-R1: {rva: 0x13BB60, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 3 instruction(s) use it"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {status: unknown}
+- name: SelectedModel
+  description: "Global variable VehicleSelection::SelectedModel. (Imported from SAMP-API; description pending.)"
+  aliases: [RefSelectedModel]
+  type: int
+  versions:
+    0.3.7-R1: {rva: 0x1014B4, confidence: verified, method: xref, source: sampapi, evidence: "auto: in .data; 12 instruction(s) use it; used by VehicleSelection::ResetVehicle; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R4 (1), 0.3.DL (1)"}
+    0.3.7-R2: {rva: 0x1014B4, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1014B4: 1/1 aligned instruction(s) use 0x1014B4; in .data; 12 instruction(s) use it; used by VehicleSelection::ResetVehicle; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3: {rva: 0x1138D4, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1138D4: 1/1 aligned instruction(s) use 0x1138D4; in .data; 12 instruction(s) use it; used by VehicleSelection::ResetVehicle; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {rva: 0x1138D4, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1014B4: 1/1 aligned instruction(s) use 0x1138D4; in .data; 12 instruction(s) use it; used by VehicleSelection::ResetVehicle; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+    0.3.7-R4: {rva: 0x1138EC, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x1138EC: 1/1 aligned instruction(s) use 0x1138EC; in .data; 12 instruction(s) use it; used by VehicleSelection::ResetVehicle; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {rva: 0x1138EC, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x1014B4: 1/1 aligned instruction(s) use 0x1138EC; in .data; 12 instruction(s) use it; used by VehicleSelection::ResetVehicle; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {rva: 0x1518D4, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x1138D4: 1/1 aligned instruction(s) use 0x1518D4; in .data; 12 instruction(s) use it; used by VehicleSelection::ResetVehicle; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+functions:
+- name: ResetVehicle
+  description: "VehicleSelection::ResetVehicle. (Imported from SAMP-API; description pending.)"
+  signature: void __cdecl()
+  versions:
+    0.3.7-R1: {rva: 0x99710, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.DL 0x9DF10 (1.00)"}
+    0.3.7-R2: {rva: 0x997B0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x99710 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.7-R5 0x9E0D0 (1.00), 0.3.DL 0x9DF10 (1.00)"}
+    0.3.7-R3: {rva: 0x9D9C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9D9C0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.7-R5 0x9E0D0 (1.00), 0.3.DL 0x9DF10 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9D9C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x99710 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.7-R5 0x9E0D0 (1.00)"}
+    0.3.7-R4: {rva: 0x9E100, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x9E0D0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.7-R5 0x9E0D0 (1.00), 0.3.DL 0x9DF10 (1.00)"}
+    0.3.7-R5: {rva: 0x9E0D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x99710 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.DL 0x9DF10 (1.00)"}
+    0.3.DL: {rva: 0x9DF10, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9D9C0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99710 (1.00), 0.3.7-R2 0x997B0 (1.00), 0.3.7-R3 0x9D9C0 (1.00), 0.3.7-R3-1 0x9D9C0 (1.00), 0.3.7-R4 0x9E100 (1.00), 0.3.7-R5 0x9E0D0 (1.00)"}
+- name: Process
+  description: "VehicleSelection::Process. (Imported from SAMP-API; description pending.)"
+  signature: void __cdecl()
+  versions:
+    0.3.7-R1: {rva: 0x99AD0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.DL 0x9E2D0 (1.00)"}
+    0.3.7-R2: {rva: 0x99B70, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x99AD0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.7-R5 0x9E490 (1.00), 0.3.DL 0x9E2D0 (1.00)"}
+    0.3.7-R3: {rva: 0x9DD80, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9DD80 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.7-R5 0x9E490 (1.00), 0.3.DL 0x9E2D0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x9DD80, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x99AD0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.7-R5 0x9E490 (1.00)"}
+    0.3.7-R4: {rva: 0x9E4C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x9E490 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.7-R5 0x9E490 (1.00), 0.3.DL 0x9E2D0 (1.00)"}
+    0.3.7-R5: {rva: 0x9E490, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x99AD0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.DL 0x9E2D0 (1.00)"}
+    0.3.DL: {rva: 0x9E2D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x9DD80 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x99AD0 (1.00), 0.3.7-R2 0x99B70 (1.00), 0.3.7-R3 0x9DD80 (1.00), 0.3.7-R3-1 0x9DD80 (1.00), 0.3.7-R4 0x9E4C0 (1.00), 0.3.7-R5 0x9E490 (1.00)"}

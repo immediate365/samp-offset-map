@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CChatBubble
+kind: class
+description: SA-MP class CChatBubble. (Description pending.)
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x44A20, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {value: 0x44A20, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): `push 0x44A20; push 0x44A20; call <alloc> before CChatBubble::CChatBubble call at 0xC544E"}
+  0.3.7-R3-1: {value: 0x44A20, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x44A20; call <alloc> before CChatBubble::CChatBubble call at 0xC548E"}
+  0.3.7-R4: {value: 0x44A20, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): `push 0x44A20; push 0x44A20; call <alloc> before CChatBubble::CChatBubble call at 0xC4C1E"}
+  0.3.7-R5: {value: 0x44A20, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x44A20; call <alloc> before CChatBubble::CChatBubble call at 0xC4BFE"}
+  0.3.DL: {value: 0x44A20, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x44A20; call <alloc> before CChatBubble::CChatBubble call at 0xC62C3"}
+globals:
+- name: Instance
+  description: Pointer to the global CChatBubble instance.
+  aliases: [RefChatBubble]
+  type: CChatBubble*
+  versions:
+    0.3.7-R1: {rva: 0x21A0DC, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 2 instruction(s) use it; 2 load(s) used as this for CChatBubble methods, e.g. mov ecx, dword ptr [0x1021a0dc] at 0xCB6F -> ecx -> call CChatBubble::Add", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {rva: 0x26E8C0, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 3 instruction(s) use it; 2 load(s) used as this for CChatBubble methods, e.g. mov ecx, dword ptr [0x1026e8c0] at 0xF76F -> ecx -> call CChatBubble::Add", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {rva: 0x26EB78, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 3 instruction(s) use it; 2 load(s) used as this for CChatBubble methods, e.g. mov ecx, dword ptr [0x1026eb78] at 0xFABC -> ecx -> call CChatBubble::Add", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.DL: {rva: 0x2ACA08, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 3 instruction(s) use it; 2 load(s) used as this for CChatBubble methods, e.g. mov ecx, dword ptr [0x102aca08] at 0xF97F -> ecx -> call CChatBubble::Add", note: "no aligned use in another build; neighbouring globals not ruled out"}
+functions:
+- name: CChatBubble
+  description: "CChatBubble::CChatBubble. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChatBubble* this)
+  versions:
+    0.3.7-R1: {rva: 0x63220, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x66670 (1.00), 0.3.7-R3-1 0x66670 (1.00), 0.3.7-R4 0x66DA0 (1.00), 0.3.7-R5 0x66DE0 (1.00), 0.3.DL 0x66860 (1.00)"}
+    0.3.7-R2: {rva: 0x632F0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x63220 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63220 (1.00), 0.3.7-R3 0x66670 (1.00), 0.3.7-R3-1 0x66670 (1.00), 0.3.7-R4 0x66DA0 (1.00), 0.3.7-R5 0x66DE0 (1.00), 0.3.DL 0x66860 (1.00)"}
+    0.3.7-R3: {rva: 0x66670, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x66670 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63220 (1.00), 0.3.7-R2 0x632F0 (1.00), 0.3.7-R3-1 0x66670 (1.00), 0.3.7-R4 0x66DA0 (1.00), 0.3.7-R5 0x66DE0 (1.00), 0.3.DL 0x66860 (1.00)"}
+    0.3.7-R3-1: {rva: 0x66670, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63220 (1.00), 0.3.7-R2 0x632F0 (1.00), 0.3.7-R4 0x66DA0 (1.00), 0.3.7-R5 0x66DE0 (1.00), 0.3.DL 0x66860 (1.00)"}
+    0.3.7-R4: {rva: 0x66DA0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x66DE0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63220 (1.00), 0.3.7-R2 0x632F0 (1.00), 0.3.7-R3 0x66670 (1.00), 0.3.7-R3-1 0x66670 (1.00), 0.3.7-R5 0x66DE0 (1.00), 0.3.DL 0x66860 (1.00)"}
+    0.3.7-R5: {rva: 0x66DE0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63220 (1.00), 0.3.7-R2 0x632F0 (1.00), 0.3.7-R3 0x66670 (1.00), 0.3.7-R3-1 0x66670 (1.00), 0.3.DL 0x66860 (1.00)"}
+    0.3.DL: {rva: 0x66860, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x63220 (1.00), 0.3.7-R2 0x632F0 (1.00), 0.3.7-R3 0x66670 (1.00), 0.3.7-R3-1 0x66670 (1.00), 0.3.7-R4 0x66DA0 (1.00), 0.3.7-R5 0x66DE0 (1.00)"}
+- name: Add
+  description: "CChatBubble::Add. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChatBubble* this, ID nPlayer, const char* szText, D3DCOLOR color, float fDrawDistance, int lifeSpan)
+  versions:
+    0.3.7-R1: {rva: 0x63250, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R3 0x666A0 (0.99), 0.3.7-R3-1 0x666A0 (0.99), 0.3.7-R4 0x66DD0 (0.99), 0.3.7-R5 0x66E10 (0.99), 0.3.DL 0x66890 (0.99)"}
+    0.3.7-R2: {rva: 0x63320, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x63250 (similarity 0.98); start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x63250 (0.98), 0.3.7-R3 0x666A0 (0.99), 0.3.7-R3-1 0x666A0 (0.99), 0.3.7-R4 0x66DD0 (0.99), 0.3.7-R5 0x66E10 (0.99), 0.3.DL 0x66890 (0.99)"}
+    0.3.7-R3: {rva: 0x666A0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x666A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x63250 (0.99), 0.3.7-R2 0x63320 (0.99), 0.3.7-R3-1 0x666A0 (1.00), 0.3.7-R4 0x66DD0 (1.00), 0.3.7-R5 0x66E10 (1.00), 0.3.DL 0x66890 (1.00)"}
+    0.3.7-R3-1: {rva: 0x666A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x63250 (0.99), 0.3.7-R2 0x63320 (0.99), 0.3.7-R4 0x66DD0 (1.00), 0.3.7-R5 0x66E10 (1.00), 0.3.DL 0x66890 (1.00)"}
+    0.3.7-R4: {rva: 0x66DD0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x66E10 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x63250 (0.99), 0.3.7-R2 0x63320 (0.99), 0.3.7-R3 0x666A0 (1.00), 0.3.7-R3-1 0x666A0 (1.00), 0.3.7-R5 0x66E10 (1.00), 0.3.DL 0x66890 (1.00)"}
+    0.3.7-R5: {rva: 0x66E10, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x63250 (0.99), 0.3.7-R2 0x63320 (0.99), 0.3.7-R3 0x666A0 (1.00), 0.3.7-R3-1 0x666A0 (1.00), 0.3.DL 0x66890 (1.00)"}
+    0.3.DL: {rva: 0x66890, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0x63250 (0.99), 0.3.7-R2 0x63320 (0.99), 0.3.7-R3 0x666A0 (1.00), 0.3.7-R3-1 0x666A0 (1.00), 0.3.7-R4 0x66DD0 (1.00), 0.3.7-R5 0x66E10 (1.00)"}
+- name: Draw
+  description: "CChatBubble::Draw. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CChatBubble* this)
+  versions:
+    0.3.7-R1: {rva: 0x63310, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {rva: 0x66760, confidence: likely, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x66760 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3-1 0x66760 (1.00)"}
+    0.3.7-R3-1: {rva: 0x66760, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+    0.3.7-R4: {rva: 0x66E90, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x66ED0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0x66ED0 (1.00), 0.3.DL 0x66950 (1.00)"}
+    0.3.7-R5: {rva: 0x66ED0, confidence: likely, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.DL 0x66950 (1.00)"}
+    0.3.DL: {rva: 0x66950, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0x66E90 (1.00), 0.3.7-R5 0x66ED0 (1.00)"}
+members:
+- name: m_player
+  description: "Field m_player of CChatBubble. (Imported from SAMP-API; description pending.)"
+  type: "Player[1004]"
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble at 0x6322C"}
+    0.3.7-R2: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble at 0x632FC"}
+    0.3.7-R3: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble at 0x6667C"}
+    0.3.7-R3-1: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble at 0x6667C"}
+    0.3.7-R4: {offset: 0x0, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) at/inside the member, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble at 0x66DAC"}
+    0.3.7-R5: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble at 0x66DEC"}
+    0.3.DL: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble at 0x6686C"}

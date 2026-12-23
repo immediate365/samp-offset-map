@@ -19,6 +19,7 @@ from .analysis import (
     Function,
     alloc_before,
     alloc_sites,
+    different_game_calls,
     element,
     pointer_member_accesses,
     similarity,
@@ -185,10 +186,13 @@ def check_function(ctx: Context, cls: str, item: dict, rva: int) -> Result:
             beyond = [a for a in fn.this_accesses if not a.indexed and a.disp >= size]
             if beyond:  # casts doubt on the recorded size, not on this function
                 facts.append(f"this+{_h(beyond[0].disp)} beyond recorded sizeof {_h(size)}")
-    matches = []
+    matches, conflicts = [], []
     for other_vid, orva in sorted(ctx.other_builds.get((cls, item["name"]), {}).items()):
-        sim = similarity(fn, ctx.binary_for(other_vid).function(orva))
-        if sim >= SIM_THRESHOLD:
+        other_fn = ctx.binary_for(other_vid).function(orva)
+        sim = similarity(fn, other_fn)
+        if different_game_calls(fn, other_fn):
+            conflicts.append((other_vid, orva))
+        elif sim >= SIM_THRESHOLD:
             matches.append((other_vid, orva, sim))
     # A match only identifies the function if nothing else is as close (look-alikes).
     distinct, ambiguous = [], []
@@ -206,7 +210,14 @@ def check_function(ctx: Context, cls: str, item: dict, rva: int) -> Result:
             f"e.g. {v} {_h(r)} ({sim:.2f}): {why}"
         )
     distinct_matches = [m for m, _ in distinct]
+    if conflicts:
+        facts.append(
+            "calls other gta_sa.exe functions than "
+            + ", ".join(f"{v} {_h(r)}" for v, r in conflicts)
+        )
     evidence = "; ".join(facts)
+    if conflicts and len(conflicts) >= len(matches):
+        return Result("unverified", "reference", evidence, "not the same function as elsewhere")
     if stack_ok is False or not this_ok:
         return Result("unverified", "reference", evidence, "ABI check failed")
     origin = matched_origin(item["versions"].get(ctx.vid, {}))

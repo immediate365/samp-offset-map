@@ -1,0 +1,259 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CCustomModels
+kind: class
+description: SA-MP class CCustomModels. (Description pending.)
+sources: [sampapi]
+size:
+  0.3.7-R1: {status: unknown}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {value: 0x206D, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x206D; call <alloc> before CCustomModels::CCustomModels call at 0x11E09"}
+globals:
+- name: Instance
+  description: Pointer to the global CCustomModels instance.
+  aliases: [RefCustomModels]
+  type: CCustomModels*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x2ACA28, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 48 instruction(s) use it; 7 load(s) used as this for CCustomModels methods, e.g. mov ecx, dword ptr [0x102aca28] at 0x1A2B -> ecx -> call CCustomModels::DoesExist", note: "no aligned use in another build; neighbouring globals not ruled out"}
+functions:
+- name: CCustomModels
+  description: "CCustomModels::CCustomModels. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CCustomModels* this, IDirect3DDevice9* pDevice)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xD890, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret ['0x0'] but signature needs 0x4", note: "ABI check failed"}
+- name: "~CCustomModels"
+  description: "CCustomModels::~CCustomModels. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CCustomModels* this)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xBA40, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+- name: DoesDffExist
+  description: "CCustomModels::DoesDffExist. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CCustomModels* this, unsigned int nDffIndex)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xBB10, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s)"}
+- name: DoesTxdExist
+  description: "CCustomModels::DoesTxdExist. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CCustomModels* this, unsigned int nTxdIndex)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xBBA0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s)"}
+- name: DeleteDff
+  description: "CCustomModels::DeleteDff. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CCustomModels* this, unsigned int nDffIndex)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xC100, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: DeleteTxd
+  description: "CCustomModels::DeleteTxd. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CCustomModels* this, unsigned int nTxdIndex)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xC140, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: DeleteTempFile
+  description: "CCustomModels::DeleteTempFile. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CCustomModels* this, const char* szFileName)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xC180, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: LoadModel
+  description: "CCustomModels::LoadModel. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CCustomModels* this, unsigned int nStandartModelId, unsigned int nCustomModelId, unsigned int nDffIndex, unsigned int nTxdIndex)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xC1C0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x10 matches 4 stack arg(s)"}
+- name: GetModelInfo
+  description: "CCustomModels::GetModelInfo. (Imported from SAMP-API; description pending.)"
+  signature: CCustomModelInfo* __thiscall(CCustomModels* this, unsigned int nId)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xC410, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: GetCount
+  description: "CCustomModels::GetCount. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CCustomModels* this)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xC430, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+- name: ResizePool
+  description: "CCustomModels::ResizePool. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CCustomModels* this, unsigned int nId)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xC4E0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: DoesExist
+  description: "CCustomModels::DoesExist. (Imported from SAMP-API; description pending.)"
+  signature: bool __thiscall(CCustomModels* this, unsigned int nId)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xCE30, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: PushBack
+  description: "CCustomModels::PushBack. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CCustomModels* this, unsigned int nId, CCustomModelInfo* pModelInfo)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xCFF0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s)"}
+- name: SetModelInfo
+  description: "CCustomModels::SetModelInfo. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CCustomModels* this, unsigned int nId, CCustomModelInfo* pModelInfo)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0xD550, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s)"}
+members:
+- name: m_pModelsPool
+  description: "Field m_pModelsPool of CCustomModels. (Imported from SAMP-API; description pending.)"
+  type: CCustomModelsPool*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) of width 4, e.g. `mov ecx, dword ptr [ecx]` in CCustomModels::GetModelInfo at 0xC41E", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_nModelsCount
+  description: "Field m_nModelsCount of CCustomModels. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 6 access(es) of width 4, e.g. `cmp eax, dword ptr [ecx + 4]` in CCustomModels::GetModelInfo at 0xC414", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_bIsPathInit
+  description: "Field m_bIsPathInit of CCustomModels. (Imported from SAMP-API; description pending.)"
+  type: bool
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x8, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 1, e.g. `mov al, byte ptr [esi + 8]` in CCustomModels::~CCustomModels at 0xBA46", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_szPathName
+  description: "Field m_szPathName of CCustomModels. (Imported from SAMP-API; description pending.)"
+  type: char*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x9, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 5 access(es) at/inside the member, e.g. `lea edi, [esi + 9]` in CCustomModels::~CCustomModels at 0xBAC4"}
+- name: field_D
+  description: "Field field_D of CCustomModels. (Imported from SAMP-API; description pending.)"
+  type: "char[257]"
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0xD, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_szLocalPath
+  description: "Field m_szLocalPath of CCustomModels. (Imported from SAMP-API; description pending.)"
+  type: char*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x10E, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) at/inside the member, e.g. `lea eax, [esi + 0x10e]` in CCustomModels::~CCustomModels at 0xBA67"}
+- name: field_112
+  description: "Field field_112 of CCustomModels. (Imported from SAMP-API; description pending.)"
+  type: "char[8027]"
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x112, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 10 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x213], 2` in CCustomModels::~CCustomModels at 0xBAF6"}

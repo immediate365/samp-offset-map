@@ -7,10 +7,10 @@ Per version: verified / likely / unverified, then not yet mapped (`?`). See [ver
 
 | | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
-| functions | 339 / 31 / 1, ? 5 | 338 / 29 / 0, ? 9 | 349 / 27 / 0 | 349 / 27 / 0 | 349 / 26 / 0, ? 1 | 350 / 26 / 0 | 353 / 23 / 0 |
-| globals | 23 / 3 / 0 | 23 / 2 / 0, ? 1 | 24 / 1 / 0, ? 1 | 24 / 1 / 1 | 24 / 1 / 0, ? 1 | 24 / 1 / 1 | 24 / 1 / 1 |
-| members | 243 / 63 / 67, ? 12 | 232 / 63 / 23, ? 67 | 255 / 66 / 29, ? 35 | 255 / 66 / 52, ? 12 | 255 / 66 / 28, ? 36 | 255 / 66 / 52, ? 12 | 255 / 67 / 53, ? 10 |
-| sizes | 7 / 5 / 10 | 6 / 4 / 3, ? 9 | 16 / 4 / 1, ? 1 | 16 / 4 / 2 | 16 / 4 / 1, ? 1 | 16 / 4 / 2 | 16 / 4 / 2 |
+| functions | 762 / 83 / 4, ? 35 | 763 / 80 / 1, ? 40 | 782 / 74 / 0, ? 28 | 783 / 73 / 1, ? 27 | 781 / 77 / 0, ? 26 | 780 / 78 / 0, ? 26 | 784 / 88 / 11, ? 1 |
+| globals | 69 / 13 / 11, ? 2 | 70 / 3 / 11, ? 11 | 70 / 3 / 11, ? 11 | 70 / 8 / 12, ? 5 | 70 / 3 / 11, ? 11 | 70 / 8 / 12, ? 5 | 70 / 10 / 12, ? 3 |
+| members | 399 / 116 / 132, ? 48 | 389 / 116 / 56, ? 134 | 416 / 120 / 71, ? 88 | 416 / 120 / 113, ? 46 | 416 / 119 / 72, ? 88 | 416 / 119 / 115, ? 45 | 416 / 148 / 120, ? 11 |
+| sizes | 18 / 10 / 33, ? 3 | 18 / 9 / 5, ? 32 | 40 / 9 / 3, ? 12 | 40 / 9 / 13, ? 2 | 40 / 9 / 3, ? 12 | 40 / 9 / 13, ? 2 | 42 / 9 / 13 |
 
 What differs from one build to the next: [changes.md](changes.md).
 
@@ -20,35 +20,86 @@ Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped,
 
 | Type | Kind | Description |
 |---|---|---|
+| [AimStuff](AimStuff.md) | module | Camera and aim state copied to and from the game. |
 | [Animation](Animation.md) | module | SA-MP animation table. |
 | [BitStream](BitStream.md) | class | RakNet bit stream: the payload of every packet and RPC. |
+| [CActor](CActor.md) | class | SA-MP class CActor. (Description pending.) |
+| [CActorPool](CActorPool.md) | class | SA-MP class CActorPool. (Description pending.) |
+| [CAudio](CAudio.md) | class | SA-MP class CAudio. (Description pending.) |
+| [CAudioStream](CAudioStream.md) | class | SA-MP class CAudioStream. (Description pending.) |
+| [CCamera](CCamera.md) | class | SA-MP class CCamera. (Description pending.) |
 | [CChat](CChat.md) | class | In-game chat window: message history, rendering and the optional chat log. |
 | [CChat.ChatEntry](CChat.ChatEntry.md) | struct | One line in the chat history (CChat::m_entry). |
+| [CChatBubble](CChatBubble.md) | class | SA-MP class CChatBubble. (Description pending.) |
+| [CChatBubble.Player](CChatBubble.Player.md) | struct | CChatBubble::Player, nested in CChatBubble. (Description pending.) |
+| [CConfig](CConfig.md) | class | SA-MP class CConfig. (Description pending.) |
+| [CConfig.ConfigEntry](CConfig.ConfigEntry.md) | struct | CConfig::ConfigEntry, nested in CConfig. (Description pending.) |
+| [CCustomModels](CCustomModels.md) | class | SA-MP class CCustomModels. (Description pending.) |
 | [CDXUTEditBox](CDXUTEditBox.md) | class | DXUT edit box control (chat input, input dialogs). |
 | [CDXUTListBox](CDXUTListBox.md) | class | DXUT list box control (dialog lists, scoreboard). |
 | [CDeathWindow](CDeathWindow.md) | class | SA-MP class CDeathWindow. (Description pending.) |
 | [CDialog](CDialog.md) | class | Server-driven dialog window (ShowPlayerDialog): message box, input, list, password and tab-list styles. |
+| [CDownloadWindow](CDownloadWindow.md) | class | SA-MP class CDownloadWindow. (Description pending.) |
+| [CEntity](CEntity.md) | class | SA-MP class CEntity. (Description pending.) |
+| [CFont](CFont.md) | class | SA-MP class CFont. (Description pending.) |
+| [CFonts](CFonts.md) | class | SA-MP class CFonts. (Description pending.) |
 | [CGame](CGame.md) | class | Wrapper around GTA:SA game state used by SA-MP: models, world settings, HUD, checkpoints, cursor and game-entity creation. |
+| [CGangZonePool](CGangZonePool.md) | class | SA-MP class CGangZonePool. (Description pending.) |
+| [CHelpDialog](CHelpDialog.md) | class | SA-MP class CHelpDialog. (Description pending.) |
+| [CHttpClient](CHttpClient.md) | class | SA-MP class CHttpClient. (Description pending.) |
+| [CHttpClient.Request](CHttpClient.Request.md) | struct | CHttpClient::Request, nested in CHttpClient. (Description pending.) |
+| [CHttpClient.Response](CHttpClient.Response.md) | struct | CHttpClient::Response, nested in CHttpClient. (Description pending.) |
 | [CInput](CInput.md) | class | Chat input box (opened with T/F6) and client command dispatcher. |
+| [CLabel](CLabel.md) | class | SA-MP class CLabel. (Description pending.) |
 | [CLabelPool](CLabelPool.md) | class | SA-MP class CLabelPool. (Description pending.) |
+| [CLicensePlate](CLicensePlate.md) | class | SA-MP class CLicensePlate. (Description pending.) |
 | [CLocalPlayer](CLocalPlayer.md) | class | The local player: spawning, class selection, spectating, and sending sync data to the server. |
 | [CLocalPlayer.CameraTarget](CLocalPlayer.CameraTarget.md) | struct | Entity ids the local player's camera currently points at - CLocalPlayer::m_cameraTarget. |
 | [CLocalPlayer.SpawnInfo](CLocalPlayer.SpawnInfo.md) | struct | Spawn parameters set by the server (team, skin, position, weapons) - CLocalPlayer::m_spawnInfo. |
+| [CMenu](CMenu.md) | class | SA-MP class CMenu. (Description pending.) |
+| [CMenu.Interaction](CMenu.Interaction.md) | struct | CMenu::Interaction, nested in CMenu. (Description pending.) |
+| [CMenuPool](CMenuPool.md) | class | SA-MP class CMenuPool. (Description pending.) |
 | [CNetGame](CNetGame.md) | class | Network game session: owns the RakNet client, the entity pools and the server settings received on connect. One global instance exists while connected. |
 | [CNetGame.Pools](CNetGame.Pools.md) | struct | Pointers to every entity pool owned by CNetGame (reached through CNetGame::m_pPools). |
 | [CNetGame.Settings](CNetGame.Settings.md) | struct | Server-defined gameplay settings received on connect (reached through CNetGame::m_pSettings). |
+| [CNetStats](CNetStats.md) | class | SA-MP class CNetStats. (Description pending.) |
+| [CObject](CObject.md) | class | SA-MP class CObject. (Description pending.) |
+| [CObject.ObjectMaterial](CObject.ObjectMaterial.md) | struct | CObject::ObjectMaterial, nested in CObject. (Description pending.) |
+| [CObject.ObjectMaterial.MaterialText](CObject.ObjectMaterial.MaterialText.md) | struct | CObject::ObjectMaterial::MaterialText, nested in CObject. (Description pending.) |
+| [CObjectEdit](CObjectEdit.md) | class | SA-MP class CObjectEdit. (Description pending.) |
+| [CObjectMaterialText](CObjectMaterialText.md) | class | SA-MP class CObjectMaterialText. (Description pending.) |
+| [CObjectPool](CObjectPool.md) | class | SA-MP class CObjectPool. (Description pending.) |
+| [CObjectSelection](CObjectSelection.md) | class | SA-MP class CObjectSelection. (Description pending.) |
 | [CPed](CPed.md) | class | SA-MP wrapper around a GTA ped. |
+| [CPed.Accessory](CPed.Accessory.md) | struct | CPed::Accessory, nested in CPed. (Description pending.) |
+| [CPickupPool](CPickupPool.md) | class | SA-MP class CPickupPool. (Description pending.) |
+| [CPlayerInfo](CPlayerInfo.md) | class | SA-MP class CPlayerInfo. (Description pending.) |
 | [CPlayerPool](CPlayerPool.md) | class | All players on the server: the local player's info plus a CPlayerInfo slot per remote player id. |
+| [CPlayerTags](CPlayerTags.md) | class | SA-MP class CPlayerTags. (Description pending.) |
 | [CRemotePlayer](CRemotePlayer.md) | class | A remote (other) player: applies received sync data and interpolates position, rotation and state. |
 | [CScoreboard](CScoreboard.md) | class | SA-MP class CScoreboard. (Description pending.) |
+| [CSpawnScreen](CSpawnScreen.md) | class | SA-MP class CSpawnScreen. (Description pending.) |
+| [CSrvNetStats](CSrvNetStats.md) | class | SA-MP class CSrvNetStats. (Description pending.) |
 | [CTextDraw](CTextDraw.md) | class | SA-MP class CTextDraw. (Description pending.) |
 | [CTextDraw.Data](CTextDraw.Data.md) | struct | CTextDraw::Data, nested in CTextDraw. (Description pending.) |
 | [CTextDraw.Transmit](CTextDraw.Transmit.md) | struct | CTextDraw::Transmit, nested in CTextDraw. (Description pending.) |
 | [CTextDrawPool](CTextDrawPool.md) | class | SA-MP class CTextDrawPool. (Description pending.) |
+| [CTextDrawSelection](CTextDrawSelection.md) | class | SA-MP class CTextDrawSelection. (Description pending.) |
+| [CVehicle](CVehicle.md) | class | SA-MP class CVehicle. (Description pending.) |
 | [CVehiclePool](CVehiclePool.md) | class | All server vehicles: slots, GTA references, the creation waiting list and licence plates. |
 | [CVehiclePool.VehicleInfo](CVehiclePool.VehicleInfo.md) | struct | Creation parameters of a vehicle waiting to be spawned (CVehiclePool waiting list entry). |
+| [Commands](Commands.md) | module | Built-in client commands. |
+| [Debug](Debug.md) | module | SA-MP functions grouped as Debug in SAMP-API. (Description pending.) |
+| [DebugScript](DebugScript.md) | module | SA-MP functions grouped as DebugScript in SAMP-API. (Description pending.) |
+| [Exception](Exception.md) | module | Crash handler. |
 | [GUI](GUI.md) | module | Direct3D device, DXUT dialogs and their event handlers. |
+| [InputHandler](InputHandler.md) | module | Window procedure and key handling. |
+| [KeyStuff](KeyStuff.md) | module | Game key states per player. |
 | [PlayerColors](PlayerColors.md) | module | Player colour table. |
+| [RPCHandlers](RPCHandlers.md) | module | Handlers of the RPCs the server sends. |
 | [RakClient](RakClient.md) | class | RakNet client, reached through CNetGame::m_pRakClient. |
 | [RakPeer](RakPeer.md) | class | RakNet peer: the network layer below RakClient. |
+| [Scripting](Scripting.md) | module | Runs GTA script commands. |
+| [Settings](Settings.md) | class | SA-MP class Settings. (Description pending.) |
 | [StringCompressor](StringCompressor.md) | class | RakNet string compressor (Huffman coding), used for dialog and chat text among others. |
+| [VehicleSelection](VehicleSelection.md) | module | SA-MP functions grouped as VehicleSelection in SAMP-API. (Description pending.) |

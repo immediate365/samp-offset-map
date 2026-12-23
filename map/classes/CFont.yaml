@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CFont
+kind: class
+description: SA-MP class CFont. (Description pending.)
+sources: [sampapi]
+size:
+  0.3.7-R1: {status: unknown}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {value: 0x8, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {value: 0x8, confidence: unverified, method: reference, source: sampapi}
+  0.3.DL: {value: 0x8, confidence: unverified, method: reference, source: sampapi}
+functions:
+- name: CFont
+  description: "CFont::CFont. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CFont* this)
+  versions:
+    0.3.7-R1: {rva: 0x671F0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6B160 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.7-R4 0x6B890 (1.00), 0.3.7-R5 0x6B8D0 (1.00), 0.3.DL 0x6B310 (1.00)"}
+    0.3.7-R2: {rva: 0x672C0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x671F0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.7-R4 0x6B890 (1.00), 0.3.7-R5 0x6B8D0 (1.00), 0.3.DL 0x6B310 (1.00)"}
+    0.3.7-R3: {rva: 0x6B160, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6B160 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.7-R4 0x6B890 (1.00), 0.3.7-R5 0x6B8D0 (1.00), 0.3.DL 0x6B310 (1.00)"}
+    0.3.7-R3-1: {rva: 0x6B160, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x672C0 (1.00), 0.3.7-R4 0x6B890 (1.00), 0.3.7-R5 0x6B8D0 (1.00)"}
+    0.3.7-R4: {rva: 0x6B890, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x6B8D0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.7-R5 0x6B8D0 (1.00), 0.3.DL 0x6B310 (1.00)"}
+    0.3.7-R5: {rva: 0x6B8D0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.DL 0x6B310 (1.00)"}
+    0.3.DL: {rva: 0x6B310, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x6B160 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x671F0 (1.00), 0.3.7-R2 0x672C0 (1.00), 0.3.7-R3 0x6B160 (1.00), 0.3.7-R3-1 0x6B160 (1.00), 0.3.7-R4 0x6B890 (1.00), 0.3.7-R5 0x6B8D0 (1.00)"}
+members:
+- name: m_lpVtbl
+  description: "Field m_lpVtbl of CFont. (Imported from SAMP-API; description pending.)"
+  type: void**
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [eax], 0x100d7fe0` in CFont::CFont at 0x671F2; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [eax], 0x100d7ff0` in CFont::CFont at 0x672C2; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [eax], 0x100ea3b8` in CFont::CFont at 0x6B162; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [eax], 0x100ea3b8` in CFont::CFont at 0x6B162; same instruction uses it in 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [eax], 0x100ea410` in CFont::CFont at 0x6B892; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [eax], 0x100ea410` in CFont::CFont at 0x6B8D2; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [eax], 0x1011c438` in CFont::CFont at 0x6B312; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_pFont
+  description: "Field m_pFont of CFont. (Imported from SAMP-API; description pending.)"
+  type: ID3DXFont*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}

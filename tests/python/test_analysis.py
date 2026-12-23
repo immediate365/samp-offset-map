@@ -7,7 +7,9 @@ from sampmap.analysis import (
     Binary,
     Function,
     Insn,
+    different_game_calls,
     element,
+    game_calls,
     pointer_member_accesses,
     stack_bytes,
     type_size,
@@ -92,3 +94,27 @@ def test_insn_has_the_same_content_as_capstone():
                         assert not r or got.reg_name(r) == src.reg_name(r)
             checked += 1
     assert checked > 5000
+
+
+@pytest.mark.skipif(not R1.exists(), reason="local binaries/ not present (CI)")
+def test_referenced_address_inside_a_function_is_not_a_start():
+    """SAMP-API's R1 CConfig::~CConfig and CPed::RemoveWeaponModel: data points at both, but
+    they are in the middle of the real functions."""
+    b = Binary.load(R1)
+    for wrong, right in ((0x62056, 0x62040), (0xA817C, 0xA8170)):
+        assert b.abs_refs.get(wrong)
+        assert b.looks_like_function_start(wrong) == (False, f"inside the function at 0x{right:X}")
+        assert b.looks_like_function_start(right)[0]
+
+
+@pytest.mark.skipif(not R1.exists(), reason="local binaries/ not present (CI)")
+def test_game_calls_tell_twins_apart():
+    """R1's CPed::GetBonePosition and the function after it differ only in the fixed
+    gta_sa.exe address they call; SAMP-API gives the second for the first."""
+    b = Binary.load(R1)
+    bone, twin = b.function(0xA8D20), b.function(0xA8D70)
+    assert game_calls(bone) == {0x5E4280}
+    assert game_calls(twin) == {0x5E01C0}
+    assert different_game_calls(bone, twin)
+    assert not different_game_calls(bone, bone)
+    assert not different_game_calls(bone, b.function(0x67440))  # calls nothing in the game

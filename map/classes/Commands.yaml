@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: Commands
+kind: module
+description: Built-in client commands.
+sources: [sampapi]
+functions:
+- name: Setup
+  description: "Commands::Setup. (Imported from SAMP-API; description pending.)"
+  signature: void __cdecl()
+  versions:
+    0.3.7-R1: {rva: 0x654A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x689A0 (0.96), 0.3.7-R3-1 0x689A0 (0.96), 0.3.7-R4 0x690D0 (0.96), 0.3.7-R5 0x69110 (0.96), 0.3.DL 0x68B50 (0.96)"}
+    0.3.7-R2: {rva: 0x65570, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x654A0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x654A0 (1.00), 0.3.7-R3 0x689A0 (0.96), 0.3.7-R3-1 0x689A0 (0.96), 0.3.7-R4 0x690D0 (0.96), 0.3.7-R5 0x69110 (0.96), 0.3.DL 0x68B50 (0.96)"}
+    0.3.7-R3: {rva: 0x689A0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x689A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x654A0 (0.96), 0.3.7-R2 0x65570 (0.96), 0.3.7-R3-1 0x689A0 (1.00), 0.3.7-R4 0x690D0 (1.00), 0.3.7-R5 0x69110 (1.00), 0.3.DL 0x68B50 (1.00)"}
+    0.3.7-R3-1: {rva: 0x689A0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x654A0 (0.96), 0.3.7-R2 0x65570 (0.96), 0.3.7-R4 0x690D0 (1.00), 0.3.7-R5 0x69110 (1.00), 0.3.DL 0x68B50 (1.00)"}
+    0.3.7-R4: {rva: 0x690D0, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x69110 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x654A0 (0.96), 0.3.7-R2 0x65570 (0.96), 0.3.7-R3 0x689A0 (1.00), 0.3.7-R3-1 0x689A0 (1.00), 0.3.7-R5 0x69110 (1.00), 0.3.DL 0x68B50 (1.00)"}
+    0.3.7-R5: {rva: 0x69110, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x654A0 (0.96), 0.3.7-R2 0x65570 (0.96), 0.3.7-R3 0x689A0 (1.00), 0.3.7-R3-1 0x689A0 (1.00), 0.3.DL 0x68B50 (1.00)"}
+    0.3.DL: {rva: 0x68B50, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x654A0 (0.96), 0.3.7-R2 0x65570 (0.96), 0.3.7-R3 0x689A0 (1.00), 0.3.7-R3-1 0x689A0 (1.00), 0.3.7-R4 0x690D0 (1.00), 0.3.7-R5 0x69110 (1.00)"}

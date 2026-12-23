@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CSrvNetStats
+kind: class
+description: SA-MP class CSrvNetStats. (Description pending.)
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x18, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {value: 0x18, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): `push 0x18; push 0x18; call <alloc> before CSrvNetStats::CSrvNetStats call at 0xC53E8"}
+  0.3.7-R3-1: {value: 0x18, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x18; call <alloc> before CSrvNetStats::CSrvNetStats call at 0xC5428"}
+  0.3.7-R4: {value: 0x18, confidence: verified, method: xref, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): `push 0x18; push 0x18; call <alloc> before CSrvNetStats::CSrvNetStats call at 0xC4BB8"}
+  0.3.7-R5: {value: 0x18, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x18; call <alloc> before CSrvNetStats::CSrvNetStats call at 0xC4B98"}
+  0.3.DL: {value: 0x18, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x18; call <alloc> before CSrvNetStats::CSrvNetStats call at 0xC625D"}
+globals:
+- name: Instance
+  description: Pointer to the global CSrvNetStats instance.
+  aliases: [RefServerNetStatistics]
+  type: CSrvNetStats*
+  versions:
+    0.3.7-R1: {rva: 0x21A0D4, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 1 instruction(s) use it; 1 load(s) used as this for CSrvNetStats methods, e.g. mov ecx, dword ptr [0x1021a0d4] at 0x713BE -> ecx -> call CSrvNetStats::Draw", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {rva: 0x26E8B8, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CSrvNetStats methods, e.g. mov ecx, dword ptr [0x1026e8b8] at 0x752AE -> ecx -> call CSrvNetStats::Draw", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {rva: 0x26EB70, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CSrvNetStats methods, e.g. mov ecx, dword ptr [0x1026eb70] at 0x759BD -> ecx -> call CSrvNetStats::Draw", note: "no aligned use in another build; neighbouring globals not ruled out"}
+    0.3.DL: {rva: 0x2ACA00, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 2 instruction(s) use it; 1 load(s) used as this for CSrvNetStats methods, e.g. mov ecx, dword ptr [0x102aca00] at 0x7543E -> ecx -> call CSrvNetStats::Draw", note: "no aligned use in another build; neighbouring globals not ruled out"}
+functions:
+- name: CSrvNetStats
+  description: "CSrvNetStats::CSrvNetStats. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CSrvNetStats* this, IDirect3DDevice9* pDevice)
+  versions:
+    0.3.7-R1: {rva: 0x6CC40, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x70B30 (1.00), 0.3.7-R3-1 0x70B30 (1.00), 0.3.7-R4 0x71250 (1.00), 0.3.7-R5 0x71220 (1.00), 0.3.DL 0x70CC0 (1.00)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {rva: 0x70B30, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x70B30 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6CC40 (1.00), 0.3.7-R3-1 0x70B30 (1.00), 0.3.7-R4 0x71250 (1.00), 0.3.7-R5 0x71220 (1.00), 0.3.DL 0x70CC0 (1.00)"}
+    0.3.7-R3-1: {rva: 0x70B30, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6CC40 (1.00), 0.3.7-R4 0x71250 (1.00), 0.3.7-R5 0x71220 (1.00), 0.3.DL 0x70CC0 (1.00)"}
+    0.3.7-R4: {rva: 0x71250, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x71220 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6CC40 (1.00), 0.3.7-R3 0x70B30 (1.00), 0.3.7-R3-1 0x70B30 (1.00), 0.3.7-R5 0x71220 (1.00), 0.3.DL 0x70CC0 (1.00)"}
+    0.3.7-R5: {rva: 0x71220, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6CC40 (1.00), 0.3.7-R3 0x70B30 (1.00), 0.3.7-R3-1 0x70B30 (1.00), 0.3.DL 0x70CC0 (1.00)"}
+    0.3.DL: {rva: 0x70CC0, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x6CC40 (1.00), 0.3.7-R3 0x70B30 (1.00), 0.3.7-R3-1 0x70B30 (1.00), 0.3.7-R4 0x71250 (1.00), 0.3.7-R5 0x71220 (1.00)"}
+- name: Draw
+  description: "CSrvNetStats::Draw. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CSrvNetStats* this)
+  versions:
+    0.3.7-R1: {rva: 0x6CC80, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x70B70 (1.00), 0.3.7-R3-1 0x70B70 (1.00), 0.3.7-R4 0x71290 (1.00), 0.3.7-R5 0x71260 (1.00), 0.3.DL 0x70D00 (1.00)"}
+    0.3.7-R2: {rva: 0x6CD20, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x6CC80 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6CC80 (1.00), 0.3.7-R3 0x70B70 (1.00), 0.3.7-R3-1 0x70B70 (1.00), 0.3.7-R4 0x71290 (1.00), 0.3.7-R5 0x71260 (1.00), 0.3.DL 0x70D00 (1.00)"}
+    0.3.7-R3: {rva: 0x70B70, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x70B70 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6CC80 (1.00), 0.3.7-R2 0x6CD20 (1.00), 0.3.7-R3-1 0x70B70 (1.00), 0.3.7-R4 0x71290 (1.00), 0.3.7-R5 0x71260 (1.00), 0.3.DL 0x70D00 (1.00)"}
+    0.3.7-R3-1: {rva: 0x70B70, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6CC80 (1.00), 0.3.7-R2 0x6CD20 (1.00), 0.3.7-R4 0x71290 (1.00), 0.3.7-R5 0x71260 (1.00), 0.3.DL 0x70D00 (1.00)"}
+    0.3.7-R4: {rva: 0x71290, confidence: verified, method: call-pattern, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x71260 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6CC80 (1.00), 0.3.7-R2 0x6CD20 (1.00), 0.3.7-R3 0x70B70 (1.00), 0.3.7-R3-1 0x70B70 (1.00), 0.3.7-R5 0x71260 (1.00), 0.3.DL 0x70D00 (1.00)"}
+    0.3.7-R5: {rva: 0x71260, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6CC80 (1.00), 0.3.7-R2 0x6CD20 (1.00), 0.3.7-R3 0x70B70 (1.00), 0.3.7-R3-1 0x70B70 (1.00), 0.3.DL 0x70D00 (1.00)"}
+    0.3.DL: {rva: 0x70D00, confidence: verified, method: call-pattern, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x6CC80 (1.00), 0.3.7-R2 0x6CD20 (1.00), 0.3.7-R3 0x70B70 (1.00), 0.3.7-R3-1 0x70B70 (1.00), 0.3.7-R4 0x71290 (1.00), 0.3.7-R5 0x71260 (1.00)"}
+members:
+- name: m_dwLastTotalBytesSent
+  description: "Field m_dwLastTotalBytesSent of CSrvNetStats. (Imported from SAMP-API; description pending.)"
+  type: unsigned long
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CSrvNetStats::CSrvNetStats at 0x6CC52; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CSrvNetStats::CSrvNetStats at 0x70B42; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CSrvNetStats::CSrvNetStats at 0x70B42; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CSrvNetStats::CSrvNetStats at 0x71262; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CSrvNetStats::CSrvNetStats at 0x71232; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi], eax` in CSrvNetStats::CSrvNetStats at 0x70CD2; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_dwLastTotalBytesRecv
+  description: "Field m_dwLastTotalBytesRecv of CSrvNetStats. (Imported from SAMP-API; description pending.)"
+  type: unsigned long
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], eax` in CSrvNetStats::CSrvNetStats at 0x6CC4F; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], eax` in CSrvNetStats::CSrvNetStats at 0x70B3F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], eax` in CSrvNetStats::CSrvNetStats at 0x70B3F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x4, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x4: 1/1 aligned access(es) use 0x4; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], eax` in CSrvNetStats::CSrvNetStats at 0x7125F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], eax` in CSrvNetStats::CSrvNetStats at 0x7122F; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x4, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 4], eax` in CSrvNetStats::CSrvNetStats at 0x70CCF; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_dwLastUpdateTick
+  description: "Field m_dwLastUpdateTick of CSrvNetStats. (Imported from SAMP-API; description pending.)"
+  type: unsigned long
+  versions:
+    0.3.7-R1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CSrvNetStats::CSrvNetStats at 0x6CC4A; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {offset: 0x8, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x8: 1/1 aligned access(es) use 0x8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CSrvNetStats::CSrvNetStats at 0x70B3A; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CSrvNetStats::CSrvNetStats at 0x70B3A; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x8, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x8: 1/1 aligned access(es) use 0x8; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CSrvNetStats::CSrvNetStats at 0x7125A; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CSrvNetStats::CSrvNetStats at 0x7122A; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x8, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CSrvNetStats::CSrvNetStats at 0x70CCA; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_dwBPSUpload
+  description: "Field m_dwBPSUpload of CSrvNetStats. (Imported from SAMP-API; description pending.)"
+  type: unsigned long
+  versions:
+    0.3.7-R1: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CSrvNetStats::CSrvNetStats at 0x6CC57; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {offset: 0xC, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0xC: 1/1 aligned access(es) use 0xC; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CSrvNetStats::CSrvNetStats at 0x70B47; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CSrvNetStats::CSrvNetStats at 0x70B47; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0xC, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0xC: 1/1 aligned access(es) use 0xC; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CSrvNetStats::CSrvNetStats at 0x71267; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CSrvNetStats::CSrvNetStats at 0x71237; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0xC, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0xc], eax` in CSrvNetStats::CSrvNetStats at 0x70CD7; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_dwBPSDownload
+  description: "Field m_dwBPSDownload of CSrvNetStats. (Imported from SAMP-API; description pending.)"
+  type: unsigned long
+  versions:
+    0.3.7-R1: {offset: 0x10, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], eax` in CSrvNetStats::CSrvNetStats at 0x6CC54; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {offset: 0x10, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x10: 1/1 aligned access(es) use 0x10; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], eax` in CSrvNetStats::CSrvNetStats at 0x70B44; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x10, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], eax` in CSrvNetStats::CSrvNetStats at 0x70B44; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x10, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x10: 1/1 aligned access(es) use 0x10; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], eax` in CSrvNetStats::CSrvNetStats at 0x71264; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x10, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], eax` in CSrvNetStats::CSrvNetStats at 0x71234; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x10, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x10], eax` in CSrvNetStats::CSrvNetStats at 0x70CD4; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_pDevice
+  description: "Field m_pDevice of CSrvNetStats. (Imported from SAMP-API; description pending.)"
+  type: IDirect3DDevice9*
+  versions:
+    0.3.7-R1: {offset: 0x14, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CSrvNetStats::CSrvNetStats at 0x6CC5E; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {offset: 0x14, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x14: 1/1 aligned access(es) use 0x14; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CSrvNetStats::CSrvNetStats at 0x70B4E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x14, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CSrvNetStats::CSrvNetStats at 0x70B4E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x14, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x14: 1/1 aligned access(es) use 0x14; 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CSrvNetStats::CSrvNetStats at 0x7126E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x14, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CSrvNetStats::CSrvNetStats at 0x7123E; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x14, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x14], eax` in CSrvNetStats::CSrvNetStats at 0x70CDE; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}

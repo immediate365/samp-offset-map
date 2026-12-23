@@ -1,0 +1,447 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CDownloadWindow
+kind: class
+description: SA-MP class CDownloadWindow. (Description pending.)
+sources: [sampapi]
+size:
+  0.3.7-R1: {status: unknown}
+  0.3.7-R2: {status: unknown}
+  0.3.7-R3: {status: unknown}
+  0.3.7-R3-1: {status: unknown}
+  0.3.7-R4: {status: unknown}
+  0.3.7-R5: {status: unknown}
+  0.3.DL: {value: 0x260, confidence: verified, method: xref, source: sampapi, evidence: "auto: push 0x260; call <alloc> before CDownloadWindow::CDownloadWindow call at 0xC61F3"}
+globals:
+- name: Instance
+  description: Pointer to the global CDownloadWindow instance.
+  aliases: [RefDownloadWindow]
+  type: CDownloadWindow*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x2AC9E8, confidence: likely, method: xref, source: sampapi, evidence: "auto: in .data; 17 instruction(s) use it; 2 load(s) used as this for CDownloadWindow methods, e.g. mov ecx, dword ptr [0x102ac9e8] at 0xD2C4 -> ecx -> call CDownloadWindow::Show", note: "no aligned use in another build; neighbouring globals not ruled out"}
+functions:
+- name: CDownloadWindow
+  description: "CDownloadWindow::CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDownloadWindow* this, IDirect3DDevice9* pDevice)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6AA10, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s)"}
+- name: "~CDownloadWindow"
+  description: "CDownloadWindow::~CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  aliases: [FreePool, ResetDialogControl]
+  signature: void __thiscall(CDownloadWindow* this)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A6E0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call)", note: "no independent corroboration"}
+- name: GetScreenRect
+  description: "CDownloadWindow::GetScreenRect. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDownloadWindow* this, CRect* pRect)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A280, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: DoesExist
+  description: "CDownloadWindow::DoesExist. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDownloadWindow* this, int nFileId)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A610, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: AddEntry
+  description: "CDownloadWindow::AddEntry. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDownloadWindow* this, char nFileType, int nFileId, char nFileState, int nFileDownloaded, int nFileRemainDownload, int a7)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A720, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret ['0x1C'] but signature needs 0x18", note: "ABI check failed"}
+- name: Show
+  description: "CDownloadWindow::Show. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDownloadWindow* this)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A2B0, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret ['0x4'] but signature needs 0x0", note: "ABI check failed"}
+- name: Draw
+  description: "CDownloadWindow::Draw. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDownloadWindow* this)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A350, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+- name: PushBack
+  description: "CDownloadWindow::PushBack. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDownloadWindow* this, DownloadedFileInfo* pInfo)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A650, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: DeleteFile
+  description: "CDownloadWindow::DeleteFile. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDownloadWindow* this, unsigned int nId)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A6B0, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: ResizePool
+  description: "CDownloadWindow::ResizePool. (Imported from SAMP-API; description pending.)"
+  signature: void __thiscall(CDownloadWindow* this, unsigned int nId)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A450, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+- name: GetFilesCount
+  description: "CDownloadWindow::GetFilesCount. (Imported from SAMP-API; description pending.)"
+  signature: int __thiscall(CDownloadWindow* this)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A440, confidence: unverified, method: reference, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s)", note: "no independent corroboration"}
+- name: GetFileInfo
+  description: "CDownloadWindow::GetFileInfo. (Imported from SAMP-API; description pending.)"
+  signature: DownloadedFileInfo* __thiscall(CDownloadWindow* this, unsigned int nId)
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {rva: 0x6A420, confidence: likely, method: xref, source: sampapi, evidence: "auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s)"}
+members:
+- name: m_pFilesPool
+  description: "Field m_pFilesPool of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: CDownloadedFilesPool*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x0, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 9 access(es) of width 4, e.g. `mov ecx, dword ptr [ecx]` in CDownloadWindow::GetFileInfo at 0x6A42E", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_nDownloadedFilesCount
+  description: "Field m_nDownloadedFilesCount of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x4, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 11 access(es) of width 4, e.g. `cmp eax, dword ptr [ecx + 4]` in CDownloadWindow::GetFileInfo at 0x6A424", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_pDevice
+  description: "Field m_pDevice of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: IDirect3DDevice9*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x8, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 8], eax` in CDownloadWindow::CDownloadWindow at 0x6AA39", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_position
+  description: "Field m_position of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: "unsigned int[2]"
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0xC, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov edx, dword ptr [ecx + 0xc]` in CDownloadWindow::GetScreenRect at 0x6A280", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_nWindowWidth
+  description: "Field m_nWindowWidth of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x14, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov esi, dword ptr [ecx + 0x14]` in CDownloadWindow::GetScreenRect at 0x6A28A", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_nWindowHeight
+  description: "Field m_nWindowHeight of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x18, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov ecx, dword ptr [ecx + 0x18]` in CDownloadWindow::GetScreenRect at 0x6A298", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: field_1C
+  description: "Field field_1C of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x1C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x1c], 0xd2` in CDownloadWindow::CDownloadWindow at 0x6AA50", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: field_20
+  description: "Field field_20 of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x20, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x20], 0x1e` in CDownloadWindow::CDownloadWindow at 0x6AA57", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: field_24
+  description: "Field field_24 of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x24, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_pDialog
+  description: "Field m_pDialog of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: CDXUTDialog*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x28, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 10 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x28]` in CDownloadWindow::Show at 0x6A2D7", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_pListbox
+  description: "Field m_pListbox of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: CDXUTListBox*
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x2C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 8 access(es) of width 4, e.g. `mov ecx, dword ptr [esi + 0x2c]` in CDownloadWindow::Show at 0x6A318", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_bIsWindowActive
+  description: "Field m_bIsWindowActive of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x30, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x30], 1` in CDownloadWindow::Show at 0x6A337", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_nRowCount
+  description: "Field m_nRowCount of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x34, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [ebp + 0x34]` in CDownloadWindow::Draw at 0x6A39A", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_szType
+  description: "Field m_szType of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: "char[129]"
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x38, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x38]` in CDownloadWindow::CDownloadWindow at 0x6AA6B"}
+- name: m_szId
+  description: "Field m_szId of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: "char[129]"
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0xB9, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ecx, [esi + 0xb9]` in CDownloadWindow::CDownloadWindow at 0x6AA7F"}
+- name: m_szProcess
+  description: "Field m_szProcess of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: "char[129]"
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x13A, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea ecx, [esi + 0x13a]` in CDownloadWindow::CDownloadWindow at 0x6AA96"}
+- name: m_szUnused
+  description: "Field m_szUnused of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: "char[129]"
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x1BB, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nSpaceSizeForIdText
+  description: "Field m_nSpaceSizeForIdText of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x23C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x23c], 0xb4` in CDownloadWindow::CDownloadWindow at 0x6AAB3", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_nSpaceSizeForProgressText
+  description: "Field m_nSpaceSizeForProgressText of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x240, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `mov dword ptr [esi + 0x240], 0xdc` in CDownloadWindow::CDownloadWindow at 0x6AABD", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: field_244
+  description: "Field field_244 of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x244, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: field_248
+  description: "Field field_248 of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x248, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nDownloadedFilesCount_1
+  description: "Field m_nDownloadedFilesCount_1 of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x24C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov ecx, dword ptr [edi + 0x24c]` in CDownloadWindow::AddEntry at 0x6A965", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_nFilesSum
+  description: "Field m_nFilesSum of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x250, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `mov dword ptr [esi + 0x250], eax` in CDownloadWindow::Show at 0x6A2C5", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: field_254
+  description: "Field field_254 of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x254, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 3 access(es) of width 4, e.g. `sub eax, dword ptr [edi + 0x254]` in CDownloadWindow::AddEntry at 0x6A88B", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: field_258
+  description: "Field field_258 of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x258, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `add dword ptr [edi + 0x258], eax` in CDownloadWindow::AddEntry at 0x6A880", note: "no aligned access in another build; neighbouring fields not ruled out"}
+- name: m_fDownloadSpeed
+  description: "Field m_fDownloadSpeed of CDownloadWindow. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {status: unknown}
+    0.3.7-R2: {status: unknown}
+    0.3.7-R3: {status: unknown}
+    0.3.7-R3-1: {status: unknown}
+    0.3.7-R4: {status: unknown}
+    0.3.7-R5: {status: unknown}
+    0.3.DL: {offset: 0x25C, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 4 access(es) of width 4, e.g. `mov dword ptr [edi + 0x25c], ecx` in CDownloadWindow::AddEntry at 0x6A8AD", note: "no aligned access in another build; neighbouring fields not ruled out"}

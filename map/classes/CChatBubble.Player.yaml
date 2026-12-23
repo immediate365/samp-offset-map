@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../schema/map-file.schema.json
+name: CChatBubble.Player
+kind: struct
+description: "CChatBubble::Player, nested in CChatBubble. (Description pending.)"
+sources: [sampapi]
+size:
+  0.3.7-R1: {value: 0x118, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R2: {value: 0x118, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 (size): every aligned access to this nested struct kept its offset"}
+  0.3.7-R3: {value: 0x118, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 (size): every aligned access to this nested struct kept its offset"}
+  0.3.7-R3-1: {value: 0x118, confidence: unverified, method: reference, source: sampapi}
+  0.3.7-R4: {value: 0x118, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 (size): every aligned access to this nested struct kept its offset"}
+  0.3.7-R5: {value: 0x118, confidence: unverified, method: reference, source: sampapi}
+  0.3.DL: {value: 0x118, confidence: unverified, method: reference, source: sampapi}
+members:
+- name: m_bExists
+  description: "Field m_bExists of CChatBubble::Player. (Imported from SAMP-API; description pending.)"
+  type: BOOL
+  versions:
+    0.3.7-R1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble via m_player at 0x6322C; same instruction uses it in 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R2: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble via m_player at 0x632FC; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble via m_player at 0x6667C; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R3-1: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble via m_player at 0x6667C; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R4 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R4: {offset: 0x0, confidence: verified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x0: 1/1 aligned access(es) use 0x0; 1 access(es) of width 4, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble via m_player at 0x66DAC; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R5 (1), 0.3.DL (1)"}
+    0.3.7-R5: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble via m_player at 0x66DEC; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.DL (1)"}
+    0.3.DL: {offset: 0x0, confidence: verified, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) of width 4, e.g. `rep stosd dword ptr es:[edi], eax` in CChatBubble::CChatBubble via m_player at 0x6686C; same instruction uses it in 0.3.7-R1 (1), 0.3.7-R2 (1), 0.3.7-R3 (1), 0.3.7-R3-1 (1), 0.3.7-R4 (1), 0.3.7-R5 (1)"}
+- name: m_szText
+  description: "Field m_szText of CChatBubble::Player. (Imported from SAMP-API; description pending.)"
+  type: "char[256]"
+  versions:
+    0.3.7-R1: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x4, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x4: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0x4, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x4: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {offset: 0x4, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x4: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x4, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_creationTick
+  description: "Field m_creationTick of CChatBubble::Player. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x104, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x104, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x104: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0x104, confidence: likely, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x104: 1/1 aligned access(es) use 0x104; 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x104]` in CChatBubble::Draw via m_player at 0x667B0"}
+    0.3.7-R3-1: {offset: 0x104, confidence: likely, method: struct-access, source: sampapi, evidence: "auto: 1 access(es) at/inside the member, e.g. `lea edi, [esi + 0x104]` in CChatBubble::Draw via m_player at 0x667B0"}
+    0.3.7-R4: {offset: 0x104, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x104: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x104, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x104, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_lifeSpan
+  description: "Field m_lifeSpan of CChatBubble::Player. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x108, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x108, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x108: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0x108, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x108: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x108, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {offset: 0x108, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x108: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x108, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x108, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_color
+  description: "Field m_color of CChatBubble::Player. (Imported from SAMP-API; description pending.)"
+  type: D3DCOLOR
+  versions:
+    0.3.7-R1: {offset: 0x10C, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x10C, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x10C: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0x10C, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x10C: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x10C, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {offset: 0x10C, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x10C: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x10C, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x10C, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_fDrawDistance
+  description: "Field m_fDrawDistance of CChatBubble::Player. (Imported from SAMP-API; description pending.)"
+  type: float
+  versions:
+    0.3.7-R1: {offset: 0x110, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x110, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x110: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0x110, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x110: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x110, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {offset: 0x110, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x110: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x110, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x110, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+- name: m_nMaxLineLength
+  description: "Field m_nMaxLineLength of CChatBubble::Player. (Imported from SAMP-API; description pending.)"
+  type: int
+  versions:
+    0.3.7-R1: {offset: 0x114, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R2: {offset: 0x114, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R1 0x114: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3: {offset: 0x114, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R3-1 0x114: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R3-1: {offset: 0x114, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.7-R4: {offset: 0x114, confidence: unverified, method: struct-access, source: analysis, evidence: "auto: matched from 0.3.7-R5 0x114: no aligned access, but every aligned access in CChatBubble.Player kept its offset and the size is unchanged; no this-relative access in the mapped methods"}
+    0.3.7-R5: {offset: 0x114, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}
+    0.3.DL: {offset: 0x114, confidence: unverified, method: reference, source: sampapi, evidence: "auto: no this-relative access in the mapped methods"}

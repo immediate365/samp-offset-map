@@ -7,11 +7,122 @@ Source file: [`map/classes/CPed.yaml`](../../map/classes/CPed.yaml)
 
 Legend: plain = verified, `~` = likely, `??` = unverified, `?` = not yet mapped, `—` = does not exist in that version. Addresses are RVAs (add samp.dll base).
 
+## Size
+
+| Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
+|---|---|---|---|---|---|---|---|
+| sizeof | `0x32D` | `0x32D` | `0x32D` | `0x32D` | `0x32D` | `0x32D` | `0x32D` |
+
 ## Functions
 
 | Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
 |---|---|---|---|---|---|---|---|
 | `GetCurrentAnimation` | `0xA9030` | `0xA9200` | `0xADEC0` | `0xADF00` | `0xAE7A0` | `0xAE790` | `0xAE390` |
+| `CPed` | `0xA6330` | `0xA6500` | `0xAB1A0` | `0xAB1E0` | `0xABA80` | `0xABA70` | `0xAB690` |
+| `CPed_unsigned_char` | `0xAB580` | `0xAB750` | `0xB0410` (CPed_int) | `0xB0450` (CPed_int) | `0xB0CF0` (CPed_int) | `0xB0CE0` (CPed_int) | `0xB08E0` (CPed_int) |
+| `ResetPointers` | `0xA6470` | `0xA6640` | `0xAB2E0` | `0xAB320` | `0xABBC0` | `0xABBB0` | `0xAB7D0` |
+| `SetInitialState` | `0xA6490` | `0xA6660` | `0xAB300` | `0xAB340` | `0xABBE0` | `0xABBD0` | `0xAB7F0` |
+| `GetAim` | `0xA64E0` ~ | `0xA66B0` ~ | `0xAB350` ~ | `0xAB390` ~ | `0xABC00` | `0xABBF0` ~ | `0xAB810` |
+| `SetAim` | `0xA64F0` | `0xA66C0` | `0xAB360` | `0xAB3A0` | `0xABC40` | `0xABC30` | `0xAB850` |
+| `GetCurrentWeapon` | `0xA6510` | `0xA66E0` | `0xAB380` | `0xAB3C0` | `0xABC60` | `0xABC50` | `0xAB870` |
+| `GetVehicleRef` | `0xA6550` | `0xA6720` | `0xAB3C0` | `0xAB400` | `0xABCA0` | `0xABC90` | `0xAB8B0` |
+| `DeleteArrow` | `0xA6570` | `0xA6740` | `0xAB3E0` | `0xAB420` | `0xABCC0` | `0xABCB0` | `0xAB8D0` |
+| `IsOnScreen` | `0xA65A0` | `0xA6770` | `0xAB410` | `0xAB450` | `0xABCF0` | `0xABCE0` | `0xAB900` |
+| `SetImmunities` | `0xA65C0` | `0xA6790` | `0xAB430` | `0xAB470` | `0xABD10` | `0xABD00` | `0xAB920` |
+| `GetHealth` | `0xA6610` ~ | `0xA67E0` ~ | `0xAB480` ~ | `0xAB4C0` ~ | `0xABD60` ~ | `0xABD50` ~ | `0xAB970` ~ |
+| `SetHealth` | `0xA6630` ~ | `0xA6800` ~ | `0xAB4A0` ~ | `0xAB4E0` ~ | `0xABD80` ~ | `0xABD70` ~ | `0xAB990` ~ |
+| `GetArmour` | `0xA6650` ~ | `0xA6820` ~ | `0xAB4C0` ~ | `0xAB500` ~ | `0xABDA0` ~ | `0xABD90` ~ | `0xAB9B0` ~ |
+| `SetArmour` | `0xA6670` ~ | `0xA6840` ~ | `0xAB4E0` ~ | `0xAB520` ~ | `0xABDC0` ~ | `0xABDB0` ~ | `0xAB9D0` ~ |
+| `GetFlags` | `0xA6690` | `0xA6860` | `0xAB500` | `0xAB540` | `0xABDE0` | `0xABDD0` | `0xAB9F0` |
+| `SetFlags` | `0xA66B0` ~ | `0xA6880` ~ | `0xAB520` ~ | `0xAB560` ~ | `0xABE00` ~ | `0xABDF0` ~ | `0xABA10` ~ |
+| `IsDead` | `0xA66D0` | `0xA68A0` | `0xAB540` | `0xAB580` | `0xABE20` | `0xABE10` | `0xABA30` |
+| `GetState` | `0xA6700` | `0xA68D0` | `0xAB570` | `0xAB5B0` | `0xABE50` | `0xABE40` | `0xABA60` |
+| `SetState` | `0xA6710` | `0xA68E0` | `0xAB580` | `0xAB5C0` | `0xABE60` | `0xABE50` | `0xABA70` |
+| `SetRotation` | `0xA6820` | `0xA69F0` | `0xAB690` | `0xAB6D0` | `0xABF70` | `0xABF60` | `0xABB80` |
+| `ForceRotation` | `0xA67D0` | `0xA69A0` | `0xAB640` | `0xAB680` | `0xABF20` | `0xABF10` | `0xABB30` |
+| `IsPassenger` | `0xA6880` | `0xA6A50` | `0xAB6F0` | `0xAB730` | `0xABFD0` | `0xABFC0` | `0xABBE0` |
+| `GetVehicle` | `0xA68C0` ~ | `0xA6A90` ~ | `0xAB730` ~ | `0xAB770` ~ | `0xAC010` ~ | `0xAC000` ~ | `0xABC20` ~ |
+| `ClearWeapons` | `0xA68D0` | `0xA6AA0` | `0xAB740` | `0xAB780` | `0xAC020` | `0xAC010` | `0xABC30` |
+| `SetArmedWeapon` | `0xA6920` | `0xA6AF0` | `0xAB790` | `0xAB7D0` | `0xAC070` | `0xAC060` | `0xABC80` |
+| `GetDistanceToEntity` | `0xA6A60` | `0xA6C30` | `0xAB8D0` | `0xAB910` | `0xAC1B0` | `0xAC1A0` | `0xABDC0` |
+| `GetVehicleSeatIndex` | `0xA6AC0` | `0xA6C90` | `0xAB930` | `0xAB970` | `0xAC210` | `0xAC200` | `0xABE20` |
+| `PutIntoVehicle` | `0xA6B50` | `0xA6D20` | `0xAB9C0` | `0xABA00` | `0xAC2A0` | `0xAC290` | `0xABEB0` |
+| `EnterVehicle` | `0xA6CD0` | `0xA6EA0` | `0xABB40` | `0xABB80` | `0xAC420` | `0xAC410` | `0xAC030` |
+| `ExitVehicle` | `0xA6DA0` | `0xA6F70` | `0xABC10` | `0xABC50` | `0xAC4F0` | `0xAC4E0` | `0xAC100` |
+| `WarpFromVehicle` | `0xA6E30` | `0xA7000` | `0xABCA0` | `0xABCE0` | `0xAC580` | `0xAC570` | `0xAC190` |
+| `SetSpawnInfo` | `0xA7010` | `0xA71E0` | `0xABE80` | `0xABEC0` | `0xAC760` | `0xAC750` ~ | `0xAC370` |
+| `SetControllable` | `0xA7050` | `0xA7220` | `0xABEC0` | `0xABF00` | `0xAC7A0` | `0xAC790` | `0xAC3B0` |
+| `GetDeathInfo` | `0xA7110` | `0xA72E0` | `0xABF80` | `0xABFC0` | `0xAC860` | `0xAC850` | `0xAC470` |
+| `HandsUp` | `0xA73D0` | `0xA75A0` | `0xAC240` | `0xAC280` | `0xACB20` | `0xACB10` | `0xAC730` |
+| `DoesHandsUp` | `0xA7420` | `0xA75F0` | `0xAC290` | `0xAC2D0` | `0xACB70` | `0xACB60` | `0xAC780` |
+| `HoldObject` | `0xA7480` | `0xA7650` | `0xAC2F0` | `0xAC330` | `0xACBD0` | `0xACBC0` | `0xAC7E0` |
+| `EnableJetpack` | `0xA75D0` | `0xA77A0` | `0xAC440` | `0xAC480` | `0xACD20` | `0xACD10` | `0xAC930` |
+| `DisableJetpack` | `0xA7620` | `0xA77F0` | `0xAC490` | `0xAC4D0` | `0xACD70` | `0xACD60` | `0xAC980` |
+| `HasJetpack` | `0xA7680` | `0xA7850` | `0xAC4F0` | `0xAC530` | `0xACDD0` | `0xACDC0` | `0xAC9E0` |
+| `EnablePassengerDrivebyMode` | `0xA7850` | `0xA7A20` | `0xAC6C0` | `0xAC700` | `0xACFA0` | `0xACF90` | `0xACBB0` |
+| `Extinguish` | `0xA79B0` | `0xA7B80` | `0xAC820` | `0xAC860` | `0xAD100` | `0xAD0F0` | `0xACD10` |
+| `SetWalkStyle` | `0xA7A90` | `0xA7C60` | `0xAC900` | `0xAC940` | `0xAD1E0` | `0xAD1D0` | `0xACDF0` |
+| `PerformAnimation` | `0xA7AF0` ~ | `0xA7CC0` ~ | `0xAC960` ~ | `0xAC9A0` ~ | `0xAD240` ~ | `0xAD230` ~ | `0xACE50` ~ |
+| `LinkToInterior` | `0xA7C00` | `0xA7DD0` | `0xACA70` | `0xACAB0` | `0xAD350` | `0xAD340` | `0xACF60` |
+| `DestroyParachute` | `0xA7CA0` | `0xA7E70` | `0xACB10` | `0xACB50` | `0xAD3F0` | `0xAD3E0` | `0xAD000` |
+| `IsOnGround` | `0xA8120` | `0xA82F0` | `0xACF90` | `0xACFD0` | `0xAD870` | `0xAD860` | `0xAD480` |
+| `ResetDamageEntity` | `0xA8140` | `0xA8310` | `0xACFB0` | `0xACFF0` | `0xAD890` | `0xAD880` | `0xAD4A0` |
+| `RemoveWeaponModel` | `0xA8170` | `0xA8340` | `0xACFE0` | `0xAD020` | `0xAD8C0` | `0xAD8B0` | `0xAD4D0` |
+| `GetAimZ` | `0xA81B0` | `0xA8380` | `0xAD020` | `0xAD060` | `0xAD900` | `0xAD8F0` | `0xAD510` |
+| `SetAimZ` | `0xA81F0` | `0xA83C0` | `0xAD060` | `0xAD0A0` | `0xAD940` | `0xAD930` | `0xAD550` |
+| `GetContactVehicle` | `0xA8250` ~ | `0xA8420` ~ | `0xAD0E0` ~ | `0xAD120` ~ | `0xAD9C0` ~ | `0xAD9B0` ~ | `0xAD5B0` ~ |
+| `GetStat` | `0xA8260` ~ | `0xA8430` ~ | `0xAD110` ~ | `0xAD150` ~ | `0xAD9F0` ~ | `0xAD9E0` ~ | `0xAD5E0` ~ |
+| `PerformingCustomAnimation` | `0xA82A0` | `0xA8470` | `0xAD130` | `0xAD170` | `0xADA10` | `0xADA00` | `0xAD600` |
+| `StartDancing` | `0xA8370` | `0xA8540` | `0xAD200` | `0xAD240` | `0xADAE0` | `0xADAD0` | `0xAD6D0` |
+| `StopDancing` | `0xA83C0` | `0xA8590` | `0xAD250` | `0xAD290` | `0xADB30` | `0xADB20` | `0xAD720` |
+| `DoesDancing` | `0xA8400` | `0xA85D0` | `0xAD290` | `0xAD2D0` | `0xADB70` | `0xADB60` | `0xAD760` |
+| `GetAnimationForDance` | `0xA8410` | `0xA85E0` | `0xAD2A0` | `0xAD2E0` | `0xADB80` | `0xADB70` | `0xAD770` |
+| `DropStuff` | `0xA84A0` | `0xA8670` | `0xAD330` | `0xAD370` | `0xADC10` | `0xADC00` | `0xAD800` |
+| `ProcessDrunk` | `0xA8690` | `0xA8860` | `0xAD520` | `0xAD560` | `0xADE00` | `0xADDF0` | `0xAD9F0` |
+| `GetDrunkLevel` | `0xA8840` | `0xA8A10` | `0xAD6D0` | `0xAD710` | `0xADFB0` | `0xADFA0` | `0xADBA0` |
+| `SetDrunkLevel` | `0xA8850` | `0xA8A20` | `0xAD6E0` | `0xAD720` | `0xADFC0` | `0xADFB0` | `0xADBB0` |
+| `EnableCellphone` | `0xA8910` | `0xA8AE0` | `0xAD7A0` | `0xAD7E0` | `0xAE080` | `0xAE070` | `0xADC70` |
+| `UsingCellphone` | `0xA8940` | `0xA8B10` | `0xAD7D0` | `0xAD810` | `0xAE0B0` | `0xAE0A0` | `0xADCA0` |
+| `SetFightingStyle` | `0xA8970` | `0xA8B40` | `0xAD800` | `0xAD840` | `0xAE0E0` | `0xAE0D0` | `0xADCD0` |
+| `StartUrinating` | `0xA89A0` | `0xA8B70` | `0xAD830` | `0xAD870` | `0xAE110` | `0xAE100` | `0xADD00` |
+| `StopUrinating` | `0xA8A80` | `0xA8C50` | `0xAD910` | `0xAD950` | `0xAE1F0` | `0xAE1E0` | `0xADDE0` |
+| `DoesUrinating` | `0xA8B00` | `0xA8CD0` | `0xAD990` | `0xAD9D0` | `0xAE270` | `0xAE260` | `0xADE60` |
+| `GetBonePosition` | `0xA8D20` ~ | `0xA8EF0` ~ | `0xADBB0` ~ | `0xADBF0` ~ | `0xAE490` ~ | `0xAE480` ~ | `0xAE080` ~ |
+| `SetKeys` | `0xA9BE0` | `0xA9DB0` ~ | `0xAEA70` | `0xAEAB0` | `0xAF350` | `0xAF340` | `0xAEF40` |
+| `CreateArrow` | `0xAA000` | `0xAA1D0` | `0xAEE60` | `0xAEEA0` | `0xAF740` | `0xAF730` | `0xAF330` |
+| `GiveWeapon` | `0xAA060` | `0xAA230` | `0xAEEC0` | `0xAEF00` | `0xAF7A0` | `0xAF790` | `0xAF390` |
+| `Kill` | `0xAA8A0` | `0xAAA70` | `0xAF700` | `0xAF740` | `0xAFFE0` | `0xAFFD0` | `0xAFBD0` |
+| `GiveStuff` | `0xAABA0` | `0xAAD70` | `0xAFA00` | `0xAFA40` | `0xB02E0` | `0xB02D0` | `0xAFED0` |
+| `GetKeys` | `0xA9E70` ~ | `0xAA040` ~ | `0xAED00` | `0xAED40` | `0xAF5E0` | `0xAF5D0` | `0xAF1D0` |
+| `IsInVehicle` | `0xA6730` | `0xA6900` | `0xAB5A0` | `0xAB5E0` | `0xABE80` | `0xABE70` | `0xABA90` |
+| `Destroy` | `0xAB840` | `0xABA10` | `0xB06D0` | `0xB0710` | `0xB0FB0` | `0xB0FA0` | `0xB0BA0` |
+| `ApplyCommandTask` | `0xA8870` | `0xA8A40` | `0xAD700` | `0xAD740` | `0xADFE0` | `0xADFD0` | `0xADBD0` |
+| `GetCurrentWeaponSlot` | `0xA6A00` | `0xA6BD0` | `0xAB870` | `0xAB8B0` | `0xAC150` | `0xAC140` | `0xABD60` |
+| `SetCameraExtZoomAndAspectRatio` | `0x10E60` | `0x10F00` | `0x13F90` | `0x13F90` | `0x14310` | `0x14360` | `0x14200` |
+| `HasAccessory` | `0xA96D0` | `0xA98A0` | `0xAE560` | `0xAE5A0` | `0xAEE40` | `0xAEE30` | `0xAEA30` |
+| `DeleteAccessory` | `0xA96F0` | `0xA98C0` | `0xAE580` | `0xAE5C0` | `0xAEE60` | `0xAEE50` | `0xAEA50` |
+| `GetAccessoryState` | `0xA9750` | `0xA9920` | `0xAE5E0` | `0xAE620` | `0xAEEC0` | `0xAEEB0` | `0xAEAB0` |
+| `DeleteAllAccessories` | `0xAB380` | `0xAB550` | `0xB01E0` | `0xB0220` | `0xB0AC0` | `0xB0AB0` | `0xB06B0` |
+| `AddAccessory` | `0xAB3E0` ~ | `0xAB5B0` ~ | `0xB0240` | `0xB0280` | `0xB0B20` | `0xB0B10` | `0xB0710` |
+| `GetAccessory` | `0x101E0` | `0x10280` | `0x13330` | `0x13330` | `0x13650` | `0x13680` | `0x13580` |
+| `SetModelIndex` | `0xAA820` | `0xAA9F0` | `0xAF680` | `0xAF6C0` | `0xAFF60` | `0xAFF50` | `0xAFB50` |
+| `DestroyCommandTask` | `0xA88C0` | `0xA8A90` | `0xAD750` | `0xAD790` | `0xAE030` | `0xAE020` | `0xADC20` |
+| `GetStuff` | `0xA8530` | `0xA8700` | `0xAD3C0` | `0xAD400` | `0xADCA0` | `0xADC90` | `0xAD890` |
+| `ApplyStuff` | `0xA8540` | `0xA8710` | `0xAD3D0` | `0xAD410` | `0xADCB0` | `0xADCA0` | `0xAD8A0` |
+| `GetRotation` | `0xA6750` | `0xA6920` | `0xAB5C0` | `0xAB600` | `0xABEA0` | `0xABE90` | `0xABAB0` |
+| `RemoveWeaponWhenEnteringVehicle` | `0xA69D0` | `0xA6BA0` | `0xAB840` | `0xAB880` | `0xAC120` | `0xAC110` | `0xABD30` |
+| `CurrentWeaponHasAmmo` | `0xA6A20` | `0xA6BF0` | `0xAB890` | `0xAB8D0` | `0xAC170` | `0xAC160` | `0xABD80` |
+| `GetCurrentWeaponInfo` | `0xA7380` | `0xA7550` | `0xAC1F0` | `0xAC230` | `0xACAD0` | `0xACAC0` | `0xAC6E0` |
+| `GetCurrentWeaponAmmo` | `0xA7A10` | `0xA7BE0` | `0xAC880` | `0xAC8C0` | `0xAD160` | `0xAD150` | `0xACD70` |
+| `GetWeaponSlot` | `0xA7A50` | `0xA7C20` | `0xAC8C0` | `0xAC900` | `0xAD1A0` | `0xAD190` | `0xACDB0` |
+| `OpenParachute` | `0xA7D90` | `0xA7F60` | `0xACC00` | `0xACC40` | `0xAD4E0` | `0xAD4D0` | `0xAD0F0` |
+| `ProcessParachuteEvent` | `0xA7EE0` | `0xA80B0` | `0xACD50` | `0xACD90` | `0xAD630` | `0xAD620` | `0xAD240` |
+| `GetLoadedShoppingDataSubsection` | `0xA8B80` | `0xA8D50` | `0xADA10` | `0xADA50` | `0xAE2F0` | `0xAE2E0` | `0xADEE0` |
+| `LoadShoppingDataSubsection` | `0xA8BA0` | `0xA8D70` | `0xADA30` | `0xADA70` | `0xAE310` | `0xAE300` | `0xADF00` |
+| `SetWeaponAmmo` | `0xAA950` | `0xAAB20` | `0xAF7B0` | `0xAF7F0` | `0xB0090` | `0xB0080` | `0xAFC80` |
+| `ProcessDancing` | `0xAA980` | `0xAAB50` | `0xAF7E0` | `0xAF820` | `0xB00C0` | `0xB00B0` | `0xAFCB0` |
+| `SetCameraMode` | `0x10E40` | `0x10EE0` | `0x13F70` | `0x13F70` | `0x142F0` | `0x14340` | `0x141E0` |
+| `GetCameraMode` | `0x2CC0` | `0x2CC0` | `0x2CB0` | `0x2CB0` | `0x2CD0` | `0x2CD0` | `0x2D00` |
 
 <details><summary>Details</summary>
 
@@ -23,12 +134,2058 @@ Signature: `unsigned int __thiscall(CPed* this)`
 
 | Version | Value | Confidence | Method | Source | Evidence / note |
 |---|---|---|---|---|---|
-| 0.3.7-R1 | `0xA9030` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADF00 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.DL 0xAE390 (1.00) |
+| 0.3.7-R1 | `0xA9030` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADF00 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.DL 0xAE390 (1.00) |
 | 0.3.7-R2 | `0xA9200` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA9030 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00) |
 | 0.3.7-R3 | `0xADEC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADF00 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00) |
 | 0.3.7-R3-1 | `0xADF00` | verified | call-pattern | moonsamp | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0xA9200 (1.00), 0.3.7-R5 0xAE790 (1.00) |
-| 0.3.7-R4 | `0xAE7A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADF00 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00) |
-| 0.3.7-R5 | `0xAE790` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA9030 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.DL 0xAE390 (1.00) |
-| 0.3.DL | `0xAE390` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADF00 (similarity 1.00; start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00) |
+| 0.3.7-R4 | `0xAE7A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADF00 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R5 0xAE790 (1.00), 0.3.DL 0xAE390 (1.00) |
+| 0.3.7-R5 | `0xAE790` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA9030 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.DL 0xAE390 (1.00) |
+| 0.3.DL | `0xAE390` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADF00 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA9030 (1.00), 0.3.7-R2 0xA9200 (1.00), 0.3.7-R3 0xADEC0 (1.00), 0.3.7-R3-1 0xADF00 (1.00), 0.3.7-R4 0xAE7A0 (1.00), 0.3.7-R5 0xAE790 (1.00) |
+
+### `CPed::CPed`
+
+CPed::CPed. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6330` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB1A0 (1.00), 0.3.7-R3-1 0xAB1E0 (1.00), 0.3.7-R4 0xABA80 (1.00), 0.3.7-R5 0xABA70 (1.00), 0.3.DL 0xAB690 (1.00) |
+| 0.3.7-R2 | `0xA6500` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6330 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6330 (1.00), 0.3.7-R3 0xAB1A0 (1.00), 0.3.7-R3-1 0xAB1E0 (1.00), 0.3.7-R4 0xABA80 (1.00), 0.3.7-R5 0xABA70 (1.00), 0.3.DL 0xAB690 (1.00) |
+| 0.3.7-R3 | `0xAB1A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB1E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6330 (1.00), 0.3.7-R2 0xA6500 (1.00), 0.3.7-R3-1 0xAB1E0 (1.00), 0.3.7-R4 0xABA80 (1.00), 0.3.7-R5 0xABA70 (1.00), 0.3.DL 0xAB690 (1.00) |
+| 0.3.7-R3-1 | `0xAB1E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6330 (1.00), 0.3.7-R2 0xA6500 (1.00), 0.3.7-R4 0xABA80 (1.00), 0.3.7-R5 0xABA70 (1.00), 0.3.DL 0xAB690 (1.00) |
+| 0.3.7-R4 | `0xABA80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABA70 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6330 (1.00), 0.3.7-R2 0xA6500 (1.00), 0.3.7-R3 0xAB1A0 (1.00), 0.3.7-R3-1 0xAB1E0 (1.00), 0.3.7-R5 0xABA70 (1.00), 0.3.DL 0xAB690 (1.00) |
+| 0.3.7-R5 | `0xABA70` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6330 (1.00), 0.3.7-R2 0xA6500 (1.00), 0.3.7-R3 0xAB1A0 (1.00), 0.3.7-R3-1 0xAB1E0 (1.00), 0.3.DL 0xAB690 (1.00) |
+| 0.3.DL | `0xAB690` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6330 (1.00), 0.3.7-R2 0xA6500 (1.00), 0.3.7-R3 0xAB1A0 (1.00), 0.3.7-R3-1 0xAB1E0 (1.00), 0.3.7-R4 0xABA80 (1.00), 0.3.7-R5 0xABA70 (1.00) |
+
+### `CPed::CPed_unsigned_char`
+
+CPed::CPed_unsigned_char. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, unsigned char nPlayerNumber, int nModel, CVector position, float fRotation)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAB580` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R3 0xB0410 (1.00), 0.3.7-R3-1 0xB0450 (1.00), 0.3.7-R4 0xB0CF0 (1.00), 0.3.7-R5 0xB0CE0 (1.00), 0.3.DL 0xB08E0 (1.00) |
+| 0.3.7-R2 | `0xAB750` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAB580 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0xAB580 (1.00), 0.3.7-R3 0xB0410 (1.00), 0.3.7-R3-1 0xB0450 (1.00), 0.3.7-R4 0xB0CF0 (1.00), 0.3.7-R5 0xB0CE0 (1.00), 0.3.DL 0xB08E0 (1.00) |
+| 0.3.7-R3 | `0xB0410` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB0450 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0xAB580 (1.00), 0.3.7-R2 0xAB750 (1.00), 0.3.7-R3-1 0xB0450 (1.00), 0.3.7-R4 0xB0CF0 (1.00), 0.3.7-R5 0xB0CE0 (1.00), 0.3.DL 0xB08E0 (1.00) |
+| 0.3.7-R3-1 | `0xB0450` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0xAB580 (1.00), 0.3.7-R2 0xAB750 (1.00), 0.3.7-R4 0xB0CF0 (1.00), 0.3.7-R5 0xB0CE0 (1.00), 0.3.DL 0xB08E0 (1.00) |
+| 0.3.7-R4 | `0xB0CF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB0CE0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0xAB580 (1.00), 0.3.7-R2 0xAB750 (1.00), 0.3.7-R3 0xB0410 (1.00), 0.3.7-R3-1 0xB0450 (1.00), 0.3.7-R5 0xB0CE0 (1.00), 0.3.DL 0xB08E0 (1.00) |
+| 0.3.7-R5 | `0xB0CE0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0xAB580 (1.00), 0.3.7-R2 0xAB750 (1.00), 0.3.7-R3 0xB0410 (1.00), 0.3.7-R3-1 0xB0450 (1.00), 0.3.DL 0xB08E0 (1.00) |
+| 0.3.DL | `0xB08E0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x18 matches 4 stack arg(s); same code as 0.3.7-R1 0xAB580 (1.00), 0.3.7-R2 0xAB750 (1.00), 0.3.7-R3 0xB0410 (1.00), 0.3.7-R3-1 0xB0450 (1.00), 0.3.7-R4 0xB0CF0 (1.00), 0.3.7-R5 0xB0CE0 (1.00) |
+
+### `CPed::ResetPointers`
+
+CPed::ResetPointers. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6470` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB2E0 (1.00), 0.3.7-R3-1 0xAB320 (1.00), 0.3.7-R4 0xABBC0 (1.00), 0.3.7-R5 0xABBB0 (1.00), 0.3.DL 0xAB7D0 (1.00) |
+| 0.3.7-R2 | `0xA6640` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6470 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6470 (1.00), 0.3.7-R3 0xAB2E0 (1.00), 0.3.7-R3-1 0xAB320 (1.00), 0.3.7-R4 0xABBC0 (1.00), 0.3.7-R5 0xABBB0 (1.00), 0.3.DL 0xAB7D0 (1.00) |
+| 0.3.7-R3 | `0xAB2E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB320 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6470 (1.00), 0.3.7-R2 0xA6640 (1.00), 0.3.7-R3-1 0xAB320 (1.00), 0.3.7-R4 0xABBC0 (1.00), 0.3.7-R5 0xABBB0 (1.00), 0.3.DL 0xAB7D0 (1.00) |
+| 0.3.7-R3-1 | `0xAB320` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6470 (1.00), 0.3.7-R2 0xA6640 (1.00), 0.3.7-R4 0xABBC0 (1.00), 0.3.7-R5 0xABBB0 (1.00), 0.3.DL 0xAB7D0 (1.00) |
+| 0.3.7-R4 | `0xABBC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABBB0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6470 (1.00), 0.3.7-R2 0xA6640 (1.00), 0.3.7-R3 0xAB2E0 (1.00), 0.3.7-R3-1 0xAB320 (1.00), 0.3.7-R5 0xABBB0 (1.00), 0.3.DL 0xAB7D0 (1.00) |
+| 0.3.7-R5 | `0xABBB0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6470 (1.00), 0.3.7-R2 0xA6640 (1.00), 0.3.7-R3 0xAB2E0 (1.00), 0.3.7-R3-1 0xAB320 (1.00), 0.3.DL 0xAB7D0 (1.00) |
+| 0.3.DL | `0xAB7D0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6470 (1.00), 0.3.7-R2 0xA6640 (1.00), 0.3.7-R3 0xAB2E0 (1.00), 0.3.7-R3-1 0xAB320 (1.00), 0.3.7-R4 0xABBC0 (1.00), 0.3.7-R5 0xABBB0 (1.00) |
+
+### `CPed::SetInitialState`
+
+CPed::SetInitialState. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6490` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB300 (1.00), 0.3.7-R3-1 0xAB340 (1.00), 0.3.7-R4 0xABBE0 (1.00), 0.3.7-R5 0xABBD0 (1.00), 0.3.DL 0xAB7F0 (1.00) |
+| 0.3.7-R2 | `0xA6660` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6490 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6490 (1.00), 0.3.7-R3 0xAB300 (1.00), 0.3.7-R3-1 0xAB340 (1.00), 0.3.7-R4 0xABBE0 (1.00), 0.3.7-R5 0xABBD0 (1.00), 0.3.DL 0xAB7F0 (1.00) |
+| 0.3.7-R3 | `0xAB300` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB340 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6490 (1.00), 0.3.7-R2 0xA6660 (1.00), 0.3.7-R3-1 0xAB340 (1.00), 0.3.7-R4 0xABBE0 (1.00), 0.3.7-R5 0xABBD0 (1.00), 0.3.DL 0xAB7F0 (1.00) |
+| 0.3.7-R3-1 | `0xAB340` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6490 (1.00), 0.3.7-R2 0xA6660 (1.00), 0.3.7-R4 0xABBE0 (1.00), 0.3.7-R5 0xABBD0 (1.00), 0.3.DL 0xAB7F0 (1.00) |
+| 0.3.7-R4 | `0xABBE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABBD0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6490 (1.00), 0.3.7-R2 0xA6660 (1.00), 0.3.7-R3 0xAB300 (1.00), 0.3.7-R3-1 0xAB340 (1.00), 0.3.7-R5 0xABBD0 (1.00), 0.3.DL 0xAB7F0 (1.00) |
+| 0.3.7-R5 | `0xABBD0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6490 (1.00), 0.3.7-R2 0xA6660 (1.00), 0.3.7-R3 0xAB300 (1.00), 0.3.7-R3-1 0xAB340 (1.00), 0.3.DL 0xAB7F0 (1.00) |
+| 0.3.DL | `0xAB7F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6490 (1.00), 0.3.7-R2 0xA6660 (1.00), 0.3.7-R3 0xAB300 (1.00), 0.3.7-R3-1 0xAB340 (1.00), 0.3.7-R4 0xABBE0 (1.00), 0.3.7-R5 0xABBD0 (1.00) |
+
+### `CPed::GetAim`
+
+CPed::GetAim. (Imported from SAMP-API; description pending.)
+
+Signature: `AimStuff::Aim* __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA64E0` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 2 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB350 (1.00): as close to 0.3.7-R3 CChat::~CChat (0x66C90); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA66B0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA64E0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 3 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAB350` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB390 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 3 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAB390` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); no ret (noreturn or tail call); similar to 2 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA64E0 (1.00): as close to 0.3.7-R1 CChat::~CChat (0x63840); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xABC00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABBF0 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R5 0xABBF0 (1.00), 0.3.DL 0xAB810 (1.00) |
+| 0.3.7-R5 | `0xABBF0` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.DL 0xAB810 (1.00) |
+| 0.3.DL | `0xAB810` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R4 0xABC00 (1.00), 0.3.7-R5 0xABBF0 (1.00) |
+
+### `CPed::SetAim`
+
+CPed::SetAim. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, const AimStuff::Aim* pAim)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA64F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAB360 (1.00), 0.3.7-R3-1 0xAB3A0 (1.00), 0.3.7-R4 0xABC40 (1.00), 0.3.7-R5 0xABC30 (1.00), 0.3.DL 0xAB850 (1.00) |
+| 0.3.7-R2 | `0xA66C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA64F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA64F0 (1.00), 0.3.7-R3 0xAB360 (1.00), 0.3.7-R3-1 0xAB3A0 (1.00), 0.3.7-R4 0xABC40 (1.00), 0.3.7-R5 0xABC30 (1.00), 0.3.DL 0xAB850 (1.00) |
+| 0.3.7-R3 | `0xAB360` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB3A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA64F0 (1.00), 0.3.7-R2 0xA66C0 (1.00), 0.3.7-R3-1 0xAB3A0 (1.00), 0.3.7-R4 0xABC40 (1.00), 0.3.7-R5 0xABC30 (1.00), 0.3.DL 0xAB850 (1.00) |
+| 0.3.7-R3-1 | `0xAB3A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA64F0 (1.00), 0.3.7-R2 0xA66C0 (1.00), 0.3.7-R4 0xABC40 (1.00), 0.3.7-R5 0xABC30 (1.00), 0.3.DL 0xAB850 (1.00) |
+| 0.3.7-R4 | `0xABC40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABC30 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA64F0 (1.00), 0.3.7-R2 0xA66C0 (1.00), 0.3.7-R3 0xAB360 (1.00), 0.3.7-R3-1 0xAB3A0 (1.00), 0.3.7-R5 0xABC30 (1.00), 0.3.DL 0xAB850 (1.00) |
+| 0.3.7-R5 | `0xABC30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA64F0 (1.00), 0.3.7-R2 0xA66C0 (1.00), 0.3.7-R3 0xAB360 (1.00), 0.3.7-R3-1 0xAB3A0 (1.00), 0.3.DL 0xAB850 (1.00) |
+| 0.3.DL | `0xAB850` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA64F0 (1.00), 0.3.7-R2 0xA66C0 (1.00), 0.3.7-R3 0xAB360 (1.00), 0.3.7-R3-1 0xAB3A0 (1.00), 0.3.7-R4 0xABC40 (1.00), 0.3.7-R5 0xABC30 (1.00) |
+
+### `CPed::GetCurrentWeapon`
+
+CPed::GetCurrentWeapon. (Imported from SAMP-API; description pending.)
+
+Signature: `char __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6510` | verified | call-pattern | sampapi | auto: start (27 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB380 (1.00), 0.3.7-R3-1 0xAB3C0 (1.00), 0.3.7-R4 0xABC60 (1.00), 0.3.7-R5 0xABC50 (1.00), 0.3.DL 0xAB870 (1.00) |
+| 0.3.7-R2 | `0xA66E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6510 (similarity 1.00); start (27 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6510 (1.00), 0.3.7-R3 0xAB380 (1.00), 0.3.7-R3-1 0xAB3C0 (1.00), 0.3.7-R4 0xABC60 (1.00), 0.3.7-R5 0xABC50 (1.00), 0.3.DL 0xAB870 (1.00) |
+| 0.3.7-R3 | `0xAB380` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB3C0 (similarity 1.00); start (27 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6510 (1.00), 0.3.7-R2 0xA66E0 (1.00), 0.3.7-R3-1 0xAB3C0 (1.00), 0.3.7-R4 0xABC60 (1.00), 0.3.7-R5 0xABC50 (1.00), 0.3.DL 0xAB870 (1.00) |
+| 0.3.7-R3-1 | `0xAB3C0` | verified | call-pattern | sampapi | auto: start (27 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6510 (1.00), 0.3.7-R2 0xA66E0 (1.00), 0.3.7-R4 0xABC60 (1.00), 0.3.7-R5 0xABC50 (1.00), 0.3.DL 0xAB870 (1.00) |
+| 0.3.7-R4 | `0xABC60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABC50 (identical code at the same place between matched neighbours); start (27 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6510 (1.00), 0.3.7-R2 0xA66E0 (1.00), 0.3.7-R3 0xAB380 (1.00), 0.3.7-R3-1 0xAB3C0 (1.00), 0.3.7-R5 0xABC50 (1.00), 0.3.DL 0xAB870 (1.00) |
+| 0.3.7-R5 | `0xABC50` | verified | call-pattern | sampapi | auto: start (27 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6510 (1.00), 0.3.7-R2 0xA66E0 (1.00), 0.3.7-R3 0xAB380 (1.00), 0.3.7-R3-1 0xAB3C0 (1.00), 0.3.DL 0xAB870 (1.00) |
+| 0.3.DL | `0xAB870` | verified | call-pattern | sampapi | auto: start (27 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6510 (1.00), 0.3.7-R2 0xA66E0 (1.00), 0.3.7-R3 0xAB380 (1.00), 0.3.7-R3-1 0xAB3C0 (1.00), 0.3.7-R4 0xABC60 (1.00), 0.3.7-R5 0xABC50 (1.00) |
+
+### `CPed::GetVehicleRef`
+
+CPed::GetVehicleRef. (Imported from SAMP-API; description pending.)
+
+Signature: `GTAREF __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6550` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB3C0 (1.00), 0.3.7-R3-1 0xAB400 (1.00), 0.3.7-R4 0xABCA0 (1.00), 0.3.7-R5 0xABC90 (1.00), 0.3.DL 0xAB8B0 (1.00) |
+| 0.3.7-R2 | `0xA6720` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6550 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6550 (1.00), 0.3.7-R3 0xAB3C0 (1.00), 0.3.7-R3-1 0xAB400 (1.00), 0.3.7-R4 0xABCA0 (1.00), 0.3.7-R5 0xABC90 (1.00), 0.3.DL 0xAB8B0 (1.00) |
+| 0.3.7-R3 | `0xAB3C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB400 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6550 (1.00), 0.3.7-R2 0xA6720 (1.00), 0.3.7-R3-1 0xAB400 (1.00), 0.3.7-R4 0xABCA0 (1.00), 0.3.7-R5 0xABC90 (1.00), 0.3.DL 0xAB8B0 (1.00) |
+| 0.3.7-R3-1 | `0xAB400` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6550 (1.00), 0.3.7-R2 0xA6720 (1.00), 0.3.7-R4 0xABCA0 (1.00), 0.3.7-R5 0xABC90 (1.00), 0.3.DL 0xAB8B0 (1.00) |
+| 0.3.7-R4 | `0xABCA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABC90 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6550 (1.00), 0.3.7-R2 0xA6720 (1.00), 0.3.7-R3 0xAB3C0 (1.00), 0.3.7-R3-1 0xAB400 (1.00), 0.3.7-R5 0xABC90 (1.00), 0.3.DL 0xAB8B0 (1.00) |
+| 0.3.7-R5 | `0xABC90` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6550 (1.00), 0.3.7-R2 0xA6720 (1.00), 0.3.7-R3 0xAB3C0 (1.00), 0.3.7-R3-1 0xAB400 (1.00), 0.3.DL 0xAB8B0 (1.00) |
+| 0.3.DL | `0xAB8B0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6550 (1.00), 0.3.7-R2 0xA6720 (1.00), 0.3.7-R3 0xAB3C0 (1.00), 0.3.7-R3-1 0xAB400 (1.00), 0.3.7-R4 0xABCA0 (1.00), 0.3.7-R5 0xABC90 (1.00) |
+
+### `CPed::DeleteArrow`
+
+CPed::DeleteArrow. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6570` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB3E0 (1.00), 0.3.7-R3-1 0xAB420 (1.00), 0.3.7-R4 0xABCC0 (1.00), 0.3.7-R5 0xABCB0 (1.00), 0.3.DL 0xAB8D0 (1.00) |
+| 0.3.7-R2 | `0xA6740` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6570 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6570 (1.00), 0.3.7-R3 0xAB3E0 (1.00), 0.3.7-R3-1 0xAB420 (1.00), 0.3.7-R4 0xABCC0 (1.00), 0.3.7-R5 0xABCB0 (1.00), 0.3.DL 0xAB8D0 (1.00) |
+| 0.3.7-R3 | `0xAB3E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB420 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6570 (1.00), 0.3.7-R2 0xA6740 (1.00), 0.3.7-R3-1 0xAB420 (1.00), 0.3.7-R4 0xABCC0 (1.00), 0.3.7-R5 0xABCB0 (1.00), 0.3.DL 0xAB8D0 (1.00) |
+| 0.3.7-R3-1 | `0xAB420` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6570 (1.00), 0.3.7-R2 0xA6740 (1.00), 0.3.7-R4 0xABCC0 (1.00), 0.3.7-R5 0xABCB0 (1.00), 0.3.DL 0xAB8D0 (1.00) |
+| 0.3.7-R4 | `0xABCC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABCB0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6570 (1.00), 0.3.7-R2 0xA6740 (1.00), 0.3.7-R3 0xAB3E0 (1.00), 0.3.7-R3-1 0xAB420 (1.00), 0.3.7-R5 0xABCB0 (1.00), 0.3.DL 0xAB8D0 (1.00) |
+| 0.3.7-R5 | `0xABCB0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6570 (1.00), 0.3.7-R2 0xA6740 (1.00), 0.3.7-R3 0xAB3E0 (1.00), 0.3.7-R3-1 0xAB420 (1.00), 0.3.DL 0xAB8D0 (1.00) |
+| 0.3.DL | `0xAB8D0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6570 (1.00), 0.3.7-R2 0xA6740 (1.00), 0.3.7-R3 0xAB3E0 (1.00), 0.3.7-R3-1 0xAB420 (1.00), 0.3.7-R4 0xABCC0 (1.00), 0.3.7-R5 0xABCB0 (1.00) |
+
+### `CPed::IsOnScreen`
+
+CPed::IsOnScreen. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA65A0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB410 (1.00), 0.3.7-R3-1 0xAB450 (1.00), 0.3.7-R4 0xABCF0 (1.00), 0.3.7-R5 0xABCE0 (1.00), 0.3.DL 0xAB900 (1.00) |
+| 0.3.7-R2 | `0xA6770` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA65A0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA65A0 (1.00), 0.3.7-R3 0xAB410 (1.00), 0.3.7-R3-1 0xAB450 (1.00), 0.3.7-R4 0xABCF0 (1.00), 0.3.7-R5 0xABCE0 (1.00), 0.3.DL 0xAB900 (1.00) |
+| 0.3.7-R3 | `0xAB410` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB450 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA65A0 (1.00), 0.3.7-R2 0xA6770 (1.00), 0.3.7-R3-1 0xAB450 (1.00), 0.3.7-R4 0xABCF0 (1.00), 0.3.7-R5 0xABCE0 (1.00), 0.3.DL 0xAB900 (1.00) |
+| 0.3.7-R3-1 | `0xAB450` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA65A0 (1.00), 0.3.7-R2 0xA6770 (1.00), 0.3.7-R4 0xABCF0 (1.00), 0.3.7-R5 0xABCE0 (1.00), 0.3.DL 0xAB900 (1.00) |
+| 0.3.7-R4 | `0xABCF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABCE0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA65A0 (1.00), 0.3.7-R2 0xA6770 (1.00), 0.3.7-R3 0xAB410 (1.00), 0.3.7-R3-1 0xAB450 (1.00), 0.3.7-R5 0xABCE0 (1.00), 0.3.DL 0xAB900 (1.00) |
+| 0.3.7-R5 | `0xABCE0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA65A0 (1.00), 0.3.7-R2 0xA6770 (1.00), 0.3.7-R3 0xAB410 (1.00), 0.3.7-R3-1 0xAB450 (1.00), 0.3.DL 0xAB900 (1.00) |
+| 0.3.DL | `0xAB900` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA65A0 (1.00), 0.3.7-R2 0xA6770 (1.00), 0.3.7-R3 0xAB410 (1.00), 0.3.7-R3-1 0xAB450 (1.00), 0.3.7-R4 0xABCF0 (1.00), 0.3.7-R5 0xABCE0 (1.00) |
+
+### `CPed::SetImmunities`
+
+CPed::SetImmunities. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int BP, int FP, int EP, int CP, int MP)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA65C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R3 0xAB430 (1.00), 0.3.7-R3-1 0xAB470 (1.00), 0.3.7-R4 0xABD10 (1.00), 0.3.7-R5 0xABD00 (1.00), 0.3.DL 0xAB920 (1.00) |
+| 0.3.7-R2 | `0xA6790` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA65C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0xA65C0 (1.00), 0.3.7-R3 0xAB430 (1.00), 0.3.7-R3-1 0xAB470 (1.00), 0.3.7-R4 0xABD10 (1.00), 0.3.7-R5 0xABD00 (1.00), 0.3.DL 0xAB920 (1.00) |
+| 0.3.7-R3 | `0xAB430` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB470 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0xA65C0 (1.00), 0.3.7-R2 0xA6790 (1.00), 0.3.7-R3-1 0xAB470 (1.00), 0.3.7-R4 0xABD10 (1.00), 0.3.7-R5 0xABD00 (1.00), 0.3.DL 0xAB920 (1.00) |
+| 0.3.7-R3-1 | `0xAB470` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0xA65C0 (1.00), 0.3.7-R2 0xA6790 (1.00), 0.3.7-R4 0xABD10 (1.00), 0.3.7-R5 0xABD00 (1.00), 0.3.DL 0xAB920 (1.00) |
+| 0.3.7-R4 | `0xABD10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABD00 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0xA65C0 (1.00), 0.3.7-R2 0xA6790 (1.00), 0.3.7-R3 0xAB430 (1.00), 0.3.7-R3-1 0xAB470 (1.00), 0.3.7-R5 0xABD00 (1.00), 0.3.DL 0xAB920 (1.00) |
+| 0.3.7-R5 | `0xABD00` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0xA65C0 (1.00), 0.3.7-R2 0xA6790 (1.00), 0.3.7-R3 0xAB430 (1.00), 0.3.7-R3-1 0xAB470 (1.00), 0.3.DL 0xAB920 (1.00) |
+| 0.3.DL | `0xAB920` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x14 matches 5 stack arg(s); same code as 0.3.7-R1 0xA65C0 (1.00), 0.3.7-R2 0xA6790 (1.00), 0.3.7-R3 0xAB430 (1.00), 0.3.7-R3-1 0xAB470 (1.00), 0.3.7-R4 0xABD10 (1.00), 0.3.7-R5 0xABD00 (1.00) |
+
+### `CPed::GetHealth`
+
+CPed::GetHealth. (Imported from SAMP-API; description pending.)
+
+Signature: `float __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6610` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB480 (1.00): as close to 0.3.7-R3 CPed::GetArmour (0xAB4C0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA67E0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6610 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAB480` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB4C0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAB4C0` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xABD60` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABD50 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xABD50` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
+| 0.3.DL | `0xAB970` | likely | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6610 (1.00): as close to 0.3.7-R1 CPed::GetArmour (0xA6650); look-alike code; identity not settled |
+
+### `CPed::SetHealth`
+
+CPed::SetHealth. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, float fValue)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6630` | likely | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB4A0 (1.00): as close to 0.3.7-R3 CPed::SetArmour (0xAB4E0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA6800` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6630 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6630 (1.00): as close to 0.3.7-R1 CPed::SetArmour (0xA6670); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAB4A0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB4E0 (identical code at the same place between matched neighbours); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6630 (1.00): as close to 0.3.7-R1 CPed::SetArmour (0xA6670); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAB4E0` | likely | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6630 (1.00): as close to 0.3.7-R1 CPed::SetArmour (0xA6670); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xABD80` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABD70 (identical code at the same place between matched neighbours); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6630 (1.00): as close to 0.3.7-R1 CPed::SetArmour (0xA6670); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xABD70` | likely | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6630 (1.00): as close to 0.3.7-R1 CPed::SetArmour (0xA6670); look-alike code; identity not settled |
+| 0.3.DL | `0xAB990` | likely | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6630 (1.00): as close to 0.3.7-R1 CPed::SetArmour (0xA6670); look-alike code; identity not settled |
+
+### `CPed::GetArmour`
+
+CPed::GetArmour. (Imported from SAMP-API; description pending.)
+
+Signature: `float __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6650` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB4C0 (1.00): as close to 0.3.7-R3 CPed::GetHealth (0xAB480); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA6820` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6650 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAB4C0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB500 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAB500` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xABDA0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABD90 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xABD90` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
+| 0.3.DL | `0xAB9B0` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6650 (1.00): as close to 0.3.7-R1 CPed::GetHealth (0xA6610); look-alike code; identity not settled |
+
+### `CPed::SetArmour`
+
+CPed::SetArmour. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, float fValue)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6670` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB4E0 (1.00): as close to 0.3.7-R3 CPed::SetHealth (0xAB4A0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA6840` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6670 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6670 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAB4E0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB520 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6670 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAB520` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6670 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xABDC0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABDB0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6670 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xABDB0` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6670 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.DL | `0xAB9D0` | likely | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6670 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+
+### `CPed::GetFlags`
+
+CPed::GetFlags. (Imported from SAMP-API; description pending.)
+
+Signature: `int __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6690` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB500 (1.00), 0.3.7-R3-1 0xAB540 (1.00), 0.3.7-R4 0xABDE0 (1.00), 0.3.7-R5 0xABDD0 (1.00), 0.3.DL 0xAB9F0 (1.00) |
+| 0.3.7-R2 | `0xA6860` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6690 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6690 (1.00), 0.3.7-R3 0xAB500 (1.00), 0.3.7-R3-1 0xAB540 (1.00), 0.3.7-R4 0xABDE0 (1.00), 0.3.7-R5 0xABDD0 (1.00), 0.3.DL 0xAB9F0 (1.00) |
+| 0.3.7-R3 | `0xAB500` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB540 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6690 (1.00), 0.3.7-R2 0xA6860 (1.00), 0.3.7-R3-1 0xAB540 (1.00), 0.3.7-R4 0xABDE0 (1.00), 0.3.7-R5 0xABDD0 (1.00), 0.3.DL 0xAB9F0 (1.00) |
+| 0.3.7-R3-1 | `0xAB540` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6690 (1.00), 0.3.7-R2 0xA6860 (1.00), 0.3.7-R4 0xABDE0 (1.00), 0.3.7-R5 0xABDD0 (1.00), 0.3.DL 0xAB9F0 (1.00) |
+| 0.3.7-R4 | `0xABDE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABDD0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6690 (1.00), 0.3.7-R2 0xA6860 (1.00), 0.3.7-R3 0xAB500 (1.00), 0.3.7-R3-1 0xAB540 (1.00), 0.3.7-R5 0xABDD0 (1.00), 0.3.DL 0xAB9F0 (1.00) |
+| 0.3.7-R5 | `0xABDD0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6690 (1.00), 0.3.7-R2 0xA6860 (1.00), 0.3.7-R3 0xAB500 (1.00), 0.3.7-R3-1 0xAB540 (1.00), 0.3.DL 0xAB9F0 (1.00) |
+| 0.3.DL | `0xAB9F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6690 (1.00), 0.3.7-R2 0xA6860 (1.00), 0.3.7-R3 0xAB500 (1.00), 0.3.7-R3-1 0xAB540 (1.00), 0.3.7-R4 0xABDE0 (1.00), 0.3.7-R5 0xABDD0 (1.00) |
+
+### `CPed::SetFlags`
+
+CPed::SetFlags. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nValue)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA66B0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB520 (1.00): as close to 0.3.7-R3 CPed::SetHealth (0xAB4A0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA6880` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA66B0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA66B0 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAB520` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB560 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA66B0 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAB560` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA66B0 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xABE00` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABDF0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA66B0 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xABDF0` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA66B0 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+| 0.3.DL | `0xABA10` | likely | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA66B0 (1.00): as close to 0.3.7-R1 CPed::SetHealth (0xA6630); look-alike code; identity not settled |
+
+### `CPed::IsDead`
+
+CPed::IsDead. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA66D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB540 (1.00), 0.3.7-R3-1 0xAB580 (1.00), 0.3.7-R4 0xABE20 (1.00), 0.3.7-R5 0xABE10 (1.00), 0.3.DL 0xABA30 (1.00) |
+| 0.3.7-R2 | `0xA68A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA66D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA66D0 (1.00), 0.3.7-R3 0xAB540 (1.00), 0.3.7-R3-1 0xAB580 (1.00), 0.3.7-R4 0xABE20 (1.00), 0.3.7-R5 0xABE10 (1.00), 0.3.DL 0xABA30 (1.00) |
+| 0.3.7-R3 | `0xAB540` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB580 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA66D0 (1.00), 0.3.7-R2 0xA68A0 (1.00), 0.3.7-R3-1 0xAB580 (1.00), 0.3.7-R4 0xABE20 (1.00), 0.3.7-R5 0xABE10 (1.00), 0.3.DL 0xABA30 (1.00) |
+| 0.3.7-R3-1 | `0xAB580` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA66D0 (1.00), 0.3.7-R2 0xA68A0 (1.00), 0.3.7-R4 0xABE20 (1.00), 0.3.7-R5 0xABE10 (1.00), 0.3.DL 0xABA30 (1.00) |
+| 0.3.7-R4 | `0xABE20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABE10 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA66D0 (1.00), 0.3.7-R2 0xA68A0 (1.00), 0.3.7-R3 0xAB540 (1.00), 0.3.7-R3-1 0xAB580 (1.00), 0.3.7-R5 0xABE10 (1.00), 0.3.DL 0xABA30 (1.00) |
+| 0.3.7-R5 | `0xABE10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA66D0 (1.00), 0.3.7-R2 0xA68A0 (1.00), 0.3.7-R3 0xAB540 (1.00), 0.3.7-R3-1 0xAB580 (1.00), 0.3.DL 0xABA30 (1.00) |
+| 0.3.DL | `0xABA30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA66D0 (1.00), 0.3.7-R2 0xA68A0 (1.00), 0.3.7-R3 0xAB540 (1.00), 0.3.7-R3-1 0xAB580 (1.00), 0.3.7-R4 0xABE20 (1.00), 0.3.7-R5 0xABE10 (1.00) |
+
+### `CPed::GetState`
+
+CPed::GetState. (Imported from SAMP-API; description pending.)
+
+Signature: `char __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6700` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB570 (1.00), 0.3.7-R3-1 0xAB5B0 (1.00), 0.3.7-R4 0xABE50 (1.00), 0.3.7-R5 0xABE40 (1.00), 0.3.DL 0xABA60 (1.00) |
+| 0.3.7-R2 | `0xA68D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6700 (identical code at the same place between matched neighbours); start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6700 (1.00), 0.3.7-R3 0xAB570 (1.00), 0.3.7-R3-1 0xAB5B0 (1.00), 0.3.7-R4 0xABE50 (1.00), 0.3.7-R5 0xABE40 (1.00), 0.3.DL 0xABA60 (1.00) |
+| 0.3.7-R3 | `0xAB570` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB5B0 (identical code at the same place between matched neighbours); start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6700 (1.00), 0.3.7-R2 0xA68D0 (1.00), 0.3.7-R3-1 0xAB5B0 (1.00), 0.3.7-R4 0xABE50 (1.00), 0.3.7-R5 0xABE40 (1.00), 0.3.DL 0xABA60 (1.00) |
+| 0.3.7-R3-1 | `0xAB5B0` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6700 (1.00), 0.3.7-R2 0xA68D0 (1.00), 0.3.7-R4 0xABE50 (1.00), 0.3.7-R5 0xABE40 (1.00), 0.3.DL 0xABA60 (1.00) |
+| 0.3.7-R4 | `0xABE50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABE40 (identical code at the same place between matched neighbours); start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6700 (1.00), 0.3.7-R2 0xA68D0 (1.00), 0.3.7-R3 0xAB570 (1.00), 0.3.7-R3-1 0xAB5B0 (1.00), 0.3.7-R5 0xABE40 (1.00), 0.3.DL 0xABA60 (1.00) |
+| 0.3.7-R5 | `0xABE40` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6700 (1.00), 0.3.7-R2 0xA68D0 (1.00), 0.3.7-R3 0xAB570 (1.00), 0.3.7-R3-1 0xAB5B0 (1.00), 0.3.DL 0xABA60 (1.00) |
+| 0.3.DL | `0xABA60` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6700 (1.00), 0.3.7-R2 0xA68D0 (1.00), 0.3.7-R3 0xAB570 (1.00), 0.3.7-R3-1 0xAB5B0 (1.00), 0.3.7-R4 0xABE50 (1.00), 0.3.7-R5 0xABE40 (1.00) |
+
+### `CPed::SetState`
+
+CPed::SetState. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, char nValue)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6710` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAB580 (1.00), 0.3.7-R3-1 0xAB5C0 (1.00), 0.3.7-R4 0xABE60 (1.00), 0.3.7-R5 0xABE50 (1.00), 0.3.DL 0xABA70 (1.00) |
+| 0.3.7-R2 | `0xA68E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6710 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6710 (1.00), 0.3.7-R3 0xAB580 (1.00), 0.3.7-R3-1 0xAB5C0 (1.00), 0.3.7-R4 0xABE60 (1.00), 0.3.7-R5 0xABE50 (1.00), 0.3.DL 0xABA70 (1.00) |
+| 0.3.7-R3 | `0xAB580` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB5C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6710 (1.00), 0.3.7-R2 0xA68E0 (1.00), 0.3.7-R3-1 0xAB5C0 (1.00), 0.3.7-R4 0xABE60 (1.00), 0.3.7-R5 0xABE50 (1.00), 0.3.DL 0xABA70 (1.00) |
+| 0.3.7-R3-1 | `0xAB5C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6710 (1.00), 0.3.7-R2 0xA68E0 (1.00), 0.3.7-R4 0xABE60 (1.00), 0.3.7-R5 0xABE50 (1.00), 0.3.DL 0xABA70 (1.00) |
+| 0.3.7-R4 | `0xABE60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABE50 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6710 (1.00), 0.3.7-R2 0xA68E0 (1.00), 0.3.7-R3 0xAB580 (1.00), 0.3.7-R3-1 0xAB5C0 (1.00), 0.3.7-R5 0xABE50 (1.00), 0.3.DL 0xABA70 (1.00) |
+| 0.3.7-R5 | `0xABE50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6710 (1.00), 0.3.7-R2 0xA68E0 (1.00), 0.3.7-R3 0xAB580 (1.00), 0.3.7-R3-1 0xAB5C0 (1.00), 0.3.DL 0xABA70 (1.00) |
+| 0.3.DL | `0xABA70` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6710 (1.00), 0.3.7-R2 0xA68E0 (1.00), 0.3.7-R3 0xAB580 (1.00), 0.3.7-R3-1 0xAB5C0 (1.00), 0.3.7-R4 0xABE60 (1.00), 0.3.7-R5 0xABE50 (1.00) |
+
+### `CPed::SetRotation`
+
+CPed::SetRotation. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, float fValue)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6820` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB6D0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAB690 (1.00), 0.3.7-R3-1 0xAB6D0 (1.00), 0.3.7-R4 0xABF70 (1.00), 0.3.7-R5 0xABF60 (1.00), 0.3.DL 0xABB80 (1.00) |
+| 0.3.7-R2 | `0xA69F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6820 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6820 (1.00), 0.3.7-R3 0xAB690 (1.00), 0.3.7-R3-1 0xAB6D0 (1.00), 0.3.7-R4 0xABF70 (1.00), 0.3.7-R5 0xABF60 (1.00), 0.3.DL 0xABB80 (1.00) |
+| 0.3.7-R3 | `0xAB690` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB6D0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6820 (1.00), 0.3.7-R2 0xA69F0 (1.00), 0.3.7-R3-1 0xAB6D0 (1.00), 0.3.7-R4 0xABF70 (1.00), 0.3.7-R5 0xABF60 (1.00), 0.3.DL 0xABB80 (1.00) |
+| 0.3.7-R3-1 | `0xAB6D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R2 0xA69F0 (1.00), 0.3.7-R4 0xABF70 (1.00), 0.3.7-R5 0xABF60 (1.00), 0.3.DL 0xABB80 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA67D0 (0.85): as close to 0.3.7-R1 CPed::SetRotation (0xA6820) |
+| 0.3.7-R4 | `0xABF70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABF60 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6820 (1.00), 0.3.7-R2 0xA69F0 (1.00), 0.3.7-R3 0xAB690 (1.00), 0.3.7-R3-1 0xAB6D0 (1.00), 0.3.7-R5 0xABF60 (1.00), 0.3.DL 0xABB80 (1.00) |
+| 0.3.7-R5 | `0xABF60` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6820 (1.00), 0.3.7-R2 0xA69F0 (1.00), 0.3.7-R3 0xAB690 (1.00), 0.3.7-R3-1 0xAB6D0 (1.00), 0.3.DL 0xABB80 (1.00) |
+| 0.3.DL | `0xABB80` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6820 (1.00), 0.3.7-R2 0xA69F0 (1.00), 0.3.7-R3 0xAB690 (1.00), 0.3.7-R3-1 0xAB6D0 (1.00), 0.3.7-R4 0xABF70 (1.00), 0.3.7-R5 0xABF60 (1.00) |
+
+### `CPed::ForceRotation`
+
+CPed::ForceRotation. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, float fValue)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA67D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB680 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAB640 (1.00), 0.3.7-R3-1 0xAB680 (1.00), 0.3.7-R4 0xABF20 (1.00), 0.3.7-R5 0xABF10 (1.00), 0.3.DL 0xABB30 (1.00) |
+| 0.3.7-R2 | `0xA69A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA67D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA67D0 (1.00), 0.3.7-R3 0xAB640 (1.00), 0.3.7-R3-1 0xAB680 (1.00), 0.3.7-R4 0xABF20 (1.00), 0.3.7-R5 0xABF10 (1.00), 0.3.DL 0xABB30 (1.00) |
+| 0.3.7-R3 | `0xAB640` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB680 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA67D0 (1.00), 0.3.7-R2 0xA69A0 (1.00), 0.3.7-R3-1 0xAB680 (1.00), 0.3.7-R4 0xABF20 (1.00), 0.3.7-R5 0xABF10 (1.00), 0.3.DL 0xABB30 (1.00) |
+| 0.3.7-R3-1 | `0xAB680` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R2 0xA69A0 (1.00), 0.3.7-R4 0xABF20 (1.00), 0.3.7-R5 0xABF10 (1.00), 0.3.DL 0xABB30 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA6820 (0.85): as close to 0.3.7-R1 CPed::ForceRotation (0xA67D0) |
+| 0.3.7-R4 | `0xABF20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABF10 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA67D0 (1.00), 0.3.7-R2 0xA69A0 (1.00), 0.3.7-R3 0xAB640 (1.00), 0.3.7-R3-1 0xAB680 (1.00), 0.3.7-R5 0xABF10 (1.00), 0.3.DL 0xABB30 (1.00) |
+| 0.3.7-R5 | `0xABF10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA67D0 (1.00), 0.3.7-R2 0xA69A0 (1.00), 0.3.7-R3 0xAB640 (1.00), 0.3.7-R3-1 0xAB680 (1.00), 0.3.DL 0xABB30 (1.00) |
+| 0.3.DL | `0xABB30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA67D0 (1.00), 0.3.7-R2 0xA69A0 (1.00), 0.3.7-R3 0xAB640 (1.00), 0.3.7-R3-1 0xAB680 (1.00), 0.3.7-R4 0xABF20 (1.00), 0.3.7-R5 0xABF10 (1.00) |
+
+### `CPed::IsPassenger`
+
+CPed::IsPassenger. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6880` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB6F0 (1.00), 0.3.7-R3-1 0xAB730 (1.00), 0.3.7-R4 0xABFD0 (1.00), 0.3.7-R5 0xABFC0 (1.00), 0.3.DL 0xABBE0 (1.00) |
+| 0.3.7-R2 | `0xA6A50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6880 (similarity 1.00); start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6880 (1.00), 0.3.7-R3 0xAB6F0 (1.00), 0.3.7-R3-1 0xAB730 (1.00), 0.3.7-R4 0xABFD0 (1.00), 0.3.7-R5 0xABFC0 (1.00), 0.3.DL 0xABBE0 (1.00) |
+| 0.3.7-R3 | `0xAB6F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB730 (similarity 1.00); start (12 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6880 (1.00), 0.3.7-R2 0xA6A50 (1.00), 0.3.7-R3-1 0xAB730 (1.00), 0.3.7-R4 0xABFD0 (1.00), 0.3.7-R5 0xABFC0 (1.00), 0.3.DL 0xABBE0 (1.00) |
+| 0.3.7-R3-1 | `0xAB730` | verified | call-pattern | sampapi | auto: start (12 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6880 (1.00), 0.3.7-R2 0xA6A50 (1.00), 0.3.7-R4 0xABFD0 (1.00), 0.3.7-R5 0xABFC0 (1.00), 0.3.DL 0xABBE0 (1.00) |
+| 0.3.7-R4 | `0xABFD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABFC0 (identical code at the same place between matched neighbours); start (12 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6880 (1.00), 0.3.7-R2 0xA6A50 (1.00), 0.3.7-R3 0xAB6F0 (1.00), 0.3.7-R3-1 0xAB730 (1.00), 0.3.7-R5 0xABFC0 (1.00), 0.3.DL 0xABBE0 (1.00) |
+| 0.3.7-R5 | `0xABFC0` | verified | call-pattern | sampapi | auto: start (12 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6880 (1.00), 0.3.7-R2 0xA6A50 (1.00), 0.3.7-R3 0xAB6F0 (1.00), 0.3.7-R3-1 0xAB730 (1.00), 0.3.DL 0xABBE0 (1.00) |
+| 0.3.DL | `0xABBE0` | verified | call-pattern | sampapi | auto: start (12 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6880 (1.00), 0.3.7-R2 0xA6A50 (1.00), 0.3.7-R3 0xAB6F0 (1.00), 0.3.7-R3-1 0xAB730 (1.00), 0.3.7-R4 0xABFD0 (1.00), 0.3.7-R5 0xABFC0 (1.00) |
+
+### `CPed::GetVehicle`
+
+CPed::GetVehicle. (Imported from SAMP-API; description pending.)
+
+Signature: `CVehicle* __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA68C0` | likely | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 3 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAB730 (1.00): as close to 0.3.7-R3 CPed::GetContactVehicle (0xAD0E0); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA6A90` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA68C0 (identical code at the same place between matched neighbours); start (11 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA68C0 (1.00): as close to 0.3.7-R1 CPed::GetContactVehicle (0xA8250); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAB730` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB770 (identical code at the same place between matched neighbours); start (13 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA68C0 (1.00): as close to 0.3.7-R1 CPed::GetContactVehicle (0xA8250); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAB770` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA68C0 (identical code at the same place between matched neighbours); start (13 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 4 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA68C0 (1.00): as close to 0.3.7-R1 CPed::GetContactVehicle (0xA8250); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xAC010` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC000 (identical code at the same place between matched neighbours); start (13 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA68C0 (1.00): as close to 0.3.7-R1 CPed::GetContactVehicle (0xA8250); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xAC000` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA68C0 (identical code at the same place between matched neighbours); start (13 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA68C0 (1.00): as close to 0.3.7-R1 CPed::GetContactVehicle (0xA8250); look-alike code; identity not settled |
+| 0.3.DL | `0xABC20` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB770 (identical code at the same place between matched neighbours); start (13 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA68C0 (1.00): as close to 0.3.7-R1 CPed::GetContactVehicle (0xA8250); look-alike code; identity not settled |
+
+### `CPed::ClearWeapons`
+
+CPed::ClearWeapons. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA68D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB740 (1.00), 0.3.7-R3-1 0xAB780 (1.00), 0.3.7-R4 0xAC020 (1.00), 0.3.7-R5 0xAC010 (1.00), 0.3.DL 0xABC30 (1.00) |
+| 0.3.7-R2 | `0xA6AA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA68D0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA68D0 (1.00), 0.3.7-R3 0xAB740 (1.00), 0.3.7-R3-1 0xAB780 (1.00), 0.3.7-R4 0xAC020 (1.00), 0.3.7-R5 0xAC010 (1.00), 0.3.DL 0xABC30 (1.00) |
+| 0.3.7-R3 | `0xAB740` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB780 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA68D0 (1.00), 0.3.7-R2 0xA6AA0 (1.00), 0.3.7-R3-1 0xAB780 (1.00), 0.3.7-R4 0xAC020 (1.00), 0.3.7-R5 0xAC010 (1.00), 0.3.DL 0xABC30 (1.00) |
+| 0.3.7-R3-1 | `0xAB780` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA68D0 (1.00), 0.3.7-R2 0xA6AA0 (1.00), 0.3.7-R4 0xAC020 (1.00), 0.3.7-R5 0xAC010 (1.00), 0.3.DL 0xABC30 (1.00) |
+| 0.3.7-R4 | `0xAC020` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC010 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA68D0 (1.00), 0.3.7-R2 0xA6AA0 (1.00), 0.3.7-R3 0xAB740 (1.00), 0.3.7-R3-1 0xAB780 (1.00), 0.3.7-R5 0xAC010 (1.00), 0.3.DL 0xABC30 (1.00) |
+| 0.3.7-R5 | `0xAC010` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA68D0 (1.00), 0.3.7-R2 0xA6AA0 (1.00), 0.3.7-R3 0xAB740 (1.00), 0.3.7-R3-1 0xAB780 (1.00), 0.3.DL 0xABC30 (1.00) |
+| 0.3.DL | `0xABC30` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA68D0 (1.00), 0.3.7-R2 0xA6AA0 (1.00), 0.3.7-R3 0xAB740 (1.00), 0.3.7-R3-1 0xAB780 (1.00), 0.3.7-R4 0xAC020 (1.00), 0.3.7-R5 0xAC010 (1.00) |
+
+### `CPed::SetArmedWeapon`
+
+CPed::SetArmedWeapon. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nWeapon, bool bGameFunc)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6920` | verified | call-pattern | sampapi | auto: start (21 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xAB790 (1.00), 0.3.7-R3-1 0xAB7D0 (1.00), 0.3.7-R4 0xAC070 (1.00), 0.3.7-R5 0xAC060 (1.00), 0.3.DL 0xABC80 (1.00) |
+| 0.3.7-R2 | `0xA6AF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6920 (similarity 1.00); start (21 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6920 (1.00), 0.3.7-R3 0xAB790 (1.00), 0.3.7-R3-1 0xAB7D0 (1.00), 0.3.7-R4 0xAC070 (1.00), 0.3.7-R5 0xAC060 (1.00), 0.3.DL 0xABC80 (1.00) |
+| 0.3.7-R3 | `0xAB790` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB7D0 (similarity 1.00); start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6920 (1.00), 0.3.7-R2 0xA6AF0 (1.00), 0.3.7-R3-1 0xAB7D0 (1.00), 0.3.7-R4 0xAC070 (1.00), 0.3.7-R5 0xAC060 (1.00), 0.3.DL 0xABC80 (1.00) |
+| 0.3.7-R3-1 | `0xAB7D0` | verified | call-pattern | sampapi | auto: start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6920 (1.00), 0.3.7-R2 0xA6AF0 (1.00), 0.3.7-R4 0xAC070 (1.00), 0.3.7-R5 0xAC060 (1.00), 0.3.DL 0xABC80 (1.00) |
+| 0.3.7-R4 | `0xAC070` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC060 (identical code at the same place between matched neighbours); start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6920 (1.00), 0.3.7-R2 0xA6AF0 (1.00), 0.3.7-R3 0xAB790 (1.00), 0.3.7-R3-1 0xAB7D0 (1.00), 0.3.7-R5 0xAC060 (1.00), 0.3.DL 0xABC80 (1.00) |
+| 0.3.7-R5 | `0xAC060` | verified | call-pattern | sampapi | auto: start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6920 (1.00), 0.3.7-R2 0xA6AF0 (1.00), 0.3.7-R3 0xAB790 (1.00), 0.3.7-R3-1 0xAB7D0 (1.00), 0.3.DL 0xABC80 (1.00) |
+| 0.3.DL | `0xABC80` | verified | call-pattern | sampapi | auto: start (22 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6920 (1.00), 0.3.7-R2 0xA6AF0 (1.00), 0.3.7-R3 0xAB790 (1.00), 0.3.7-R3-1 0xAB7D0 (1.00), 0.3.7-R4 0xAC070 (1.00), 0.3.7-R5 0xAC060 (1.00) |
+
+### `CPed::GetDistanceToEntity`
+
+CPed::GetDistanceToEntity. (Imported from SAMP-API; description pending.)
+
+Signature: `float __thiscall(CPed* this, const CEntity* pEntity)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6A60` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAB8D0 (1.00), 0.3.7-R3-1 0xAB910 (1.00), 0.3.7-R4 0xAC1B0 (1.00), 0.3.7-R5 0xAC1A0 (1.00), 0.3.DL 0xABDC0 (1.00) |
+| 0.3.7-R2 | `0xA6C30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6A60 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6A60 (1.00), 0.3.7-R3 0xAB8D0 (1.00), 0.3.7-R3-1 0xAB910 (1.00), 0.3.7-R4 0xAC1B0 (1.00), 0.3.7-R5 0xAC1A0 (1.00), 0.3.DL 0xABDC0 (1.00) |
+| 0.3.7-R3 | `0xAB8D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB910 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6A60 (1.00), 0.3.7-R2 0xA6C30 (1.00), 0.3.7-R3-1 0xAB910 (1.00), 0.3.7-R4 0xAC1B0 (1.00), 0.3.7-R5 0xAC1A0 (1.00), 0.3.DL 0xABDC0 (1.00) |
+| 0.3.7-R3-1 | `0xAB910` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6A60 (1.00), 0.3.7-R2 0xA6C30 (1.00), 0.3.7-R4 0xAC1B0 (1.00), 0.3.7-R5 0xAC1A0 (1.00), 0.3.DL 0xABDC0 (1.00) |
+| 0.3.7-R4 | `0xAC1B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC1A0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6A60 (1.00), 0.3.7-R2 0xA6C30 (1.00), 0.3.7-R3 0xAB8D0 (1.00), 0.3.7-R3-1 0xAB910 (1.00), 0.3.7-R5 0xAC1A0 (1.00), 0.3.DL 0xABDC0 (1.00) |
+| 0.3.7-R5 | `0xAC1A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6A60 (1.00), 0.3.7-R2 0xA6C30 (1.00), 0.3.7-R3 0xAB8D0 (1.00), 0.3.7-R3-1 0xAB910 (1.00), 0.3.DL 0xABDC0 (1.00) |
+| 0.3.DL | `0xABDC0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA6A60 (1.00), 0.3.7-R2 0xA6C30 (1.00), 0.3.7-R3 0xAB8D0 (1.00), 0.3.7-R3-1 0xAB910 (1.00), 0.3.7-R4 0xAC1B0 (1.00), 0.3.7-R5 0xAC1A0 (1.00) |
+
+### `CPed::GetVehicleSeatIndex`
+
+CPed::GetVehicleSeatIndex. (Imported from SAMP-API; description pending.)
+
+Signature: `int __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6AC0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB930 (1.00), 0.3.7-R3-1 0xAB970 (1.00), 0.3.7-R4 0xAC210 (1.00), 0.3.7-R5 0xAC200 (1.00), 0.3.DL 0xABE20 (1.00) |
+| 0.3.7-R2 | `0xA6C90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6AC0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6AC0 (1.00), 0.3.7-R3 0xAB930 (1.00), 0.3.7-R3-1 0xAB970 (1.00), 0.3.7-R4 0xAC210 (1.00), 0.3.7-R5 0xAC200 (1.00), 0.3.DL 0xABE20 (1.00) |
+| 0.3.7-R3 | `0xAB930` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB970 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6AC0 (1.00), 0.3.7-R2 0xA6C90 (1.00), 0.3.7-R3-1 0xAB970 (1.00), 0.3.7-R4 0xAC210 (1.00), 0.3.7-R5 0xAC200 (1.00), 0.3.DL 0xABE20 (1.00) |
+| 0.3.7-R3-1 | `0xAB970` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6AC0 (1.00), 0.3.7-R2 0xA6C90 (1.00), 0.3.7-R4 0xAC210 (1.00), 0.3.7-R5 0xAC200 (1.00), 0.3.DL 0xABE20 (1.00) |
+| 0.3.7-R4 | `0xAC210` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC200 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6AC0 (1.00), 0.3.7-R2 0xA6C90 (1.00), 0.3.7-R3 0xAB930 (1.00), 0.3.7-R3-1 0xAB970 (1.00), 0.3.7-R5 0xAC200 (1.00), 0.3.DL 0xABE20 (1.00) |
+| 0.3.7-R5 | `0xAC200` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6AC0 (1.00), 0.3.7-R2 0xA6C90 (1.00), 0.3.7-R3 0xAB930 (1.00), 0.3.7-R3-1 0xAB970 (1.00), 0.3.DL 0xABE20 (1.00) |
+| 0.3.DL | `0xABE20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6AC0 (1.00), 0.3.7-R2 0xA6C90 (1.00), 0.3.7-R3 0xAB930 (1.00), 0.3.7-R3-1 0xAB970 (1.00), 0.3.7-R4 0xAC210 (1.00), 0.3.7-R5 0xAC200 (1.00) |
+
+### `CPed::PutIntoVehicle`
+
+CPed::PutIntoVehicle. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, unsigned long vehicle, int nSeat)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6B50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xAB9C0 (1.00), 0.3.7-R3-1 0xABA00 (1.00), 0.3.7-R4 0xAC2A0 (1.00), 0.3.7-R5 0xAC290 (1.00), 0.3.DL 0xABEB0 (1.00) |
+| 0.3.7-R2 | `0xA6D20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6B50 (similarity 1.00; start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6B50 (1.00), 0.3.7-R3 0xAB9C0 (1.00), 0.3.7-R3-1 0xABA00 (1.00), 0.3.7-R4 0xAC2A0 (1.00), 0.3.7-R5 0xAC290 (1.00), 0.3.DL 0xABEB0 (1.00) |
+| 0.3.7-R3 | `0xAB9C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xABA00 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6B50 (1.00), 0.3.7-R2 0xA6D20 (1.00), 0.3.7-R3-1 0xABA00 (1.00), 0.3.7-R4 0xAC2A0 (1.00), 0.3.7-R5 0xAC290 (1.00), 0.3.DL 0xABEB0 (1.00) |
+| 0.3.7-R3-1 | `0xABA00` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6B50 (1.00), 0.3.7-R2 0xA6D20 (1.00), 0.3.7-R4 0xAC2A0 (1.00), 0.3.7-R5 0xAC290 (1.00), 0.3.DL 0xABEB0 (1.00) |
+| 0.3.7-R4 | `0xAC2A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC290 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6B50 (1.00), 0.3.7-R2 0xA6D20 (1.00), 0.3.7-R3 0xAB9C0 (1.00), 0.3.7-R3-1 0xABA00 (1.00), 0.3.7-R5 0xAC290 (1.00), 0.3.DL 0xABEB0 (1.00) |
+| 0.3.7-R5 | `0xAC290` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6B50 (1.00), 0.3.7-R2 0xA6D20 (1.00), 0.3.7-R3 0xAB9C0 (1.00), 0.3.7-R3-1 0xABA00 (1.00), 0.3.DL 0xABEB0 (1.00) |
+| 0.3.DL | `0xABEB0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6B50 (1.00), 0.3.7-R2 0xA6D20 (1.00), 0.3.7-R3 0xAB9C0 (1.00), 0.3.7-R3-1 0xABA00 (1.00), 0.3.7-R4 0xAC2A0 (1.00), 0.3.7-R5 0xAC290 (1.00) |
+
+### `CPed::EnterVehicle`
+
+CPed::EnterVehicle. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, unsigned long vehicle, bool bAsPassenger)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6CD0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xABB40 (1.00), 0.3.7-R3-1 0xABB80 (1.00), 0.3.7-R4 0xAC420 (1.00), 0.3.7-R5 0xAC410 (1.00), 0.3.DL 0xAC030 (1.00) |
+| 0.3.7-R2 | `0xA6EA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6CD0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6CD0 (1.00), 0.3.7-R3 0xABB40 (1.00), 0.3.7-R3-1 0xABB80 (1.00), 0.3.7-R4 0xAC420 (1.00), 0.3.7-R5 0xAC410 (1.00), 0.3.DL 0xAC030 (1.00) |
+| 0.3.7-R3 | `0xABB40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xABB80 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6CD0 (1.00), 0.3.7-R2 0xA6EA0 (1.00), 0.3.7-R3-1 0xABB80 (1.00), 0.3.7-R4 0xAC420 (1.00), 0.3.7-R5 0xAC410 (1.00), 0.3.DL 0xAC030 (1.00) |
+| 0.3.7-R3-1 | `0xABB80` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6CD0 (1.00), 0.3.7-R2 0xA6EA0 (1.00), 0.3.7-R4 0xAC420 (1.00), 0.3.7-R5 0xAC410 (1.00), 0.3.DL 0xAC030 (1.00) |
+| 0.3.7-R4 | `0xAC420` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC410 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6CD0 (1.00), 0.3.7-R2 0xA6EA0 (1.00), 0.3.7-R3 0xABB40 (1.00), 0.3.7-R3-1 0xABB80 (1.00), 0.3.7-R5 0xAC410 (1.00), 0.3.DL 0xAC030 (1.00) |
+| 0.3.7-R5 | `0xAC410` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6CD0 (1.00), 0.3.7-R2 0xA6EA0 (1.00), 0.3.7-R3 0xABB40 (1.00), 0.3.7-R3-1 0xABB80 (1.00), 0.3.DL 0xAC030 (1.00) |
+| 0.3.DL | `0xAC030` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA6CD0 (1.00), 0.3.7-R2 0xA6EA0 (1.00), 0.3.7-R3 0xABB40 (1.00), 0.3.7-R3-1 0xABB80 (1.00), 0.3.7-R4 0xAC420 (1.00), 0.3.7-R5 0xAC410 (1.00) |
+
+### `CPed::ExitVehicle`
+
+CPed::ExitVehicle. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6DA0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xABC10 (1.00), 0.3.7-R3-1 0xABC50 (1.00), 0.3.7-R4 0xAC4F0 (1.00), 0.3.7-R5 0xAC4E0 (1.00), 0.3.DL 0xAC100 (1.00) |
+| 0.3.7-R2 | `0xA6F70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6DA0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6DA0 (1.00), 0.3.7-R3 0xABC10 (1.00), 0.3.7-R3-1 0xABC50 (1.00), 0.3.7-R4 0xAC4F0 (1.00), 0.3.7-R5 0xAC4E0 (1.00), 0.3.DL 0xAC100 (1.00) |
+| 0.3.7-R3 | `0xABC10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xABC50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6DA0 (1.00), 0.3.7-R2 0xA6F70 (1.00), 0.3.7-R3-1 0xABC50 (1.00), 0.3.7-R4 0xAC4F0 (1.00), 0.3.7-R5 0xAC4E0 (1.00), 0.3.DL 0xAC100 (1.00) |
+| 0.3.7-R3-1 | `0xABC50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6DA0 (1.00), 0.3.7-R2 0xA6F70 (1.00), 0.3.7-R4 0xAC4F0 (1.00), 0.3.7-R5 0xAC4E0 (1.00), 0.3.DL 0xAC100 (1.00) |
+| 0.3.7-R4 | `0xAC4F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC4E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6DA0 (1.00), 0.3.7-R2 0xA6F70 (1.00), 0.3.7-R3 0xABC10 (1.00), 0.3.7-R3-1 0xABC50 (1.00), 0.3.7-R5 0xAC4E0 (1.00), 0.3.DL 0xAC100 (1.00) |
+| 0.3.7-R5 | `0xAC4E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6DA0 (1.00), 0.3.7-R2 0xA6F70 (1.00), 0.3.7-R3 0xABC10 (1.00), 0.3.7-R3-1 0xABC50 (1.00), 0.3.DL 0xAC100 (1.00) |
+| 0.3.DL | `0xAC100` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6DA0 (1.00), 0.3.7-R2 0xA6F70 (1.00), 0.3.7-R3 0xABC10 (1.00), 0.3.7-R3-1 0xABC50 (1.00), 0.3.7-R4 0xAC4F0 (1.00), 0.3.7-R5 0xAC4E0 (1.00) |
+
+### `CPed::WarpFromVehicle`
+
+CPed::WarpFromVehicle. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, CVector putAt)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6E30` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R3 0xABCA0 (1.00), 0.3.7-R3-1 0xABCE0 (1.00), 0.3.7-R4 0xAC580 (1.00), 0.3.7-R5 0xAC570 (1.00), 0.3.DL 0xAC190 (1.00) |
+| 0.3.7-R2 | `0xA7000` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6E30 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0xA6E30 (1.00), 0.3.7-R3 0xABCA0 (1.00), 0.3.7-R3-1 0xABCE0 (1.00), 0.3.7-R4 0xAC580 (1.00), 0.3.7-R5 0xAC570 (1.00), 0.3.DL 0xAC190 (1.00) |
+| 0.3.7-R3 | `0xABCA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xABCE0 (similarity 1.00); start (7 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0xA6E30 (1.00), 0.3.7-R2 0xA7000 (1.00), 0.3.7-R3-1 0xABCE0 (1.00), 0.3.7-R4 0xAC580 (1.00), 0.3.7-R5 0xAC570 (1.00), 0.3.DL 0xAC190 (1.00) |
+| 0.3.7-R3-1 | `0xABCE0` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0xA6E30 (1.00), 0.3.7-R2 0xA7000 (1.00), 0.3.7-R4 0xAC580 (1.00), 0.3.7-R5 0xAC570 (1.00), 0.3.DL 0xAC190 (1.00) |
+| 0.3.7-R4 | `0xAC580` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC570 (identical code at the same place between matched neighbours); start (7 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0xA6E30 (1.00), 0.3.7-R2 0xA7000 (1.00), 0.3.7-R3 0xABCA0 (1.00), 0.3.7-R3-1 0xABCE0 (1.00), 0.3.7-R5 0xAC570 (1.00), 0.3.DL 0xAC190 (1.00) |
+| 0.3.7-R5 | `0xAC570` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0xA6E30 (1.00), 0.3.7-R2 0xA7000 (1.00), 0.3.7-R3 0xABCA0 (1.00), 0.3.7-R3-1 0xABCE0 (1.00), 0.3.DL 0xAC190 (1.00) |
+| 0.3.DL | `0xAC190` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0xC matches 1 stack arg(s); same code as 0.3.7-R1 0xA6E30 (1.00), 0.3.7-R2 0xA7000 (1.00), 0.3.7-R3 0xABCA0 (1.00), 0.3.7-R3-1 0xABCE0 (1.00), 0.3.7-R4 0xAC580 (1.00), 0.3.7-R5 0xAC570 (1.00) |
+
+### `CPed::SetSpawnInfo`
+
+CPed::SetSpawnInfo. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, const CVector* pPosition, float fRotation)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7010` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xABE80 (1.00), 0.3.7-R3-1 0xABEC0 (1.00), 0.3.7-R4 0xAC760 (1.00), 0.3.DL 0xAC370 (1.00) |
+| 0.3.7-R2 | `0xA71E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7010 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7010 (1.00), 0.3.7-R3 0xABE80 (1.00), 0.3.7-R3-1 0xABEC0 (1.00), 0.3.7-R4 0xAC760 (1.00), 0.3.DL 0xAC370 (1.00) |
+| 0.3.7-R3 | `0xABE80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xABEC0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7010 (1.00), 0.3.7-R2 0xA71E0 (1.00), 0.3.7-R3-1 0xABEC0 (1.00), 0.3.7-R4 0xAC760 (1.00), 0.3.DL 0xAC370 (1.00) |
+| 0.3.7-R3-1 | `0xABEC0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7010 (1.00), 0.3.7-R2 0xA71E0 (1.00), 0.3.DL 0xAC370 (1.00) |
+| 0.3.7-R4 | `0xAC760` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xABEC0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7010 (1.00), 0.3.7-R2 0xA71E0 (1.00), 0.3.7-R3 0xABE80 (1.00), 0.3.7-R3-1 0xABEC0 (1.00), 0.3.DL 0xAC370 (1.00) |
+| 0.3.7-R5 | `0xAC750` | likely | xref | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s) |
+| 0.3.DL | `0xAC370` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7010 (1.00), 0.3.7-R2 0xA71E0 (1.00), 0.3.7-R3 0xABE80 (1.00), 0.3.7-R3-1 0xABEC0 (1.00), 0.3.7-R4 0xAC760 (1.00) |
+
+### `CPed::SetControllable`
+
+CPed::SetControllable. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, BOOL bEnable)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7050` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xABEC0 (1.00), 0.3.7-R3-1 0xABF00 (1.00), 0.3.7-R4 0xAC7A0 (1.00), 0.3.7-R5 0xAC790 (1.00), 0.3.DL 0xAC3B0 (1.00) |
+| 0.3.7-R2 | `0xA7220` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7050 (similarity 1.00); start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7050 (1.00), 0.3.7-R3 0xABEC0 (1.00), 0.3.7-R3-1 0xABF00 (1.00), 0.3.7-R4 0xAC7A0 (1.00), 0.3.7-R5 0xAC790 (1.00), 0.3.DL 0xAC3B0 (1.00) |
+| 0.3.7-R3 | `0xABEC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xABF00 (similarity 1.00); start (11 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7050 (1.00), 0.3.7-R2 0xA7220 (1.00), 0.3.7-R3-1 0xABF00 (1.00), 0.3.7-R4 0xAC7A0 (1.00), 0.3.7-R5 0xAC790 (1.00), 0.3.DL 0xAC3B0 (1.00) |
+| 0.3.7-R3-1 | `0xABF00` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7050 (1.00), 0.3.7-R2 0xA7220 (1.00), 0.3.7-R4 0xAC7A0 (1.00), 0.3.7-R5 0xAC790 (1.00), 0.3.DL 0xAC3B0 (1.00) |
+| 0.3.7-R4 | `0xAC7A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC790 (identical code at the same place between matched neighbours); start (11 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7050 (1.00), 0.3.7-R2 0xA7220 (1.00), 0.3.7-R3 0xABEC0 (1.00), 0.3.7-R3-1 0xABF00 (1.00), 0.3.7-R5 0xAC790 (1.00), 0.3.DL 0xAC3B0 (1.00) |
+| 0.3.7-R5 | `0xAC790` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7050 (1.00), 0.3.7-R2 0xA7220 (1.00), 0.3.7-R3 0xABEC0 (1.00), 0.3.7-R3-1 0xABF00 (1.00), 0.3.DL 0xAC3B0 (1.00) |
+| 0.3.DL | `0xAC3B0` | verified | call-pattern | sampapi | auto: start (11 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7050 (1.00), 0.3.7-R2 0xA7220 (1.00), 0.3.7-R3 0xABEC0 (1.00), 0.3.7-R3-1 0xABF00 (1.00), 0.3.7-R4 0xAC7A0 (1.00), 0.3.7-R5 0xAC790 (1.00) |
+
+### `CPed::GetDeathInfo`
+
+CPed::GetDeathInfo. (Imported from SAMP-API; description pending.)
+
+Signature: `unsigned char __thiscall(CPed* this, ID* pKiller)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7110` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xABF80 (1.00), 0.3.7-R3-1 0xABFC0 (1.00), 0.3.7-R4 0xAC860 (1.00), 0.3.7-R5 0xAC850 (1.00), 0.3.DL 0xAC470 (1.00) |
+| 0.3.7-R2 | `0xA72E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7110 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7110 (1.00), 0.3.7-R3 0xABF80 (1.00), 0.3.7-R3-1 0xABFC0 (1.00), 0.3.7-R4 0xAC860 (1.00), 0.3.7-R5 0xAC850 (1.00), 0.3.DL 0xAC470 (1.00) |
+| 0.3.7-R3 | `0xABF80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xABFC0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7110 (1.00), 0.3.7-R2 0xA72E0 (1.00), 0.3.7-R3-1 0xABFC0 (1.00), 0.3.7-R4 0xAC860 (1.00), 0.3.7-R5 0xAC850 (1.00), 0.3.DL 0xAC470 (1.00) |
+| 0.3.7-R3-1 | `0xABFC0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7110 (1.00), 0.3.7-R2 0xA72E0 (1.00), 0.3.7-R4 0xAC860 (1.00), 0.3.7-R5 0xAC850 (1.00), 0.3.DL 0xAC470 (1.00) |
+| 0.3.7-R4 | `0xAC860` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC850 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7110 (1.00), 0.3.7-R2 0xA72E0 (1.00), 0.3.7-R3 0xABF80 (1.00), 0.3.7-R3-1 0xABFC0 (1.00), 0.3.7-R5 0xAC850 (1.00), 0.3.DL 0xAC470 (1.00) |
+| 0.3.7-R5 | `0xAC850` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7110 (1.00), 0.3.7-R2 0xA72E0 (1.00), 0.3.7-R3 0xABF80 (1.00), 0.3.7-R3-1 0xABFC0 (1.00), 0.3.DL 0xAC470 (1.00) |
+| 0.3.DL | `0xAC470` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7110 (1.00), 0.3.7-R2 0xA72E0 (1.00), 0.3.7-R3 0xABF80 (1.00), 0.3.7-R3-1 0xABFC0 (1.00), 0.3.7-R4 0xAC860 (1.00), 0.3.7-R5 0xAC850 (1.00) |
+
+### `CPed::HandsUp`
+
+CPed::HandsUp. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA73D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC240 (1.00), 0.3.7-R3-1 0xAC280 (1.00), 0.3.7-R4 0xACB20 (1.00), 0.3.7-R5 0xACB10 (1.00), 0.3.DL 0xAC730 (1.00) |
+| 0.3.7-R2 | `0xA75A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA73D0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA73D0 (1.00), 0.3.7-R3 0xAC240 (1.00), 0.3.7-R3-1 0xAC280 (1.00), 0.3.7-R4 0xACB20 (1.00), 0.3.7-R5 0xACB10 (1.00), 0.3.DL 0xAC730 (1.00) |
+| 0.3.7-R3 | `0xAC240` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC280 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA73D0 (1.00), 0.3.7-R2 0xA75A0 (1.00), 0.3.7-R3-1 0xAC280 (1.00), 0.3.7-R4 0xACB20 (1.00), 0.3.7-R5 0xACB10 (1.00), 0.3.DL 0xAC730 (1.00) |
+| 0.3.7-R3-1 | `0xAC280` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA73D0 (1.00), 0.3.7-R2 0xA75A0 (1.00), 0.3.7-R4 0xACB20 (1.00), 0.3.7-R5 0xACB10 (1.00), 0.3.DL 0xAC730 (1.00) |
+| 0.3.7-R4 | `0xACB20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xACB10 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA73D0 (1.00), 0.3.7-R2 0xA75A0 (1.00), 0.3.7-R3 0xAC240 (1.00), 0.3.7-R3-1 0xAC280 (1.00), 0.3.7-R5 0xACB10 (1.00), 0.3.DL 0xAC730 (1.00) |
+| 0.3.7-R5 | `0xACB10` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA73D0 (1.00), 0.3.7-R2 0xA75A0 (1.00), 0.3.7-R3 0xAC240 (1.00), 0.3.7-R3-1 0xAC280 (1.00), 0.3.DL 0xAC730 (1.00) |
+| 0.3.DL | `0xAC730` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA73D0 (1.00), 0.3.7-R2 0xA75A0 (1.00), 0.3.7-R3 0xAC240 (1.00), 0.3.7-R3-1 0xAC280 (1.00), 0.3.7-R4 0xACB20 (1.00), 0.3.7-R5 0xACB10 (1.00) |
+
+### `CPed::DoesHandsUp`
+
+CPed::DoesHandsUp. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7420` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC290 (1.00), 0.3.7-R3-1 0xAC2D0 (1.00), 0.3.7-R4 0xACB70 (1.00), 0.3.7-R5 0xACB60 (1.00), 0.3.DL 0xAC780 (1.00) |
+| 0.3.7-R2 | `0xA75F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7420 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7420 (1.00), 0.3.7-R3 0xAC290 (1.00), 0.3.7-R3-1 0xAC2D0 (1.00), 0.3.7-R4 0xACB70 (1.00), 0.3.7-R5 0xACB60 (1.00), 0.3.DL 0xAC780 (1.00) |
+| 0.3.7-R3 | `0xAC290` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC2D0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7420 (1.00), 0.3.7-R2 0xA75F0 (1.00), 0.3.7-R3-1 0xAC2D0 (1.00), 0.3.7-R4 0xACB70 (1.00), 0.3.7-R5 0xACB60 (1.00), 0.3.DL 0xAC780 (1.00) |
+| 0.3.7-R3-1 | `0xAC2D0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7420 (1.00), 0.3.7-R2 0xA75F0 (1.00), 0.3.7-R4 0xACB70 (1.00), 0.3.7-R5 0xACB60 (1.00), 0.3.DL 0xAC780 (1.00) |
+| 0.3.7-R4 | `0xACB70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xACB60 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7420 (1.00), 0.3.7-R2 0xA75F0 (1.00), 0.3.7-R3 0xAC290 (1.00), 0.3.7-R3-1 0xAC2D0 (1.00), 0.3.7-R5 0xACB60 (1.00), 0.3.DL 0xAC780 (1.00) |
+| 0.3.7-R5 | `0xACB60` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7420 (1.00), 0.3.7-R2 0xA75F0 (1.00), 0.3.7-R3 0xAC290 (1.00), 0.3.7-R3-1 0xAC2D0 (1.00), 0.3.DL 0xAC780 (1.00) |
+| 0.3.DL | `0xAC780` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7420 (1.00), 0.3.7-R2 0xA75F0 (1.00), 0.3.7-R3 0xAC290 (1.00), 0.3.7-R3-1 0xAC2D0 (1.00), 0.3.7-R4 0xACB70 (1.00), 0.3.7-R5 0xACB60 (1.00) |
+
+### `CPed::HoldObject`
+
+CPed::HoldObject. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nModel)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7480` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAC2F0 (1.00), 0.3.7-R3-1 0xAC330 (1.00), 0.3.7-R4 0xACBD0 (1.00), 0.3.7-R5 0xACBC0 (1.00), 0.3.DL 0xAC7E0 (1.00) |
+| 0.3.7-R2 | `0xA7650` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7480 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7480 (1.00), 0.3.7-R3 0xAC2F0 (1.00), 0.3.7-R3-1 0xAC330 (1.00), 0.3.7-R4 0xACBD0 (1.00), 0.3.7-R5 0xACBC0 (1.00), 0.3.DL 0xAC7E0 (1.00) |
+| 0.3.7-R3 | `0xAC2F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC330 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7480 (1.00), 0.3.7-R2 0xA7650 (1.00), 0.3.7-R3-1 0xAC330 (1.00), 0.3.7-R4 0xACBD0 (1.00), 0.3.7-R5 0xACBC0 (1.00), 0.3.DL 0xAC7E0 (1.00) |
+| 0.3.7-R3-1 | `0xAC330` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7480 (1.00), 0.3.7-R2 0xA7650 (1.00), 0.3.7-R4 0xACBD0 (1.00), 0.3.7-R5 0xACBC0 (1.00), 0.3.DL 0xAC7E0 (1.00) |
+| 0.3.7-R4 | `0xACBD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xACBC0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7480 (1.00), 0.3.7-R2 0xA7650 (1.00), 0.3.7-R3 0xAC2F0 (1.00), 0.3.7-R3-1 0xAC330 (1.00), 0.3.7-R5 0xACBC0 (1.00), 0.3.DL 0xAC7E0 (1.00) |
+| 0.3.7-R5 | `0xACBC0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7480 (1.00), 0.3.7-R2 0xA7650 (1.00), 0.3.7-R3 0xAC2F0 (1.00), 0.3.7-R3-1 0xAC330 (1.00), 0.3.DL 0xAC7E0 (1.00) |
+| 0.3.DL | `0xAC7E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7480 (1.00), 0.3.7-R2 0xA7650 (1.00), 0.3.7-R3 0xAC2F0 (1.00), 0.3.7-R3-1 0xAC330 (1.00), 0.3.7-R4 0xACBD0 (1.00), 0.3.7-R5 0xACBC0 (1.00) |
+
+### `CPed::EnableJetpack`
+
+CPed::EnableJetpack. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA75D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC440 (1.00), 0.3.7-R3-1 0xAC480 (1.00), 0.3.7-R4 0xACD20 (1.00), 0.3.7-R5 0xACD10 (1.00), 0.3.DL 0xAC930 (1.00) |
+| 0.3.7-R2 | `0xA77A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA75D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA75D0 (1.00), 0.3.7-R3 0xAC440 (1.00), 0.3.7-R3-1 0xAC480 (1.00), 0.3.7-R4 0xACD20 (1.00), 0.3.7-R5 0xACD10 (1.00), 0.3.DL 0xAC930 (1.00) |
+| 0.3.7-R3 | `0xAC440` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC480 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA75D0 (1.00), 0.3.7-R2 0xA77A0 (1.00), 0.3.7-R3-1 0xAC480 (1.00), 0.3.7-R4 0xACD20 (1.00), 0.3.7-R5 0xACD10 (1.00), 0.3.DL 0xAC930 (1.00) |
+| 0.3.7-R3-1 | `0xAC480` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA75D0 (1.00), 0.3.7-R2 0xA77A0 (1.00), 0.3.7-R4 0xACD20 (1.00), 0.3.7-R5 0xACD10 (1.00), 0.3.DL 0xAC930 (1.00) |
+| 0.3.7-R4 | `0xACD20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xACD10 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA75D0 (1.00), 0.3.7-R2 0xA77A0 (1.00), 0.3.7-R3 0xAC440 (1.00), 0.3.7-R3-1 0xAC480 (1.00), 0.3.7-R5 0xACD10 (1.00), 0.3.DL 0xAC930 (1.00) |
+| 0.3.7-R5 | `0xACD10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA75D0 (1.00), 0.3.7-R2 0xA77A0 (1.00), 0.3.7-R3 0xAC440 (1.00), 0.3.7-R3-1 0xAC480 (1.00), 0.3.DL 0xAC930 (1.00) |
+| 0.3.DL | `0xAC930` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA75D0 (1.00), 0.3.7-R2 0xA77A0 (1.00), 0.3.7-R3 0xAC440 (1.00), 0.3.7-R3-1 0xAC480 (1.00), 0.3.7-R4 0xACD20 (1.00), 0.3.7-R5 0xACD10 (1.00) |
+
+### `CPed::DisableJetpack`
+
+CPed::DisableJetpack. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7620` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC490 (1.00), 0.3.7-R3-1 0xAC4D0 (1.00), 0.3.7-R4 0xACD70 (1.00), 0.3.7-R5 0xACD60 (1.00), 0.3.DL 0xAC980 (1.00) |
+| 0.3.7-R2 | `0xA77F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7620 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7620 (1.00), 0.3.7-R3 0xAC490 (1.00), 0.3.7-R3-1 0xAC4D0 (1.00), 0.3.7-R4 0xACD70 (1.00), 0.3.7-R5 0xACD60 (1.00), 0.3.DL 0xAC980 (1.00) |
+| 0.3.7-R3 | `0xAC490` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC4D0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7620 (1.00), 0.3.7-R2 0xA77F0 (1.00), 0.3.7-R3-1 0xAC4D0 (1.00), 0.3.7-R4 0xACD70 (1.00), 0.3.7-R5 0xACD60 (1.00), 0.3.DL 0xAC980 (1.00) |
+| 0.3.7-R3-1 | `0xAC4D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7620 (1.00), 0.3.7-R2 0xA77F0 (1.00), 0.3.7-R4 0xACD70 (1.00), 0.3.7-R5 0xACD60 (1.00), 0.3.DL 0xAC980 (1.00) |
+| 0.3.7-R4 | `0xACD70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xACD60 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7620 (1.00), 0.3.7-R2 0xA77F0 (1.00), 0.3.7-R3 0xAC490 (1.00), 0.3.7-R3-1 0xAC4D0 (1.00), 0.3.7-R5 0xACD60 (1.00), 0.3.DL 0xAC980 (1.00) |
+| 0.3.7-R5 | `0xACD60` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7620 (1.00), 0.3.7-R2 0xA77F0 (1.00), 0.3.7-R3 0xAC490 (1.00), 0.3.7-R3-1 0xAC4D0 (1.00), 0.3.DL 0xAC980 (1.00) |
+| 0.3.DL | `0xAC980` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7620 (1.00), 0.3.7-R2 0xA77F0 (1.00), 0.3.7-R3 0xAC490 (1.00), 0.3.7-R3-1 0xAC4D0 (1.00), 0.3.7-R4 0xACD70 (1.00), 0.3.7-R5 0xACD60 (1.00) |
+
+### `CPed::HasJetpack`
+
+CPed::HasJetpack. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7680` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC4F0 (1.00), 0.3.7-R3-1 0xAC530 (1.00), 0.3.7-R4 0xACDD0 (1.00), 0.3.7-R5 0xACDC0 (1.00), 0.3.DL 0xAC9E0 (1.00) |
+| 0.3.7-R2 | `0xA7850` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7680 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7680 (1.00), 0.3.7-R3 0xAC4F0 (1.00), 0.3.7-R3-1 0xAC530 (1.00), 0.3.7-R4 0xACDD0 (1.00), 0.3.7-R5 0xACDC0 (1.00), 0.3.DL 0xAC9E0 (1.00) |
+| 0.3.7-R3 | `0xAC4F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC530 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7680 (1.00), 0.3.7-R2 0xA7850 (1.00), 0.3.7-R3-1 0xAC530 (1.00), 0.3.7-R4 0xACDD0 (1.00), 0.3.7-R5 0xACDC0 (1.00), 0.3.DL 0xAC9E0 (1.00) |
+| 0.3.7-R3-1 | `0xAC530` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7680 (1.00), 0.3.7-R2 0xA7850 (1.00), 0.3.7-R4 0xACDD0 (1.00), 0.3.7-R5 0xACDC0 (1.00), 0.3.DL 0xAC9E0 (1.00) |
+| 0.3.7-R4 | `0xACDD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xACDC0 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7680 (1.00), 0.3.7-R2 0xA7850 (1.00), 0.3.7-R3 0xAC4F0 (1.00), 0.3.7-R3-1 0xAC530 (1.00), 0.3.7-R5 0xACDC0 (1.00), 0.3.DL 0xAC9E0 (1.00) |
+| 0.3.7-R5 | `0xACDC0` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7680 (1.00), 0.3.7-R2 0xA7850 (1.00), 0.3.7-R3 0xAC4F0 (1.00), 0.3.7-R3-1 0xAC530 (1.00), 0.3.DL 0xAC9E0 (1.00) |
+| 0.3.DL | `0xAC9E0` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7680 (1.00), 0.3.7-R2 0xA7850 (1.00), 0.3.7-R3 0xAC4F0 (1.00), 0.3.7-R3-1 0xAC530 (1.00), 0.3.7-R4 0xACDD0 (1.00), 0.3.7-R5 0xACDC0 (1.00) |
+
+### `CPed::EnablePassengerDrivebyMode`
+
+CPed::EnablePassengerDrivebyMode. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7850` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC6C0 (1.00), 0.3.7-R3-1 0xAC700 (1.00), 0.3.7-R4 0xACFA0 (1.00), 0.3.7-R5 0xACF90 (1.00), 0.3.DL 0xACBB0 (1.00) |
+| 0.3.7-R2 | `0xA7A20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7850 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7850 (1.00), 0.3.7-R3 0xAC6C0 (1.00), 0.3.7-R3-1 0xAC700 (1.00), 0.3.7-R4 0xACFA0 (1.00), 0.3.7-R5 0xACF90 (1.00), 0.3.DL 0xACBB0 (1.00) |
+| 0.3.7-R3 | `0xAC6C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC700 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7850 (1.00), 0.3.7-R2 0xA7A20 (1.00), 0.3.7-R3-1 0xAC700 (1.00), 0.3.7-R4 0xACFA0 (1.00), 0.3.7-R5 0xACF90 (1.00), 0.3.DL 0xACBB0 (1.00) |
+| 0.3.7-R3-1 | `0xAC700` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7850 (1.00), 0.3.7-R2 0xA7A20 (1.00), 0.3.7-R4 0xACFA0 (1.00), 0.3.7-R5 0xACF90 (1.00) |
+| 0.3.7-R4 | `0xACFA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xACF90 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7850 (1.00), 0.3.7-R2 0xA7A20 (1.00), 0.3.7-R3 0xAC6C0 (1.00), 0.3.7-R3-1 0xAC700 (1.00), 0.3.7-R5 0xACF90 (1.00), 0.3.DL 0xACBB0 (1.00) |
+| 0.3.7-R5 | `0xACF90` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7850 (1.00), 0.3.7-R2 0xA7A20 (1.00), 0.3.7-R3 0xAC6C0 (1.00), 0.3.7-R3-1 0xAC700 (1.00), 0.3.DL 0xACBB0 (1.00) |
+| 0.3.DL | `0xACBB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC700 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7850 (1.00), 0.3.7-R2 0xA7A20 (1.00), 0.3.7-R3 0xAC6C0 (1.00), 0.3.7-R3-1 0xAC700 (1.00), 0.3.7-R4 0xACFA0 (1.00), 0.3.7-R5 0xACF90 (1.00) |
+
+### `CPed::Extinguish`
+
+CPed::Extinguish. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA79B0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC820 (1.00), 0.3.7-R3-1 0xAC860 (1.00), 0.3.7-R4 0xAD100 (1.00), 0.3.7-R5 0xAD0F0 (1.00), 0.3.DL 0xACD10 (1.00) |
+| 0.3.7-R2 | `0xA7B80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA79B0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA79B0 (1.00), 0.3.7-R3 0xAC820 (1.00), 0.3.7-R3-1 0xAC860 (1.00), 0.3.7-R4 0xAD100 (1.00), 0.3.7-R5 0xAD0F0 (1.00), 0.3.DL 0xACD10 (1.00) |
+| 0.3.7-R3 | `0xAC820` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC860 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA79B0 (1.00), 0.3.7-R2 0xA7B80 (1.00), 0.3.7-R3-1 0xAC860 (1.00), 0.3.7-R4 0xAD100 (1.00), 0.3.7-R5 0xAD0F0 (1.00), 0.3.DL 0xACD10 (1.00) |
+| 0.3.7-R3-1 | `0xAC860` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA79B0 (1.00), 0.3.7-R2 0xA7B80 (1.00), 0.3.7-R4 0xAD100 (1.00), 0.3.7-R5 0xAD0F0 (1.00) |
+| 0.3.7-R4 | `0xAD100` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD0F0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA79B0 (1.00), 0.3.7-R2 0xA7B80 (1.00), 0.3.7-R3 0xAC820 (1.00), 0.3.7-R3-1 0xAC860 (1.00), 0.3.7-R5 0xAD0F0 (1.00), 0.3.DL 0xACD10 (1.00) |
+| 0.3.7-R5 | `0xAD0F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA79B0 (1.00), 0.3.7-R2 0xA7B80 (1.00), 0.3.7-R3 0xAC820 (1.00), 0.3.7-R3-1 0xAC860 (1.00), 0.3.DL 0xACD10 (1.00) |
+| 0.3.DL | `0xACD10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC860 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA79B0 (1.00), 0.3.7-R2 0xA7B80 (1.00), 0.3.7-R3 0xAC820 (1.00), 0.3.7-R3-1 0xAC860 (1.00), 0.3.7-R4 0xAD100 (1.00), 0.3.7-R5 0xAD0F0 (1.00) |
+
+### `CPed::SetWalkStyle`
+
+CPed::SetWalkStyle. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, const char* szName)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7A90` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAC900 (1.00), 0.3.7-R3-1 0xAC940 (1.00), 0.3.7-R4 0xAD1E0 (1.00), 0.3.7-R5 0xAD1D0 (1.00), 0.3.DL 0xACDF0 (1.00) |
+| 0.3.7-R2 | `0xA7C60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7A90 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A90 (1.00), 0.3.7-R3 0xAC900 (1.00), 0.3.7-R3-1 0xAC940 (1.00), 0.3.7-R4 0xAD1E0 (1.00), 0.3.7-R5 0xAD1D0 (1.00), 0.3.DL 0xACDF0 (1.00) |
+| 0.3.7-R3 | `0xAC900` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC940 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A90 (1.00), 0.3.7-R2 0xA7C60 (1.00), 0.3.7-R3-1 0xAC940 (1.00), 0.3.7-R4 0xAD1E0 (1.00), 0.3.7-R5 0xAD1D0 (1.00), 0.3.DL 0xACDF0 (1.00) |
+| 0.3.7-R3-1 | `0xAC940` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A90 (1.00), 0.3.7-R2 0xA7C60 (1.00), 0.3.7-R4 0xAD1E0 (1.00), 0.3.7-R5 0xAD1D0 (1.00), 0.3.DL 0xACDF0 (1.00) |
+| 0.3.7-R4 | `0xAD1E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD1D0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A90 (1.00), 0.3.7-R2 0xA7C60 (1.00), 0.3.7-R3 0xAC900 (1.00), 0.3.7-R3-1 0xAC940 (1.00), 0.3.7-R5 0xAD1D0 (1.00), 0.3.DL 0xACDF0 (1.00) |
+| 0.3.7-R5 | `0xAD1D0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A90 (1.00), 0.3.7-R2 0xA7C60 (1.00), 0.3.7-R3 0xAC900 (1.00), 0.3.7-R3-1 0xAC940 (1.00), 0.3.DL 0xACDF0 (1.00) |
+| 0.3.DL | `0xACDF0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A90 (1.00), 0.3.7-R2 0xA7C60 (1.00), 0.3.7-R3 0xAC900 (1.00), 0.3.7-R3-1 0xAC940 (1.00), 0.3.7-R4 0xAD1E0 (1.00), 0.3.7-R5 0xAD1D0 (1.00) |
+
+### `CPed::PerformAnimation`
+
+CPed::PerformAnimation. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, const char* szName, const char* szFile, float fFramedelta, int nLoopA, int nLockX, int nLockY, int nLockF, int nTime)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7AF0` | likely | call-pattern | sampapi | auto: start (10 direct call(s), 16-byte aligned after padding); ret 0x20 matches 8 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAC960 (1.00): as close to 0.3.7-R3 CActor::PerformAnimation (0x9BD50); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA7CC0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7AF0 (similarity 1.00); start (10 direct call(s), 16-byte aligned after padding); ret 0x20 matches 8 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA7AF0 (1.00): as close to 0.3.7-R1 CActor::PerformAnimation (0x97E00); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAC960` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC9A0 (similarity 1.00); start (10 direct call(s), 16-byte aligned after padding); ret 0x20 matches 8 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA7AF0 (1.00): as close to 0.3.7-R1 CActor::PerformAnimation (0x97E00); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAC9A0` | likely | call-pattern | sampapi | auto: start (10 direct call(s), 16-byte aligned after padding); ret 0x20 matches 8 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA7AF0 (1.00): as close to 0.3.7-R1 CActor::PerformAnimation (0x97E00); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xAD240` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD230 (identical code at the same place between matched neighbours); start (10 direct call(s), 16-byte aligned after padding); ret 0x20 matches 8 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA7AF0 (1.00): as close to 0.3.7-R1 CActor::PerformAnimation (0x97E00); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xAD230` | likely | call-pattern | sampapi | auto: start (10 direct call(s), 16-byte aligned after padding); ret 0x20 matches 8 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA7AF0 (1.00): as close to 0.3.7-R1 CActor::PerformAnimation (0x97E00); look-alike code; identity not settled |
+| 0.3.DL | `0xACE50` | likely | call-pattern | sampapi | auto: start (10 direct call(s), 16-byte aligned after padding); ret 0x20 matches 8 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA7AF0 (1.00): as close to 0.3.7-R1 CActor::PerformAnimation (0x97E00); look-alike code; identity not settled |
+
+### `CPed::LinkToInterior`
+
+CPed::LinkToInterior. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, char nId, BOOL bRefresh)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7C00` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xACA70 (1.00), 0.3.7-R3-1 0xACAB0 (1.00), 0.3.7-R4 0xAD350 (1.00), 0.3.7-R5 0xAD340 (1.00), 0.3.DL 0xACF60 (1.00) |
+| 0.3.7-R2 | `0xA7DD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7C00 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7C00 (1.00), 0.3.7-R3 0xACA70 (1.00), 0.3.7-R3-1 0xACAB0 (1.00), 0.3.7-R4 0xAD350 (1.00), 0.3.7-R5 0xAD340 (1.00), 0.3.DL 0xACF60 (1.00) |
+| 0.3.7-R3 | `0xACA70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xACAB0 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7C00 (1.00), 0.3.7-R2 0xA7DD0 (1.00), 0.3.7-R3-1 0xACAB0 (1.00), 0.3.7-R4 0xAD350 (1.00), 0.3.7-R5 0xAD340 (1.00), 0.3.DL 0xACF60 (1.00) |
+| 0.3.7-R3-1 | `0xACAB0` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7C00 (1.00), 0.3.7-R2 0xA7DD0 (1.00), 0.3.7-R4 0xAD350 (1.00), 0.3.7-R5 0xAD340 (1.00), 0.3.DL 0xACF60 (1.00) |
+| 0.3.7-R4 | `0xAD350` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD340 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7C00 (1.00), 0.3.7-R2 0xA7DD0 (1.00), 0.3.7-R3 0xACA70 (1.00), 0.3.7-R3-1 0xACAB0 (1.00), 0.3.7-R5 0xAD340 (1.00), 0.3.DL 0xACF60 (1.00) |
+| 0.3.7-R5 | `0xAD340` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7C00 (1.00), 0.3.7-R2 0xA7DD0 (1.00), 0.3.7-R3 0xACA70 (1.00), 0.3.7-R3-1 0xACAB0 (1.00), 0.3.DL 0xACF60 (1.00) |
+| 0.3.DL | `0xACF60` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA7C00 (1.00), 0.3.7-R2 0xA7DD0 (1.00), 0.3.7-R3 0xACA70 (1.00), 0.3.7-R3-1 0xACAB0 (1.00), 0.3.7-R4 0xAD350 (1.00), 0.3.7-R5 0xAD340 (1.00) |
+
+### `CPed::DestroyParachute`
+
+CPed::DestroyParachute. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7CA0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xACB10 (1.00), 0.3.7-R3-1 0xACB50 (1.00), 0.3.7-R4 0xAD3F0 (1.00), 0.3.7-R5 0xAD3E0 (1.00), 0.3.DL 0xAD000 (1.00) |
+| 0.3.7-R2 | `0xA7E70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7CA0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7CA0 (1.00), 0.3.7-R3 0xACB10 (1.00), 0.3.7-R3-1 0xACB50 (1.00), 0.3.7-R4 0xAD3F0 (1.00), 0.3.7-R5 0xAD3E0 (1.00), 0.3.DL 0xAD000 (1.00) |
+| 0.3.7-R3 | `0xACB10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xACB50 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7CA0 (1.00), 0.3.7-R2 0xA7E70 (1.00), 0.3.7-R3-1 0xACB50 (1.00), 0.3.7-R4 0xAD3F0 (1.00), 0.3.7-R5 0xAD3E0 (1.00), 0.3.DL 0xAD000 (1.00) |
+| 0.3.7-R3-1 | `0xACB50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7CA0 (1.00), 0.3.7-R2 0xA7E70 (1.00), 0.3.7-R4 0xAD3F0 (1.00), 0.3.7-R5 0xAD3E0 (1.00), 0.3.DL 0xAD000 (1.00) |
+| 0.3.7-R4 | `0xAD3F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD3E0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7CA0 (1.00), 0.3.7-R2 0xA7E70 (1.00), 0.3.7-R3 0xACB10 (1.00), 0.3.7-R3-1 0xACB50 (1.00), 0.3.7-R5 0xAD3E0 (1.00), 0.3.DL 0xAD000 (1.00) |
+| 0.3.7-R5 | `0xAD3E0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7CA0 (1.00), 0.3.7-R2 0xA7E70 (1.00), 0.3.7-R3 0xACB10 (1.00), 0.3.7-R3-1 0xACB50 (1.00), 0.3.DL 0xAD000 (1.00) |
+| 0.3.DL | `0xAD000` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7CA0 (1.00), 0.3.7-R2 0xA7E70 (1.00), 0.3.7-R3 0xACB10 (1.00), 0.3.7-R3-1 0xACB50 (1.00), 0.3.7-R4 0xAD3F0 (1.00), 0.3.7-R5 0xAD3E0 (1.00) |
+
+### `CPed::IsOnGround`
+
+CPed::IsOnGround. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8120` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xACF90 (1.00), 0.3.7-R3-1 0xACFD0 (1.00), 0.3.7-R4 0xAD870 (1.00), 0.3.7-R5 0xAD860 (1.00), 0.3.DL 0xAD480 (1.00) |
+| 0.3.7-R2 | `0xA82F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8120 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8120 (1.00), 0.3.7-R3 0xACF90 (1.00), 0.3.7-R3-1 0xACFD0 (1.00), 0.3.7-R4 0xAD870 (1.00), 0.3.7-R5 0xAD860 (1.00), 0.3.DL 0xAD480 (1.00) |
+| 0.3.7-R3 | `0xACF90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xACFD0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8120 (1.00), 0.3.7-R2 0xA82F0 (1.00), 0.3.7-R3-1 0xACFD0 (1.00), 0.3.7-R4 0xAD870 (1.00), 0.3.7-R5 0xAD860 (1.00), 0.3.DL 0xAD480 (1.00) |
+| 0.3.7-R3-1 | `0xACFD0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8120 (1.00), 0.3.7-R2 0xA82F0 (1.00), 0.3.7-R4 0xAD870 (1.00), 0.3.7-R5 0xAD860 (1.00), 0.3.DL 0xAD480 (1.00) |
+| 0.3.7-R4 | `0xAD870` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD860 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8120 (1.00), 0.3.7-R2 0xA82F0 (1.00), 0.3.7-R3 0xACF90 (1.00), 0.3.7-R3-1 0xACFD0 (1.00), 0.3.7-R5 0xAD860 (1.00), 0.3.DL 0xAD480 (1.00) |
+| 0.3.7-R5 | `0xAD860` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8120 (1.00), 0.3.7-R2 0xA82F0 (1.00), 0.3.7-R3 0xACF90 (1.00), 0.3.7-R3-1 0xACFD0 (1.00), 0.3.DL 0xAD480 (1.00) |
+| 0.3.DL | `0xAD480` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8120 (1.00), 0.3.7-R2 0xA82F0 (1.00), 0.3.7-R3 0xACF90 (1.00), 0.3.7-R3-1 0xACFD0 (1.00), 0.3.7-R4 0xAD870 (1.00), 0.3.7-R5 0xAD860 (1.00) |
+
+### `CPed::ResetDamageEntity`
+
+CPed::ResetDamageEntity. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8140` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xACFB0 (1.00), 0.3.7-R3-1 0xACFF0 (1.00), 0.3.7-R4 0xAD890 (1.00), 0.3.7-R5 0xAD880 (1.00), 0.3.DL 0xAD4A0 (1.00) |
+| 0.3.7-R2 | `0xA8310` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8140 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8140 (1.00), 0.3.7-R3 0xACFB0 (1.00), 0.3.7-R3-1 0xACFF0 (1.00), 0.3.7-R4 0xAD890 (1.00), 0.3.7-R5 0xAD880 (1.00), 0.3.DL 0xAD4A0 (1.00) |
+| 0.3.7-R3 | `0xACFB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xACFF0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8140 (1.00), 0.3.7-R2 0xA8310 (1.00), 0.3.7-R3-1 0xACFF0 (1.00), 0.3.7-R4 0xAD890 (1.00), 0.3.7-R5 0xAD880 (1.00), 0.3.DL 0xAD4A0 (1.00) |
+| 0.3.7-R3-1 | `0xACFF0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8140 (1.00), 0.3.7-R2 0xA8310 (1.00), 0.3.7-R4 0xAD890 (1.00), 0.3.7-R5 0xAD880 (1.00), 0.3.DL 0xAD4A0 (1.00) |
+| 0.3.7-R4 | `0xAD890` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD880 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8140 (1.00), 0.3.7-R2 0xA8310 (1.00), 0.3.7-R3 0xACFB0 (1.00), 0.3.7-R3-1 0xACFF0 (1.00), 0.3.7-R5 0xAD880 (1.00), 0.3.DL 0xAD4A0 (1.00) |
+| 0.3.7-R5 | `0xAD880` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8140 (1.00), 0.3.7-R2 0xA8310 (1.00), 0.3.7-R3 0xACFB0 (1.00), 0.3.7-R3-1 0xACFF0 (1.00), 0.3.DL 0xAD4A0 (1.00) |
+| 0.3.DL | `0xAD4A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8140 (1.00), 0.3.7-R2 0xA8310 (1.00), 0.3.7-R3 0xACFB0 (1.00), 0.3.7-R3-1 0xACFF0 (1.00), 0.3.7-R4 0xAD890 (1.00), 0.3.7-R5 0xAD880 (1.00) |
+
+### `CPed::RemoveWeaponModel`
+
+CPed::RemoveWeaponModel. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nModel)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD020 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xACFE0 (1.00), 0.3.7-R3-1 0xAD020 (1.00), 0.3.7-R4 0xAD8C0 (1.00), 0.3.7-R5 0xAD8B0 (1.00), 0.3.DL 0xAD4D0 (1.00) |
+| 0.3.7-R2 | `0xA8340` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8170 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8170 (1.00), 0.3.7-R3 0xACFE0 (1.00), 0.3.7-R3-1 0xAD020 (1.00), 0.3.7-R4 0xAD8C0 (1.00), 0.3.7-R5 0xAD8B0 (1.00), 0.3.DL 0xAD4D0 (1.00) |
+| 0.3.7-R3 | `0xACFE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD020 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8170 (1.00), 0.3.7-R2 0xA8340 (1.00), 0.3.7-R3-1 0xAD020 (1.00), 0.3.7-R4 0xAD8C0 (1.00), 0.3.7-R5 0xAD8B0 (1.00), 0.3.DL 0xAD4D0 (1.00) |
+| 0.3.7-R3-1 | `0xAD020` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R2 0xA8340 (1.00), 0.3.7-R4 0xAD8C0 (1.00), 0.3.7-R5 0xAD8B0 (1.00), 0.3.DL 0xAD4D0 (1.00); similar to 1 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA817C (0.88): as close to 0.3.7-R1 CPed::RemoveWeaponModel (0xA8170) |
+| 0.3.7-R4 | `0xAD8C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD8B0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8170 (1.00), 0.3.7-R2 0xA8340 (1.00), 0.3.7-R3 0xACFE0 (1.00), 0.3.7-R3-1 0xAD020 (1.00), 0.3.7-R5 0xAD8B0 (1.00), 0.3.DL 0xAD4D0 (1.00) |
+| 0.3.7-R5 | `0xAD8B0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8170 (1.00), 0.3.7-R2 0xA8340 (1.00), 0.3.7-R3 0xACFE0 (1.00), 0.3.7-R3-1 0xAD020 (1.00), 0.3.DL 0xAD4D0 (1.00) |
+| 0.3.DL | `0xAD4D0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8170 (1.00), 0.3.7-R2 0xA8340 (1.00), 0.3.7-R3 0xACFE0 (1.00), 0.3.7-R3-1 0xAD020 (1.00), 0.3.7-R4 0xAD8C0 (1.00), 0.3.7-R5 0xAD8B0 (1.00) |
+
+### `CPed::GetAimZ`
+
+CPed::GetAimZ. (Imported from SAMP-API; description pending.)
+
+Signature: `float __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA81B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD020 (1.00), 0.3.7-R3-1 0xAD060 (1.00), 0.3.7-R4 0xAD900 (1.00), 0.3.7-R5 0xAD8F0 (1.00), 0.3.DL 0xAD510 (1.00) |
+| 0.3.7-R2 | `0xA8380` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA81B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA81B0 (1.00), 0.3.7-R3 0xAD020 (1.00), 0.3.7-R3-1 0xAD060 (1.00), 0.3.7-R4 0xAD900 (1.00), 0.3.7-R5 0xAD8F0 (1.00), 0.3.DL 0xAD510 (1.00) |
+| 0.3.7-R3 | `0xAD020` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD060 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA81B0 (1.00), 0.3.7-R2 0xA8380 (1.00), 0.3.7-R3-1 0xAD060 (1.00), 0.3.7-R4 0xAD900 (1.00), 0.3.7-R5 0xAD8F0 (1.00), 0.3.DL 0xAD510 (1.00) |
+| 0.3.7-R3-1 | `0xAD060` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA81B0 (1.00), 0.3.7-R2 0xA8380 (1.00), 0.3.7-R4 0xAD900 (1.00), 0.3.7-R5 0xAD8F0 (1.00), 0.3.DL 0xAD510 (1.00) |
+| 0.3.7-R4 | `0xAD900` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD8F0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA81B0 (1.00), 0.3.7-R2 0xA8380 (1.00), 0.3.7-R3 0xAD020 (1.00), 0.3.7-R3-1 0xAD060 (1.00), 0.3.7-R5 0xAD8F0 (1.00), 0.3.DL 0xAD510 (1.00) |
+| 0.3.7-R5 | `0xAD8F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA81B0 (1.00), 0.3.7-R2 0xA8380 (1.00), 0.3.7-R3 0xAD020 (1.00), 0.3.7-R3-1 0xAD060 (1.00), 0.3.DL 0xAD510 (1.00) |
+| 0.3.DL | `0xAD510` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA81B0 (1.00), 0.3.7-R2 0xA8380 (1.00), 0.3.7-R3 0xAD020 (1.00), 0.3.7-R3-1 0xAD060 (1.00), 0.3.7-R4 0xAD900 (1.00), 0.3.7-R5 0xAD8F0 (1.00) |
+
+### `CPed::SetAimZ`
+
+CPed::SetAimZ. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, float fValue)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA81F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAD060 (0.79), 0.3.7-R3-1 0xAD0A0 (0.79), 0.3.7-R4 0xAD940 (0.79), 0.3.7-R5 0xAD930 (0.79), 0.3.DL 0xAD550 (1.00) |
+| 0.3.7-R2 | `0xA83C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA81F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA81F0 (1.00), 0.3.7-R3 0xAD060 (0.79), 0.3.7-R3-1 0xAD0A0 (0.79), 0.3.7-R4 0xAD940 (0.79), 0.3.7-R5 0xAD930 (0.79), 0.3.DL 0xAD550 (1.00) |
+| 0.3.7-R3 | `0xAD060` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD0A0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA81F0 (0.79), 0.3.7-R2 0xA83C0 (0.79), 0.3.7-R3-1 0xAD0A0 (1.00), 0.3.7-R4 0xAD940 (1.00), 0.3.7-R5 0xAD930 (1.00), 0.3.DL 0xAD550 (0.79) |
+| 0.3.7-R3-1 | `0xAD0A0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA81F0 (0.79), 0.3.7-R2 0xA83C0 (0.79), 0.3.7-R4 0xAD940 (1.00), 0.3.7-R5 0xAD930 (1.00), 0.3.DL 0xAD550 (0.79) |
+| 0.3.7-R4 | `0xAD940` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD930 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA81F0 (0.79), 0.3.7-R2 0xA83C0 (0.79), 0.3.7-R3 0xAD060 (1.00), 0.3.7-R3-1 0xAD0A0 (1.00), 0.3.7-R5 0xAD930 (1.00), 0.3.DL 0xAD550 (0.79) |
+| 0.3.7-R5 | `0xAD930` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA81F0 (0.79), 0.3.7-R2 0xA83C0 (0.79), 0.3.7-R3 0xAD060 (1.00), 0.3.7-R3-1 0xAD0A0 (1.00), 0.3.DL 0xAD550 (0.79) |
+| 0.3.DL | `0xAD550` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA81F0 (1.00), 0.3.7-R2 0xA83C0 (1.00), 0.3.7-R3 0xAD060 (0.79), 0.3.7-R3-1 0xAD0A0 (0.79), 0.3.7-R4 0xAD940 (0.79), 0.3.7-R5 0xAD930 (0.79) |
+
+### `CPed::GetContactVehicle`
+
+CPed::GetContactVehicle. (Imported from SAMP-API; description pending.)
+
+Signature: `::CVehicle* __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8250` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAD0E0 (1.00): as close to 0.3.7-R3 CPed::GetVehicle (0xAB730); look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA8420` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8250 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8250 (1.00): as close to 0.3.7-R1 CPed::GetVehicle (0xA68C0); look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAD0E0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD120 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8250 (1.00): as close to 0.3.7-R1 CPed::GetVehicle (0xA68C0); look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAD120` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8250 (1.00): as close to 0.3.7-R1 CPed::GetVehicle (0xA68C0); look-alike code; identity not settled |
+| 0.3.7-R4 | `0xAD9C0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD9B0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8250 (1.00): as close to 0.3.7-R1 CPed::GetVehicle (0xA68C0); look-alike code; identity not settled |
+| 0.3.7-R5 | `0xAD9B0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8250 (1.00): as close to 0.3.7-R1 CPed::GetVehicle (0xA68C0); look-alike code; identity not settled |
+| 0.3.DL | `0xAD5B0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8250 (1.00): as close to 0.3.7-R1 CPed::GetVehicle (0xA68C0); look-alike code; identity not settled |
+
+### `CPed::GetStat`
+
+CPed::GetStat. (Imported from SAMP-API; description pending.)
+
+Signature: `int __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8260` | likely | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xAD110 (1.00): 0.3.7-R3 code is as close to an unmapped function at 0xA8280; look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA8430` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8260 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8260 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xA8450; look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAD110` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD150 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8260 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xAD0F0; look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xAD150` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8260 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xAD130; look-alike code; identity not settled |
+| 0.3.7-R4 | `0xAD9F0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD9E0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8260 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xAD9D0; look-alike code; identity not settled |
+| 0.3.7-R5 | `0xAD9E0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8260 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xAD9C0; look-alike code; identity not settled |
+| 0.3.DL | `0xAD5E0` | likely | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8260 (0.90): 0.3.7-R1 code is as close to an unmapped function at 0xAD5C0; look-alike code; identity not settled |
+
+### `CPed::PerformingCustomAnimation`
+
+CPed::PerformingCustomAnimation. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA82A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD130 (1.00), 0.3.7-R3-1 0xAD170 (1.00), 0.3.7-R4 0xADA10 (1.00), 0.3.7-R5 0xADA00 (1.00), 0.3.DL 0xAD600 (1.00) |
+| 0.3.7-R2 | `0xA8470` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA82A0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA82A0 (1.00), 0.3.7-R3 0xAD130 (1.00), 0.3.7-R3-1 0xAD170 (1.00), 0.3.7-R4 0xADA10 (1.00), 0.3.7-R5 0xADA00 (1.00), 0.3.DL 0xAD600 (1.00) |
+| 0.3.7-R3 | `0xAD130` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD170 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA82A0 (1.00), 0.3.7-R2 0xA8470 (1.00), 0.3.7-R3-1 0xAD170 (1.00), 0.3.7-R4 0xADA10 (1.00), 0.3.7-R5 0xADA00 (1.00), 0.3.DL 0xAD600 (1.00) |
+| 0.3.7-R3-1 | `0xAD170` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA82A0 (1.00), 0.3.7-R2 0xA8470 (1.00), 0.3.7-R4 0xADA10 (1.00), 0.3.7-R5 0xADA00 (1.00), 0.3.DL 0xAD600 (1.00) |
+| 0.3.7-R4 | `0xADA10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADA00 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA82A0 (1.00), 0.3.7-R2 0xA8470 (1.00), 0.3.7-R3 0xAD130 (1.00), 0.3.7-R3-1 0xAD170 (1.00), 0.3.7-R5 0xADA00 (1.00), 0.3.DL 0xAD600 (1.00) |
+| 0.3.7-R5 | `0xADA00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA82A0 (1.00), 0.3.7-R2 0xA8470 (1.00), 0.3.7-R3 0xAD130 (1.00), 0.3.7-R3-1 0xAD170 (1.00), 0.3.DL 0xAD600 (1.00) |
+| 0.3.DL | `0xAD600` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA82A0 (1.00), 0.3.7-R2 0xA8470 (1.00), 0.3.7-R3 0xAD130 (1.00), 0.3.7-R3-1 0xAD170 (1.00), 0.3.7-R4 0xADA10 (1.00), 0.3.7-R5 0xADA00 (1.00) |
+
+### `CPed::StartDancing`
+
+CPed::StartDancing. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nStyle)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8370` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAD200 (1.00), 0.3.7-R3-1 0xAD240 (1.00), 0.3.7-R4 0xADAE0 (1.00), 0.3.7-R5 0xADAD0 (1.00), 0.3.DL 0xAD6D0 (1.00) |
+| 0.3.7-R2 | `0xA8540` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8370 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8370 (1.00), 0.3.7-R3 0xAD200 (1.00), 0.3.7-R3-1 0xAD240 (1.00), 0.3.7-R4 0xADAE0 (1.00), 0.3.7-R5 0xADAD0 (1.00), 0.3.DL 0xAD6D0 (1.00) |
+| 0.3.7-R3 | `0xAD200` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD240 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8370 (1.00), 0.3.7-R2 0xA8540 (1.00), 0.3.7-R3-1 0xAD240 (1.00), 0.3.7-R4 0xADAE0 (1.00), 0.3.7-R5 0xADAD0 (1.00), 0.3.DL 0xAD6D0 (1.00) |
+| 0.3.7-R3-1 | `0xAD240` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8370 (1.00), 0.3.7-R2 0xA8540 (1.00), 0.3.7-R4 0xADAE0 (1.00), 0.3.7-R5 0xADAD0 (1.00), 0.3.DL 0xAD6D0 (1.00) |
+| 0.3.7-R4 | `0xADAE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADAD0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8370 (1.00), 0.3.7-R2 0xA8540 (1.00), 0.3.7-R3 0xAD200 (1.00), 0.3.7-R3-1 0xAD240 (1.00), 0.3.7-R5 0xADAD0 (1.00), 0.3.DL 0xAD6D0 (1.00) |
+| 0.3.7-R5 | `0xADAD0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8370 (1.00), 0.3.7-R2 0xA8540 (1.00), 0.3.7-R3 0xAD200 (1.00), 0.3.7-R3-1 0xAD240 (1.00), 0.3.DL 0xAD6D0 (1.00) |
+| 0.3.DL | `0xAD6D0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8370 (1.00), 0.3.7-R2 0xA8540 (1.00), 0.3.7-R3 0xAD200 (1.00), 0.3.7-R3-1 0xAD240 (1.00), 0.3.7-R4 0xADAE0 (1.00), 0.3.7-R5 0xADAD0 (1.00) |
+
+### `CPed::StopDancing`
+
+CPed::StopDancing. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA83C0` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD250 (1.00), 0.3.7-R3-1 0xAD290 (1.00), 0.3.7-R4 0xADB30 (1.00), 0.3.7-R5 0xADB20 (1.00), 0.3.DL 0xAD720 (1.00) |
+| 0.3.7-R2 | `0xA8590` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA83C0 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA83C0 (1.00), 0.3.7-R3 0xAD250 (1.00), 0.3.7-R3-1 0xAD290 (1.00), 0.3.7-R4 0xADB30 (1.00), 0.3.7-R5 0xADB20 (1.00), 0.3.DL 0xAD720 (1.00) |
+| 0.3.7-R3 | `0xAD250` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD290 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA83C0 (1.00), 0.3.7-R2 0xA8590 (1.00), 0.3.7-R3-1 0xAD290 (1.00), 0.3.7-R4 0xADB30 (1.00), 0.3.7-R5 0xADB20 (1.00), 0.3.DL 0xAD720 (1.00) |
+| 0.3.7-R3-1 | `0xAD290` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA83C0 (1.00), 0.3.7-R2 0xA8590 (1.00), 0.3.7-R4 0xADB30 (1.00), 0.3.7-R5 0xADB20 (1.00), 0.3.DL 0xAD720 (1.00) |
+| 0.3.7-R4 | `0xADB30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADB20 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA83C0 (1.00), 0.3.7-R2 0xA8590 (1.00), 0.3.7-R3 0xAD250 (1.00), 0.3.7-R3-1 0xAD290 (1.00), 0.3.7-R5 0xADB20 (1.00), 0.3.DL 0xAD720 (1.00) |
+| 0.3.7-R5 | `0xADB20` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA83C0 (1.00), 0.3.7-R2 0xA8590 (1.00), 0.3.7-R3 0xAD250 (1.00), 0.3.7-R3-1 0xAD290 (1.00), 0.3.DL 0xAD720 (1.00) |
+| 0.3.DL | `0xAD720` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA83C0 (1.00), 0.3.7-R2 0xA8590 (1.00), 0.3.7-R3 0xAD250 (1.00), 0.3.7-R3-1 0xAD290 (1.00), 0.3.7-R4 0xADB30 (1.00), 0.3.7-R5 0xADB20 (1.00) |
+
+### `CPed::DoesDancing`
+
+CPed::DoesDancing. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8400` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD290 (1.00), 0.3.7-R3-1 0xAD2D0 (1.00), 0.3.7-R4 0xADB70 (1.00), 0.3.7-R5 0xADB60 (1.00), 0.3.DL 0xAD760 (1.00) |
+| 0.3.7-R2 | `0xA85D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8400 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8400 (1.00), 0.3.7-R3 0xAD290 (1.00), 0.3.7-R3-1 0xAD2D0 (1.00), 0.3.7-R4 0xADB70 (1.00), 0.3.7-R5 0xADB60 (1.00), 0.3.DL 0xAD760 (1.00) |
+| 0.3.7-R3 | `0xAD290` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD2D0 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8400 (1.00), 0.3.7-R2 0xA85D0 (1.00), 0.3.7-R3-1 0xAD2D0 (1.00), 0.3.7-R4 0xADB70 (1.00), 0.3.7-R5 0xADB60 (1.00), 0.3.DL 0xAD760 (1.00) |
+| 0.3.7-R3-1 | `0xAD2D0` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8400 (1.00), 0.3.7-R2 0xA85D0 (1.00), 0.3.7-R4 0xADB70 (1.00), 0.3.7-R5 0xADB60 (1.00), 0.3.DL 0xAD760 (1.00) |
+| 0.3.7-R4 | `0xADB70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADB60 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8400 (1.00), 0.3.7-R2 0xA85D0 (1.00), 0.3.7-R3 0xAD290 (1.00), 0.3.7-R3-1 0xAD2D0 (1.00), 0.3.7-R5 0xADB60 (1.00), 0.3.DL 0xAD760 (1.00) |
+| 0.3.7-R5 | `0xADB60` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8400 (1.00), 0.3.7-R2 0xA85D0 (1.00), 0.3.7-R3 0xAD290 (1.00), 0.3.7-R3-1 0xAD2D0 (1.00), 0.3.DL 0xAD760 (1.00) |
+| 0.3.DL | `0xAD760` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8400 (1.00), 0.3.7-R2 0xA85D0 (1.00), 0.3.7-R3 0xAD290 (1.00), 0.3.7-R3-1 0xAD2D0 (1.00), 0.3.7-R4 0xADB70 (1.00), 0.3.7-R5 0xADB60 (1.00) |
+
+### `CPed::GetAnimationForDance`
+
+CPed::GetAnimationForDance. (Imported from SAMP-API; description pending.)
+
+Signature: `const char* __thiscall(CPed* this, int nMove)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8410` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAD2A0 (1.00), 0.3.7-R3-1 0xAD2E0 (1.00), 0.3.7-R4 0xADB80 (1.00), 0.3.7-R5 0xADB70 (1.00), 0.3.DL 0xAD770 (0.98) |
+| 0.3.7-R2 | `0xA85E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8410 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8410 (1.00), 0.3.7-R3 0xAD2A0 (1.00), 0.3.7-R3-1 0xAD2E0 (1.00), 0.3.7-R4 0xADB80 (1.00), 0.3.7-R5 0xADB70 (1.00), 0.3.DL 0xAD770 (0.98) |
+| 0.3.7-R3 | `0xAD2A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD2E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8410 (1.00), 0.3.7-R2 0xA85E0 (1.00), 0.3.7-R3-1 0xAD2E0 (1.00), 0.3.7-R4 0xADB80 (1.00), 0.3.7-R5 0xADB70 (1.00), 0.3.DL 0xAD770 (0.98) |
+| 0.3.7-R3-1 | `0xAD2E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8410 (1.00), 0.3.7-R2 0xA85E0 (1.00), 0.3.7-R4 0xADB80 (1.00), 0.3.7-R5 0xADB70 (1.00), 0.3.DL 0xAD770 (0.98) |
+| 0.3.7-R4 | `0xADB80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADB70 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8410 (1.00), 0.3.7-R2 0xA85E0 (1.00), 0.3.7-R3 0xAD2A0 (1.00), 0.3.7-R3-1 0xAD2E0 (1.00), 0.3.7-R5 0xADB70 (1.00), 0.3.DL 0xAD770 (0.98) |
+| 0.3.7-R5 | `0xADB70` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8410 (1.00), 0.3.7-R2 0xA85E0 (1.00), 0.3.7-R3 0xAD2A0 (1.00), 0.3.7-R3-1 0xAD2E0 (1.00), 0.3.DL 0xAD770 (0.98) |
+| 0.3.DL | `0xAD770` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8410 (0.98), 0.3.7-R2 0xA85E0 (0.98), 0.3.7-R3 0xAD2A0 (0.98), 0.3.7-R3-1 0xAD2E0 (0.98), 0.3.7-R4 0xADB80 (0.98), 0.3.7-R5 0xADB70 (0.98) |
+
+### `CPed::DropStuff`
+
+CPed::DropStuff. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA84A0` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD330 (1.00), 0.3.7-R3-1 0xAD370 (1.00), 0.3.7-R4 0xADC10 (1.00), 0.3.7-R5 0xADC00 (1.00), 0.3.DL 0xAD800 (1.00) |
+| 0.3.7-R2 | `0xA8670` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA84A0 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA84A0 (1.00), 0.3.7-R3 0xAD330 (1.00), 0.3.7-R3-1 0xAD370 (1.00), 0.3.7-R4 0xADC10 (1.00), 0.3.7-R5 0xADC00 (1.00), 0.3.DL 0xAD800 (1.00) |
+| 0.3.7-R3 | `0xAD330` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD370 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA84A0 (1.00), 0.3.7-R2 0xA8670 (1.00), 0.3.7-R3-1 0xAD370 (1.00), 0.3.7-R4 0xADC10 (1.00), 0.3.7-R5 0xADC00 (1.00), 0.3.DL 0xAD800 (1.00) |
+| 0.3.7-R3-1 | `0xAD370` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA84A0 (1.00), 0.3.7-R2 0xA8670 (1.00), 0.3.7-R4 0xADC10 (1.00), 0.3.7-R5 0xADC00 (1.00), 0.3.DL 0xAD800 (1.00) |
+| 0.3.7-R4 | `0xADC10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADC00 (identical code at the same place between matched neighbours); start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA84A0 (1.00), 0.3.7-R2 0xA8670 (1.00), 0.3.7-R3 0xAD330 (1.00), 0.3.7-R3-1 0xAD370 (1.00), 0.3.7-R5 0xADC00 (1.00), 0.3.DL 0xAD800 (1.00) |
+| 0.3.7-R5 | `0xADC00` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA84A0 (1.00), 0.3.7-R2 0xA8670 (1.00), 0.3.7-R3 0xAD330 (1.00), 0.3.7-R3-1 0xAD370 (1.00), 0.3.DL 0xAD800 (1.00) |
+| 0.3.DL | `0xAD800` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA84A0 (1.00), 0.3.7-R2 0xA8670 (1.00), 0.3.7-R3 0xAD330 (1.00), 0.3.7-R3-1 0xAD370 (1.00), 0.3.7-R4 0xADC10 (1.00), 0.3.7-R5 0xADC00 (1.00) |
+
+### `CPed::ProcessDrunk`
+
+CPed::ProcessDrunk. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8690` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD520 (0.99), 0.3.7-R3-1 0xAD560 (0.99), 0.3.7-R4 0xADE00 (0.99), 0.3.7-R5 0xADDF0 (0.99), 0.3.DL 0xAD9F0 (0.99) |
+| 0.3.7-R2 | `0xA8860` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8690 (similarity 0.99); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8690 (0.99), 0.3.7-R3 0xAD520 (0.99), 0.3.7-R3-1 0xAD560 (0.99), 0.3.7-R4 0xADE00 (0.99), 0.3.7-R5 0xADDF0 (0.99), 0.3.DL 0xAD9F0 (0.99) |
+| 0.3.7-R3 | `0xAD520` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD560 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8690 (0.99), 0.3.7-R2 0xA8860 (0.99), 0.3.7-R3-1 0xAD560 (1.00), 0.3.7-R4 0xADE00 (1.00), 0.3.7-R5 0xADDF0 (1.00), 0.3.DL 0xAD9F0 (1.00) |
+| 0.3.7-R3-1 | `0xAD560` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8690 (0.99), 0.3.7-R2 0xA8860 (0.99), 0.3.7-R4 0xADE00 (1.00), 0.3.7-R5 0xADDF0 (1.00), 0.3.DL 0xAD9F0 (1.00) |
+| 0.3.7-R4 | `0xADE00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADDF0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8690 (0.99), 0.3.7-R2 0xA8860 (0.99), 0.3.7-R3 0xAD520 (1.00), 0.3.7-R3-1 0xAD560 (1.00), 0.3.7-R5 0xADDF0 (1.00), 0.3.DL 0xAD9F0 (1.00) |
+| 0.3.7-R5 | `0xADDF0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8690 (0.99), 0.3.7-R2 0xA8860 (0.99), 0.3.7-R3 0xAD520 (1.00), 0.3.7-R3-1 0xAD560 (1.00), 0.3.DL 0xAD9F0 (1.00) |
+| 0.3.DL | `0xAD9F0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8690 (0.99), 0.3.7-R2 0xA8860 (0.99), 0.3.7-R3 0xAD520 (1.00), 0.3.7-R3-1 0xAD560 (1.00), 0.3.7-R4 0xADE00 (1.00), 0.3.7-R5 0xADDF0 (1.00) |
+
+### `CPed::GetDrunkLevel`
+
+CPed::GetDrunkLevel. (Imported from SAMP-API; description pending.)
+
+Signature: `int __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8840` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD6D0 (1.00), 0.3.7-R3-1 0xAD710 (1.00), 0.3.7-R4 0xADFB0 (1.00), 0.3.7-R5 0xADFA0 (1.00), 0.3.DL 0xADBA0 (1.00) |
+| 0.3.7-R2 | `0xA8A10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8840 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8840 (1.00), 0.3.7-R3 0xAD6D0 (1.00), 0.3.7-R3-1 0xAD710 (1.00), 0.3.7-R4 0xADFB0 (1.00), 0.3.7-R5 0xADFA0 (1.00), 0.3.DL 0xADBA0 (1.00) |
+| 0.3.7-R3 | `0xAD6D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD710 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8840 (1.00), 0.3.7-R2 0xA8A10 (1.00), 0.3.7-R3-1 0xAD710 (1.00), 0.3.7-R4 0xADFB0 (1.00), 0.3.7-R5 0xADFA0 (1.00), 0.3.DL 0xADBA0 (1.00) |
+| 0.3.7-R3-1 | `0xAD710` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8840 (1.00), 0.3.7-R2 0xA8A10 (1.00), 0.3.7-R4 0xADFB0 (1.00), 0.3.7-R5 0xADFA0 (1.00), 0.3.DL 0xADBA0 (1.00) |
+| 0.3.7-R4 | `0xADFB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADFA0 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8840 (1.00), 0.3.7-R2 0xA8A10 (1.00), 0.3.7-R3 0xAD6D0 (1.00), 0.3.7-R3-1 0xAD710 (1.00), 0.3.7-R5 0xADFA0 (1.00), 0.3.DL 0xADBA0 (1.00) |
+| 0.3.7-R5 | `0xADFA0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8840 (1.00), 0.3.7-R2 0xA8A10 (1.00), 0.3.7-R3 0xAD6D0 (1.00), 0.3.7-R3-1 0xAD710 (1.00), 0.3.DL 0xADBA0 (1.00) |
+| 0.3.DL | `0xADBA0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8840 (1.00), 0.3.7-R2 0xA8A10 (1.00), 0.3.7-R3 0xAD6D0 (1.00), 0.3.7-R3-1 0xAD710 (1.00), 0.3.7-R4 0xADFB0 (1.00), 0.3.7-R5 0xADFA0 (1.00) |
+
+### `CPed::SetDrunkLevel`
+
+CPed::SetDrunkLevel. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nLevel)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8850` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAD6E0 (1.00), 0.3.7-R3-1 0xAD720 (1.00), 0.3.7-R4 0xADFC0 (1.00), 0.3.7-R5 0xADFB0 (1.00), 0.3.DL 0xADBB0 (1.00) |
+| 0.3.7-R2 | `0xA8A20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8850 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8850 (1.00), 0.3.7-R3 0xAD6E0 (1.00), 0.3.7-R3-1 0xAD720 (1.00), 0.3.7-R4 0xADFC0 (1.00), 0.3.7-R5 0xADFB0 (1.00), 0.3.DL 0xADBB0 (1.00) |
+| 0.3.7-R3 | `0xAD6E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD720 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8850 (1.00), 0.3.7-R2 0xA8A20 (1.00), 0.3.7-R3-1 0xAD720 (1.00), 0.3.7-R4 0xADFC0 (1.00), 0.3.7-R5 0xADFB0 (1.00), 0.3.DL 0xADBB0 (1.00) |
+| 0.3.7-R3-1 | `0xAD720` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8850 (1.00), 0.3.7-R2 0xA8A20 (1.00), 0.3.7-R4 0xADFC0 (1.00), 0.3.7-R5 0xADFB0 (1.00), 0.3.DL 0xADBB0 (1.00) |
+| 0.3.7-R4 | `0xADFC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADFB0 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8850 (1.00), 0.3.7-R2 0xA8A20 (1.00), 0.3.7-R3 0xAD6E0 (1.00), 0.3.7-R3-1 0xAD720 (1.00), 0.3.7-R5 0xADFB0 (1.00), 0.3.DL 0xADBB0 (1.00) |
+| 0.3.7-R5 | `0xADFB0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8850 (1.00), 0.3.7-R2 0xA8A20 (1.00), 0.3.7-R3 0xAD6E0 (1.00), 0.3.7-R3-1 0xAD720 (1.00), 0.3.DL 0xADBB0 (1.00) |
+| 0.3.DL | `0xADBB0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8850 (1.00), 0.3.7-R2 0xA8A20 (1.00), 0.3.7-R3 0xAD6E0 (1.00), 0.3.7-R3-1 0xAD720 (1.00), 0.3.7-R4 0xADFC0 (1.00), 0.3.7-R5 0xADFB0 (1.00) |
+
+### `CPed::EnableCellphone`
+
+CPed::EnableCellphone. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, BOOL bEnable)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8910` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAD7A0 (1.00), 0.3.7-R3-1 0xAD7E0 (1.00), 0.3.7-R4 0xAE080 (1.00), 0.3.7-R5 0xAE070 (1.00), 0.3.DL 0xADC70 (1.00) |
+| 0.3.7-R2 | `0xA8AE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8910 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8910 (1.00), 0.3.7-R3 0xAD7A0 (1.00), 0.3.7-R3-1 0xAD7E0 (1.00), 0.3.7-R4 0xAE080 (1.00), 0.3.7-R5 0xAE070 (1.00), 0.3.DL 0xADC70 (1.00) |
+| 0.3.7-R3 | `0xAD7A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD7E0 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8910 (1.00), 0.3.7-R2 0xA8AE0 (1.00), 0.3.7-R3-1 0xAD7E0 (1.00), 0.3.7-R4 0xAE080 (1.00), 0.3.7-R5 0xAE070 (1.00), 0.3.DL 0xADC70 (1.00) |
+| 0.3.7-R3-1 | `0xAD7E0` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8910 (1.00), 0.3.7-R2 0xA8AE0 (1.00), 0.3.7-R4 0xAE080 (1.00), 0.3.7-R5 0xAE070 (1.00), 0.3.DL 0xADC70 (1.00) |
+| 0.3.7-R4 | `0xAE080` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE070 (identical code at the same place between matched neighbours); start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8910 (1.00), 0.3.7-R2 0xA8AE0 (1.00), 0.3.7-R3 0xAD7A0 (1.00), 0.3.7-R3-1 0xAD7E0 (1.00), 0.3.7-R5 0xAE070 (1.00), 0.3.DL 0xADC70 (1.00) |
+| 0.3.7-R5 | `0xAE070` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8910 (1.00), 0.3.7-R2 0xA8AE0 (1.00), 0.3.7-R3 0xAD7A0 (1.00), 0.3.7-R3-1 0xAD7E0 (1.00), 0.3.DL 0xADC70 (1.00) |
+| 0.3.DL | `0xADC70` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8910 (1.00), 0.3.7-R2 0xA8AE0 (1.00), 0.3.7-R3 0xAD7A0 (1.00), 0.3.7-R3-1 0xAD7E0 (1.00), 0.3.7-R4 0xAE080 (1.00), 0.3.7-R5 0xAE070 (1.00) |
+
+### `CPed::UsingCellphone`
+
+CPed::UsingCellphone. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8940` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD7D0 (1.00), 0.3.7-R3-1 0xAD810 (1.00), 0.3.7-R4 0xAE0B0 (1.00), 0.3.7-R5 0xAE0A0 (1.00), 0.3.DL 0xADCA0 (1.00) |
+| 0.3.7-R2 | `0xA8B10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8940 (identical code at the same place between matched neighbours); start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8940 (1.00), 0.3.7-R3 0xAD7D0 (1.00), 0.3.7-R3-1 0xAD810 (1.00), 0.3.7-R4 0xAE0B0 (1.00), 0.3.7-R5 0xAE0A0 (1.00), 0.3.DL 0xADCA0 (1.00) |
+| 0.3.7-R3 | `0xAD7D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD810 (identical code at the same place between matched neighbours); start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8940 (1.00), 0.3.7-R2 0xA8B10 (1.00), 0.3.7-R3-1 0xAD810 (1.00), 0.3.7-R4 0xAE0B0 (1.00), 0.3.7-R5 0xAE0A0 (1.00), 0.3.DL 0xADCA0 (1.00) |
+| 0.3.7-R3-1 | `0xAD810` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8940 (1.00), 0.3.7-R2 0xA8B10 (1.00), 0.3.7-R4 0xAE0B0 (1.00), 0.3.7-R5 0xAE0A0 (1.00), 0.3.DL 0xADCA0 (1.00) |
+| 0.3.7-R4 | `0xAE0B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE0A0 (identical code at the same place between matched neighbours); start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8940 (1.00), 0.3.7-R2 0xA8B10 (1.00), 0.3.7-R3 0xAD7D0 (1.00), 0.3.7-R3-1 0xAD810 (1.00), 0.3.7-R5 0xAE0A0 (1.00), 0.3.DL 0xADCA0 (1.00) |
+| 0.3.7-R5 | `0xAE0A0` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8940 (1.00), 0.3.7-R2 0xA8B10 (1.00), 0.3.7-R3 0xAD7D0 (1.00), 0.3.7-R3-1 0xAD810 (1.00), 0.3.DL 0xADCA0 (1.00) |
+| 0.3.DL | `0xADCA0` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8940 (1.00), 0.3.7-R2 0xA8B10 (1.00), 0.3.7-R3 0xAD7D0 (1.00), 0.3.7-R3-1 0xAD810 (1.00), 0.3.7-R4 0xAE0B0 (1.00), 0.3.7-R5 0xAE0A0 (1.00) |
+
+### `CPed::SetFightingStyle`
+
+CPed::SetFightingStyle. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nStyle)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8970` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAD800 (1.00), 0.3.7-R3-1 0xAD840 (1.00), 0.3.7-R4 0xAE0E0 (1.00), 0.3.7-R5 0xAE0D0 (1.00), 0.3.DL 0xADCD0 (1.00) |
+| 0.3.7-R2 | `0xA8B40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8970 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8970 (1.00), 0.3.7-R3 0xAD800 (1.00), 0.3.7-R3-1 0xAD840 (1.00), 0.3.7-R4 0xAE0E0 (1.00), 0.3.7-R5 0xAE0D0 (1.00), 0.3.DL 0xADCD0 (1.00) |
+| 0.3.7-R3 | `0xAD800` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD840 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8970 (1.00), 0.3.7-R2 0xA8B40 (1.00), 0.3.7-R3-1 0xAD840 (1.00), 0.3.7-R4 0xAE0E0 (1.00), 0.3.7-R5 0xAE0D0 (1.00), 0.3.DL 0xADCD0 (1.00) |
+| 0.3.7-R3-1 | `0xAD840` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8970 (1.00), 0.3.7-R2 0xA8B40 (1.00), 0.3.7-R4 0xAE0E0 (1.00), 0.3.7-R5 0xAE0D0 (1.00), 0.3.DL 0xADCD0 (1.00) |
+| 0.3.7-R4 | `0xAE0E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE0D0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8970 (1.00), 0.3.7-R2 0xA8B40 (1.00), 0.3.7-R3 0xAD800 (1.00), 0.3.7-R3-1 0xAD840 (1.00), 0.3.7-R5 0xAE0D0 (1.00), 0.3.DL 0xADCD0 (1.00) |
+| 0.3.7-R5 | `0xAE0D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8970 (1.00), 0.3.7-R2 0xA8B40 (1.00), 0.3.7-R3 0xAD800 (1.00), 0.3.7-R3-1 0xAD840 (1.00), 0.3.DL 0xADCD0 (1.00) |
+| 0.3.DL | `0xADCD0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8970 (1.00), 0.3.7-R2 0xA8B40 (1.00), 0.3.7-R3 0xAD800 (1.00), 0.3.7-R3-1 0xAD840 (1.00), 0.3.7-R4 0xAE0E0 (1.00), 0.3.7-R5 0xAE0D0 (1.00) |
+
+### `CPed::StartUrinating`
+
+CPed::StartUrinating. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA89A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD830 (1.00), 0.3.7-R3-1 0xAD870 (1.00), 0.3.7-R4 0xAE110 (1.00), 0.3.7-R5 0xAE100 (1.00), 0.3.DL 0xADD00 (1.00) |
+| 0.3.7-R2 | `0xA8B70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA89A0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA89A0 (1.00), 0.3.7-R3 0xAD830 (1.00), 0.3.7-R3-1 0xAD870 (1.00), 0.3.7-R4 0xAE110 (1.00), 0.3.7-R5 0xAE100 (1.00), 0.3.DL 0xADD00 (1.00) |
+| 0.3.7-R3 | `0xAD830` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD870 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA89A0 (1.00), 0.3.7-R2 0xA8B70 (1.00), 0.3.7-R3-1 0xAD870 (1.00), 0.3.7-R4 0xAE110 (1.00), 0.3.7-R5 0xAE100 (1.00), 0.3.DL 0xADD00 (1.00) |
+| 0.3.7-R3-1 | `0xAD870` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA89A0 (1.00), 0.3.7-R2 0xA8B70 (1.00), 0.3.7-R4 0xAE110 (1.00), 0.3.7-R5 0xAE100 (1.00), 0.3.DL 0xADD00 (1.00) |
+| 0.3.7-R4 | `0xAE110` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE100 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA89A0 (1.00), 0.3.7-R2 0xA8B70 (1.00), 0.3.7-R3 0xAD830 (1.00), 0.3.7-R3-1 0xAD870 (1.00), 0.3.7-R5 0xAE100 (1.00), 0.3.DL 0xADD00 (1.00) |
+| 0.3.7-R5 | `0xAE100` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA89A0 (1.00), 0.3.7-R2 0xA8B70 (1.00), 0.3.7-R3 0xAD830 (1.00), 0.3.7-R3-1 0xAD870 (1.00), 0.3.DL 0xADD00 (1.00) |
+| 0.3.DL | `0xADD00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA89A0 (1.00), 0.3.7-R2 0xA8B70 (1.00), 0.3.7-R3 0xAD830 (1.00), 0.3.7-R3-1 0xAD870 (1.00), 0.3.7-R4 0xAE110 (1.00), 0.3.7-R5 0xAE100 (1.00) |
+
+### `CPed::StopUrinating`
+
+CPed::StopUrinating. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8A80` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD910 (1.00), 0.3.7-R3-1 0xAD950 (1.00), 0.3.7-R4 0xAE1F0 (1.00), 0.3.7-R5 0xAE1E0 (1.00), 0.3.DL 0xADDE0 (1.00) |
+| 0.3.7-R2 | `0xA8C50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8A80 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8A80 (1.00), 0.3.7-R3 0xAD910 (1.00), 0.3.7-R3-1 0xAD950 (1.00), 0.3.7-R4 0xAE1F0 (1.00), 0.3.7-R5 0xAE1E0 (1.00), 0.3.DL 0xADDE0 (1.00) |
+| 0.3.7-R3 | `0xAD910` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD950 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8A80 (1.00), 0.3.7-R2 0xA8C50 (1.00), 0.3.7-R3-1 0xAD950 (1.00), 0.3.7-R4 0xAE1F0 (1.00), 0.3.7-R5 0xAE1E0 (1.00), 0.3.DL 0xADDE0 (1.00) |
+| 0.3.7-R3-1 | `0xAD950` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8A80 (1.00), 0.3.7-R2 0xA8C50 (1.00), 0.3.7-R4 0xAE1F0 (1.00), 0.3.7-R5 0xAE1E0 (1.00), 0.3.DL 0xADDE0 (1.00) |
+| 0.3.7-R4 | `0xAE1F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE1E0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8A80 (1.00), 0.3.7-R2 0xA8C50 (1.00), 0.3.7-R3 0xAD910 (1.00), 0.3.7-R3-1 0xAD950 (1.00), 0.3.7-R5 0xAE1E0 (1.00), 0.3.DL 0xADDE0 (1.00) |
+| 0.3.7-R5 | `0xAE1E0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8A80 (1.00), 0.3.7-R2 0xA8C50 (1.00), 0.3.7-R3 0xAD910 (1.00), 0.3.7-R3-1 0xAD950 (1.00), 0.3.DL 0xADDE0 (1.00) |
+| 0.3.DL | `0xADDE0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8A80 (1.00), 0.3.7-R2 0xA8C50 (1.00), 0.3.7-R3 0xAD910 (1.00), 0.3.7-R3-1 0xAD950 (1.00), 0.3.7-R4 0xAE1F0 (1.00), 0.3.7-R5 0xAE1E0 (1.00) |
+
+### `CPed::DoesUrinating`
+
+CPed::DoesUrinating. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8B00` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD990 (1.00), 0.3.7-R3-1 0xAD9D0 (1.00), 0.3.7-R4 0xAE270 (1.00), 0.3.7-R5 0xAE260 (1.00), 0.3.DL 0xADE60 (1.00) |
+| 0.3.7-R2 | `0xA8CD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8B00 (identical code at the same place between matched neighbours); start (7 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B00 (1.00), 0.3.7-R3 0xAD990 (1.00), 0.3.7-R3-1 0xAD9D0 (1.00), 0.3.7-R4 0xAE270 (1.00), 0.3.7-R5 0xAE260 (1.00), 0.3.DL 0xADE60 (1.00) |
+| 0.3.7-R3 | `0xAD990` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD9D0 (identical code at the same place between matched neighbours); start (7 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B00 (1.00), 0.3.7-R2 0xA8CD0 (1.00), 0.3.7-R3-1 0xAD9D0 (1.00), 0.3.7-R4 0xAE270 (1.00), 0.3.7-R5 0xAE260 (1.00), 0.3.DL 0xADE60 (1.00) |
+| 0.3.7-R3-1 | `0xAD9D0` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B00 (1.00), 0.3.7-R2 0xA8CD0 (1.00), 0.3.7-R4 0xAE270 (1.00), 0.3.7-R5 0xAE260 (1.00), 0.3.DL 0xADE60 (1.00) |
+| 0.3.7-R4 | `0xAE270` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE260 (identical code at the same place between matched neighbours); start (7 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B00 (1.00), 0.3.7-R2 0xA8CD0 (1.00), 0.3.7-R3 0xAD990 (1.00), 0.3.7-R3-1 0xAD9D0 (1.00), 0.3.7-R5 0xAE260 (1.00), 0.3.DL 0xADE60 (1.00) |
+| 0.3.7-R5 | `0xAE260` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B00 (1.00), 0.3.7-R2 0xA8CD0 (1.00), 0.3.7-R3 0xAD990 (1.00), 0.3.7-R3-1 0xAD9D0 (1.00), 0.3.DL 0xADE60 (1.00) |
+| 0.3.DL | `0xADE60` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B00 (1.00), 0.3.7-R2 0xA8CD0 (1.00), 0.3.7-R3 0xAD990 (1.00), 0.3.7-R3-1 0xAD9D0 (1.00), 0.3.7-R4 0xAE270 (1.00), 0.3.7-R5 0xAE260 (1.00) |
+
+### `CPed::GetBonePosition`
+
+CPed::GetBonePosition. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nBone, CVector* pPosition)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8D20` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADBF0 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R3 0xADBB0 (1.00): 0.3.7-R3 code is as close to an unmapped function at 0xA8D70; look-alike code; identity not settled |
+| 0.3.7-R2 | `0xA8EF0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8D20 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8D20 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xA8F40; look-alike code; identity not settled |
+| 0.3.7-R3 | `0xADBB0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADBF0 (similarity 1.00); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8D20 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xADC00; look-alike code; identity not settled |
+| 0.3.7-R3-1 | `0xADBF0` | likely | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); similar to 4 more build(s) but not distinctly, e.g. 0.3.7-R2 0xA8EF0 (1.00): 0.3.7-R2 code is as close to an unmapped function at 0xADC40; calls other gta_sa.exe functions than 0.3.7-R1 0xA8D70; look-alike code; identity not settled |
+| 0.3.7-R4 | `0xAE490` | likely | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE480 (identical code at the same place between matched neighbours); start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8D20 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xAE4E0; look-alike code; identity not settled |
+| 0.3.7-R5 | `0xAE480` | likely | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); similar to 5 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8D20 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xAE4D0; look-alike code; identity not settled |
+| 0.3.DL | `0xAE080` | likely | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA8D20 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xAE0D0; look-alike code; identity not settled |
+
+### `CPed::SetKeys`
+
+CPed::SetKeys. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, short controllerState, short sLeftStickX, short sLeftStickY)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA9BE0` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R3 0xAEA70 (1.00), 0.3.7-R3-1 0xAEAB0 (1.00), 0.3.7-R4 0xAF350 (1.00), 0.3.7-R5 0xAF340 (1.00), 0.3.DL 0xAEF40 (1.00) |
+| 0.3.7-R2 | `0xA9DB0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA9BE0 (identical code at the same place between matched neighbours); start (8 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); similar to 6 more build(s) but not distinctly, e.g. 0.3.7-R1 0xA9BE0 (1.00): 0.3.7-R1 code is as close to an unmapped function at 0xA9DB4; look-alike code; identity not settled |
+| 0.3.7-R3 | `0xAEA70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAEAB0 (similarity 1.00); start (8 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0xA9BE0 (1.00), 0.3.7-R2 0xA9DB0 (1.00), 0.3.7-R3-1 0xAEAB0 (1.00), 0.3.7-R4 0xAF350 (1.00), 0.3.7-R5 0xAF340 (1.00), 0.3.DL 0xAEF40 (1.00) |
+| 0.3.7-R3-1 | `0xAEAB0` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0xA9BE0 (1.00), 0.3.7-R2 0xA9DB0 (1.00), 0.3.7-R4 0xAF350 (1.00), 0.3.7-R5 0xAF340 (1.00), 0.3.DL 0xAEF40 (1.00) |
+| 0.3.7-R4 | `0xAF350` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAF340 (similarity 1.00); start (8 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0xA9BE0 (1.00), 0.3.7-R2 0xA9DB0 (1.00), 0.3.7-R3 0xAEA70 (1.00), 0.3.7-R3-1 0xAEAB0 (1.00), 0.3.7-R5 0xAF340 (1.00), 0.3.DL 0xAEF40 (1.00) |
+| 0.3.7-R5 | `0xAF340` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0xA9BE0 (1.00), 0.3.7-R2 0xA9DB0 (1.00), 0.3.7-R3 0xAEA70 (1.00), 0.3.7-R3-1 0xAEAB0 (1.00), 0.3.DL 0xAEF40 (1.00) |
+| 0.3.DL | `0xAEF40` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding); ret 0xC matches 3 stack arg(s); same code as 0.3.7-R1 0xA9BE0 (1.00), 0.3.7-R2 0xA9DB0 (1.00), 0.3.7-R3 0xAEA70 (1.00), 0.3.7-R3-1 0xAEAB0 (1.00), 0.3.7-R4 0xAF350 (1.00), 0.3.7-R5 0xAF340 (1.00) |
+
+### `CPed::CreateArrow`
+
+CPed::CreateArrow. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nColor)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAA000` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAEE60 (1.00), 0.3.7-R3-1 0xAEEA0 (1.00), 0.3.7-R4 0xAF740 (1.00), 0.3.7-R5 0xAF730 (1.00), 0.3.DL 0xAF330 (1.00) |
+| 0.3.7-R2 | `0xAA1D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAA000 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA000 (1.00), 0.3.7-R3 0xAEE60 (1.00), 0.3.7-R3-1 0xAEEA0 (1.00), 0.3.7-R4 0xAF740 (1.00), 0.3.7-R5 0xAF730 (1.00), 0.3.DL 0xAF330 (1.00) |
+| 0.3.7-R3 | `0xAEE60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAEEA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA000 (1.00), 0.3.7-R2 0xAA1D0 (1.00), 0.3.7-R3-1 0xAEEA0 (1.00), 0.3.7-R4 0xAF740 (1.00), 0.3.7-R5 0xAF730 (1.00), 0.3.DL 0xAF330 (1.00) |
+| 0.3.7-R3-1 | `0xAEEA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA000 (1.00), 0.3.7-R2 0xAA1D0 (1.00), 0.3.7-R4 0xAF740 (1.00), 0.3.7-R5 0xAF730 (1.00), 0.3.DL 0xAF330 (1.00) |
+| 0.3.7-R4 | `0xAF740` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAF730 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA000 (1.00), 0.3.7-R2 0xAA1D0 (1.00), 0.3.7-R3 0xAEE60 (1.00), 0.3.7-R3-1 0xAEEA0 (1.00), 0.3.7-R5 0xAF730 (1.00), 0.3.DL 0xAF330 (1.00) |
+| 0.3.7-R5 | `0xAF730` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA000 (1.00), 0.3.7-R2 0xAA1D0 (1.00), 0.3.7-R3 0xAEE60 (1.00), 0.3.7-R3-1 0xAEEA0 (1.00), 0.3.DL 0xAF330 (1.00) |
+| 0.3.DL | `0xAF330` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA000 (1.00), 0.3.7-R2 0xAA1D0 (1.00), 0.3.7-R3 0xAEE60 (1.00), 0.3.7-R3-1 0xAEEA0 (1.00), 0.3.7-R4 0xAF740 (1.00), 0.3.7-R5 0xAF730 (1.00) |
+
+### `CPed::GiveWeapon`
+
+CPed::GiveWeapon. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nWeapon, int nAmmo)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAA060` | verified | call-pattern | sampapi | auto: start (9 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.DL 0xAF390 (1.00) |
+| 0.3.7-R2 | `0xAA230` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAA060 (similarity 1.00); start (9 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.7-R5 0xAF790 (1.00), 0.3.DL 0xAF390 (1.00) |
+| 0.3.7-R3 | `0xAEEC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAEF00 (similarity 1.00); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.7-R5 0xAF790 (1.00), 0.3.DL 0xAF390 (1.00) |
+| 0.3.7-R3-1 | `0xAEF00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAA060 (identical code at the same place between matched neighbours); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.7-R5 0xAF790 (1.00) |
+| 0.3.7-R4 | `0xAF7A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAF790 (similarity 1.00); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.7-R5 0xAF790 (1.00), 0.3.DL 0xAF390 (1.00) |
+| 0.3.7-R5 | `0xAF790` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAA060 (identical code at the same place between matched neighbours); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.DL 0xAF390 (1.00) |
+| 0.3.DL | `0xAF390` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAEF00 (identical code at the same place between matched neighbours); start (10 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA060 (1.00), 0.3.7-R2 0xAA230 (1.00), 0.3.7-R3 0xAEEC0 (1.00), 0.3.7-R3-1 0xAEF00 (1.00), 0.3.7-R4 0xAF7A0 (1.00), 0.3.7-R5 0xAF790 (1.00) |
+
+### `CPed::Kill`
+
+CPed::Kill. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAA8A0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAF700 (1.00), 0.3.7-R3-1 0xAF740 (1.00), 0.3.7-R4 0xAFFE0 (1.00), 0.3.7-R5 0xAFFD0 (1.00), 0.3.DL 0xAFBD0 (1.00) |
+| 0.3.7-R2 | `0xAAA70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAA8A0 (identical code at the same place between matched neighbours); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA8A0 (1.00), 0.3.7-R3 0xAF700 (1.00), 0.3.7-R3-1 0xAF740 (1.00), 0.3.7-R4 0xAFFE0 (1.00), 0.3.7-R5 0xAFFD0 (1.00), 0.3.DL 0xAFBD0 (1.00) |
+| 0.3.7-R3 | `0xAF700` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAF740 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA8A0 (1.00), 0.3.7-R2 0xAAA70 (1.00), 0.3.7-R3-1 0xAF740 (1.00), 0.3.7-R4 0xAFFE0 (1.00), 0.3.7-R5 0xAFFD0 (1.00), 0.3.DL 0xAFBD0 (1.00) |
+| 0.3.7-R3-1 | `0xAF740` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA8A0 (1.00), 0.3.7-R2 0xAAA70 (1.00), 0.3.7-R4 0xAFFE0 (1.00), 0.3.7-R5 0xAFFD0 (1.00), 0.3.DL 0xAFBD0 (1.00) |
+| 0.3.7-R4 | `0xAFFE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAFFD0 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA8A0 (1.00), 0.3.7-R2 0xAAA70 (1.00), 0.3.7-R3 0xAF700 (1.00), 0.3.7-R3-1 0xAF740 (1.00), 0.3.7-R5 0xAFFD0 (1.00), 0.3.DL 0xAFBD0 (1.00) |
+| 0.3.7-R5 | `0xAFFD0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA8A0 (1.00), 0.3.7-R2 0xAAA70 (1.00), 0.3.7-R3 0xAF700 (1.00), 0.3.7-R3-1 0xAF740 (1.00), 0.3.DL 0xAFBD0 (1.00) |
+| 0.3.DL | `0xAFBD0` | verified | call-pattern | sampapi | auto: start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA8A0 (1.00), 0.3.7-R2 0xAAA70 (1.00), 0.3.7-R3 0xAF700 (1.00), 0.3.7-R3-1 0xAF740 (1.00), 0.3.7-R4 0xAFFE0 (1.00), 0.3.7-R5 0xAFFD0 (1.00) |
+
+### `CPed::GiveStuff`
+
+CPed::GiveStuff. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nType)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAABA0` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAFA00 (1.00), 0.3.7-R3-1 0xAFA40 (1.00), 0.3.7-R4 0xB02E0 (1.00), 0.3.7-R5 0xB02D0 (1.00), 0.3.DL 0xAFED0 (1.00) |
+| 0.3.7-R2 | `0xAAD70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAABA0 (similarity 1.00); start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAABA0 (1.00), 0.3.7-R3 0xAFA00 (1.00), 0.3.7-R3-1 0xAFA40 (1.00), 0.3.7-R4 0xB02E0 (1.00), 0.3.7-R5 0xB02D0 (1.00), 0.3.DL 0xAFED0 (1.00) |
+| 0.3.7-R3 | `0xAFA00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAFA40 (similarity 1.00); start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAABA0 (1.00), 0.3.7-R2 0xAAD70 (1.00), 0.3.7-R3-1 0xAFA40 (1.00), 0.3.7-R4 0xB02E0 (1.00), 0.3.7-R5 0xB02D0 (1.00), 0.3.DL 0xAFED0 (1.00) |
+| 0.3.7-R3-1 | `0xAFA40` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAABA0 (1.00), 0.3.7-R2 0xAAD70 (1.00), 0.3.7-R4 0xB02E0 (1.00), 0.3.7-R5 0xB02D0 (1.00), 0.3.DL 0xAFED0 (1.00) |
+| 0.3.7-R4 | `0xB02E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB02D0 (similarity 1.00); start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAABA0 (1.00), 0.3.7-R2 0xAAD70 (1.00), 0.3.7-R3 0xAFA00 (1.00), 0.3.7-R3-1 0xAFA40 (1.00), 0.3.7-R5 0xB02D0 (1.00), 0.3.DL 0xAFED0 (1.00) |
+| 0.3.7-R5 | `0xB02D0` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAABA0 (1.00), 0.3.7-R2 0xAAD70 (1.00), 0.3.7-R3 0xAFA00 (1.00), 0.3.7-R3-1 0xAFA40 (1.00), 0.3.DL 0xAFED0 (1.00) |
+| 0.3.DL | `0xAFED0` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAABA0 (1.00), 0.3.7-R2 0xAAD70 (1.00), 0.3.7-R3 0xAFA00 (1.00), 0.3.7-R3-1 0xAFA40 (1.00), 0.3.7-R4 0xB02E0 (1.00), 0.3.7-R5 0xB02D0 (1.00) |
+
+### `CPed::GetKeys`
+
+CPed::GetKeys. (Imported from SAMP-API; description pending.)
+
+Signature: `short __thiscall(CPed* this, short* pLeftStickX, short* pLeftStickY)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA9E70` | likely | xref | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s) |
+| 0.3.7-R2 | `0xAA040` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA9E70 (similarity 1.00); start (8 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xA9E70 (1.00) |
+| 0.3.7-R3 | `0xAED00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAED40 (similarity 1.00); start (8 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3-1 0xAED40 (1.00), 0.3.7-R4 0xAF5E0 (1.00), 0.3.7-R5 0xAF5D0 (1.00), 0.3.DL 0xAF1D0 (1.00) |
+| 0.3.7-R3-1 | `0xAED40` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R4 0xAF5E0 (1.00), 0.3.7-R5 0xAF5D0 (1.00), 0.3.DL 0xAF1D0 (1.00) |
+| 0.3.7-R4 | `0xAF5E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAF5D0 (similarity 1.00); start (8 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xAED00 (1.00), 0.3.7-R3-1 0xAED40 (1.00), 0.3.7-R5 0xAF5D0 (1.00), 0.3.DL 0xAF1D0 (1.00) |
+| 0.3.7-R5 | `0xAF5D0` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xAED00 (1.00), 0.3.7-R3-1 0xAED40 (1.00), 0.3.DL 0xAF1D0 (1.00) |
+| 0.3.DL | `0xAF1D0` | verified | call-pattern | sampapi | auto: start (8 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xAED00 (1.00), 0.3.7-R3-1 0xAED40 (1.00), 0.3.7-R4 0xAF5E0 (1.00), 0.3.7-R5 0xAF5D0 (1.00) |
+
+### `CPed::IsInVehicle`
+
+CPed::IsInVehicle. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6730` | verified | call-pattern | sampapi | auto: start (39 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.DL 0xABA90 (1.00) |
+| 0.3.7-R2 | `0xA6900` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6730 (similarity 1.00); start (40 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.7-R5 0xABE70 (1.00), 0.3.DL 0xABA90 (1.00) |
+| 0.3.7-R3 | `0xAB5A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB5E0 (similarity 1.00); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.7-R5 0xABE70 (1.00), 0.3.DL 0xABA90 (1.00) |
+| 0.3.7-R3-1 | `0xAB5E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6730 (identical code at the same place between matched neighbours); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.7-R5 0xABE70 (1.00) |
+| 0.3.7-R4 | `0xABE80` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABE70 (identical code at the same place between matched neighbours); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.7-R5 0xABE70 (1.00), 0.3.DL 0xABA90 (1.00) |
+| 0.3.7-R5 | `0xABE70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6730 (identical code at the same place between matched neighbours); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.DL 0xABA90 (1.00) |
+| 0.3.DL | `0xABA90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB5E0 (identical code at the same place between matched neighbours); start (43 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6730 (1.00), 0.3.7-R2 0xA6900 (1.00), 0.3.7-R3 0xAB5A0 (1.00), 0.3.7-R3-1 0xAB5E0 (1.00), 0.3.7-R4 0xABE80 (1.00), 0.3.7-R5 0xABE70 (1.00) |
+
+### `CPed::Destroy`
+
+CPed::Destroy. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAB840` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xB06D0 (1.00), 0.3.7-R3-1 0xB0710 (1.00), 0.3.7-R4 0xB0FB0 (1.00), 0.3.7-R5 0xB0FA0 (1.00), 0.3.DL 0xB0BA0 (1.00) |
+| 0.3.7-R2 | `0xABA10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAB840 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB840 (1.00), 0.3.7-R3 0xB06D0 (1.00), 0.3.7-R3-1 0xB0710 (1.00), 0.3.7-R4 0xB0FB0 (1.00), 0.3.7-R5 0xB0FA0 (1.00), 0.3.DL 0xB0BA0 (1.00) |
+| 0.3.7-R3 | `0xB06D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB0710 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB840 (1.00), 0.3.7-R2 0xABA10 (1.00), 0.3.7-R3-1 0xB0710 (1.00), 0.3.7-R4 0xB0FB0 (1.00), 0.3.7-R5 0xB0FA0 (1.00), 0.3.DL 0xB0BA0 (1.00) |
+| 0.3.7-R3-1 | `0xB0710` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB840 (1.00), 0.3.7-R2 0xABA10 (1.00), 0.3.7-R4 0xB0FB0 (1.00), 0.3.7-R5 0xB0FA0 (1.00), 0.3.DL 0xB0BA0 (1.00) |
+| 0.3.7-R4 | `0xB0FB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB0FA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB840 (1.00), 0.3.7-R2 0xABA10 (1.00), 0.3.7-R3 0xB06D0 (1.00), 0.3.7-R3-1 0xB0710 (1.00), 0.3.7-R5 0xB0FA0 (1.00), 0.3.DL 0xB0BA0 (1.00) |
+| 0.3.7-R5 | `0xB0FA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB840 (1.00), 0.3.7-R2 0xABA10 (1.00), 0.3.7-R3 0xB06D0 (1.00), 0.3.7-R3-1 0xB0710 (1.00), 0.3.DL 0xB0BA0 (1.00) |
+| 0.3.DL | `0xB0BA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB840 (1.00), 0.3.7-R2 0xABA10 (1.00), 0.3.7-R3 0xB06D0 (1.00), 0.3.7-R3-1 0xB0710 (1.00), 0.3.7-R4 0xB0FB0 (1.00), 0.3.7-R5 0xB0FA0 (1.00) |
+
+### `CPed::ApplyCommandTask`
+
+CPed::ApplyCommandTask. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, const char* szName, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8870` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 10 stack arg(s); same code as 0.3.7-R3 0xAD700 (1.00), 0.3.7-R3-1 0xAD740 (1.00), 0.3.7-R4 0xADFE0 (1.00), 0.3.7-R5 0xADFD0 (1.00), 0.3.DL 0xADBD0 (1.00) |
+| 0.3.7-R2 | `0xA8A40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8870 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 10 stack arg(s); same code as 0.3.7-R1 0xA8870 (1.00), 0.3.7-R3 0xAD700 (1.00), 0.3.7-R3-1 0xAD740 (1.00), 0.3.7-R4 0xADFE0 (1.00), 0.3.7-R5 0xADFD0 (1.00), 0.3.DL 0xADBD0 (1.00) |
+| 0.3.7-R3 | `0xAD700` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD740 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 10 stack arg(s); same code as 0.3.7-R1 0xA8870 (1.00), 0.3.7-R2 0xA8A40 (1.00), 0.3.7-R3-1 0xAD740 (1.00), 0.3.7-R4 0xADFE0 (1.00), 0.3.7-R5 0xADFD0 (1.00), 0.3.DL 0xADBD0 (1.00) |
+| 0.3.7-R3-1 | `0xAD740` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 10 stack arg(s); same code as 0.3.7-R1 0xA8870 (1.00), 0.3.7-R2 0xA8A40 (1.00), 0.3.7-R4 0xADFE0 (1.00), 0.3.7-R5 0xADFD0 (1.00), 0.3.DL 0xADBD0 (1.00) |
+| 0.3.7-R4 | `0xADFE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADFD0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 10 stack arg(s); same code as 0.3.7-R1 0xA8870 (1.00), 0.3.7-R2 0xA8A40 (1.00), 0.3.7-R3 0xAD700 (1.00), 0.3.7-R3-1 0xAD740 (1.00), 0.3.7-R5 0xADFD0 (1.00), 0.3.DL 0xADBD0 (1.00) |
+| 0.3.7-R5 | `0xADFD0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 10 stack arg(s); same code as 0.3.7-R1 0xA8870 (1.00), 0.3.7-R2 0xA8A40 (1.00), 0.3.7-R3 0xAD700 (1.00), 0.3.7-R3-1 0xAD740 (1.00), 0.3.DL 0xADBD0 (1.00) |
+| 0.3.DL | `0xADBD0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x28 matches 10 stack arg(s); same code as 0.3.7-R1 0xA8870 (1.00), 0.3.7-R2 0xA8A40 (1.00), 0.3.7-R3 0xAD700 (1.00), 0.3.7-R3-1 0xAD740 (1.00), 0.3.7-R4 0xADFE0 (1.00), 0.3.7-R5 0xADFD0 (1.00) |
+
+### `CPed::GetCurrentWeaponSlot`
+
+CPed::GetCurrentWeaponSlot. (Imported from SAMP-API; description pending.)
+
+Signature: `CWeapon* __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6A00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB870 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.DL 0xABD60 (1.00) |
+| 0.3.7-R2 | `0xA6BD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6A00 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R3 0xAB870 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.7-R5 0xAC140 (1.00), 0.3.DL 0xABD60 (1.00) |
+| 0.3.7-R3 | `0xAB870` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB8B0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.7-R5 0xAC140 (1.00), 0.3.DL 0xABD60 (1.00) |
+| 0.3.7-R3-1 | `0xAB8B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6A00 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.7-R5 0xAC140 (1.00) |
+| 0.3.7-R4 | `0xAC150` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC140 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R3 0xAB870 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.7-R5 0xAC140 (1.00), 0.3.DL 0xABD60 (1.00) |
+| 0.3.7-R5 | `0xAC140` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6A00 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R3 0xAB870 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.DL 0xABD60 (1.00) |
+| 0.3.DL | `0xABD60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB8B0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A00 (1.00), 0.3.7-R2 0xA6BD0 (1.00), 0.3.7-R3 0xAB870 (1.00), 0.3.7-R3-1 0xAB8B0 (1.00), 0.3.7-R4 0xAC150 (1.00), 0.3.7-R5 0xAC140 (1.00) |
+
+### `CPed::SetCameraExtZoomAndAspectRatio`
+
+CPed::SetCameraExtZoomAndAspectRatio. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, float fExtZoom, float fAspectRatio)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x10E60` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0x13F90 (1.00), 0.3.7-R3-1 0x13F90 (1.00), 0.3.7-R4 0x14310 (1.00), 0.3.7-R5 0x14360 (1.00), 0.3.DL 0x14200 (1.00) |
+| 0.3.7-R2 | `0x10F00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x10E60 (similarity 1.00); start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10E60 (1.00), 0.3.7-R3 0x13F90 (1.00), 0.3.7-R3-1 0x13F90 (1.00), 0.3.7-R4 0x14310 (1.00), 0.3.7-R5 0x14360 (1.00), 0.3.DL 0x14200 (1.00) |
+| 0.3.7-R3 | `0x13F90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x13F90 (similarity 1.00); start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10E60 (1.00), 0.3.7-R2 0x10F00 (1.00), 0.3.7-R3-1 0x13F90 (1.00), 0.3.7-R4 0x14310 (1.00), 0.3.7-R5 0x14360 (1.00), 0.3.DL 0x14200 (1.00) |
+| 0.3.7-R3-1 | `0x13F90` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10E60 (1.00), 0.3.7-R2 0x10F00 (1.00), 0.3.7-R4 0x14310 (1.00), 0.3.7-R5 0x14360 (1.00), 0.3.DL 0x14200 (1.00) |
+| 0.3.7-R4 | `0x14310` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x14360 (similarity 1.00); start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10E60 (1.00), 0.3.7-R2 0x10F00 (1.00), 0.3.7-R3 0x13F90 (1.00), 0.3.7-R3-1 0x13F90 (1.00), 0.3.7-R5 0x14360 (1.00), 0.3.DL 0x14200 (1.00) |
+| 0.3.7-R5 | `0x14360` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10E60 (1.00), 0.3.7-R2 0x10F00 (1.00), 0.3.7-R3 0x13F90 (1.00), 0.3.7-R3-1 0x13F90 (1.00), 0.3.DL 0x14200 (1.00) |
+| 0.3.DL | `0x14200` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0x10E60 (1.00), 0.3.7-R2 0x10F00 (1.00), 0.3.7-R3 0x13F90 (1.00), 0.3.7-R3-1 0x13F90 (1.00), 0.3.7-R4 0x14310 (1.00), 0.3.7-R5 0x14360 (1.00) |
+
+### `CPed::HasAccessory`
+
+CPed::HasAccessory. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA96D0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAE560 (1.00), 0.3.7-R3-1 0xAE5A0 (1.00), 0.3.7-R4 0xAEE40 (1.00), 0.3.7-R5 0xAEE30 (1.00), 0.3.DL 0xAEA30 (1.00) |
+| 0.3.7-R2 | `0xA98A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA96D0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA96D0 (1.00), 0.3.7-R3 0xAE560 (1.00), 0.3.7-R3-1 0xAE5A0 (1.00), 0.3.7-R4 0xAEE40 (1.00), 0.3.7-R5 0xAEE30 (1.00), 0.3.DL 0xAEA30 (1.00) |
+| 0.3.7-R3 | `0xAE560` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAE5A0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA96D0 (1.00), 0.3.7-R2 0xA98A0 (1.00), 0.3.7-R3-1 0xAE5A0 (1.00), 0.3.7-R4 0xAEE40 (1.00), 0.3.7-R5 0xAEE30 (1.00), 0.3.DL 0xAEA30 (1.00) |
+| 0.3.7-R3-1 | `0xAE5A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA96D0 (1.00), 0.3.7-R2 0xA98A0 (1.00), 0.3.7-R4 0xAEE40 (1.00), 0.3.7-R5 0xAEE30 (1.00), 0.3.DL 0xAEA30 (1.00) |
+| 0.3.7-R4 | `0xAEE40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAEE30 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA96D0 (1.00), 0.3.7-R2 0xA98A0 (1.00), 0.3.7-R3 0xAE560 (1.00), 0.3.7-R3-1 0xAE5A0 (1.00), 0.3.7-R5 0xAEE30 (1.00), 0.3.DL 0xAEA30 (1.00) |
+| 0.3.7-R5 | `0xAEE30` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA96D0 (1.00), 0.3.7-R2 0xA98A0 (1.00), 0.3.7-R3 0xAE560 (1.00), 0.3.7-R3-1 0xAE5A0 (1.00), 0.3.DL 0xAEA30 (1.00) |
+| 0.3.DL | `0xAEA30` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA96D0 (1.00), 0.3.7-R2 0xA98A0 (1.00), 0.3.7-R3 0xAE560 (1.00), 0.3.7-R3-1 0xAE5A0 (1.00), 0.3.7-R4 0xAEE40 (1.00), 0.3.7-R5 0xAEE30 (1.00) |
+
+### `CPed::DeleteAccessory`
+
+CPed::DeleteAccessory. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nSlot)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA96F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAE580 (1.00), 0.3.7-R3-1 0xAE5C0 (1.00), 0.3.7-R4 0xAEE60 (1.00), 0.3.7-R5 0xAEE50 (1.00), 0.3.DL 0xAEA50 (1.00) |
+| 0.3.7-R2 | `0xA98C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA96F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA96F0 (1.00), 0.3.7-R3 0xAE580 (1.00), 0.3.7-R3-1 0xAE5C0 (1.00), 0.3.7-R4 0xAEE60 (1.00), 0.3.7-R5 0xAEE50 (1.00), 0.3.DL 0xAEA50 (1.00) |
+| 0.3.7-R3 | `0xAE580` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAE5C0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA96F0 (1.00), 0.3.7-R2 0xA98C0 (1.00), 0.3.7-R3-1 0xAE5C0 (1.00), 0.3.7-R4 0xAEE60 (1.00), 0.3.7-R5 0xAEE50 (1.00), 0.3.DL 0xAEA50 (1.00) |
+| 0.3.7-R3-1 | `0xAE5C0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA96F0 (1.00), 0.3.7-R2 0xA98C0 (1.00), 0.3.7-R4 0xAEE60 (1.00), 0.3.7-R5 0xAEE50 (1.00), 0.3.DL 0xAEA50 (1.00) |
+| 0.3.7-R4 | `0xAEE60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAEE50 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA96F0 (1.00), 0.3.7-R2 0xA98C0 (1.00), 0.3.7-R3 0xAE580 (1.00), 0.3.7-R3-1 0xAE5C0 (1.00), 0.3.7-R5 0xAEE50 (1.00), 0.3.DL 0xAEA50 (1.00) |
+| 0.3.7-R5 | `0xAEE50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA96F0 (1.00), 0.3.7-R2 0xA98C0 (1.00), 0.3.7-R3 0xAE580 (1.00), 0.3.7-R3-1 0xAE5C0 (1.00), 0.3.DL 0xAEA50 (1.00) |
+| 0.3.DL | `0xAEA50` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA96F0 (1.00), 0.3.7-R2 0xA98C0 (1.00), 0.3.7-R3 0xAE580 (1.00), 0.3.7-R3-1 0xAE5C0 (1.00), 0.3.7-R4 0xAEE60 (1.00), 0.3.7-R5 0xAEE50 (1.00) |
+
+### `CPed::GetAccessoryState`
+
+CPed::GetAccessoryState. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this, int nSlot)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA9750` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAE5E0 (1.00), 0.3.7-R3-1 0xAE620 (1.00), 0.3.7-R4 0xAEEC0 (1.00), 0.3.7-R5 0xAEEB0 (1.00), 0.3.DL 0xAEAB0 (1.00) |
+| 0.3.7-R2 | `0xA9920` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA9750 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA9750 (1.00), 0.3.7-R3 0xAE5E0 (1.00), 0.3.7-R3-1 0xAE620 (1.00), 0.3.7-R4 0xAEEC0 (1.00), 0.3.7-R5 0xAEEB0 (1.00), 0.3.DL 0xAEAB0 (1.00) |
+| 0.3.7-R3 | `0xAE5E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAE620 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA9750 (1.00), 0.3.7-R2 0xA9920 (1.00), 0.3.7-R3-1 0xAE620 (1.00), 0.3.7-R4 0xAEEC0 (1.00), 0.3.7-R5 0xAEEB0 (1.00), 0.3.DL 0xAEAB0 (1.00) |
+| 0.3.7-R3-1 | `0xAE620` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA9750 (1.00), 0.3.7-R2 0xA9920 (1.00), 0.3.7-R4 0xAEEC0 (1.00), 0.3.7-R5 0xAEEB0 (1.00), 0.3.DL 0xAEAB0 (1.00) |
+| 0.3.7-R4 | `0xAEEC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAEEB0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA9750 (1.00), 0.3.7-R2 0xA9920 (1.00), 0.3.7-R3 0xAE5E0 (1.00), 0.3.7-R3-1 0xAE620 (1.00), 0.3.7-R5 0xAEEB0 (1.00), 0.3.DL 0xAEAB0 (1.00) |
+| 0.3.7-R5 | `0xAEEB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA9750 (1.00), 0.3.7-R2 0xA9920 (1.00), 0.3.7-R3 0xAE5E0 (1.00), 0.3.7-R3-1 0xAE620 (1.00), 0.3.DL 0xAEAB0 (1.00) |
+| 0.3.DL | `0xAEAB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA9750 (1.00), 0.3.7-R2 0xA9920 (1.00), 0.3.7-R3 0xAE5E0 (1.00), 0.3.7-R3-1 0xAE620 (1.00), 0.3.7-R4 0xAEEC0 (1.00), 0.3.7-R5 0xAEEB0 (1.00) |
+
+### `CPed::DeleteAllAccessories`
+
+CPed::DeleteAllAccessories. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAB380` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xB01E0 (1.00), 0.3.7-R3-1 0xB0220 (1.00), 0.3.7-R4 0xB0AC0 (1.00), 0.3.7-R5 0xB0AB0 (1.00), 0.3.DL 0xB06B0 (1.00) |
+| 0.3.7-R2 | `0xAB550` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAB380 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB380 (1.00), 0.3.7-R3 0xB01E0 (1.00), 0.3.7-R3-1 0xB0220 (1.00), 0.3.7-R4 0xB0AC0 (1.00), 0.3.7-R5 0xB0AB0 (1.00), 0.3.DL 0xB06B0 (1.00) |
+| 0.3.7-R3 | `0xB01E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB0220 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB380 (1.00), 0.3.7-R2 0xAB550 (1.00), 0.3.7-R3-1 0xB0220 (1.00), 0.3.7-R4 0xB0AC0 (1.00), 0.3.7-R5 0xB0AB0 (1.00), 0.3.DL 0xB06B0 (1.00) |
+| 0.3.7-R3-1 | `0xB0220` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB380 (1.00), 0.3.7-R2 0xAB550 (1.00), 0.3.7-R4 0xB0AC0 (1.00), 0.3.7-R5 0xB0AB0 (1.00), 0.3.DL 0xB06B0 (1.00) |
+| 0.3.7-R4 | `0xB0AC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB0AB0 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB380 (1.00), 0.3.7-R2 0xAB550 (1.00), 0.3.7-R3 0xB01E0 (1.00), 0.3.7-R3-1 0xB0220 (1.00), 0.3.7-R5 0xB0AB0 (1.00), 0.3.DL 0xB06B0 (1.00) |
+| 0.3.7-R5 | `0xB0AB0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB380 (1.00), 0.3.7-R2 0xAB550 (1.00), 0.3.7-R3 0xB01E0 (1.00), 0.3.7-R3-1 0xB0220 (1.00), 0.3.DL 0xB06B0 (1.00) |
+| 0.3.DL | `0xB06B0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAB380 (1.00), 0.3.7-R2 0xAB550 (1.00), 0.3.7-R3 0xB01E0 (1.00), 0.3.7-R3-1 0xB0220 (1.00), 0.3.7-R4 0xB0AC0 (1.00), 0.3.7-R5 0xB0AB0 (1.00) |
+
+### `CPed::AddAccessory`
+
+CPed::AddAccessory. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nSlot, const Accessory* pInfo)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAB3E0` | likely | xref | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s) |
+| 0.3.7-R2 | `0xAB5B0` | likely | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAB3E0 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAB3E0 (1.00) |
+| 0.3.7-R3 | `0xB0240` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xB0280 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3-1 0xB0280 (1.00), 0.3.7-R4 0xB0B20 (1.00), 0.3.7-R5 0xB0B10 (1.00), 0.3.DL 0xB0710 (1.00) |
+| 0.3.7-R3-1 | `0xB0280` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R4 0xB0B20 (1.00), 0.3.7-R5 0xB0B10 (1.00), 0.3.DL 0xB0710 (1.00) |
+| 0.3.7-R4 | `0xB0B20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB0B10 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xB0240 (1.00), 0.3.7-R3-1 0xB0280 (1.00), 0.3.7-R5 0xB0B10 (1.00), 0.3.DL 0xB0710 (1.00) |
+| 0.3.7-R5 | `0xB0B10` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xB0240 (1.00), 0.3.7-R3-1 0xB0280 (1.00), 0.3.DL 0xB0710 (1.00) |
+| 0.3.DL | `0xB0710` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xB0240 (1.00), 0.3.7-R3-1 0xB0280 (1.00), 0.3.7-R4 0xB0B20 (1.00), 0.3.7-R5 0xB0B10 (1.00) |
+
+### `CPed::GetAccessory`
+
+CPed::GetAccessory. (Imported from SAMP-API; description pending.)
+
+Signature: `CObject* __thiscall(CPed* this, int nSlot)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x101E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x13330 (1.00), 0.3.7-R3-1 0x13330 (1.00), 0.3.7-R4 0x13650 (1.00), 0.3.7-R5 0x13680 (1.00), 0.3.DL 0x13580 (1.00) |
+| 0.3.7-R2 | `0x10280` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x101E0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x101E0 (1.00), 0.3.7-R3 0x13330 (1.00), 0.3.7-R3-1 0x13330 (1.00), 0.3.7-R4 0x13650 (1.00), 0.3.7-R5 0x13680 (1.00), 0.3.DL 0x13580 (1.00) |
+| 0.3.7-R3 | `0x13330` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x13330 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x101E0 (1.00), 0.3.7-R2 0x10280 (1.00), 0.3.7-R3-1 0x13330 (1.00), 0.3.7-R4 0x13650 (1.00), 0.3.7-R5 0x13680 (1.00), 0.3.DL 0x13580 (1.00) |
+| 0.3.7-R3-1 | `0x13330` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x101E0 (1.00), 0.3.7-R2 0x10280 (1.00), 0.3.7-R4 0x13650 (1.00), 0.3.7-R5 0x13680 (1.00), 0.3.DL 0x13580 (1.00) |
+| 0.3.7-R4 | `0x13650` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x13680 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x101E0 (1.00), 0.3.7-R2 0x10280 (1.00), 0.3.7-R3 0x13330 (1.00), 0.3.7-R3-1 0x13330 (1.00), 0.3.7-R5 0x13680 (1.00), 0.3.DL 0x13580 (1.00) |
+| 0.3.7-R5 | `0x13680` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x101E0 (1.00), 0.3.7-R2 0x10280 (1.00), 0.3.7-R3 0x13330 (1.00), 0.3.7-R3-1 0x13330 (1.00), 0.3.DL 0x13580 (1.00) |
+| 0.3.DL | `0x13580` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x101E0 (1.00), 0.3.7-R2 0x10280 (1.00), 0.3.7-R3 0x13330 (1.00), 0.3.7-R3-1 0x13330 (1.00), 0.3.7-R4 0x13650 (1.00), 0.3.7-R5 0x13680 (1.00) |
+
+### `CPed::SetModelIndex`
+
+CPed::SetModelIndex. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, int nModel)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAA820` | verified | call-pattern | sampapi | auto: start (5 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAF680 (1.00), 0.3.7-R3-1 0xAF6C0 (1.00), 0.3.7-R4 0xAFF60 (1.00), 0.3.7-R5 0xAFF50 (1.00), 0.3.DL 0xAFB50 (1.00) |
+| 0.3.7-R2 | `0xAA9F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAA820 (similarity 1.00); start (4 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA820 (1.00), 0.3.7-R3 0xAF680 (1.00), 0.3.7-R3-1 0xAF6C0 (1.00), 0.3.7-R4 0xAFF60 (1.00), 0.3.7-R5 0xAFF50 (1.00), 0.3.DL 0xAFB50 (1.00) |
+| 0.3.7-R3 | `0xAF680` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAF6C0 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA820 (1.00), 0.3.7-R2 0xAA9F0 (1.00), 0.3.7-R3-1 0xAF6C0 (1.00), 0.3.7-R4 0xAFF60 (1.00), 0.3.7-R5 0xAFF50 (1.00), 0.3.DL 0xAFB50 (1.00) |
+| 0.3.7-R3-1 | `0xAF6C0` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA820 (1.00), 0.3.7-R2 0xAA9F0 (1.00), 0.3.7-R4 0xAFF60 (1.00), 0.3.7-R5 0xAFF50 (1.00), 0.3.DL 0xAFB50 (1.00) |
+| 0.3.7-R4 | `0xAFF60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAFF50 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA820 (1.00), 0.3.7-R2 0xAA9F0 (1.00), 0.3.7-R3 0xAF680 (1.00), 0.3.7-R3-1 0xAF6C0 (1.00), 0.3.7-R5 0xAFF50 (1.00), 0.3.DL 0xAFB50 (1.00) |
+| 0.3.7-R5 | `0xAFF50` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA820 (1.00), 0.3.7-R2 0xAA9F0 (1.00), 0.3.7-R3 0xAF680 (1.00), 0.3.7-R3-1 0xAF6C0 (1.00), 0.3.DL 0xAFB50 (1.00) |
+| 0.3.DL | `0xAFB50` | verified | call-pattern | sampapi | auto: start (7 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xAA820 (1.00), 0.3.7-R2 0xAA9F0 (1.00), 0.3.7-R3 0xAF680 (1.00), 0.3.7-R3-1 0xAF6C0 (1.00), 0.3.7-R4 0xAFF60 (1.00), 0.3.7-R5 0xAFF50 (1.00) |
+
+### `CPed::DestroyCommandTask`
+
+CPed::DestroyCommandTask. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA88C0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD750 (1.00), 0.3.7-R3-1 0xAD790 (1.00), 0.3.7-R4 0xAE030 (1.00), 0.3.7-R5 0xAE020 (1.00), 0.3.DL 0xADC20 (1.00) |
+| 0.3.7-R2 | `0xA8A90` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA88C0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA88C0 (1.00), 0.3.7-R3 0xAD750 (1.00), 0.3.7-R3-1 0xAD790 (1.00), 0.3.7-R4 0xAE030 (1.00), 0.3.7-R5 0xAE020 (1.00), 0.3.DL 0xADC20 (1.00) |
+| 0.3.7-R3 | `0xAD750` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD790 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA88C0 (1.00), 0.3.7-R2 0xA8A90 (1.00), 0.3.7-R3-1 0xAD790 (1.00), 0.3.7-R4 0xAE030 (1.00), 0.3.7-R5 0xAE020 (1.00), 0.3.DL 0xADC20 (1.00) |
+| 0.3.7-R3-1 | `0xAD790` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA88C0 (1.00), 0.3.7-R2 0xA8A90 (1.00), 0.3.7-R4 0xAE030 (1.00), 0.3.7-R5 0xAE020 (1.00), 0.3.DL 0xADC20 (1.00) |
+| 0.3.7-R4 | `0xAE030` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE020 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA88C0 (1.00), 0.3.7-R2 0xA8A90 (1.00), 0.3.7-R3 0xAD750 (1.00), 0.3.7-R3-1 0xAD790 (1.00), 0.3.7-R5 0xAE020 (1.00), 0.3.DL 0xADC20 (1.00) |
+| 0.3.7-R5 | `0xAE020` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA88C0 (1.00), 0.3.7-R2 0xA8A90 (1.00), 0.3.7-R3 0xAD750 (1.00), 0.3.7-R3-1 0xAD790 (1.00), 0.3.DL 0xADC20 (1.00) |
+| 0.3.DL | `0xADC20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA88C0 (1.00), 0.3.7-R2 0xA8A90 (1.00), 0.3.7-R3 0xAD750 (1.00), 0.3.7-R3-1 0xAD790 (1.00), 0.3.7-R4 0xAE030 (1.00), 0.3.7-R5 0xAE020 (1.00) |
+
+### `CPed::GetStuff`
+
+CPed::GetStuff. (Imported from SAMP-API; description pending.)
+
+Signature: `int __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8530` | verified | call-pattern | sampapi | auto: start (15 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD3C0 (1.00), 0.3.7-R3-1 0xAD400 (1.00), 0.3.7-R4 0xADCA0 (1.00), 0.3.7-R5 0xADC90 (1.00), 0.3.DL 0xAD890 (1.00) |
+| 0.3.7-R2 | `0xA8700` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8530 (identical code at the same place between matched neighbours); start (15 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8530 (1.00), 0.3.7-R3 0xAD3C0 (1.00), 0.3.7-R3-1 0xAD400 (1.00), 0.3.7-R4 0xADCA0 (1.00), 0.3.7-R5 0xADC90 (1.00), 0.3.DL 0xAD890 (1.00) |
+| 0.3.7-R3 | `0xAD3C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD400 (identical code at the same place between matched neighbours); start (15 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8530 (1.00), 0.3.7-R2 0xA8700 (1.00), 0.3.7-R3-1 0xAD400 (1.00), 0.3.7-R4 0xADCA0 (1.00), 0.3.7-R5 0xADC90 (1.00), 0.3.DL 0xAD890 (1.00) |
+| 0.3.7-R3-1 | `0xAD400` | verified | call-pattern | sampapi | auto: start (15 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8530 (1.00), 0.3.7-R2 0xA8700 (1.00), 0.3.7-R4 0xADCA0 (1.00), 0.3.7-R5 0xADC90 (1.00), 0.3.DL 0xAD890 (1.00) |
+| 0.3.7-R4 | `0xADCA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADC90 (identical code at the same place between matched neighbours); start (15 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8530 (1.00), 0.3.7-R2 0xA8700 (1.00), 0.3.7-R3 0xAD3C0 (1.00), 0.3.7-R3-1 0xAD400 (1.00), 0.3.7-R5 0xADC90 (1.00), 0.3.DL 0xAD890 (1.00) |
+| 0.3.7-R5 | `0xADC90` | verified | call-pattern | sampapi | auto: start (15 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8530 (1.00), 0.3.7-R2 0xA8700 (1.00), 0.3.7-R3 0xAD3C0 (1.00), 0.3.7-R3-1 0xAD400 (1.00), 0.3.DL 0xAD890 (1.00) |
+| 0.3.DL | `0xAD890` | verified | call-pattern | sampapi | auto: start (15 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8530 (1.00), 0.3.7-R2 0xA8700 (1.00), 0.3.7-R3 0xAD3C0 (1.00), 0.3.7-R3-1 0xAD400 (1.00), 0.3.7-R4 0xADCA0 (1.00), 0.3.7-R5 0xADC90 (1.00) |
+
+### `CPed::ApplyStuff`
+
+CPed::ApplyStuff. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8540` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAD3D0 (1.00), 0.3.7-R3-1 0xAD410 (1.00), 0.3.7-R4 0xADCB0 (1.00), 0.3.7-R5 0xADCA0 (1.00), 0.3.DL 0xAD8A0 (1.00) |
+| 0.3.7-R2 | `0xA8710` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8540 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8540 (1.00), 0.3.7-R3 0xAD3D0 (1.00), 0.3.7-R3-1 0xAD410 (1.00), 0.3.7-R4 0xADCB0 (1.00), 0.3.7-R5 0xADCA0 (1.00), 0.3.DL 0xAD8A0 (1.00) |
+| 0.3.7-R3 | `0xAD3D0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAD410 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8540 (1.00), 0.3.7-R2 0xA8710 (1.00), 0.3.7-R3-1 0xAD410 (1.00), 0.3.7-R4 0xADCB0 (1.00), 0.3.7-R5 0xADCA0 (1.00), 0.3.DL 0xAD8A0 (1.00) |
+| 0.3.7-R3-1 | `0xAD410` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8540 (1.00), 0.3.7-R2 0xA8710 (1.00), 0.3.7-R4 0xADCB0 (1.00), 0.3.7-R5 0xADCA0 (1.00), 0.3.DL 0xAD8A0 (1.00) |
+| 0.3.7-R4 | `0xADCB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xADCA0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8540 (1.00), 0.3.7-R2 0xA8710 (1.00), 0.3.7-R3 0xAD3D0 (1.00), 0.3.7-R3-1 0xAD410 (1.00), 0.3.7-R5 0xADCA0 (1.00), 0.3.DL 0xAD8A0 (1.00) |
+| 0.3.7-R5 | `0xADCA0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8540 (1.00), 0.3.7-R2 0xA8710 (1.00), 0.3.7-R3 0xAD3D0 (1.00), 0.3.7-R3-1 0xAD410 (1.00), 0.3.DL 0xAD8A0 (1.00) |
+| 0.3.DL | `0xAD8A0` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8540 (1.00), 0.3.7-R2 0xA8710 (1.00), 0.3.7-R3 0xAD3D0 (1.00), 0.3.7-R3-1 0xAD410 (1.00), 0.3.7-R4 0xADCB0 (1.00), 0.3.7-R5 0xADCA0 (1.00) |
+
+### `CPed::GetRotation`
+
+CPed::GetRotation. (Imported from SAMP-API; description pending.)
+
+Signature: `float __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6750` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB5C0 (1.00), 0.3.7-R3-1 0xAB600 (1.00), 0.3.7-R4 0xABEA0 (1.00), 0.3.7-R5 0xABE90 (1.00), 0.3.DL 0xABAB0 (1.00) |
+| 0.3.7-R2 | `0xA6920` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6750 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6750 (1.00), 0.3.7-R3 0xAB5C0 (1.00), 0.3.7-R3-1 0xAB600 (1.00), 0.3.7-R4 0xABEA0 (1.00), 0.3.7-R5 0xABE90 (1.00), 0.3.DL 0xABAB0 (1.00) |
+| 0.3.7-R3 | `0xAB5C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB600 (similarity 1.00); start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6750 (1.00), 0.3.7-R2 0xA6920 (1.00), 0.3.7-R3-1 0xAB600 (1.00), 0.3.7-R4 0xABEA0 (1.00), 0.3.7-R5 0xABE90 (1.00), 0.3.DL 0xABAB0 (1.00) |
+| 0.3.7-R3-1 | `0xAB600` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6750 (1.00), 0.3.7-R2 0xA6920 (1.00), 0.3.7-R4 0xABEA0 (1.00), 0.3.7-R5 0xABE90 (1.00), 0.3.DL 0xABAB0 (1.00) |
+| 0.3.7-R4 | `0xABEA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xABE90 (identical code at the same place between matched neighbours); start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6750 (1.00), 0.3.7-R2 0xA6920 (1.00), 0.3.7-R3 0xAB5C0 (1.00), 0.3.7-R3-1 0xAB600 (1.00), 0.3.7-R5 0xABE90 (1.00), 0.3.DL 0xABAB0 (1.00) |
+| 0.3.7-R5 | `0xABE90` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6750 (1.00), 0.3.7-R2 0xA6920 (1.00), 0.3.7-R3 0xAB5C0 (1.00), 0.3.7-R3-1 0xAB600 (1.00), 0.3.DL 0xABAB0 (1.00) |
+| 0.3.DL | `0xABAB0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6750 (1.00), 0.3.7-R2 0xA6920 (1.00), 0.3.7-R3 0xAB5C0 (1.00), 0.3.7-R3-1 0xAB600 (1.00), 0.3.7-R4 0xABEA0 (1.00), 0.3.7-R5 0xABE90 (1.00) |
+
+### `CPed::RemoveWeaponWhenEnteringVehicle`
+
+CPed::RemoveWeaponWhenEnteringVehicle. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA69D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB840 (1.00), 0.3.7-R3-1 0xAB880 (1.00), 0.3.7-R4 0xAC120 (1.00), 0.3.DL 0xABD30 (1.00) |
+| 0.3.7-R2 | `0xA6BA0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA69D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA69D0 (1.00), 0.3.7-R3 0xAB840 (1.00), 0.3.7-R3-1 0xAB880 (1.00), 0.3.7-R4 0xAC120 (1.00), 0.3.7-R5 0xAC110 (1.00), 0.3.DL 0xABD30 (1.00) |
+| 0.3.7-R3 | `0xAB840` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB880 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA69D0 (1.00), 0.3.7-R2 0xA6BA0 (1.00), 0.3.7-R3-1 0xAB880 (1.00), 0.3.7-R4 0xAC120 (1.00), 0.3.7-R5 0xAC110 (1.00), 0.3.DL 0xABD30 (1.00) |
+| 0.3.7-R3-1 | `0xAB880` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA69D0 (1.00), 0.3.7-R2 0xA6BA0 (1.00), 0.3.7-R4 0xAC120 (1.00), 0.3.7-R5 0xAC110 (1.00), 0.3.DL 0xABD30 (1.00) |
+| 0.3.7-R4 | `0xAC120` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC110 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA69D0 (1.00), 0.3.7-R2 0xA6BA0 (1.00), 0.3.7-R3 0xAB840 (1.00), 0.3.7-R3-1 0xAB880 (1.00), 0.3.7-R5 0xAC110 (1.00), 0.3.DL 0xABD30 (1.00) |
+| 0.3.7-R5 | `0xAC110` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA69D0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA69D0 (1.00), 0.3.7-R2 0xA6BA0 (1.00), 0.3.7-R3 0xAB840 (1.00), 0.3.7-R3-1 0xAB880 (1.00), 0.3.DL 0xABD30 (1.00) |
+| 0.3.DL | `0xABD30` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA69D0 (1.00), 0.3.7-R2 0xA6BA0 (1.00), 0.3.7-R3 0xAB840 (1.00), 0.3.7-R3-1 0xAB880 (1.00), 0.3.7-R4 0xAC120 (1.00), 0.3.7-R5 0xAC110 (1.00) |
+
+### `CPed::CurrentWeaponHasAmmo`
+
+CPed::CurrentWeaponHasAmmo. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA6A20` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAB890 (1.00), 0.3.7-R3-1 0xAB8D0 (1.00), 0.3.7-R4 0xAC170 (1.00), 0.3.7-R5 0xAC160 (1.00), 0.3.DL 0xABD80 (1.00) |
+| 0.3.7-R2 | `0xA6BF0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA6A20 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A20 (1.00), 0.3.7-R3 0xAB890 (1.00), 0.3.7-R3-1 0xAB8D0 (1.00), 0.3.7-R4 0xAC170 (1.00), 0.3.7-R5 0xAC160 (1.00), 0.3.DL 0xABD80 (1.00) |
+| 0.3.7-R3 | `0xAB890` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAB8D0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A20 (1.00), 0.3.7-R2 0xA6BF0 (1.00), 0.3.7-R3-1 0xAB8D0 (1.00), 0.3.7-R4 0xAC170 (1.00), 0.3.7-R5 0xAC160 (1.00), 0.3.DL 0xABD80 (1.00) |
+| 0.3.7-R3-1 | `0xAB8D0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A20 (1.00), 0.3.7-R2 0xA6BF0 (1.00), 0.3.7-R4 0xAC170 (1.00), 0.3.7-R5 0xAC160 (1.00), 0.3.DL 0xABD80 (1.00) |
+| 0.3.7-R4 | `0xAC170` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAC160 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A20 (1.00), 0.3.7-R2 0xA6BF0 (1.00), 0.3.7-R3 0xAB890 (1.00), 0.3.7-R3-1 0xAB8D0 (1.00), 0.3.7-R5 0xAC160 (1.00), 0.3.DL 0xABD80 (1.00) |
+| 0.3.7-R5 | `0xAC160` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A20 (1.00), 0.3.7-R2 0xA6BF0 (1.00), 0.3.7-R3 0xAB890 (1.00), 0.3.7-R3-1 0xAB8D0 (1.00), 0.3.DL 0xABD80 (1.00) |
+| 0.3.DL | `0xABD80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA6A20 (1.00), 0.3.7-R2 0xA6BF0 (1.00), 0.3.7-R3 0xAB890 (1.00), 0.3.7-R3-1 0xAB8D0 (1.00), 0.3.7-R4 0xAC170 (1.00), 0.3.7-R5 0xAC160 (1.00) |
+
+### `CPed::GetCurrentWeaponInfo`
+
+CPed::GetCurrentWeaponInfo. (Imported from SAMP-API; description pending.)
+
+Signature: `::CWeaponInfo* __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7380` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.DL 0xAC6E0 (1.00) |
+| 0.3.7-R2 | `0xA7550` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7380 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.7-R5 0xACAC0 (1.00), 0.3.DL 0xAC6E0 (1.00) |
+| 0.3.7-R3 | `0xAC1F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC230 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.7-R5 0xACAC0 (1.00), 0.3.DL 0xAC6E0 (1.00) |
+| 0.3.7-R3-1 | `0xAC230` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7380 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.7-R5 0xACAC0 (1.00) |
+| 0.3.7-R4 | `0xACAD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xACAC0 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.7-R5 0xACAC0 (1.00), 0.3.DL 0xAC6E0 (1.00) |
+| 0.3.7-R5 | `0xACAC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7380 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.DL 0xAC6E0 (1.00) |
+| 0.3.DL | `0xAC6E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC230 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7380 (1.00), 0.3.7-R2 0xA7550 (1.00), 0.3.7-R3 0xAC1F0 (1.00), 0.3.7-R3-1 0xAC230 (1.00), 0.3.7-R4 0xACAD0 (1.00), 0.3.7-R5 0xACAC0 (1.00) |
+
+### `CPed::GetCurrentWeaponAmmo`
+
+CPed::GetCurrentWeaponAmmo. (Imported from SAMP-API; description pending.)
+
+Signature: `unsigned short __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7A10` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAC880 (1.00), 0.3.7-R3-1 0xAC8C0 (1.00), 0.3.7-R4 0xAD160 (1.00), 0.3.7-R5 0xAD150 (1.00), 0.3.DL 0xACD70 (1.00) |
+| 0.3.7-R2 | `0xA7BE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7A10 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7A10 (1.00), 0.3.7-R3 0xAC880 (1.00), 0.3.7-R3-1 0xAC8C0 (1.00), 0.3.7-R4 0xAD160 (1.00), 0.3.7-R5 0xAD150 (1.00), 0.3.DL 0xACD70 (1.00) |
+| 0.3.7-R3 | `0xAC880` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC8C0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7A10 (1.00), 0.3.7-R2 0xA7BE0 (1.00), 0.3.7-R3-1 0xAC8C0 (1.00), 0.3.7-R4 0xAD160 (1.00), 0.3.7-R5 0xAD150 (1.00), 0.3.DL 0xACD70 (1.00) |
+| 0.3.7-R3-1 | `0xAC8C0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7A10 (1.00), 0.3.7-R2 0xA7BE0 (1.00), 0.3.7-R4 0xAD160 (1.00), 0.3.7-R5 0xAD150 (1.00) |
+| 0.3.7-R4 | `0xAD160` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD150 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7A10 (1.00), 0.3.7-R2 0xA7BE0 (1.00), 0.3.7-R3 0xAC880 (1.00), 0.3.7-R3-1 0xAC8C0 (1.00), 0.3.7-R5 0xAD150 (1.00), 0.3.DL 0xACD70 (1.00) |
+| 0.3.7-R5 | `0xAD150` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7A10 (1.00), 0.3.7-R2 0xA7BE0 (1.00), 0.3.7-R3 0xAC880 (1.00), 0.3.7-R3-1 0xAC8C0 (1.00), 0.3.DL 0xACD70 (1.00) |
+| 0.3.DL | `0xACD70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC8C0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7A10 (1.00), 0.3.7-R2 0xA7BE0 (1.00), 0.3.7-R3 0xAC880 (1.00), 0.3.7-R3-1 0xAC8C0 (1.00), 0.3.7-R4 0xAD160 (1.00), 0.3.7-R5 0xAD150 (1.00) |
+
+### `CPed::GetWeaponSlot`
+
+CPed::GetWeaponSlot. (Imported from SAMP-API; description pending.)
+
+Signature: `::CWeapon* __thiscall(CPed* this, int nWeapon)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7A50` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xAC8C0 (1.00), 0.3.7-R3-1 0xAC900 (1.00), 0.3.7-R4 0xAD1A0 (1.00), 0.3.7-R5 0xAD190 (1.00), 0.3.DL 0xACDB0 (1.00) |
+| 0.3.7-R2 | `0xA7C20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7A50 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A50 (1.00), 0.3.7-R3 0xAC8C0 (1.00), 0.3.7-R3-1 0xAC900 (1.00), 0.3.7-R4 0xAD1A0 (1.00), 0.3.7-R5 0xAD190 (1.00), 0.3.DL 0xACDB0 (1.00) |
+| 0.3.7-R3 | `0xAC8C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAC900 (similarity 1.00); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A50 (1.00), 0.3.7-R2 0xA7C20 (1.00), 0.3.7-R3-1 0xAC900 (1.00), 0.3.7-R4 0xAD1A0 (1.00), 0.3.7-R5 0xAD190 (1.00), 0.3.DL 0xACDB0 (1.00) |
+| 0.3.7-R3-1 | `0xAC900` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A50 (1.00), 0.3.7-R2 0xA7C20 (1.00), 0.3.7-R4 0xAD1A0 (1.00), 0.3.7-R5 0xAD190 (1.00), 0.3.DL 0xACDB0 (1.00) |
+| 0.3.7-R4 | `0xAD1A0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD190 (identical code at the same place between matched neighbours); start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A50 (1.00), 0.3.7-R2 0xA7C20 (1.00), 0.3.7-R3 0xAC8C0 (1.00), 0.3.7-R3-1 0xAC900 (1.00), 0.3.7-R5 0xAD190 (1.00), 0.3.DL 0xACDB0 (1.00) |
+| 0.3.7-R5 | `0xAD190` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A50 (1.00), 0.3.7-R2 0xA7C20 (1.00), 0.3.7-R3 0xAC8C0 (1.00), 0.3.7-R3-1 0xAC900 (1.00), 0.3.DL 0xACDB0 (1.00) |
+| 0.3.DL | `0xACDB0` | verified | call-pattern | sampapi | auto: start (3 direct call(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7A50 (1.00), 0.3.7-R2 0xA7C20 (1.00), 0.3.7-R3 0xAC8C0 (1.00), 0.3.7-R3-1 0xAC900 (1.00), 0.3.7-R4 0xAD1A0 (1.00), 0.3.7-R5 0xAD190 (1.00) |
+
+### `CPed::OpenParachute`
+
+CPed::OpenParachute. (Imported from SAMP-API; description pending.)
+
+Signature: `BOOL __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7D90` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xACC00 (1.00), 0.3.7-R3-1 0xACC40 (1.00), 0.3.7-R4 0xAD4E0 (1.00), 0.3.7-R5 0xAD4D0 (1.00), 0.3.DL 0xAD0F0 (1.00) |
+| 0.3.7-R2 | `0xA7F60` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7D90 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7D90 (1.00), 0.3.7-R3 0xACC00 (1.00), 0.3.7-R3-1 0xACC40 (1.00), 0.3.7-R4 0xAD4E0 (1.00), 0.3.7-R5 0xAD4D0 (1.00), 0.3.DL 0xAD0F0 (1.00) |
+| 0.3.7-R3 | `0xACC00` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xACC40 (similarity 1.00); start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7D90 (1.00), 0.3.7-R2 0xA7F60 (1.00), 0.3.7-R3-1 0xACC40 (1.00), 0.3.7-R4 0xAD4E0 (1.00), 0.3.7-R5 0xAD4D0 (1.00), 0.3.DL 0xAD0F0 (1.00) |
+| 0.3.7-R3-1 | `0xACC40` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7D90 (1.00), 0.3.7-R2 0xA7F60 (1.00), 0.3.7-R4 0xAD4E0 (1.00), 0.3.7-R5 0xAD4D0 (1.00), 0.3.DL 0xAD0F0 (1.00) |
+| 0.3.7-R4 | `0xAD4E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD4D0 (identical code at the same place between matched neighbours); start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7D90 (1.00), 0.3.7-R2 0xA7F60 (1.00), 0.3.7-R3 0xACC00 (1.00), 0.3.7-R3-1 0xACC40 (1.00), 0.3.7-R5 0xAD4D0 (1.00), 0.3.DL 0xAD0F0 (1.00) |
+| 0.3.7-R5 | `0xAD4D0` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7D90 (1.00), 0.3.7-R2 0xA7F60 (1.00), 0.3.7-R3 0xACC00 (1.00), 0.3.7-R3-1 0xACC40 (1.00), 0.3.DL 0xAD0F0 (1.00) |
+| 0.3.DL | `0xAD0F0` | verified | call-pattern | sampapi | auto: start (6 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA7D90 (1.00), 0.3.7-R2 0xA7F60 (1.00), 0.3.7-R3 0xACC00 (1.00), 0.3.7-R3-1 0xACC40 (1.00), 0.3.7-R4 0xAD4E0 (1.00), 0.3.7-R5 0xAD4D0 (1.00) |
+
+### `CPed::ProcessParachuteEvent`
+
+CPed::ProcessParachuteEvent. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, const char* szName)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA7EE0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xACD50 (1.00), 0.3.7-R3-1 0xACD90 (1.00), 0.3.7-R4 0xAD630 (1.00), 0.3.7-R5 0xAD620 (1.00), 0.3.DL 0xAD240 (1.00) |
+| 0.3.7-R2 | `0xA80B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA7EE0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7EE0 (1.00), 0.3.7-R3 0xACD50 (1.00), 0.3.7-R3-1 0xACD90 (1.00), 0.3.7-R4 0xAD630 (1.00), 0.3.7-R5 0xAD620 (1.00), 0.3.DL 0xAD240 (1.00) |
+| 0.3.7-R3 | `0xACD50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xACD90 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7EE0 (1.00), 0.3.7-R2 0xA80B0 (1.00), 0.3.7-R3-1 0xACD90 (1.00), 0.3.7-R4 0xAD630 (1.00), 0.3.7-R5 0xAD620 (1.00), 0.3.DL 0xAD240 (1.00) |
+| 0.3.7-R3-1 | `0xACD90` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7EE0 (1.00), 0.3.7-R2 0xA80B0 (1.00), 0.3.7-R4 0xAD630 (1.00), 0.3.7-R5 0xAD620 (1.00), 0.3.DL 0xAD240 (1.00) |
+| 0.3.7-R4 | `0xAD630` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAD620 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7EE0 (1.00), 0.3.7-R2 0xA80B0 (1.00), 0.3.7-R3 0xACD50 (1.00), 0.3.7-R3-1 0xACD90 (1.00), 0.3.7-R5 0xAD620 (1.00), 0.3.DL 0xAD240 (1.00) |
+| 0.3.7-R5 | `0xAD620` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7EE0 (1.00), 0.3.7-R2 0xA80B0 (1.00), 0.3.7-R3 0xACD50 (1.00), 0.3.7-R3-1 0xACD90 (1.00), 0.3.DL 0xAD240 (1.00) |
+| 0.3.DL | `0xAD240` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA7EE0 (1.00), 0.3.7-R2 0xA80B0 (1.00), 0.3.7-R3 0xACD50 (1.00), 0.3.7-R3-1 0xACD90 (1.00), 0.3.7-R4 0xAD630 (1.00), 0.3.7-R5 0xAD620 (1.00) |
+
+### `CPed::GetLoadedShoppingDataSubsection`
+
+CPed::GetLoadedShoppingDataSubsection. (Imported from SAMP-API; description pending.)
+
+Signature: `const char* __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8B80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xADA10 (1.00), 0.3.7-R3-1 0xADA50 (1.00), 0.3.7-R4 0xAE2F0 (1.00), 0.3.7-R5 0xAE2E0 (1.00), 0.3.DL 0xADEE0 (1.00) |
+| 0.3.7-R2 | `0xA8D50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8B80 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B80 (1.00), 0.3.7-R3 0xADA10 (1.00), 0.3.7-R3-1 0xADA50 (1.00), 0.3.7-R4 0xAE2F0 (1.00), 0.3.7-R5 0xAE2E0 (1.00), 0.3.DL 0xADEE0 (1.00) |
+| 0.3.7-R3 | `0xADA10` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADA50 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B80 (1.00), 0.3.7-R2 0xA8D50 (1.00), 0.3.7-R3-1 0xADA50 (1.00), 0.3.7-R4 0xAE2F0 (1.00), 0.3.7-R5 0xAE2E0 (1.00), 0.3.DL 0xADEE0 (1.00) |
+| 0.3.7-R3-1 | `0xADA50` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B80 (1.00), 0.3.7-R2 0xA8D50 (1.00), 0.3.7-R4 0xAE2F0 (1.00), 0.3.7-R5 0xAE2E0 (1.00), 0.3.DL 0xADEE0 (1.00) |
+| 0.3.7-R4 | `0xAE2F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE2E0 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B80 (1.00), 0.3.7-R2 0xA8D50 (1.00), 0.3.7-R3 0xADA10 (1.00), 0.3.7-R3-1 0xADA50 (1.00), 0.3.7-R5 0xAE2E0 (1.00), 0.3.DL 0xADEE0 (1.00) |
+| 0.3.7-R5 | `0xAE2E0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B80 (1.00), 0.3.7-R2 0xA8D50 (1.00), 0.3.7-R3 0xADA10 (1.00), 0.3.7-R3-1 0xADA50 (1.00), 0.3.DL 0xADEE0 (1.00) |
+| 0.3.DL | `0xADEE0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xA8B80 (1.00), 0.3.7-R2 0xA8D50 (1.00), 0.3.7-R3 0xADA10 (1.00), 0.3.7-R3-1 0xADA50 (1.00), 0.3.7-R4 0xAE2F0 (1.00), 0.3.7-R5 0xAE2E0 (1.00) |
+
+### `CPed::LoadShoppingDataSubsection`
+
+CPed::LoadShoppingDataSubsection. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, const char* szName)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xA8BA0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0xADA30 (1.00), 0.3.7-R3-1 0xADA70 (1.00), 0.3.7-R4 0xAE310 (1.00), 0.3.7-R5 0xAE300 (1.00), 0.3.DL 0xADF00 (1.00) |
+| 0.3.7-R2 | `0xA8D70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xA8BA0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8BA0 (1.00), 0.3.7-R3 0xADA30 (1.00), 0.3.7-R3-1 0xADA70 (1.00), 0.3.7-R4 0xAE310 (1.00), 0.3.7-R5 0xAE300 (1.00), 0.3.DL 0xADF00 (1.00) |
+| 0.3.7-R3 | `0xADA30` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xADA70 (similarity 1.00); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8BA0 (1.00), 0.3.7-R2 0xA8D70 (1.00), 0.3.7-R3-1 0xADA70 (1.00), 0.3.7-R4 0xAE310 (1.00), 0.3.7-R5 0xAE300 (1.00), 0.3.DL 0xADF00 (1.00) |
+| 0.3.7-R3-1 | `0xADA70` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8BA0 (1.00), 0.3.7-R2 0xA8D70 (1.00), 0.3.7-R4 0xAE310 (1.00), 0.3.7-R5 0xAE300 (1.00), 0.3.DL 0xADF00 (1.00) |
+| 0.3.7-R4 | `0xAE310` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xAE300 (identical code at the same place between matched neighbours); start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8BA0 (1.00), 0.3.7-R2 0xA8D70 (1.00), 0.3.7-R3 0xADA30 (1.00), 0.3.7-R3-1 0xADA70 (1.00), 0.3.7-R5 0xAE300 (1.00), 0.3.DL 0xADF00 (1.00) |
+| 0.3.7-R5 | `0xAE300` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8BA0 (1.00), 0.3.7-R2 0xA8D70 (1.00), 0.3.7-R3 0xADA30 (1.00), 0.3.7-R3-1 0xADA70 (1.00), 0.3.DL 0xADF00 (1.00) |
+| 0.3.DL | `0xADF00` | verified | call-pattern | sampapi | auto: start (2 direct call(s), 16-byte aligned after padding, standard prologue); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0xA8BA0 (1.00), 0.3.7-R2 0xA8D70 (1.00), 0.3.7-R3 0xADA30 (1.00), 0.3.7-R3-1 0xADA70 (1.00), 0.3.7-R4 0xAE310 (1.00), 0.3.7-R5 0xAE300 (1.00) |
+
+### `CPed::SetWeaponAmmo`
+
+CPed::SetWeaponAmmo. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, unsigned char nWeapon, unsigned short nAmmo)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAA950` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R3 0xAF7B0 (1.00), 0.3.7-R3-1 0xAF7F0 (1.00), 0.3.7-R4 0xB0090 (1.00), 0.3.7-R5 0xB0080 (1.00), 0.3.DL 0xAFC80 (1.00) |
+| 0.3.7-R2 | `0xAAB20` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAA950 (similarity 1.00); start (16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA950 (1.00), 0.3.7-R3 0xAF7B0 (1.00), 0.3.7-R3-1 0xAF7F0 (1.00), 0.3.7-R4 0xB0090 (1.00), 0.3.7-R5 0xB0080 (1.00), 0.3.DL 0xAFC80 (1.00) |
+| 0.3.7-R3 | `0xAF7B0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAF7F0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA950 (1.00), 0.3.7-R2 0xAAB20 (1.00), 0.3.7-R3-1 0xAF7F0 (1.00), 0.3.7-R4 0xB0090 (1.00), 0.3.7-R5 0xB0080 (1.00), 0.3.DL 0xAFC80 (1.00) |
+| 0.3.7-R3-1 | `0xAF7F0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA950 (1.00), 0.3.7-R2 0xAAB20 (1.00), 0.3.7-R4 0xB0090 (1.00), 0.3.7-R5 0xB0080 (1.00), 0.3.DL 0xAFC80 (1.00) |
+| 0.3.7-R4 | `0xB0090` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB0080 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA950 (1.00), 0.3.7-R2 0xAAB20 (1.00), 0.3.7-R3 0xAF7B0 (1.00), 0.3.7-R3-1 0xAF7F0 (1.00), 0.3.7-R5 0xB0080 (1.00), 0.3.DL 0xAFC80 (1.00) |
+| 0.3.7-R5 | `0xB0080` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA950 (1.00), 0.3.7-R2 0xAAB20 (1.00), 0.3.7-R3 0xAF7B0 (1.00), 0.3.7-R3-1 0xAF7F0 (1.00), 0.3.DL 0xAFC80 (1.00) |
+| 0.3.DL | `0xAFC80` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x8 matches 2 stack arg(s); same code as 0.3.7-R1 0xAA950 (1.00), 0.3.7-R2 0xAAB20 (1.00), 0.3.7-R3 0xAF7B0 (1.00), 0.3.7-R3-1 0xAF7F0 (1.00), 0.3.7-R4 0xB0090 (1.00), 0.3.7-R5 0xB0080 (1.00) |
+
+### `CPed::ProcessDancing`
+
+CPed::ProcessDancing. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0xAA980` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0xAF7E0 (1.00), 0.3.7-R3-1 0xAF820 (1.00), 0.3.7-R4 0xB00C0 (1.00), 0.3.7-R5 0xB00B0 (1.00), 0.3.DL 0xAFCB0 (1.00) |
+| 0.3.7-R2 | `0xAAB50` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0xAA980 (identical code at the same place between matched neighbours); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA980 (1.00), 0.3.7-R3 0xAF7E0 (1.00), 0.3.7-R3-1 0xAF820 (1.00), 0.3.7-R4 0xB00C0 (1.00), 0.3.7-R5 0xB00B0 (1.00), 0.3.DL 0xAFCB0 (1.00) |
+| 0.3.7-R3 | `0xAF7E0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0xAF820 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA980 (1.00), 0.3.7-R2 0xAAB50 (1.00), 0.3.7-R3-1 0xAF820 (1.00), 0.3.7-R4 0xB00C0 (1.00), 0.3.7-R5 0xB00B0 (1.00), 0.3.DL 0xAFCB0 (1.00) |
+| 0.3.7-R3-1 | `0xAF820` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA980 (1.00), 0.3.7-R2 0xAAB50 (1.00), 0.3.7-R4 0xB00C0 (1.00), 0.3.7-R5 0xB00B0 (1.00), 0.3.DL 0xAFCB0 (1.00) |
+| 0.3.7-R4 | `0xB00C0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0xB00B0 (similarity 1.00); start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA980 (1.00), 0.3.7-R2 0xAAB50 (1.00), 0.3.7-R3 0xAF7E0 (1.00), 0.3.7-R3-1 0xAF820 (1.00), 0.3.7-R5 0xB00B0 (1.00), 0.3.DL 0xAFCB0 (1.00) |
+| 0.3.7-R5 | `0xB00B0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA980 (1.00), 0.3.7-R2 0xAAB50 (1.00), 0.3.7-R3 0xAF7E0 (1.00), 0.3.7-R3-1 0xAF820 (1.00), 0.3.DL 0xAFCB0 (1.00) |
+| 0.3.DL | `0xAFCB0` | verified | call-pattern | sampapi | auto: start (1 direct call(s), 16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0xAA980 (1.00), 0.3.7-R2 0xAAB50 (1.00), 0.3.7-R3 0xAF7E0 (1.00), 0.3.7-R3-1 0xAF820 (1.00), 0.3.7-R4 0xB00C0 (1.00), 0.3.7-R5 0xB00B0 (1.00) |
+
+### `CPed::SetCameraMode`
+
+CPed::SetCameraMode. (Imported from SAMP-API; description pending.)
+
+Signature: `void __thiscall(CPed* this, char nMode)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x10E40` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x13F70 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R3 0x13F70 (1.00), 0.3.7-R3-1 0x13F70 (1.00), 0.3.7-R4 0x142F0 (1.00), 0.3.7-R5 0x14340 (1.00), 0.3.DL 0x141E0 (1.00) |
+| 0.3.7-R2 | `0x10EE0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x10E40 (similarity 1.00); start (1 absolute reference(s), 16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x10E40 (1.00), 0.3.7-R3 0x13F70 (1.00), 0.3.7-R3-1 0x13F70 (1.00), 0.3.7-R4 0x142F0 (1.00), 0.3.7-R5 0x14340 (1.00), 0.3.DL 0x141E0 (1.00) |
+| 0.3.7-R3 | `0x13F70` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x13F70 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x10E40 (1.00), 0.3.7-R2 0x10EE0 (1.00), 0.3.7-R3-1 0x13F70 (1.00), 0.3.7-R4 0x142F0 (1.00), 0.3.7-R5 0x14340 (1.00), 0.3.DL 0x141E0 (1.00) |
+| 0.3.7-R3-1 | `0x13F70` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R2 0x10EE0 (1.00), 0.3.7-R4 0x142F0 (1.00), 0.3.7-R5 0x14340 (1.00), 0.3.DL 0x141E0 (1.00) |
+| 0.3.7-R4 | `0x142F0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x14340 (similarity 1.00); start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x10E40 (1.00), 0.3.7-R2 0x10EE0 (1.00), 0.3.7-R3 0x13F70 (1.00), 0.3.7-R3-1 0x13F70 (1.00), 0.3.7-R5 0x14340 (1.00), 0.3.DL 0x141E0 (1.00) |
+| 0.3.7-R5 | `0x14340` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x10E40 (1.00), 0.3.7-R2 0x10EE0 (1.00), 0.3.7-R3 0x13F70 (1.00), 0.3.7-R3-1 0x13F70 (1.00), 0.3.DL 0x141E0 (1.00) |
+| 0.3.DL | `0x141E0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x4 matches 1 stack arg(s); same code as 0.3.7-R1 0x10E40 (1.00), 0.3.7-R2 0x10EE0 (1.00), 0.3.7-R3 0x13F70 (1.00), 0.3.7-R3-1 0x13F70 (1.00), 0.3.7-R4 0x142F0 (1.00), 0.3.7-R5 0x14340 (1.00) |
+
+### `CPed::GetCameraMode`
+
+CPed::GetCameraMode. (Imported from SAMP-API; description pending.)
+
+Signature: `char __thiscall(CPed* this)`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2CC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2CB0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R3 0x2CB0 (1.00), 0.3.7-R3-1 0x2CB0 (1.00), 0.3.7-R4 0x2CD0 (1.00), 0.3.7-R5 0x2CD0 (1.00), 0.3.DL 0x2D00 (1.00) |
+| 0.3.7-R2 | `0x2CC0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R1 0x2CC0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2CC0 (1.00), 0.3.7-R3 0x2CB0 (1.00), 0.3.7-R3-1 0x2CB0 (1.00), 0.3.7-R4 0x2CD0 (1.00), 0.3.7-R5 0x2CD0 (1.00), 0.3.DL 0x2D00 (1.00) |
+| 0.3.7-R3 | `0x2CB0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R3-1 0x2CB0 (similarity 1.00); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2CC0 (1.00), 0.3.7-R2 0x2CC0 (1.00), 0.3.7-R3-1 0x2CB0 (1.00), 0.3.7-R4 0x2CD0 (1.00), 0.3.7-R5 0x2CD0 (1.00), 0.3.DL 0x2D00 (1.00) |
+| 0.3.7-R3-1 | `0x2CB0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R2 0x2CC0 (1.00), 0.3.7-R4 0x2CD0 (1.00), 0.3.7-R5 0x2CD0 (1.00), 0.3.DL 0x2D00 (1.00) |
+| 0.3.7-R4 | `0x2CD0` | verified | call-pattern | analysis | auto: matched from 0.3.7-R5 0x2CD0 (identical code at the same place between matched neighbours); start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2CC0 (1.00), 0.3.7-R2 0x2CC0 (1.00), 0.3.7-R3 0x2CB0 (1.00), 0.3.7-R3-1 0x2CB0 (1.00), 0.3.7-R5 0x2CD0 (1.00), 0.3.DL 0x2D00 (1.00) |
+| 0.3.7-R5 | `0x2CD0` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2CC0 (1.00), 0.3.7-R2 0x2CC0 (1.00), 0.3.7-R3 0x2CB0 (1.00), 0.3.7-R3-1 0x2CB0 (1.00), 0.3.DL 0x2D00 (1.00) |
+| 0.3.DL | `0x2D00` | verified | call-pattern | sampapi | auto: start (16-byte aligned after padding); ret 0x0 matches 0 stack arg(s); same code as 0.3.7-R1 0x2CC0 (1.00), 0.3.7-R2 0x2CC0 (1.00), 0.3.7-R3 0x2CB0 (1.00), 0.3.7-R3-1 0x2CB0 (1.00), 0.3.7-R4 0x2CD0 (1.00), 0.3.7-R5 0x2CD0 (1.00) |
+
+</details>
+
+## Members
+
+| Name | 0.3.7-R1 | 0.3.7-R2 | 0.3.7-R3 | 0.3.7-R3-1 | 0.3.7-R4 | 0.3.7-R5 | 0.3.DL |
+|---|---|---|---|---|---|---|---|
+| `m_bUsingCellphone` | `0x48` | `0x48` | `0x48` | `0x48` | `0x48` | `0x48` | `0x48` |
+| `m_accessories.m_bNotEmpty` | `0x4C` ~ | `0x4C` ~ | `0x4C` ~ | `0x4C` ~ | `0x4C` ~ | `0x4C` ~ | `0x4C` ~ |
+| `m_accessories.m_info` | `0x74` ~ | `0x74` ~ | `0x74` ~ | `0x74` ~ | `0x74` ~ | `0x74` ~ | `0x74` ~ |
+| `m_accessories.m_pObject` | `0x27C` ~ | `0x27C` ~ | `0x27C` ~ | `0x27C` ~ | `0x27C` ~ | `0x27C` ~ | `0x27C` ~ |
+| `m_pGamePed` | `0x2A4` | `0x2A4` | `0x2A4` | `0x2A4` | `0x2A4` | `0x2A4` | `0x2A4` |
+| `pad_2a8` | `0x2A8` | `0x2A8` | `0x2A8` | `0x2A8` | `0x2A8` | `0x2A8` | `0x2A8` |
+| `m_nPlayerNumber` | `0x2B0` | `0x2B0` | `0x2B0` | `0x2B0` | `0x2B0` | `0x2B0` | `0x2B0` |
+| `pad_2b1` | `0x2B1` ?? | `0x2B1` ?? | `0x2B1` ?? | `0x2B1` ?? | `0x2B1` ?? | `0x2B1` ?? | `0x2B1` ?? |
+| `m_parachuteObject` | `0x2B9` | `0x2B9` | `0x2B9` | `0x2B9` | `0x2B9` | `0x2B9` | `0x2B9` |
+| `m_urinatingParticle` | `0x2BD` | `0x2BD` | `0x2BD` | `0x2BD` | `0x2BD` | `0x2BD` | `0x2BD` |
+| `m_stuff.m_nType` | `0x2C1` | `0x2C1` | `0x2C1` | `0x2C1` | `0x2C1` | `0x2C1` | `0x2C1` |
+| `m_stuff.m_object` | `0x2C5` | `0x2C5` | `0x2C5` | `0x2C5` | `0x2C5` | `0x2C5` | `0x2C5` |
+| `m_stuff.m_nDrunkLevel` | `0x2C9` | `0x2C9` | `0x2C9` | `0x2C9` | `0x2C9` | `0x2C9` | `0x2C9` |
+| `m_arrow` | `0x2CD` | `0x2CD` | `0x2CD` | `0x2CD` | `0x2CD` | `0x2CD` | `0x2CD` |
+| `field_2de` | `0x2D1` ?? | `0x2D1` ?? | `0x2D1` ?? | `0x2D1` ?? | `0x2D1` ?? | `0x2D1` ?? | `0x2D1` ?? |
+| `m_bIsDancing` | `0x2D2` | `0x2D2` | `0x2D2` (m_bDoesDancing) | `0x2D2` (m_bDoesDancing) | `0x2D2` (m_bDoesDancing) | `0x2D2` (m_bDoesDancing) | `0x2D2` (m_bDoesDancing) |
+| `m_nDanceStyle` | `0x2D6` | `0x2D6` | `0x2D6` | `0x2D6` | `0x2D6` | `0x2D6` | `0x2D6` |
+| `m_nLastDanceMove` | `0x2DA` | `0x2DA` | `0x2DA` | `0x2DA` | `0x2DA` | `0x2DA` | `0x2DA` |
+| `pad_2de` | `0x2DE` ~ | `0x2DE` ~ | `0x2DE` ~ | `0x2DE` ~ | `0x2DE` ~ | `0x2DE` ~ | `0x2DE` ~ |
+| `m_bIsUrinating` | `0x2F2` | `0x2F2` | `0x2F2` (m_bDoesUrinating) | `0x2F2` (m_bDoesUrinating) | `0x2F2` (m_bDoesUrinating) | `0x2F2` (m_bDoesUrinating) | `0x2F2` (m_bDoesUrinating) |
+| `pad` | `0x2F6` | `0x2F6` | `0x2F6` | `0x2F6` | `0x2F6` | `0x2F6` | `0x2F6` |
+
+<details><summary>Details</summary>
+
+### `CPed::m_bUsingCellphone`
+
+Field m_bUsingCellphone of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `BOOL`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x48` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x48], ebx` in CPed::CPed at 0xA63E7; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x48` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x48: 4/4 aligned access(es) use 0x48; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x48], ebx` in CPed::CPed at 0xA65B7; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x48` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x48: 4/4 aligned access(es) use 0x48; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x48], ebx` in CPed::CPed at 0xAB257; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x48` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x48], ebx` in CPed::CPed at 0xAB297; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x48` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x48: 4/4 aligned access(es) use 0x48; 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x48], ebx` in CPed::CPed at 0xABB37; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x48` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x48], ebx` in CPed::CPed at 0xABB27; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x48` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [esi + 0x48], ebx` in CPed::CPed at 0xAB747; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
+
+### `CPed::m_accessories.m_bNotEmpty`
+
+Field m_accessories.m_bNotEmpty of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `BOOL[10]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x4C` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x4c]` in CPed::DeleteAllAccessories at 0xAB386 |
+| 0.3.7-R2 | `0x4C` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x4C: 6/6 aligned access(es) use 0x4C; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x4c]` in CPed::DeleteAllAccessories at 0xAB556 |
+| 0.3.7-R3 | `0x4C` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x4C: 6/6 aligned access(es) use 0x4C; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x4c]` in CPed::DeleteAllAccessories at 0xB01E6 |
+| 0.3.7-R3-1 | `0x4C` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x4c]` in CPed::DeleteAllAccessories at 0xB0226 |
+| 0.3.7-R4 | `0x4C` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x4C: 6/6 aligned access(es) use 0x4C; 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x4c]` in CPed::DeleteAllAccessories at 0xB0AC6 |
+| 0.3.7-R5 | `0x4C` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x4c]` in CPed::DeleteAllAccessories at 0xB0AB6 |
+| 0.3.DL | `0x4C` | likely | struct-access | sampapi | auto: 1 access(es) at/inside the member, e.g. `lea esi, [ecx + 0x4c]` in CPed::DeleteAllAccessories at 0xB06B6 |
+
+### `CPed::m_accessories.m_info`
+
+Field m_accessories.m_info of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `Accessory[10]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x74` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x74]` in CPed::CPed at 0xA6414 |
+| 0.3.7-R2 | `0x74` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x74: 3/3 aligned access(es) use 0x74; 3 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x74]` in CPed::CPed at 0xA65E4 |
+| 0.3.7-R3 | `0x74` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x74: 3/3 aligned access(es) use 0x74; 3 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x74]` in CPed::CPed at 0xAB284 |
+| 0.3.7-R3-1 | `0x74` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x74]` in CPed::CPed at 0xAB2C4 |
+| 0.3.7-R4 | `0x74` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x74: 3/3 aligned access(es) use 0x74; 3 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x74]` in CPed::CPed at 0xABB64 |
+| 0.3.7-R5 | `0x74` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x74]` in CPed::CPed at 0xABB54 |
+| 0.3.DL | `0x74` | likely | struct-access | sampapi | auto: 3 access(es) at/inside the member, e.g. `lea ebp, [esi + 0x74]` in CPed::CPed at 0xAB774 |
+
+### `CPed::m_accessories.m_pObject`
+
+Field m_accessories.m_pObject of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `CObject*[10]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x27C` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x27c]` in CPed::CPed at 0xA6417 |
+| 0.3.7-R2 | `0x27C` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x27C: 8/8 aligned access(es) use 0x27C; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x27c]` in CPed::CPed at 0xA65E7 |
+| 0.3.7-R3 | `0x27C` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x27C: 8/8 aligned access(es) use 0x27C; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x27c]` in CPed::CPed at 0xAB287 |
+| 0.3.7-R3-1 | `0x27C` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x27c]` in CPed::CPed at 0xAB2C7 |
+| 0.3.7-R4 | `0x27C` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x27C: 8/8 aligned access(es) use 0x27C; 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x27c]` in CPed::CPed at 0xABB67 |
+| 0.3.7-R5 | `0x27C` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x27c]` in CPed::CPed at 0xABB57 |
+| 0.3.DL | `0x27C` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `lea edx, [esi + 0x27c]` in CPed::CPed at 0xAB777 |
+
+### `CPed::m_pGamePed`
+
+Field m_pGamePed of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `::CPed*`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2A4` | verified | struct-access | sampapi | auto: 108 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a4], eax` in CPed::CPed at 0xA6375; same instruction uses it in 0.3.7-R3 (105), 0.3.7-R3-1 (105), 0.3.7-R4 (105), 0.3.7-R5 (105), 0.3.DL (106) |
+| 0.3.7-R2 | `0x2A4` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2A4: 108/108 aligned access(es) use 0x2A4; 108 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a4], eax` in CPed::CPed at 0xA6545; same instruction uses it in 0.3.7-R1 (108), 0.3.7-R3 (105), 0.3.7-R3-1 (105), 0.3.7-R4 (105), 0.3.7-R5 (105), 0.3.DL (106) |
+| 0.3.7-R3 | `0x2A4` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2A4: 108/108 aligned access(es) use 0x2A4; 108 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a4], eax` in CPed::CPed at 0xAB1E5; same instruction uses it in 0.3.7-R1 (105), 0.3.7-R2 (105), 0.3.7-R3-1 (108), 0.3.7-R4 (108), 0.3.7-R5 (108), 0.3.DL (107) |
+| 0.3.7-R3-1 | `0x2A4` | verified | struct-access | sampapi | auto: 108 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a4], eax` in CPed::CPed at 0xAB225; same instruction uses it in 0.3.7-R1 (105), 0.3.7-R2 (105), 0.3.7-R4 (108), 0.3.7-R5 (108), 0.3.DL (107) |
+| 0.3.7-R4 | `0x2A4` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2A4: 108/108 aligned access(es) use 0x2A4; 108 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a4], eax` in CPed::CPed at 0xABAC5; same instruction uses it in 0.3.7-R1 (105), 0.3.7-R2 (105), 0.3.7-R3 (108), 0.3.7-R3-1 (108), 0.3.7-R5 (108), 0.3.DL (107) |
+| 0.3.7-R5 | `0x2A4` | verified | struct-access | sampapi | auto: 108 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a4], eax` in CPed::CPed at 0xABAB5; same instruction uses it in 0.3.7-R1 (105), 0.3.7-R2 (105), 0.3.7-R3 (108), 0.3.7-R3-1 (108), 0.3.DL (107) |
+| 0.3.DL | `0x2A4` | verified | struct-access | sampapi | auto: 108 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a4], eax` in CPed::CPed at 0xAB6D5; same instruction uses it in 0.3.7-R1 (106), 0.3.7-R2 (106), 0.3.7-R3 (107), 0.3.7-R3-1 (107), 0.3.7-R4 (107), 0.3.7-R5 (107) |
+
+### `CPed::pad_2a8`
+
+Field pad_2a8 of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `int[2]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2A8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a8], edi` in CPed::CPed at 0xA63B7; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x2A8` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2A8: 2/2 aligned access(es) use 0x2A8; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a8], edi` in CPed::CPed at 0xA6587; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x2A8` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2A8: 2/2 aligned access(es) use 0x2A8; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a8], edi` in CPed::CPed at 0xAB227; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x2A8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a8], edi` in CPed::CPed at 0xAB267; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x2A8` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2A8: 2/2 aligned access(es) use 0x2A8; 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a8], edi` in CPed::CPed at 0xABB07; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x2A8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a8], edi` in CPed::CPed at 0xABAF7; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x2A8` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2a8], edi` in CPed::CPed at 0xAB717; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
+
+### `CPed::m_nPlayerNumber`
+
+Field m_nPlayerNumber of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `NUMBER`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2B0` | verified | struct-access | sampapi | auto: 24 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x2b0]` in CPed::GetCameraMode at 0x2CC0; same instruction uses it in 0.3.7-R3 (24), 0.3.7-R3-1 (24), 0.3.7-R4 (24), 0.3.7-R5 (24), 0.3.DL (24) |
+| 0.3.7-R2 | `0x2B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2B0: 24/24 aligned access(es) use 0x2B0; 24 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x2b0]` in CPed::GetCameraMode at 0x2CC0; same instruction uses it in 0.3.7-R1 (24), 0.3.7-R3 (24), 0.3.7-R3-1 (24), 0.3.7-R4 (24), 0.3.7-R5 (24), 0.3.DL (24) |
+| 0.3.7-R3 | `0x2B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2B0: 24/24 aligned access(es) use 0x2B0; 24 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x2b0]` in CPed::GetCameraMode at 0x2CB0; same instruction uses it in 0.3.7-R1 (24), 0.3.7-R2 (24), 0.3.7-R3-1 (24), 0.3.7-R4 (24), 0.3.7-R5 (24), 0.3.DL (24) |
+| 0.3.7-R3-1 | `0x2B0` | verified | struct-access | sampapi | auto: 24 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x2b0]` in CPed::GetCameraMode at 0x2CB0; same instruction uses it in 0.3.7-R1 (24), 0.3.7-R2 (24), 0.3.7-R4 (24), 0.3.7-R5 (24), 0.3.DL (24) |
+| 0.3.7-R4 | `0x2B0` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2B0: 24/24 aligned access(es) use 0x2B0; 24 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x2b0]` in CPed::GetCameraMode at 0x2CD0; same instruction uses it in 0.3.7-R1 (24), 0.3.7-R2 (24), 0.3.7-R3 (24), 0.3.7-R3-1 (24), 0.3.7-R5 (24), 0.3.DL (24) |
+| 0.3.7-R5 | `0x2B0` | verified | struct-access | sampapi | auto: 24 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x2b0]` in CPed::GetCameraMode at 0x2CD0; same instruction uses it in 0.3.7-R1 (24), 0.3.7-R2 (24), 0.3.7-R3 (24), 0.3.7-R3-1 (24), 0.3.DL (24) |
+| 0.3.DL | `0x2B0` | verified | struct-access | sampapi | auto: 24 access(es) of width 1, e.g. `mov al, byte ptr [ecx + 0x2b0]` in CPed::GetCameraMode at 0x2D00; same instruction uses it in 0.3.7-R1 (24), 0.3.7-R2 (24), 0.3.7-R3 (24), 0.3.7-R3-1 (24), 0.3.7-R4 (24), 0.3.7-R5 (24) |
+
+### `CPed::pad_2b1`
+
+Field pad_2b1 of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `int[2]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2B1` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R2 | `0x2B1` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2B1: no aligned access, but every aligned access in CPed kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3 | `0x2B1` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2B1: no aligned access, but every aligned access in CPed kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x2B1` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R4 | `0x2B1` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2B1: no aligned access, but every aligned access in CPed kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R5 | `0x2B1` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.DL | `0x2B1` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+
+### `CPed::m_parachuteObject`
+
+Field m_parachuteObject of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `GTAREF`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2B9` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2b9], ebx` in CPed::CPed at 0xA63C9; same instruction uses it in 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R2 | `0x2B9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2B9: 10/10 aligned access(es) use 0x2B9; 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2b9], ebx` in CPed::CPed at 0xA6599; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R3 | `0x2B9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2B9: 10/10 aligned access(es) use 0x2B9; 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2b9], ebx` in CPed::CPed at 0xAB239; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R3-1 | `0x2B9` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2b9], ebx` in CPed::CPed at 0xAB279; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R4 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R4 | `0x2B9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2B9: 10/10 aligned access(es) use 0x2B9; 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2b9], ebx` in CPed::CPed at 0xABB19; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R5 (10), 0.3.DL (10) |
+| 0.3.7-R5 | `0x2B9` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2b9], ebx` in CPed::CPed at 0xABB09; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.DL (10) |
+| 0.3.DL | `0x2B9` | verified | struct-access | sampapi | auto: 9 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2b9], ebx` in CPed::CPed at 0xAB729; same instruction uses it in 0.3.7-R1 (10), 0.3.7-R2 (10), 0.3.7-R3 (10), 0.3.7-R3-1 (10), 0.3.7-R4 (10), 0.3.7-R5 (10) |
+
+### `CPed::m_urinatingParticle`
+
+Field m_urinatingParticle of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `GTAREF`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2BD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2bd]` in CPed::StopUrinating at 0xA8AA7; same instruction uses it in 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R2 | `0x2BD` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2BD: 3/3 aligned access(es) use 0x2BD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2bd]` in CPed::StopUrinating at 0xA8C77; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3 | `0x2BD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2BD: 3/3 aligned access(es) use 0x2BD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2bd]` in CPed::StopUrinating at 0xAD937; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R3-1 | `0x2BD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2bd]` in CPed::StopUrinating at 0xAD977; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R4 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R4 | `0x2BD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2BD: 3/3 aligned access(es) use 0x2BD; 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2bd]` in CPed::StopUrinating at 0xAE217; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R5 (3), 0.3.DL (3) |
+| 0.3.7-R5 | `0x2BD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2bd]` in CPed::StopUrinating at 0xAE207; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.DL (3) |
+| 0.3.DL | `0x2BD` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `mov eax, dword ptr [esi + 0x2bd]` in CPed::StopUrinating at 0xADE07; same instruction uses it in 0.3.7-R1 (3), 0.3.7-R2 (3), 0.3.7-R3 (3), 0.3.7-R3-1 (3), 0.3.7-R4 (3), 0.3.7-R5 (3) |
+
+### `CPed::m_stuff.m_nType`
+
+Field m_stuff.m_nType of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `int`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2C1` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c1], ebx` in CPed::CPed at 0xA63F0; same instruction uses it in 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R2 | `0x2C1` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2C1: 7/7 aligned access(es) use 0x2C1; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c1], ebx` in CPed::CPed at 0xA65C0; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3 | `0x2C1` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C1: 7/7 aligned access(es) use 0x2C1; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c1], ebx` in CPed::CPed at 0xAB260; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3-1 | `0x2C1` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c1], ebx` in CPed::CPed at 0xAB2A0; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R4 | `0x2C1` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2C1: 7/7 aligned access(es) use 0x2C1; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c1], ebx` in CPed::CPed at 0xABB40; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R5 | `0x2C1` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c1], ebx` in CPed::CPed at 0xABB30; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.DL (7) |
+| 0.3.DL | `0x2C1` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c1], ebx` in CPed::CPed at 0xAB750; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7) |
+
+### `CPed::m_stuff.m_object`
+
+Field m_stuff.m_object of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `GTAREF`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2C5` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c5], ebx` in CPed::CPed at 0xA63F6; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x2C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2C5: 6/6 aligned access(es) use 0x2C5; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c5], ebx` in CPed::CPed at 0xA65C6; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x2C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C5: 6/6 aligned access(es) use 0x2C5; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c5], ebx` in CPed::CPed at 0xAB266; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x2C5` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c5], ebx` in CPed::CPed at 0xAB2A6; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x2C5` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2C5: 6/6 aligned access(es) use 0x2C5; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c5], ebx` in CPed::CPed at 0xABB46; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x2C5` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c5], ebx` in CPed::CPed at 0xABB36; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x2C5` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c5], ebx` in CPed::CPed at 0xAB756; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
+
+### `CPed::m_stuff.m_nDrunkLevel`
+
+Field m_stuff.m_nDrunkLevel of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `int`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2C9` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c9], ebx` in CPed::CPed at 0xA63FC; same instruction uses it in 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R2 | `0x2C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2C9: 8/8 aligned access(es) use 0x2C9; 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c9], ebx` in CPed::CPed at 0xA65CC; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3 | `0x2C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2C9: 8/8 aligned access(es) use 0x2C9; 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c9], ebx` in CPed::CPed at 0xAB26C; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R3-1 | `0x2C9` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c9], ebx` in CPed::CPed at 0xAB2AC; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R4 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R4 | `0x2C9` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2C9: 8/8 aligned access(es) use 0x2C9; 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c9], ebx` in CPed::CPed at 0xABB4C; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R5 (8), 0.3.DL (8) |
+| 0.3.7-R5 | `0x2C9` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c9], ebx` in CPed::CPed at 0xABB3C; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.DL (8) |
+| 0.3.DL | `0x2C9` | verified | struct-access | sampapi | auto: 8 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2c9], ebx` in CPed::CPed at 0xAB75C; same instruction uses it in 0.3.7-R1 (8), 0.3.7-R2 (8), 0.3.7-R3 (8), 0.3.7-R3-1 (8), 0.3.7-R4 (8), 0.3.7-R5 (8) |
+
+### `CPed::m_arrow`
+
+Field m_arrow of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `GTAREF`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2CD` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2cd], ebx` in CPed::CPed at 0xA63C3; same instruction uses it in 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R2 | `0x2CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2CD: 6/6 aligned access(es) use 0x2CD; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2cd], ebx` in CPed::CPed at 0xA6593; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3 | `0x2CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2CD: 6/6 aligned access(es) use 0x2CD; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2cd], ebx` in CPed::CPed at 0xAB233; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R3-1 | `0x2CD` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2cd], ebx` in CPed::CPed at 0xAB273; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R4 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R4 | `0x2CD` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2CD: 6/6 aligned access(es) use 0x2CD; 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2cd], ebx` in CPed::CPed at 0xABB13; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R5 (6), 0.3.DL (6) |
+| 0.3.7-R5 | `0x2CD` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2cd], ebx` in CPed::CPed at 0xABB03; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.DL (6) |
+| 0.3.DL | `0x2CD` | verified | struct-access | sampapi | auto: 5 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2cd], ebx` in CPed::CPed at 0xAB723; same instruction uses it in 0.3.7-R1 (6), 0.3.7-R2 (6), 0.3.7-R3 (6), 0.3.7-R3-1 (6), 0.3.7-R4 (6), 0.3.7-R5 (6) |
+
+### `CPed::field_2de`
+
+Field field_2de of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `char`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2D1` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R2 | `0x2D1` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D1: no aligned access, but every aligned access in CPed kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3 | `0x2D1` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D1: no aligned access, but every aligned access in CPed kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R3-1 | `0x2D1` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.7-R4 | `0x2D1` | unverified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D1: no aligned access, but every aligned access in CPed kept its offset and the size is unchanged; no this-relative access in the mapped methods |
+| 0.3.7-R5 | `0x2D1` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+| 0.3.DL | `0x2D1` | unverified | reference | sampapi | auto: no this-relative access in the mapped methods |
+
+### `CPed::m_bIsDancing`
+
+Field m_bIsDancing of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `BOOL`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2D2` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d2], ebx` in CPed::CPed at 0xA63D5; same instruction uses it in 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R2 | `0x2D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2D2: 7/7 aligned access(es) use 0x2D2; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d2], ebx` in CPed::CPed at 0xA65A5; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3 | `0x2D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D2: 7/7 aligned access(es) use 0x2D2; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d2], ebx` in CPed::CPed at 0xAB245; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3-1 | `0x2D2` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d2], ebx` in CPed::CPed at 0xAB285; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R4 | `0x2D2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2D2: 7/7 aligned access(es) use 0x2D2; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d2], ebx` in CPed::CPed at 0xABB25; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R5 | `0x2D2` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d2], ebx` in CPed::CPed at 0xABB15; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.DL (7) |
+| 0.3.DL | `0x2D2` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2d2], ebx` in CPed::CPed at 0xAB735; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7) |
+
+### `CPed::m_nDanceStyle`
+
+Field m_nDanceStyle of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `int`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2D6` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2d6], eax` in CPed::StartDancing at 0xA838F; same instruction uses it in 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R2 | `0x2D6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2D6: 4/4 aligned access(es) use 0x2D6; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2d6], eax` in CPed::StartDancing at 0xA855F; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3 | `0x2D6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2D6: 4/4 aligned access(es) use 0x2D6; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2d6], eax` in CPed::StartDancing at 0xAD21F; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R3-1 | `0x2D6` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2d6], eax` in CPed::StartDancing at 0xAD25F; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R4 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R4 | `0x2D6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2D6: 4/4 aligned access(es) use 0x2D6; 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2d6], eax` in CPed::StartDancing at 0xADAFF; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R5 (4), 0.3.DL (4) |
+| 0.3.7-R5 | `0x2D6` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2d6], eax` in CPed::StartDancing at 0xADAEF; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.DL (4) |
+| 0.3.DL | `0x2D6` | verified | struct-access | sampapi | auto: 4 access(es) of width 4, e.g. `mov dword ptr [ecx + 0x2d6], eax` in CPed::StartDancing at 0xAD6EF; same instruction uses it in 0.3.7-R1 (4), 0.3.7-R2 (4), 0.3.7-R3 (4), 0.3.7-R3-1 (4), 0.3.7-R4 (4), 0.3.7-R5 (4) |
+
+### `CPed::m_nLastDanceMove`
+
+Field m_nLastDanceMove of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `int`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2DA` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `cmp eax, dword ptr [ebp + 0x2da]` in CPed::ProcessDancing at 0xAAB55; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2DA: 2/2 aligned access(es) use 0x2DA; 2 access(es) of width 4, e.g. `cmp eax, dword ptr [ebp + 0x2da]` in CPed::ProcessDancing at 0xAAD25; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2DA: 2/2 aligned access(es) use 0x2DA; 2 access(es) of width 4, e.g. `cmp eax, dword ptr [ebp + 0x2da]` in CPed::ProcessDancing at 0xAF9B5; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x2DA` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `cmp eax, dword ptr [ebp + 0x2da]` in CPed::ProcessDancing at 0xAF9F5; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x2DA` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2DA: 2/2 aligned access(es) use 0x2DA; 2 access(es) of width 4, e.g. `cmp eax, dword ptr [ebp + 0x2da]` in CPed::ProcessDancing at 0xB0295; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x2DA` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `cmp eax, dword ptr [ebp + 0x2da]` in CPed::ProcessDancing at 0xB0285; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x2DA` | verified | struct-access | sampapi | auto: 2 access(es) of width 4, e.g. `cmp eax, dword ptr [ebp + 0x2da]` in CPed::ProcessDancing at 0xAFE85; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
+
+### `CPed::pad_2de`
+
+Field pad_2de of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `char[20]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2DE` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x2de], ebx` in CPed::CPed at 0xA63DB |
+| 0.3.7-R2 | `0x2DE` | likely | struct-access | analysis | auto: matched from 0.3.7-R1 0x2DE: 2/2 aligned access(es) use 0x2DE; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x2de], ebx` in CPed::CPed at 0xA65AB |
+| 0.3.7-R3 | `0x2DE` | likely | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2DE: 2/2 aligned access(es) use 0x2DE; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x2de], ebx` in CPed::CPed at 0xAB24B |
+| 0.3.7-R3-1 | `0x2DE` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x2de], ebx` in CPed::CPed at 0xAB28B |
+| 0.3.7-R4 | `0x2DE` | likely | struct-access | analysis | auto: matched from 0.3.7-R5 0x2DE: 2/2 aligned access(es) use 0x2DE; 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x2de], ebx` in CPed::CPed at 0xABB2B |
+| 0.3.7-R5 | `0x2DE` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x2de], ebx` in CPed::CPed at 0xABB1B |
+| 0.3.DL | `0x2DE` | likely | struct-access | sampapi | auto: 2 access(es) at/inside the member, e.g. `mov dword ptr [esi + 0x2de], ebx` in CPed::CPed at 0xAB73B |
+
+### `CPed::m_bIsUrinating`
+
+Field m_bIsUrinating of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `BOOL`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2F2` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CPed::CPed at 0xA63CF; same instruction uses it in 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R2 | `0x2F2` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2F2: 7/7 aligned access(es) use 0x2F2; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CPed::CPed at 0xA659F; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3 | `0x2F2` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F2: 7/7 aligned access(es) use 0x2F2; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CPed::CPed at 0xAB23F; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R3-1 | `0x2F2` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CPed::CPed at 0xAB27F; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R4 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R4 | `0x2F2` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2F2: 7/7 aligned access(es) use 0x2F2; 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CPed::CPed at 0xABB1F; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R5 (7), 0.3.DL (7) |
+| 0.3.7-R5 | `0x2F2` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CPed::CPed at 0xABB0F; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.DL (7) |
+| 0.3.DL | `0x2F2` | verified | struct-access | sampapi | auto: 7 access(es) of width 4, e.g. `mov dword ptr [esi + 0x2f2], ebx` in CPed::CPed at 0xAB72F; same instruction uses it in 0.3.7-R1 (7), 0.3.7-R2 (7), 0.3.7-R3 (7), 0.3.7-R3-1 (7), 0.3.7-R4 (7), 0.3.7-R5 (7) |
+
+### `CPed::pad`
+
+Field pad of CPed. (Imported from SAMP-API; description pending.)
+
+Type: `char[55]`
+
+| Version | Value | Confidence | Method | Source | Evidence / note |
+|---|---|---|---|---|---|
+| 0.3.7-R1 | `0x2F6` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x2f6], bl` in CPed::CPed at 0xA6402; same instruction uses it in 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R2 | `0x2F6` | verified | struct-access | analysis | auto: matched from 0.3.7-R1 0x2F6: 2/2 aligned access(es) use 0x2F6; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x2f6], bl` in CPed::CPed at 0xA65D2; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3 | `0x2F6` | verified | struct-access | analysis | auto: matched from 0.3.7-R3-1 0x2F6: 2/2 aligned access(es) use 0x2F6; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x2f6], bl` in CPed::CPed at 0xAB272; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R3-1 | `0x2F6` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x2f6], bl` in CPed::CPed at 0xAB2B2; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R4 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R4 | `0x2F6` | verified | struct-access | analysis | auto: matched from 0.3.7-R5 0x2F6: 2/2 aligned access(es) use 0x2F6; 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x2f6], bl` in CPed::CPed at 0xABB52; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R5 (2), 0.3.DL (2) |
+| 0.3.7-R5 | `0x2F6` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x2f6], bl` in CPed::CPed at 0xABB42; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.DL (2) |
+| 0.3.DL | `0x2F6` | verified | struct-access | sampapi | auto: 2 access(es) of width 1, e.g. `mov byte ptr [esi + 0x2f6], bl` in CPed::CPed at 0xAB762; same instruction uses it in 0.3.7-R1 (2), 0.3.7-R2 (2), 0.3.7-R3 (2), 0.3.7-R3-1 (2), 0.3.7-R4 (2), 0.3.7-R5 (2) |
 
 </details>

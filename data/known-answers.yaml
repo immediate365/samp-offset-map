@@ -28,6 +28,28 @@ answers:
 - {type: CLocalPlayer, section: members, item: m_head.m_lastLook, version: 0.3.7-R1, value: 0x1CC, wrong: 0x1C8}
 - {type: CDeathWindow, section: globals, item: Instance, version: 0.3.DL, value: 0x2ACA18, wrong: 0x26EB88}
 - {type: CTextDraw, section: functions, item: SetText, version: 0.3.7-R5, value: 0xB2F60, wrong: 0xB36E0}
+- {type: CConfig, section: functions, item: ~CConfig, version: 0.3.7-R1, value: 0x62040, wrong: 0x62056}
+- {type: CPed, section: functions, item: RemoveWeaponModel, version: 0.3.7-R1, value: 0xA8170, wrong: 0xA817C}
+- {type: CCamera, section: functions, item: Detach, version: 0.3.7-R1, value: 0x991D0, wrong: 0x990E0}
+- {type: CCamera, section: functions, item: Restore, version: 0.3.7-R1, value: 0x990E0, wrong: 0x991D0}
+- {type: CPed, section: functions, item: SetRotation, version: 0.3.7-R1, value: 0xA6820, wrong: 0xA67D0}
+- {type: CPed, section: functions, item: ForceRotation, version: 0.3.7-R1, value: 0xA67D0, wrong: 0xA6820}
+- {type: KeyStuff, section: functions, item: ApplyKeys, version: 0.3.7-R1, value: 0xA22A0, wrong: 0xA2260}
+- {type: KeyStuff, section: functions, item: UpdateKeys, version: 0.3.7-R1, value: 0xA2260, wrong: 0xA22A0}
+- {type: CPickupPool, section: functions, item: Create, version: 0.3.7-R5, value: 0x13270, wrong: 0x12F20}
+- {type: CPed, section: functions, item: RemoveWeaponWhenEnteringVehicle, version: 0.3.7-R5, value: 0xAC110, wrong: 0xAC140}
+- {type: CActorPool, section: functions, item: Get, version: 0.3.DL, value: 0x1610, wrong: 0x1615}
+- {type: CAudio, section: functions, item: StopRadio, version: 0.3.DL, value: 0xA2080, wrong: 0xA2260}
+- {type: CConfig, section: functions, item: DoesExist, version: 0.3.DL, value: 0x657B0, wrong: 0x65D30}
+- {type: CConfig, section: functions, item: CreateEntry, version: 0.3.DL, value: 0x657D0, wrong: 0x657B0}
+- {type: CFont, section: functions, item: CFont, version: 0.3.DL, value: 0x6B310, wrong: 0x6B8D0}
+- {type: CHelpDialog, section: functions, item: CHelpDialog, version: 0.3.DL, value: 0x6B560, wrong: 0x6B566}
+- {type: CPed, section: functions, item: EnablePassengerDrivebyMode, version: 0.3.DL, value: 0xACBB0, wrong: 0xACF90}
+- {type: CPed, section: functions, item: GetCurrentWeaponAmmo, version: 0.3.DL, value: 0xACD70, wrong: 0xAD150}
+- {type: CPed, section: functions, item: Extinguish, version: 0.3.DL, value: 0xACD10, wrong: 0xAD0F0}
+- {type: CHelpDialog, section: functions, item: CHelpDialog, version: 0.3.7-R5, value: 0x6BB20, wrong: 0x83D0}
+- {type: CPed, section: functions, item: GetBonePosition, version: 0.3.7-R1, value: 0xA8D20, wrong: 0xA8D70}
+- {type: CFonts, section: functions, item: OnLostDevice, version: 0.3.7-R5, value: 0x6B180, wrong: 0x70EA0}
 - {type: CDialog, section: size, version: 0.3.7-R1, value: 0x29D, wrong: 0x85}
 - {type: CDialog, section: size, version: 0.3.DL, value: 0x29D, wrong: 0x85}
 - {type: CRemotePlayer, section: size, version: 0.3.DL, value: 0x1FD, wrong: 0x2BD}

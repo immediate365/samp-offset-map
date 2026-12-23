@@ -198,8 +198,12 @@ def _predict(ctx, other: str, orva: int) -> int | None:
     anchors = ctx.memo[key]
     if not anchors:
         return None
-    i = bisect.bisect_right(anchors, (orva, 1 << 32)) - 1
-    o, h = anchors[max(i, 0)]
+    # Not from `orva` itself: a wrong value would then confirm its own place.
+    i = bisect.bisect_left(anchors, (orva, -1))
+    near = [a for a in anchors[max(i - 1, 0) : i + 2] if a[0] != orva]
+    if not near:
+        return None
+    o, h = min(near, key=lambda a: abs(a[0] - orva))
     return orva + (h - o)
 
 

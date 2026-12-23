@@ -139,20 +139,21 @@ elsewhere, its `source`. Renames, signature changes and added/removed items are 
 
 ## Coverage
 
-32 types in every build: CNetGame, CChat, CInput, CDialog, CGame, CPlayerPool, CLocalPlayer,
-CRemotePlayer, CVehiclePool, CScoreboard, CDeathWindow, CTextDrawPool, CTextDraw and CLabelPool
-with their nested structs; the DXUT and Direct3D globals (GUI); and the most used functions of
-RakNet (BitStream, StringCompressor, RakClient, RakPeer), DXUT list and edit boxes, animations
-and player colours. Verified / likely / unverified; `?` =
+67 types and their nested structs, 1,738 items in all: nearly everything SAMP-API covers
+(CNetGame and its pools, chat, dialogs, menus, the scoreboard, players, peds, vehicles, objects,
+pickups, text draws, labels, cameras, audio, RPC handlers and more); the DXUT and Direct3D
+globals (GUI); and the most used functions of RakNet (BitStream, StringCompressor, RakClient,
+RakPeer), DXUT list and edit boxes, animations and player colours. CCustomModels and
+CDownloadWindow exist only in 0.3.DL. Verified / likely / unverified; `?` =
 not mapped in that build yet. Per-type tables and the full matrix are generated in
 [docs/reference](docs/reference/README.md).
 
 | | R1 | R2 | R3 | R3-1 | R4 | R5 | DL |
 |---|---|---|---|---|---|---|---|
-| Functions (376) | 339 / 31 / 1 | 338 / 29 / 0 | 349 / 27 / 0 | 349 / 27 / 0 | 349 / 26 / 0 | 350 / 26 / 0 | 353 / 23 / 0 |
-| Globals (26) | 23 / 3 / 0 | 23 / 2 / 0 | 24 / 1 / 0 | 24 / 1 / 1 | 24 / 1 / 0 | 24 / 1 / 1 | 24 / 1 / 1 |
-| Members (385) | 243 / 63 / 67 | 232 / 63 / 23 | 255 / 66 / 29 | 255 / 66 / 52 | 255 / 66 / 28 | 255 / 66 / 52 | 255 / 67 / 53 |
-| Sizes (22) | 7 / 5 / 10 | 6 / 4 / 3 | 16 / 4 / 1 | 16 / 4 / 2 | 16 / 4 / 1 | 16 / 4 / 2 | 16 / 4 / 2 |
+| Functions (884) | 762 / 83 / 4 | 763 / 80 / 1 | 782 / 74 / 0 | 783 / 73 / 1 | 781 / 77 / 0 | 780 / 78 / 0 | 784 / 88 / 11 |
+| Globals (95) | 69 / 13 / 11 | 70 / 3 / 11 | 70 / 3 / 11 | 70 / 8 / 12 | 70 / 3 / 11 | 70 / 8 / 12 | 70 / 10 / 12 |
+| Members (695) | 399 / 116 / 132 | 389 / 116 / 56 | 416 / 120 / 71 | 416 / 120 / 113 | 416 / 119 / 72 | 416 / 119 / 115 | 416 / 148 / 120 |
+| Sizes (64) | 18 / 10 / 33 | 18 / 9 / 5 | 40 / 9 / 3 | 40 / 9 / 13 | 40 / 9 / 3 | 40 / 9 / 13 | 42 / 9 / 13 |
 
 R2, R3 and R4 are not covered by SAMP-API: they were derived by code matching from the
 nearest mapped builds and verified on their own. R1 and R2 ship with a code protector that

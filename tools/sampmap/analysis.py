@@ -348,8 +348,22 @@ class Binary:
             reasons.append("standard prologue")
         if branched and not (callers or refs):
             return False, f"branched to from 0x{branched[0]:X} (inside a function)"
+        if refs and not callers and not aligned_after_pad:
+            # Something points here, but jump tables and the protector's data do that too.
+            outer = self.enclosing_function(rva)
+            if outer is not None:
+                return False, f"inside the function at 0x{outer:X}"
         ok = bool(reasons)
         return ok, ", ".join(reasons) if reasons else "no callers, references or alignment"
+
+    def enclosing_function(self, rva: int, window: int = 0x1000) -> int | None:
+        """The nearest 16-byte aligned function start before `rva` whose code runs through it."""
+        for start in range((rva - 1) & ~15, max(self.text_start, rva - window), -16):
+            before = self.read(start - 1, 1)
+            if before and before[0] in PADDING:
+                inside = any(i.address == rva for i in self.function(start).insns)
+                return start if inside else None
+        return None
 
     @cache  # noqa: B019
     def protector_skip(self, rva: int) -> int:
@@ -744,6 +758,34 @@ def align(a: Function, b: Function) -> dict[int, int]:
             for k in range(i2 - i1):
                 out[a.insns[i1 + k].address] = b.insns[j1 + k].address
     return out
+
+
+GAME_CODE = range(0x401000, 0x857000)  # .text of gta_sa.exe 1.0, which never moves
+
+
+def game_calls(fn: Function) -> frozenset[int]:
+    """Fixed gta_sa.exe addresses `fn` calls (`mov edx, 0x5E4280; ...; call edx`)."""
+    if "game calls" not in fn.memo:
+        held: dict[int, int] = {}
+        out = set()
+        for i in fn.insns:
+            ops = i.operands
+            if i.id == X.X86_INS_CALL and ops and ops[0].type == CS_OP_REG:
+                if ops[0].reg in held:
+                    out.add(held[ops[0].reg])
+            elif i.id == X.X86_INS_MOV and ops[0].type == CS_OP_REG:
+                held.pop(ops[0].reg, None)
+                if ops[1].type == CS_OP_IMM and ops[1].imm in GAME_CODE:
+                    held[ops[0].reg] = ops[1].imm
+        fn.memo["game calls"] = frozenset(out)
+    return fn.memo["game calls"]
+
+
+def different_game_calls(a: Function, b: Function) -> bool:
+    """Both call into the game, but to entirely different functions: the game's addresses are
+    the same for every samp.dll build, so `a` and `b` are not the same function."""
+    x, y = game_calls(a), game_calls(b)
+    return bool(x and y and not x & y)
 
 
 def candidate_starts(b: Binary, lo: int, hi: int) -> list[int]:

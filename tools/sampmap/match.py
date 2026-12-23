@@ -31,6 +31,7 @@ from .analysis import (
     alloc_sites,
     candidate_starts,
     detail,
+    different_game_calls,
     similarity,
 )
 from .fmt import format_doc, schema_ref_for
@@ -197,6 +198,8 @@ class Matcher:
                 if res is None:
                     continue
                 rva, sim, why = res
+                if different_game_calls(self.S.function(s["rva"]), self.T.function(rva)):
+                    continue
                 owner = taken.get(rva)
                 if owner is not None:
                     if "rva" in owner["versions"].get(self.src, {}) or owner not in items:
@@ -363,6 +366,8 @@ class Matcher:
         for c in sorted(cands):
             fn = self.T.function(c)
             if not fn.insns or abs(fn.size - src_fn.size) > max(32, src_fn.size // 2):
+                continue
+            if different_game_calls(src_fn, fn):
                 continue
             scored.append((similarity(src_fn, fn), c))
         scored.sort(reverse=True)
