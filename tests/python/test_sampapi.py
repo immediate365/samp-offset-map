@@ -111,3 +111,16 @@ def test_parse_layouts_flattens_anonymous_and_skips_library_internals():
         ("m_pObject", "CPlayerInfo*[1004]", 31),
         ("m_pos", "CVector", 4047),
     ]
+
+
+def test_parse_layouts_leading_anonymous_union_has_no_name_prefix():
+    dump = """*** Dumping AST Record Layout
+         0 | struct sampapi::v037r1::CTextDraw::Transmit
+         0 |   union sampapi::v037r1::CTextDraw::Transmit::(anonymous at x.h:1:1)
+         0 |     unsigned char m_nFlags
+         1 |   float m_fLetterWidth
+           | [sizeof=5, align=1,
+           |  nvsize=5, nvalign=1]
+"""
+    rec = parse_layouts(dump, "sampapi::v037r1::")["CTextDraw::Transmit"]
+    assert [(f.path, f.offset) for f in rec.fields] == [("m_nFlags", 0), ("m_fLetterWidth", 1)]

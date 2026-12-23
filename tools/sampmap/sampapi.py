@@ -302,7 +302,7 @@ def parse_layouts(dump: str, ns_prefix: str) -> dict[str, Record]:
             else:
                 ftype, fname = rest, ""
             anonymous = "(anonymous" in ftype or "(unnamed" in ftype
-            parent = stack[-1][1] + "." if stack else ""
+            parent = stack[-1][1] + "." if stack and stack[-1][1] else ""
             path = parent + fname if fname else parent.rstrip(".")
             if fname:
                 fields.append(

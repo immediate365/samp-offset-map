@@ -19,7 +19,7 @@ import struct
 from collections import defaultdict
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
-from functools import cache, cached_property, lru_cache
+from functools import cache, cached_property, lru_cache, wraps
 from pathlib import Path
 
 import pefile
@@ -97,6 +97,9 @@ class Function:
     reads_ecx_first: bool = False  # ecx used before being written (thiscall-like)
     truncated: bool = False
     protected_stub: str | None = None  # section a `jmp` stub leads into (R1/R2 protector)
+    # Results of shape(), detail() and similarity(): each function is compared many times, and
+    # its instructions never change once it is disassembled.
+    memo: dict = field(default_factory=dict, repr=False, compare=False)
 
     @property
     def size(self) -> int:
@@ -503,6 +506,20 @@ def pointer_member_accesses(fn: Function, member_offsets: set[int]) -> list[tupl
 # --------------------------------------------------------------------- similarity / shapes
 
 
+def _memoised(compute):
+    """Compute a function's token list once. Callers must not modify the list."""
+    key = compute.__name__
+
+    @wraps(compute)
+    def wrapper(fn: Function) -> list[str]:
+        if key not in fn.memo:
+            fn.memo[key] = compute(fn)
+        return fn.memo[key]
+
+    return wrapper
+
+
+@_memoised
 def shape(fn: Function) -> list[str]:
     """Address-independent token sequence: mnemonic + operand kinds. Register names are kept
     (stable within one compiler), displacements and immediates are bucketed so moved struct
@@ -529,6 +546,7 @@ def shape(fn: Function) -> list[str]:
     return toks
 
 
+@_memoised
 def detail(fn: Function) -> list[str]:
     """Like `shape`, but keeps struct displacements and small immediates exactly (addresses
     still become `A`). Separates look-alike functions such as `mov eax, [ecx+X]; ret` getters."""
@@ -557,18 +575,21 @@ def detail(fn: Function) -> list[str]:
     return toks
 
 
+def _ratio(tokens, a: Function, b: Function) -> float:
+    key = (tokens.__name__, id(b))
+    if key not in a.memo:
+        ta, tb = tokens(a), tokens(b)
+        value = SequenceMatcher(None, ta, tb, autojunk=False).ratio() if ta and tb else 0.0
+        a.memo[key] = (value, b)  # holding `b` keeps its id from being reused
+    return a.memo[key][0]
+
+
 def detail_similarity(a: Function, b: Function) -> float:
-    da, db = detail(a), detail(b)
-    if not da or not db:
-        return 0.0
-    return SequenceMatcher(None, da, db, autojunk=False).ratio()
+    return _ratio(detail, a, b)
 
 
 def similarity(a: Function, b: Function) -> float:
-    sa, sb = shape(a), shape(b)
-    if not sa or not sb:
-        return 0.0
-    return SequenceMatcher(None, sa, sb, autojunk=False).ratio()
+    return _ratio(shape, a, b)
 
 
 # --------------------------------------------------------------------- type sizes / ABI
@@ -601,7 +622,7 @@ SCALAR_SIZES = {
     "long long": 8,
     "unsigned long long": 8,
 }
-BYVALUE_SIZES = {"CVector": 12, "CRect": 16, "CPoint": 8, "CMatrix": 64}
+BYVALUE_SIZES = {"CVector": 12, "CRect": 16, "CPoint": 8, "CMatrix": 64, "PlayerID": 6}
 
 
 def type_size(t: str) -> int | None:

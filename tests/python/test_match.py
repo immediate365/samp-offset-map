@@ -93,3 +93,13 @@ def test_challenge_only_imported_values():
     assert challengeable({"offset": 4, "source": "sampapi", "evidence": "auto: 2 access(es)"})
     assert not challengeable({"offset": 4, "source": "analysis", "evidence": "by hand"})
     assert not challengeable({"offset": 4, "source": "sampapi", "evidence": "checked by hand"})
+
+
+def test_verification_keeps_the_bitfield_note():
+    from sampmap.verify import Result
+
+    entry = {"offset": 0, "confidence": "unverified", "note": "bitfield bits 1-1"}
+    once = Result("unverified", "reference", "no access", "why").apply(entry)
+    assert once["note"] == "bitfield bits 1-1; why"
+    assert Result("likely", "struct-access", "x").apply(once)["note"] == "bitfield bits 1-1"
+    assert "note" not in Result("likely", "xref", "x").apply({"offset": 0, "note": "old"})

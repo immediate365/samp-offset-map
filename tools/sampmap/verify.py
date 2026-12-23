@@ -79,8 +79,12 @@ class Result:
             out["evidence"] = f"{origin}; {self.evidence}"
             if self.method == "reference":  # it was found by matching, not copied
                 out["method"] = entry.get("method", "call-pattern")
+        layout = str(entry.get("note", "")).split("; ")[0]
+        notes = [layout] if layout.startswith("bitfield") else []  # part of the layout: keep it
         if self.note:
-            out["note"] = self.note
+            notes.append(self.note)
+        if notes:
+            out["note"] = "; ".join(notes)
         return out
 
 
