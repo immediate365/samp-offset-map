@@ -15,6 +15,7 @@ Main facilities:
 
 from __future__ import annotations
 
+import bisect
 import struct
 import sys
 from collections import defaultdict
@@ -172,6 +173,11 @@ class Function:
             return 0
         last = self.insns[-1]
         return last.address + last.size - self.rva
+
+
+@lru_cache(maxsize=64)
+def _sorted_starts(starts: frozenset[int]) -> list[int]:
+    return sorted(starts)
 
 
 class Binary:
@@ -389,15 +395,21 @@ class Binary:
         return good
 
     # ---------------------------------------------------------------------- disassembly
-    @lru_cache(maxsize=65536)  # noqa: B019 - Binary objects live for the whole run
     def function(self, rva: int, stop_at: frozenset[int] = frozenset()) -> Function:
         """Recursive-descent disassembly. Jumps to addresses in `stop_at` (other known
         function starts) are treated as tail calls, not as part of this function."""
+        starts = _sorted_starts(stop_at)
+        i = bisect.bisect_right(starts, rva)
+        limit = min([rva + MAX_FUNC, *starts[i : i + 1]])
+        # Only the next start and whether `rva` is one itself matter, so the result (and what
+        # is remembered with it) is shared between callers that know different functions.
+        return self._function(rva, limit, i > 0 and starts[i - 1] == rva)
+
+    @lru_cache(maxsize=65536)  # noqa: B019 - Binary objects live for the whole run
+    def _function(self, rva: int, limit: int, is_start: bool) -> Function:
         insns: dict[int, object] = {}
         todo = [rva]
         fn = Function(rva=rva, insns=[])
-        later = [s for s in stop_at if s > rva]
-        limit = min([rva + MAX_FUNC, *later])
         while todo:
             pc = todo.pop()
             while pc not in insns:
@@ -434,7 +446,7 @@ class Binary:
                         tgt = op.imm
                         if pc == rva and self.is_protector(tgt):
                             fn.protected_stub = self.section_of(tgt)
-                        if tgt in stop_at or not (rva <= tgt < limit):
+                        if (is_start and tgt == rva) or not (rva <= tgt < limit):
                             fn.tail_jumps.append((pc, tgt))
                         else:
                             todo.append(tgt)
